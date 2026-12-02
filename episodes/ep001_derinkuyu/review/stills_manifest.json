@@ -1,0 +1,25 @@
+{
+  "episode_id": "ep001_derinkuyu",
+  "mode": "audition-stills",
+  "total_elapsed_sec": 95.33,
+  "stills": [
+    {
+      "id": "still_01",
+      "file": "episodes/ep001_derinkuyu/previews/still_01_underground_chamber.png",
+      "cached": true,
+      "elapsed_sec": 0.0
+    },
+    {
+      "id": "still_02",
+      "file": "episodes/ep001_derinkuyu/previews/still_02_architectural_cutaway.png",
+      "cached": true,
+      "elapsed_sec": 0.0
+    },
+    {
+      "id": "still_03",
+      "file": "episodes/ep001_derinkuyu/previews/still_03_inhabitant_stone_door.png",
+      "cached": false,
+      "elapsed_sec": 91.54
+    }
+  ]
+}

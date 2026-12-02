@@ -1,0 +1,243 @@
+{
+  "episode_id": "ep001_derinkuyu",
+  "validated_at": "2026-12-02T20:47:00Z",
+  "blocking_issues": [],
+  "unreachable_candidate_sources_excluded": [
+    {
+      "source_id": "S08",
+      "reason": "ConnectError [Errno 101] Network is unreachable during preflight; not used for any claim or public description."
+    }
+  ],
+  "claims": [
+    {
+      "claim_id": "CLM_01",
+      "claim": "Derinkuyu is located in Nevşehir Province in the Cappadocia region of central Türkiye.",
+      "classification": "VERIFIED",
+      "taxonomy_group": "VERIFIED",
+      "segment_ids": ["seg_01", "seg_02"],
+      "source_ids": ["S01", "S02", "S04", "S05"],
+      "spoken_qualification_present": true,
+      "notes": "Confirmed across all Turkish Ministry and museum records."
+    },
+    {
+      "claim_id": "CLM_02",
+      "claim": "The complex was excavated into relatively soft volcanic rock (tuff) formed by ancient volcanic deposits.",
+      "classification": "VERIFIED",
+      "taxonomy_group": "VERIFIED",
+      "segment_ids": ["seg_01", "seg_02"],
+      "source_ids": ["S01", "S03", "S05", "S09", "S10", "S11"],
+      "spoken_qualification_present": true,
+      "notes": "Supported by Turkish Ministry sources and specialists Tanasi (S10) and De Giorgi (S11)."
+    },
+    {
+      "claim_id": "CLM_03",
+      "claim": "Derinkuyu comprises a multi-level network of underground chambers, staircases, wells, and connecting passages.",
+      "classification": "VERIFIED",
+      "taxonomy_group": "VERIFIED",
+      "segment_ids": ["seg_01", "seg_02"],
+      "source_ids": ["S01", "S02", "S03", "S05", "S12"],
+      "spoken_qualification_present": true,
+      "notes": "Documented in physical site surveys (Aydan & Ulusay 2013; S05 p.1-2)."
+    },
+    {
+      "claim_id": "CLM_04",
+      "claim": "Turkish heritage authorities describe the complex as extending approximately 85 meters below the surface, a figure that includes deeper well shafts rather than 85 meters of continuous occupied floors.",
+      "classification": "OFFICIAL ESTIMATE",
+      "taxonomy_group": "OFFICIAL ESTIMATE",
+      "segment_ids": ["seg_01"],
+      "source_ids": ["S02", "S04", "S05", "S07"],
+      "spoken_qualification_present": true,
+      "notes": "S05 p.2 explicitly distinguishes ~40m entrance shaft depth from ~85m including the 7th-floor water well."
+    },
+    {
+      "claim_id": "CLM_05",
+      "claim": "Eighty-five meters is comparable to the height of a twenty-five-story building.",
+      "classification": "APPROXIMATE ILLUSTRATIVE COMPARISON",
+      "taxonomy_group": "HUMOR",
+      "segment_ids": ["seg_01"],
+      "source_ids": ["S05"],
+      "spoken_qualification_present": true,
+      "notes": "25 stories * ~3.3-3.4m/story ≈ 82.5-85m; clearly framed as an illustrative height comparison."
+    },
+    {
+      "claim_id": "CLM_06",
+      "claim": "The identity of the original builders who began excavating Derinkuyu remains uncertain.",
+      "classification": "UNCERTAIN",
+      "taxonomy_group": "DISPUTED",
+      "segment_ids": ["seg_02", "seg_10"],
+      "source_ids": ["S07", "S10", "S11"],
+      "spoken_qualification_present": true,
+      "notes": "S07 notes lack of certain information; Tanasi (S10) confirms Hittite/Phrygian attributions rest on circumstantial evidence."
+    },
+    {
+      "claim_id": "CLM_07",
+      "claim": "Earliest construction dates are disputed or uncertain across popular and official accounts (Hittite/Phrygian hypotheses vs. Christian/Byzantine expansion).",
+      "classification": "DISPUTED OR UNCERTAIN",
+      "taxonomy_group": "DISPUTED",
+      "segment_ids": ["seg_02"],
+      "source_ids": ["S01", "S03", "S05", "S07", "S10", "S11"],
+      "spoken_qualification_present": true,
+      "notes": "S01 estimates 9th-10th c. CE; S07 mentions Proto-Hittite (~3000 BCE) and Byzantine intensive use; S10/S11 note Iron Age Phrygian vs. Byzantine phases."
+    },
+    {
+      "claim_id": "CLM_08",
+      "claim": "The underground spaces functioned historically as defensive refuges where inhabitants retreated with supplies and livestock during periods of human conflict.",
+      "classification": "SUPPORTED HISTORICAL INTERPRETATION",
+      "taxonomy_group": "HYPOTHESIS",
+      "segment_ids": ["seg_03", "seg_07"],
+      "source_ids": ["S01", "S03", "S05", "S07", "S10", "S11"],
+      "spoken_qualification_present": true,
+      "notes": "Convergent interpretation across Turkish heritage authorities and academic specialists."
+    },
+    {
+      "claim_id": "CLM_09",
+      "claim": "Builders excavated vertical ventilation shafts connecting subterranean chambers with the surface.",
+      "classification": "VERIFIED",
+      "taxonomy_group": "VERIFIED",
+      "segment_ids": ["seg_04"],
+      "source_ids": ["S01", "S02", "S03", "S04", "S05"],
+      "spoken_qualification_present": true,
+      "notes": "Physical architectural feature visible on site."
+    },
+    {
+      "claim_id": "CLM_10",
+      "claim": "One shaft described by Turkish heritage authorities extends approximately 55 meters and also served as a water well.",
+      "classification": "OFFICIAL DESCRIPTION",
+      "taxonomy_group": "OFFICIAL ESTIMATE",
+      "segment_ids": ["seg_04"],
+      "source_ids": ["S02", "S04", "S05"],
+      "spoken_qualification_present": true,
+      "notes": "Explicitly stated in S02 and S04 ('55 m. derinliğindeki havalandırma bacası, aynı zamanda su kuyusu olarak da kullanılmaktadır')."
+    },
+    {
+      "claim_id": "CLM_11",
+      "claim": "Certain interior water wells did not open directly onto the surface, reducing the risk of surface attackers contaminating/poisoning the water supply.",
+      "classification": "OFFICIAL INTERPRETATION",
+      "taxonomy_group": "OFFICIAL ESTIMATE",
+      "segment_ids": ["seg_04"],
+      "source_ids": ["S02", "S04"],
+      "spoken_qualification_present": true,
+      "notes": "Explicitly stated in S02 and S04 ('istila anında zehirlenmeyi önlemek için bazı kuyuların ağzı yeryüzü ile bağlantısız haldedir')."
+    },
+    {
+      "claim_id": "CLM_12",
+      "claim": "Large circular stone doors stood vertically and could be rolled across narrow passages (some barely wide enough for a single person) to block access.",
+      "classification": "VERIFIED",
+      "taxonomy_group": "VERIFIED",
+      "segment_ids": ["seg_05", "seg_09"],
+      "source_ids": ["S01", "S03", "S05", "S10", "S11"],
+      "spoken_qualification_present": true,
+      "notes": "Extant carved millstone-like rolling doors ('büyük taş silindirler') and narrow single-file corridors documented in S03 and S05."
+    },
+    {
+      "claim_id": "CLM_13",
+      "claim": "Chambers included spaces for food storage, keeping animals (stables), food preparation, and wine production.",
+      "classification": "OFFICIAL ARCHAEOLOGICAL DESCRIPTION",
+      "taxonomy_group": "OFFICIAL ESTIMATE",
+      "segment_ids": ["seg_06"],
+      "source_ids": ["S02", "S03", "S04", "S05", "S10", "S11"],
+      "spoken_qualification_present": true,
+      "notes": "S03, S04, S05 p.2, and De Giorgi (S11) document stables, storage cellars, kitchens, pressing vats, and wineries."
+    },
+    {
+      "claim_id": "CLM_14",
+      "claim": "The lower levels contain religious chambers, including a church with a cruciform (cross-shaped) floor plan.",
+      "classification": "VERIFIED",
+      "taxonomy_group": "VERIFIED",
+      "segment_ids": ["seg_06"],
+      "source_ids": ["S02", "S04", "S05"],
+      "spoken_qualification_present": true,
+      "notes": "Documented on the lower (7th) floor in S02, S04, and S05 p.2 ('cross-planned church' / 'haç planlı kilise')."
+    },
+    {
+      "claim_id": "CLM_15",
+      "claim": "Popular accounts frequently suggest a capacity of 20,000 people, though precise capacity has not been established with confidence.",
+      "classification": "UNVERIFIED ESTIMATE",
+      "taxonomy_group": "DISPUTED",
+      "segment_ids": ["seg_07"],
+      "source_ids": ["S10", "S11"],
+      "spoken_qualification_present": true,
+      "notes": "S11 repeats the popular 20,000 figure; archaeologist Davide Tanasi (S10) notes there is no visible arithmetic behind 20,000 and room-count estimates suggest ~2,000."
+    },
+    {
+      "claim_id": "CLM_16",
+      "claim": "Permanent year-round subterranean occupation of the entire community is not established; evidence points to periodic refuge during danger.",
+      "classification": "NOT ESTABLISHED",
+      "taxonomy_group": "DISPUTED",
+      "segment_ids": ["seg_07"],
+      "source_ids": ["S01", "S05", "S10", "S11"],
+      "spoken_qualification_present": true,
+      "notes": "Confirmed by Tanasi (S10: 'not intended as a place for anyone to live year-round')."
+    },
+    {
+      "claim_id": "CLM_17",
+      "claim": "Popular accounts associate the 1963 rediscovery with a local resident renovating his home and uncovering a hidden room/passage.",
+      "classification": "POPULAR ACCOUNT",
+      "taxonomy_group": "UNVERIFIED ANECDOTE",
+      "segment_ids": ["seg_08"],
+      "source_ids": ["S07", "S10", "S11"],
+      "spoken_qualification_present": true,
+      "notes": "Reported in S10 and S11; S07 confirms chance rediscovery in 1963."
+    },
+    {
+      "claim_id": "CLM_18",
+      "claim": "Versions of the 1963 story involve disappearing chickens slipping into a gap during basement renovations.",
+      "classification": "UNVERIFIED ANECDOTE",
+      "taxonomy_group": "UNVERIFIED ANECDOTE",
+      "segment_ids": ["seg_08"],
+      "source_ids": ["S11"],
+      "spoken_qualification_present": true,
+      "notes": "Documented as circulating oral guide lore in Geena Truman, BBC Travel (11 Aug 2022, S11); absent from official Turkish records (S01-S07)."
+    },
+    {
+      "claim_id": "CLM_19",
+      "claim": "Official accounts confirm renewed attention/discovery of the complex in 1963.",
+      "classification": "OFFICIALLY REPORTED",
+      "taxonomy_group": "OFFICIAL ESTIMATE",
+      "segment_ids": ["seg_08"],
+      "source_ids": ["S07"],
+      "spoken_qualification_present": true,
+      "notes": "S07 ('Bir tesadüf eseri 1963 yılında bulunan')."
+    },
+    {
+      "claim_id": "CLM_20",
+      "claim": "Derinkuyu opened to public visitors during the 1960s.",
+      "classification": "VERIFIED GENERAL PERIOD",
+      "taxonomy_group": "VERIFIED",
+      "segment_ids": ["seg_09"],
+      "source_ids": ["S02", "S04", "S05", "S07"],
+      "spoken_qualification_present": true,
+      "notes": "S02/S04/S05 state 1965; S07 states 1967. 'During the nineteen-sixties' reconciles both official accounts accurately."
+    },
+    {
+      "claim_id": "CLM_21",
+      "claim": "Modern visitors can descend into illuminated portions of the complex, inspect passages/chambers, and view the circular stone doors.",
+      "classification": "VERIFIED",
+      "taxonomy_group": "VERIFIED",
+      "segment_ids": ["seg_09"],
+      "source_ids": ["S02", "S03", "S04", "S05", "S10", "S11"],
+      "spoken_qualification_present": true,
+      "notes": "Active public museum operated under the Turkish Ministry of Culture and Tourism."
+    },
+    {
+      "claim_id": "CLM_22",
+      "claim": "Turkish heritage authorities describe only a fraction (approximately ten percent) of the complex as accessible to visitors.",
+      "classification": "OFFICIAL DESCRIPTION",
+      "taxonomy_group": "OFFICIAL ESTIMATE",
+      "segment_ids": ["seg_09"],
+      "source_ids": ["S02", "S04", "S05", "S10"],
+      "spoken_qualification_present": true,
+      "notes": "S02, S04, and S05 p.2 state ten percent can be visited; S10 notes 8 levels open."
+    },
+    {
+      "claim_id": "CLM_23",
+      "claim": "The Archivist's dry commentary (disappointing lower-floor views, missing construction records, oxygen as an inconvenient biological dependency, parcel delivery by stone door, wine priorities, real-estate caveat, chicken-crossing-road pun, reluctant compliment).",
+      "classification": "HUMOR",
+      "taxonomy_group": "HUMOR",
+      "segment_ids": ["seg_01", "seg_02", "seg_03", "seg_04", "seg_05", "seg_06", "seg_07", "seg_08", "seg_09", "seg_10"],
+      "source_ids": [],
+      "spoken_qualification_present": true,
+      "notes": "Clearly comedic narrator persona commentary; never framed as historical evidence."
+    }
+  ]
+}

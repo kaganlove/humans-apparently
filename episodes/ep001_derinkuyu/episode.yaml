@@ -1,0 +1,18 @@
+episode_id: "ep001_derinkuyu"
+archive_number: "001"
+working_title: "The City Humans Built Beneath Their Own City"
+subject: "Derinkuyu Underground City"
+location: "Derinkuyu, Nevşehir Province, Cappadocia, Türkiye"
+target_duration_seconds: [240, 300]
+max_flexible_duration_seconds: 330
+status: "stage_1_auditions_pending_approval"
+
+closing_card:
+  line_1: "ARCHIVE ENTRY 001"
+  line_2: "DERINKUYU"
+  line_3: "RECORD STATUS: COMPLETE"
+
+approvals:
+  stage_1_voice_and_lookdev: false
+  stage_3_animatic: false
+  stage_6_publication: false

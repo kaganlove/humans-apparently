@@ -1,0 +1,147 @@
+{
+  "manifest": {
+    "channel": "Humans, Apparently",
+    "episode_id": "ep001_derinkuyu",
+    "phase": "stage_1_auditions_pending_approval",
+    "generated_at": "2026-12-02T21:28:40.748832+00:00",
+    "qa_publication_blocked": false,
+    "baseline_pilot_credits": 6373.0,
+    "stills_render_elapsed_sec": 95.33
+  },
+  "cost_estimate": {
+    "generated_at": "2026-12-02T21:03:00.696222+00:00",
+    "episode_id": "ep001_derinkuyu",
+    "model_id": "eleven_multilingual_v2",
+    "api_key_configured": false,
+    "max_pilot_credits_cap": 15000.0,
+    "auditions_plan": {
+      "candidate_count": 3,
+      "excerpt_characters": 443,
+      "total_audition_characters": 1329,
+      "total_audition_credits": 1329.0,
+      "total_audition_api_usd_equivalent": 0.1062
+    },
+    "full_narration_plan": {
+      "segment_count": 10,
+      "total_characters": 5044,
+      "total_words": 715,
+      "estimated_spoken_duration_sec_at_130wpm": 336.0,
+      "total_credits": 5044.0,
+      "total_api_usd_equivalent": 0.4036,
+      "segments": [
+        {
+          "segment_id": "seg_01",
+          "words": 89,
+          "estimated_duration_sec_at_130wpm": 41.1,
+          "characters": 623,
+          "estimated_credits": 623.0,
+          "estimated_api_usd": 0.0498
+        },
+        {
+          "segment_id": "seg_02",
+          "words": 86,
+          "estimated_duration_sec_at_130wpm": 39.7,
+          "characters": 682,
+          "estimated_credits": 682.0,
+          "estimated_api_usd": 0.0546
+        },
+        {
+          "segment_id": "seg_03",
+          "words": 71,
+          "estimated_duration_sec_at_130wpm": 32.8,
+          "characters": 489,
+          "estimated_credits": 489.0,
+          "estimated_api_usd": 0.0391
+        },
+        {
+          "segment_id": "seg_04",
+          "words": 63,
+          "estimated_duration_sec_at_130wpm": 29.1,
+          "characters": 432,
+          "estimated_credits": 432.0,
+          "estimated_api_usd": 0.0346
+        },
+        {
+          "segment_id": "seg_05",
+          "words": 59,
+          "estimated_duration_sec_at_130wpm": 27.2,
+          "characters": 392,
+          "estimated_credits": 392.0,
+          "estimated_api_usd": 0.0314
+        },
+        {
+          "segment_id": "seg_06",
+          "words": 59,
+          "estimated_duration_sec_at_130wpm": 27.2,
+          "characters": 422,
+          "estimated_credits": 422.0,
+          "estimated_api_usd": 0.0338
+        },
+        {
+          "segment_id": "seg_07",
+          "words": 76,
+          "estimated_duration_sec_at_130wpm": 35.1,
+          "characters": 549,
+          "estimated_credits": 549.0,
+          "estimated_api_usd": 0.0439
+        },
+        {
+          "segment_id": "seg_08",
+          "words": 84,
+          "estimated_duration_sec_at_130wpm": 38.8,
+          "characters": 577,
+          "estimated_credits": 577.0,
+          "estimated_api_usd": 0.0462
+        },
+        {
+          "segment_id": "seg_09",
+          "words": 79,
+          "estimated_duration_sec_at_130wpm": 36.5,
+          "characters": 533,
+          "estimated_credits": 533.0,
+          "estimated_api_usd": 0.0426
+        },
+        {
+          "segment_id": "seg_10",
+          "words": 49,
+          "estimated_duration_sec_at_130wpm": 22.6,
+          "characters": 345,
+          "estimated_credits": 345.0,
+          "estimated_api_usd": 0.0276
+        }
+      ]
+    },
+    "combined_baseline_pilot_credits": 6373.0,
+    "remaining_contingency_credits": 8627.0,
+    "cache_ledger_summary": {
+      "total_billed_credits_to_date": 0.0,
+      "total_api_requests_to_date": 0,
+      "total_cache_hits_to_date": 0
+    }
+  },
+  "stills": {
+    "episode_id": "ep001_derinkuyu",
+    "mode": "audition-stills",
+    "total_elapsed_sec": 95.33,
+    "stills": [
+      {
+        "id": "still_01",
+        "file": "episodes/ep001_derinkuyu/previews/still_01_underground_chamber.png",
+        "cached": true,
+        "elapsed_sec": 0.0
+      },
+      {
+        "id": "still_02",
+        "file": "episodes/ep001_derinkuyu/previews/still_02_architectural_cutaway.png",
+        "cached": true,
+        "elapsed_sec": 0.0
+      },
+      {
+        "id": "still_03",
+        "file": "episodes/ep001_derinkuyu/previews/still_03_inhabitant_stone_door.png",
+        "cached": false,
+        "elapsed_sec": 91.54
+      }
+    ]
+  }
+}

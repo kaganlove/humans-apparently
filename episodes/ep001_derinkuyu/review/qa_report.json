@@ -1,0 +1,32 @@
+{
+  "episode_id": "ep001_derinkuyu",
+  "stage_evaluated": 1,
+  "evaluated_at": "2026-12-02T21:28:40.603101+00:00",
+  "publication_blocked": false,
+  "summary_counts": {
+    "critical": 0,
+    "major": 0,
+    "minor": 0,
+    "informational": 1
+  },
+  "editorial_metrics": {
+    "total_segments": 10,
+    "total_words": 715,
+    "total_characters": 5044,
+    "estimated_duration_minutes_at_130wpm": 5.5,
+    "documented_humor_beats": 12
+  },
+  "source_coverage": {
+    "defined_sources_count": 12,
+    "claims_logged": 23
+  },
+  "findings": [
+    {
+      "severity": "informational",
+      "sequence": "stage_1_audio",
+      "evidence": "ElevenLabs API key not yet configured in .env; dry-run budget & acoustic timing previews generated.",
+      "recommendation": "Provide ELEVENLABS_API_KEY in .env and run `scripts/generate_audio.py --mode audition` to synthesize live candidates A/B/C.",
+      "status": "open"
+    }
+  ]
+}

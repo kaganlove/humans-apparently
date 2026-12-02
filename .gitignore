@@ -1,0 +1,28 @@
+# Secrets & local environment
+.env
+.env.*
+!.env.example
+
+# Python virtual environment & caches
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Local production caches, intermediate sequences, and large binaries
+cache/
+logs/*.log
+episodes/*/renders/
+episodes/*/audio/*.wav
+episodes/*/audio/*.mp3
+episodes/*/exports/*.mp4
+episodes/*/exports/*.wav
+episodes/*/scene_files/*.blend
+episodes/*/scene_files/*.blend1
+review_portal/latest.mp4
+
+# Keep lightweight review manifests and metadata tracked
+!episodes/*/previews/*.png
+!episodes/*/previews/*.jpg
+!episodes/*/review/*.json
+!episodes/*/review/*.html

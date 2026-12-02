@@ -1,0 +1,31 @@
+channel:
+  working_name: "Humans, Apparently"
+  working_tagline: "Documenting humanity. With reservations."
+  status: "provisional_unregistered"
+  narrator_designation: "The Archivist"
+  target_standard_duration_minutes: [10, 15]
+  pilot_target_duration_seconds: [240, 330]
+
+palette:
+  archive_charcoal: "#191D21"
+  stone_brown: "#51463C"
+  warm_sand: "#B6A18A"
+  lamplight_amber: "#D8A05C"
+  muted_archival_teal: "#659F9C"
+
+typography:
+  primary_sans: "IBM Plex Sans"
+  archive_mono: "IBM Plex Mono"
+  font_paths:
+    sans_regular: "/usr/share/fonts/truetype/ibm-plex/IBMPlexSans-Regular.ttf"
+    sans_medium: "/usr/share/fonts/truetype/ibm-plex/IBMPlexSans-Medium.ttf"
+    sans_bold: "/usr/share/fonts/truetype/ibm-plex/IBMPlexSans-Bold.ttf"
+    mono_regular: "/usr/share/fonts/truetype/ibm-plex/IBMPlexMono-Regular.ttf"
+    mono_medium: "/usr/share/fonts/truetype/ibm-plex/IBMPlexMono-Medium.ttf"
+
+audio_mastering:
+  sample_rate_hz: 48000
+  channels: 2
+  integrated_lufs_target: -16.0
+  true_peak_max_dbtp: -1.0
+  loudness_range_lra_target: 7.0

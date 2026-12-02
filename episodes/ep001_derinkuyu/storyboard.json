@@ -1,0 +1,98 @@
+{
+  "episode_id": "ep001_derinkuyu",
+  "total_sequences": 10,
+  "total_shots": 35,
+  "timing_status": "provisional_pending_elevenlabs_audio",
+  "sequences": [
+    {
+      "sequence_id": "seq_01",
+      "segment_id": "seg_01",
+      "title": "Surface and Reveal",
+      "provisional_range_sec": [0.0, 29.0],
+      "shots": ["1A", "1B", "1C", "1D"],
+      "visual_gag": "Small carved underground window opening onto solid volcanic rock.",
+      "epistemic_guardrail": "Distinguish occupied chamber floors (~40-50m) from deeper well shaft (~85m max extent); illustrative layout."
+    },
+    {
+      "sequence_id": "seq_02",
+      "segment_id": "seg_02",
+      "title": "Geological and Historical Origins",
+      "provisional_range_sec": [29.0, 58.0],
+      "shots": ["2A", "2B", "2C", "2D"],
+      "visual_gag": "Archival card field 'ORIGINAL BUILDERS / CONSTRUCTION LOGS: [UNAVAILABLE]'.",
+      "epistemic_guardrail": "Do not depict a single definitive founding date."
+    },
+    {
+      "sequence_id": "seq_03",
+      "segment_id": "seg_03",
+      "title": "Why the Underground Refuge Existed",
+      "provisional_range_sec": [58.0, 86.0],
+      "shots": ["3A", "3B", "3C"],
+      "visual_gag": null,
+      "epistemic_guardrail": "Focus on quiet retreat and provisions; zero graphic violence."
+    },
+    {
+      "sequence_id": "seq_04",
+      "segment_id": "seg_04",
+      "title": "Ventilation and Water",
+      "provisional_range_sec": [86.0, 112.0],
+      "shots": ["4A", "4B", "4C", "4D"],
+      "visual_gag": null,
+      "epistemic_guardrail": "Conceptual muted-teal airflow arrows (not labeled CFD); contrast ~55m surface-linked shaft with concealed interior wells."
+    },
+    {
+      "sequence_id": "seq_05",
+      "segment_id": "seg_05",
+      "title": "Circular Defensive Doors",
+      "provisional_range_sec": [112.0, 138.0],
+      "shots": ["5A", "5B", "5C"],
+      "visual_gag": "Tiny wrapped parcel sitting politely beside the massive circular stone door.",
+      "epistemic_guardrail": "True rolling stone slab physics inside recessed slot; no invented mechanical gears or wall clipping."
+    },
+    {
+      "sequence_id": "seq_06",
+      "segment_id": "seg_06",
+      "title": "Underground Life",
+      "provisional_range_sec": [138.0, 165.0],
+      "shots": ["6A", "6B", "6C", "6D"],
+      "visual_gag": "Quiet lingering framing on wine amphorae and pressing vat during priorities remark.",
+      "epistemic_guardrail": "Historically plausible storage vessels, stables, wine vats, and lower-level cruciform church."
+    },
+    {
+      "sequence_id": "seq_07",
+      "segment_id": "seg_07",
+      "title": "Population Uncertainty",
+      "provisional_range_sec": [165.0, 194.0],
+      "shots": ["7A", "7B", "7C"],
+      "visual_gag": null,
+      "epistemic_guardrail": "Restrained archival label '20,000? — Unverified capacity estimate'; do not crowd scene or invent quantitative formulas."
+    },
+    {
+      "sequence_id": "seq_08",
+      "segment_id": "seg_08",
+      "title": "The 1963 Rediscovery & Chickens Anecdote",
+      "provisional_range_sec": [194.0, 224.0],
+      "shots": ["8A", "8B", "8C", "8D"],
+      "visual_gag": "Understated stylized chicken stepping calmly through a small wall crevasse.",
+      "epistemic_guardrail": "Illustrative mid-20th-century domestic room + archival note 'Popular account — unverified details'."
+    },
+    {
+      "sequence_id": "seq_09",
+      "segment_id": "seg_09",
+      "title": "Modern Derinkuyu",
+      "provisional_range_sec": [224.0, 252.0],
+      "shots": ["9A", "9B", "9C"],
+      "visual_gag": "Weary visitor silhouette looking up a steep narrow rock-cut staircase.",
+      "epistemic_guardrail": "Warm low-glare modern tourist walkway lighting; smooth motion."
+    },
+    {
+      "sequence_id": "seq_10",
+      "segment_id": "seg_10",
+      "title": "Reflection and Archive Completion",
+      "provisional_range_sec": [252.0, 276.0],
+      "shots": ["10A", "10B", "10C", "10D"],
+      "visual_gag": null,
+      "epistemic_guardrail": "Quiet warm pullback to surface reveal and minimal completion graphic ('ARCHIVE ENTRY 001 / DERINKUYU / RECORD STATUS: COMPLETE')."
+    }
+  ]
+}

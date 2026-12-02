@@ -1,0 +1,52 @@
+{
+  "episode_id": "ep001_derinkuyu",
+  "generated_at": "2026-12-02T21:03:00.697237+00:00",
+  "api_key_configured": false,
+  "status": "awaiting_elevenlabs_credentials",
+  "excerpt": "Humans generally prefer to live above ground. There is sunlight. Fresh air. And relatively little rock between the bedroom and the sky. In central Turkey, the inhabitants of Derinkuyu made other arrangements. Beneath their town lies an elaborate network of underground chambers. The ventilation system was necessary because the occupants insisted on continuing to breathe. An inconvenient biological dependency that humans have yet to address.",
+  "recommended_candidate": "A",
+  "candidates": {
+    "A": {
+      "label": "Candidate A — Deep, scholarly and markedly dry",
+      "recommended": true,
+      "settings": {
+        "stability": 0.78,
+        "similarity_boost": 0.75,
+        "style": 0.05,
+        "use_speaker_boost": true,
+        "speed": 0.95
+      },
+      "voice_design_variant": "Mature British male scholar, deep resonant baritone, dry understated delivery, calm measured cadence, zero theatricality, quietly weary archivist documenting historical records.",
+      "audio_file": null,
+      "estimated_credits": 443
+    },
+    "B": {
+      "label": "Candidate B — Warmer, conversational and quietly sarcastic",
+      "recommended": false,
+      "settings": {
+        "stability": 0.7,
+        "similarity_boost": 0.75,
+        "style": 0.08,
+        "use_speaker_boost": true,
+        "speed": 0.96
+      },
+      "voice_design_variant": "Articulate British male narrator, warm conversational lower-mid register, subtly ironic and quietly sarcastic, relaxed late-evening radio documentary tone, composed and natural.",
+      "audio_file": null,
+      "estimated_credits": 443
+    },
+    "C": {
+      "label": "Candidate C — Slightly more detached, clinical and artificial",
+      "recommended": false,
+      "settings": {
+        "stability": 0.86,
+        "similarity_boost": 0.8,
+        "style": 0.0,
+        "use_speaker_boost": false,
+        "speed": 0.94
+      },
+      "voice_design_variant": "Precise British male institutional archivist, cool clinical composure, minimal pitch inflection, subtle machine-like precision achieved purely through stillness and diction without electronic filters.",
+      "audio_file": null,
+      "estimated_credits": 443
+    }
+  }
+}

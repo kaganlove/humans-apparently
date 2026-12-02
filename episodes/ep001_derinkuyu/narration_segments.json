@@ -1,0 +1,140 @@
+{
+  "episode_id": "ep001_derinkuyu",
+  "title": "The City Humans Built Beneath Their Own City",
+  "script_locked": true,
+  "estimated_wpm": 128,
+  "segments": [
+    {
+      "segment_id": "seg_01",
+      "sequence_id": "seq_01",
+      "heading_metadata_non_spoken": "Segment 01 — An alternative to the surface",
+      "chapter_title": "An Alternative to the Surface",
+      "text": "Humans generally prefer to live above ground.\n\nThere is sunlight. Fresh air. And relatively little rock between the bedroom and the sky.\n\nIn central Turkey, the inhabitants of Derinkuyu made other arrangements.\n\nBeneath their town lies an elaborate network of chambers, staircases, wells and passages, carved into volcanic rock.\n\nTurkey's heritage authorities describe the complex as extending approximately eighty-five meters below the surface, although that figure includes deeper well shafts.\n\nThat is comparable to the height of a twenty-five-story building.\n\nThe view from the lower floors is presumably disappointing.",
+      "pronunciation_terms": ["Derinkuyu"],
+      "humor_beats": [
+        "Relatively little rock between the bedroom and the sky.",
+        "The view from the lower floors is presumably disappointing."
+      ],
+      "provisional_start_sec": 0.0,
+      "provisional_duration_sec": 29.0
+    },
+    {
+      "segment_id": "seg_02",
+      "sequence_id": "seq_02",
+      "heading_metadata_non_spoken": "Segment 02 — Construction and uncertainty",
+      "chapter_title": "Construction and Uncertainty",
+      "text": "The surrounding region, Cappadocia, was shaped by ancient volcanic activity.\n\nOver time, volcanic deposits formed relatively soft rock that humans could excavate using comparatively simple tools.\n\nThey carved rooms into it, connected those rooms with passages and gradually created increasingly elaborate underground settlements.\n\nExactly who began excavating Derinkuyu remains uncertain.\n\nSome popular accounts attribute its earliest construction to ancient civilizations. Other descriptions emphasize construction and expansion during the Christian and Byzantine periods.\n\nThe humans involved neglected to leave adequate construction records.\n\nI encounter this problem frequently.",
+      "pronunciation_terms": ["Cappadocia", "Derinkuyu", "Byzantine"],
+      "humor_beats": [
+        "The humans involved neglected to leave adequate construction records. I encounter this problem frequently."
+      ],
+      "provisional_start_sec": 29.0,
+      "provisional_duration_sec": 29.0
+    },
+    {
+      "segment_id": "seg_03",
+      "sequence_id": "seq_03",
+      "heading_metadata_non_spoken": "Segment 03 — Why live underground?",
+      "chapter_title": "Why Live Underground?",
+      "text": "What is much clearer is why underground refuges became useful.\n\nWhen danger approached, people could retreat below the surface, bringing supplies and, in some cases, livestock with them.\n\nThe danger was generally other humans.\n\nA recurring complication.\n\nOf course, digging an enormous hole creates several new problems.\n\nThe occupants require food, water, protection and somewhere to sleep.\n\nThey also require oxygen, an inconvenient biological dependency that humans have yet to address.",
+      "pronunciation_terms": [],
+      "humor_beats": [
+        "The danger was generally other humans. A recurring complication.",
+        "They also require oxygen, an inconvenient biological dependency that humans have yet to address."
+      ],
+      "provisional_start_sec": 58.0,
+      "provisional_duration_sec": 28.0
+    },
+    {
+      "segment_id": "seg_04",
+      "sequence_id": "seq_04",
+      "heading_metadata_non_spoken": "Segment 04 — Air and water",
+      "chapter_title": "Air and Water",
+      "text": "The builders provided ventilation shafts connecting underground spaces with the surface.\n\nOne shaft described by Turkish heritage authorities extends approximately fifty-five meters and also served as a water well.\n\nOther wells did not open directly onto the surface, reducing the risk of attackers contaminating the water supply.\n\nA thoughtful feature.\n\nApparently, the people above ground could not be trusted with even the water.",
+      "pronunciation_terms": [],
+      "humor_beats": [
+        "Apparently, the people above ground could not be trusted with even the water."
+      ],
+      "provisional_start_sec": 86.0,
+      "provisional_duration_sec": 26.0
+    },
+    {
+      "segment_id": "seg_05",
+      "sequence_id": "seq_05",
+      "heading_metadata_non_spoken": "Segment 05 — Defensive engineering",
+      "chapter_title": "Defensive Engineering",
+      "text": "The inhabitants also constructed enormous circular stone doors.\n\nThese stood vertically and could be rolled into position across passages, blocking access.\n\nSome of the connecting corridors were barely wide enough for a single person.\n\nThis limited how many unwanted visitors could approach at once.\n\nA rather unconventional reception area.\n\nThere was also no obvious place to leave a parcel.",
+      "pronunciation_terms": [],
+      "humor_beats": [
+        "A rather unconventional reception area. There was also no obvious place to leave a parcel."
+      ],
+      "provisional_start_sec": 112.0,
+      "provisional_duration_sec": 26.0
+    },
+    {
+      "segment_id": "seg_06",
+      "sequence_id": "seq_06",
+      "heading_metadata_non_spoken": "Segment 06 — Life underground",
+      "chapter_title": "Life Underground",
+      "text": "The chambers served different purposes.\n\nThere were spaces for storing provisions, keeping animals, preparing food and producing wine.\n\nThe complex also contains religious chambers, including a church with a cross-shaped floor plan.\n\nHumans evidently found room for a surprising number of their usual activities beneath several thousand tons of rock.\n\nIncluding wine production.\n\nPriorities appear to have been maintained.",
+      "pronunciation_terms": [],
+      "humor_beats": [
+        "Including wine production. Priorities appear to have been maintained."
+      ],
+      "provisional_start_sec": 138.0,
+      "provisional_duration_sec": 27.0
+    },
+    {
+      "segment_id": "seg_07",
+      "sequence_id": "seq_07",
+      "heading_metadata_non_spoken": "Segment 07 — Population and duration",
+      "chapter_title": "Population and Duration",
+      "text": "Popular accounts frequently suggest that Derinkuyu could accommodate twenty thousand people.\n\nThe precise capacity has not been established with sufficient confidence.\n\nNor do we know exactly how long an entire community could remain below ground without resupplying.\n\nThe archaeological features are consistent with a settlement designed to shelter people during periods of danger. That does not establish that its occupants lived beneath the surface permanently.\n\nA distinction worth making, particularly if one is considering purchasing property.",
+      "pronunciation_terms": ["Derinkuyu"],
+      "humor_beats": [
+        "A distinction worth making, particularly if one is considering purchasing property."
+      ],
+      "provisional_start_sec": 165.0,
+      "provisional_duration_sec": 29.0
+    },
+    {
+      "segment_id": "seg_08",
+      "sequence_id": "seq_08",
+      "heading_metadata_non_spoken": "Segment 08 — The discovery story",
+      "chapter_title": "The 1963 Rediscovery Story",
+      "text": "According to a popular story associated with the year nineteen sixty-three, a local resident discovered an entrance while renovating his home.\n\nSome versions involve disappearing chickens.\n\nThe resident supposedly investigated a wall or passage and found something considerably larger than the missing poultry.\n\nOfficial accounts confirm that the underground city came to renewed attention during this period, although I have been unable to verify the chicken-related details.\n\nIt is an entertaining story.\n\nFor once, a chicken may have gone somewhere without requiring a road.",
+      "pronunciation_terms": [],
+      "humor_beats": [
+        "For once, a chicken may have gone somewhere without requiring a road."
+      ],
+      "provisional_start_sec": 194.0,
+      "provisional_duration_sec": 30.0
+    },
+    {
+      "segment_id": "seg_09",
+      "sequence_id": "seq_09",
+      "heading_metadata_non_spoken": "Segment 09 — Derinkuyu today",
+      "chapter_title": "Derinkuyu Today",
+      "text": "The underground city opened to visitors during the nineteen-sixties.\n\nToday, visitors can descend into part of the complex.\n\nThey can inspect the passages, peer into chambers and stand beside the enormous circular stone doors.\n\nTurkish heritage authorities describe only a fraction of the complex as accessible to visitors.\n\nEven with modern lighting, the narrow corridors and steep stairs give some indication of what sheltering there might have involved.\n\nAccessibility was evidently not a prominent feature of the original design.",
+      "pronunciation_terms": [],
+      "humor_beats": [
+        "Accessibility was evidently not a prominent feature of the original design."
+      ],
+      "provisional_start_sec": 224.0,
+      "provisional_duration_sec": 28.0
+    },
+    {
+      "segment_id": "seg_10",
+      "sequence_id": "seq_10",
+      "heading_metadata_non_spoken": "Segment 10 — Closing observation",
+      "chapter_title": "Closing Observation",
+      "text": "The architects remain largely anonymous.\n\nTheir work, however, has survived.\n\nThey understood the properties of the local rock, organized an elaborate underground refuge and addressed several difficult engineering problems using the resources available to them.\n\nI find this genuinely impressive.\n\nPlease do not tell them.\n\nEnd of archive entry.",
+      "pronunciation_terms": [],
+      "humor_beats": [
+        "I find this genuinely impressive. Please do not tell them."
+      ],
+      "provisional_start_sec": 252.0,
+      "provisional_duration_sec": 24.0
+    }
+  ]
+}

@@ -1,0 +1,82 @@
+{
+  "episode_id": "ep001_derinkuyu",
+  "publish_authorized": false,
+  "primary_title": "The City Humans Built Beneath Their Own City",
+  "alternative_titles": [
+    "Why Humans Built a City Underground",
+    "What's Beneath Derinkuyu?",
+    "The Underground City That Confused a Robot"
+  ],
+  "language": "en-GB",
+  "category": "Education",
+  "tags": [
+    "Derinkuyu",
+    "underground city",
+    "Cappadocia",
+    "Turkey history",
+    "Türkiye",
+    "ancient history",
+    "historical documentary",
+    "archaeology",
+    "Byzantine history",
+    "underground architecture",
+    "engineering history",
+    "animated documentary",
+    "dry humor",
+    "robot narrator",
+    "relaxing history",
+    "history for sleep",
+    "educational entertainment",
+    "historical mysteries",
+    "Humans Apparently"
+  ],
+  "thumbnails": {
+    "candidate_a": "exports/thumbnail_a.jpg",
+    "candidate_b": "exports/thumbnail_b.jpg",
+    "candidate_c": "exports/thumbnail_c.jpg"
+  },
+  "description_intro": "Humans generally prefer sunlight, fresh air and relatively little rock between themselves and the sky.\n\nThe inhabitants of Derinkuyu made other arrangements.\n\nBeneath this Turkish town lies an elaborate network of underground chambers, passages, ventilation shafts, wells and enormous circular stone doors.\n\nAn artificial intelligence investigates the history, engineering and occasionally questionable decisions of the species responsible.\n\nArchive Entry 001: Derinkuyu.",
+  "validated_public_sources": [
+    {
+      "label": "Turkish Ministry of Culture and Tourism — Derinkuyu Underground City",
+      "url": "https://www.ktb.gov.tr/EN-113738/derinkuyu-underground-city.html"
+    },
+    {
+      "label": "Turkish Museums — Nevşehir Derinkuyu Underground City",
+      "url": "https://turkishmuseums.com/museum/detail/2203-nevsehir-derinkuyu-underground-city/2203/4"
+    },
+    {
+      "label": "Turkish Ministry of Culture and Tourism — Museum Information",
+      "url": "https://muze.gov.tr/muze-detay?DistId=DKY&SectionId=DKY01"
+    },
+    {
+      "label": "Cappadocia Heritage Authority (Kapadokya Alan Başkanlığı)",
+      "url": "https://kapadokyaalan-arsiv.ktb.gov.tr/TR-288407/derinkuyu-yeralti-sehri.html"
+    },
+    {
+      "label": "Turkish Museums — Archaeological Information Brochure (PDF; distinguishes ~40m entrance shaft depth from ~85m well depth)",
+      "url": "https://turkishmuseums.com/Uploads/M%C3%BCze/Dosya/1e04aa2a-6080-4aaf-9b8d-3d03ffba26e0.pdf"
+    },
+    {
+      "label": "Turkish Government — Underground Cities of Cappadocia Brochure (PDF)",
+      "url": "https://muze.gov.tr/s3/MysFileLibrary/cbd66a65-27a7-4ff1-8a20-fcb3e4a7a650.pdf"
+    },
+    {
+      "label": "Derinkuyu District Governor's Office — Official Historical Overview",
+      "url": "https://derinkuyu.gov.tr/icerik-1"
+    },
+    {
+      "label": "Ömer Aydan & Reşat Ulusay (2013), 'Geomechanical Evaluation of Derinkuyu Antique Underground City and its Implications in Geoengineering', Rock Mechanics and Rock Engineering 46(4): 731–754",
+      "url": "https://doi.org/10.1007/s00603-012-0301-7"
+    },
+    {
+      "label": "Architectural Digest — Maya Chawla (2026), quoting archaeologist Prof. Davide Tanasi on excavation, dating uncertainty, and refuge capacity",
+      "url": "https://www.architecturaldigest.com/story/inside-derinkuyu-t%C3%BCrkiyes-massive-underground-city-carved-out-of-volcanic-rock"
+    },
+    {
+      "label": "BBC Travel — Geena Truman (11 August 2022), 'Turkey's underground city of 20,000 people' (quotes Prof. Andrea De Giorgi; also records the popular 1963 disappearing-chickens renovation anecdote, which remains unverified in official records)",
+      "url": "https://www.bbc.com/travel/article/20220810-derinkuyu-turkeys-underground-city-of-20000-people"
+    }
+  ],
+  "hashtags": ["#History", "#Derinkuyu", "#Documentary"]
+}
