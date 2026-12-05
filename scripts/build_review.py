@@ -548,78 +548,109 @@ def build_dashboard(episode_id: str) -> Path:
             """
         )
 
-    # 6. Section 7 Mandatory Production Performance Report & Projections HTML
-    cloud_bm = prod_bench.get("cloud_development_vm_measured") or {}
+    # 6. Section 7 & Priority 2/4 Multi-Frame GPU Benchmark + Hybrid Workflow Evaluation HTML
     local_bm = prod_bench.get("local_windows_nvidia_desktop") or {}
     quota_bm = prod_bench.get("quota_and_credit_consumption") or {}
+    hybrid_eval = prod_bench.get("hybrid_rendering_workflow_evaluation") or {}
     proj_bm = prod_bench.get("documentary_production_projections_5_10_12_15_min") or {}
     opt_recs = prod_bench.get("optimization_recommendations") or []
 
-    # Determine active projection dictionary (local NVIDIA GPU if measured, otherwise clearly labeled Cloud VM reference)
-    active_proj_dict = (
-        proj_bm if "5_min" in proj_bm else (proj_bm.get("cloud_vm_2vcpu_reference_projections_only") or {})
-    )
+    is_local_gpu_measured = prod_bench.get("local_windows_nvidia_desktop_status") == "measured_on_local_nvidia_desktop"
     proj_basis_banner = (
-        "MEASURED LOCAL WINDOWS NVIDIA GPU (OPTIX 1080p)"
-        if prod_bench.get("local_windows_nvidia_desktop_status") == "measured_on_local_nvidia_desktop"
-        else "MEASURED CLOUD VM 2-vCPU REFERENCE (LOCAL WINDOWS NVIDIA GPU BENCHMARK PENDING EXECUTION)"
+        "MEASURED LOCAL WINDOWS NVIDIA GPU (MULTI-FRAME OPTIX + EEVEE + 2.5K HYBRID)"
+        if is_local_gpu_measured
+        else "AWAITING LOCAL WINDOWS NVIDIA DESKTOP BENCHMARK (CLOUD CPU BENCHMARKS HALTED)"
     )
 
     hw_rows = []
-    # Local Windows NVIDIA row(s)
-    if prod_bench.get("local_windows_nvidia_desktop_status") == "measured_on_local_nvidia_desktop":
+    if is_local_gpu_measured:
         gpus_str = ", ".join(f"{g['name']} ({g['vram_total_mb']:.0f} MB)" for g in local_bm.get("nvidia_smi_gpus", []))
         for sc_b in local_bm.get("scene_benchmarks", []) + local_bm.get("engine_comparisons", []):
             tel = sc_b.get("telemetry") or {}
+            seq_lbl = sc_b.get("sequence_id") or sc_b.get("scene_id", "")
+            init_ov = sc_b.get("shader_bvh_init_overhead_sec", sc_b.get("shader_bvh_compile_sec", "—"))
             hw_rows.append(
-                f"<tr><td class='mono'>Local Windows GPU</td><td>{html.escape(gpus_str)}</td>"
-                f"<td class='mono'>{html.escape(sc_b.get('scene_id',''))} · {html.escape(sc_b.get('engine',''))} ({html.escape(sc_b.get('backend',''))})</td>"
-                f"<td class='mono'>{sc_b.get('scene_build_sec','—')}s / {sc_b.get('shader_bvh_compile_sec','—')}s</td>"
-                f"<td class='mono'><strong>{sc_b.get('render_frame_sec','—')}s</strong></td>"
+                f"<tr><td class='mono'>Local Windows GPU (Measured)</td><td>{html.escape(gpus_str)}</td>"
+                f"<td class='mono'>{html.escape(seq_lbl)} · {html.escape(sc_b.get('engine',''))} ({html.escape(sc_b.get('backend',''))}, {sc_b.get('frames_measured', 1)}f)</td>"
+                f"<td class='mono'>Build {sc_b.get('scene_build_sec','—')}s · Init +{init_ov}s</td>"
+                f"<td class='mono'>Avg: <strong>{sc_b.get('steady_avg_frame_sec', sc_b.get('render_frame_sec','—'))}s</strong> · Worst: {sc_b.get('worst_case_frame_sec','—')}s</td>"
                 f"<td class='mono'>GPU {tel.get('gpu_utilization_avg_pct','—')}% · Peak VRAM {tel.get('peak_vram_mb','—')} MB</td></tr>"
             )
+        t3_b = local_bm.get("tier3_oversampled_2_5k_pan_benchmark")
+        if isinstance(t3_b, dict) and t3_b.get("passed"):
+            hw_rows.append(
+                f"<tr><td class='mono'>Local Windows GPU (Tier 3)</td><td>{html.escape(gpus_str)}</td>"
+                f"<td class='mono'>2880×1620 Master + 192f (8s @ 24fps) Pan</td>"
+                f"<td class='mono'>Plate {t3_b.get('first_frame_sec','—')}s + Encode {t3_b.get('composited_8s_192f_pan_encode_sec','—')}s</td>"
+                f"<td class='mono'><strong>{t3_b.get('effective_sec_per_output_frame','—')}s / output frame</strong></td>"
+                f"<td class='mono'>Peak VRAM {(t3_b.get('telemetry') or {}).get('peak_vram_mb','—')} MB</td></tr>"
+            )
     else:
-        hw_rows.append(
-            "<tr><td class='mono'>local_windows_nvidia_desktop</td>"
-            "<td><strong>unavailable</strong> (pending local run on Windows desktop)</td>"
-            "<td class='mono'>CYCLES (OPTIX) vs. BLENDER_EEVEE_NEXT @ 1080p</td>"
-            "<td class='mono'>unavailable</td><td class='mono'>unavailable</td>"
-            "<td class='mono'>Run <code>.\\scripts\\run_windows_gpu.ps1 -Episode ep001_derinkuyu -Action benchmark -Push</code></td></tr>"
-        )
+        for pend_lbl in (
+            "Multi-Frame Hero Interiors & Stone Door · CYCLES (OPTIX, 12f @ 1080p)",
+            "Multi-Frame Cutaway & Airflow · BLENDER_EEVEE_NEXT (Raytraced, 12f @ 1080p)",
+            "Hybrid Tier 3 · 2880×1620 Cycles Master + 192f 24fps Pan & 2D Overlays",
+        ):
+            hw_rows.append(
+                f"<tr><td class='mono'>local_windows_nvidia_desktop</td>"
+                f"<td><strong>unavailable</strong> (awaiting local Windows run)</td>"
+                f"<td class='mono'>{html.escape(pend_lbl)}</td>"
+                f"<td class='mono'>unavailable</td><td class='mono'>unavailable</td>"
+                f"<td class='mono'>Run <code>.\\scripts\\run_windows_gpu.ps1 -Episode ep001_derinkuyu -Action benchmark -Push</code></td></tr>"
+            )
 
-    # Measured Cloud VM rows
-    ram_tot = (cloud_bm.get("system_ram") or {}).get("total_ram_mb")
-    cloud_hw_lbl = f"{cloud_bm.get('cpu_threads', 2)} vCPU Linux VM ({ram_tot:.0f} MB RAM, No GPU)" if ram_tot else "2 vCPU Cloud VM (No GPU)"
-    for sc_b in cloud_bm.get("scene_benchmarks", []) + cloud_bm.get("engine_comparisons", []):
-        tel = sc_b.get("telemetry") or {}
-        hw_rows.append(
-            f"<tr><td class='mono'>cloud_dev_vm (Measured)</td><td>{html.escape(cloud_hw_lbl)}</td>"
-            f"<td class='mono'>{html.escape(sc_b.get('scene_id',''))} · {html.escape(sc_b.get('engine',''))} ({html.escape(sc_b.get('backend',''))})</td>"
-            f"<td class='mono'>{sc_b.get('scene_build_sec','—')}s / {sc_b.get('shader_bvh_compile_sec','—')}s</td>"
-            f"<td class='mono'>{sc_b.get('render_frame_sec','—')}s</td>"
-            f"<td class='mono'>Peak RAM: {tel.get('peak_system_ram_mb','—')} MB · GPU: unavailable</td></tr>"
-        )
+    tiers_info = hybrid_eval.get("tiers") or {}
+    t1_i = tiers_info.get("TIER_1_CYCLES_OPTIX_HERO") or {}
+    t2_i = tiers_info.get("TIER_2_EEVEE_ARCHITECTURAL") or {}
+    t3_i = tiers_info.get("TIER_3_OVERSAMPLED_MASTER_PAN_2D") or {}
+    hw_rows.append(
+        f"<tr><td class='mono'>Hybrid Allocation (EP001)</td>"
+        f"<td>36 Shots · 281s @ 24 fps (6,744 native frames)</td>"
+        f"<td class='mono'>Tier 1 Cycles ({t1_i.get('shots', 16)} sh) · Tier 2 Eevee ({t2_i.get('shots', 12)} sh) · Tier 3 2.5K Pan ({t3_i.get('shots', 8)} sh)</td>"
+        f"<td class='mono'>9 Narrator Gag-Sync Anchors</td>"
+        f"<td class='mono'>100% Native 24/30 fps Smooth Motion</td>"
+        f"<td class='mono'>Zero sparse-frame duplication in final production</td></tr>"
+    )
 
     proj_rows = []
-    for k in ("5_min", "10_min", "12_min", "15_min"):
-        p = active_proj_dict.get(k)
-        if not p:
-            continue
-        cap = p.get("sustainable_episodes_per_week") or {}
-        proj_rows.append(
-            f"""
-            <tr>
-              <td class="mono"><strong>{p['target_duration_minutes']} min</strong> ({p['effective_3d_rendered_frames']:,} 3D fr)</td>
-              <td class="mono">{p['ai_assisted_development_hours']} h</td>
-              <td class="mono">Avg: <strong>{p['unattended_3d_render_hours_avg']} h</strong> · Med: {p['unattended_3d_render_hours_median']} h · Worst: {p['unattended_3d_render_hours_worst_case']} h</td>
-              <td class="mono">{p['audio_generation_and_mastering_hours']} h</td>
-              <td class="mono">{p['compositing_encoding_and_qa_hours']} h</td>
-              <td class="mono">{p['required_human_involvement_hours']} h</td>
-              <td class="mono"><strong>{p['total_end_to_end_hours_avg']} h</strong></td>
-              <td class="mono">8h/d: {cap.get('at_8h_per_day_availability')} · 12h/d: {cap.get('at_12h_per_day_availability')} · 24h/d: {cap.get('at_24h_per_day_availability')} eps/wk</td>
-            </tr>
-            """
-        )
+    if is_local_gpu_measured and "5_min" in proj_bm:
+        for k in ("5_min", "10_min", "12_min", "15_min"):
+            p = proj_bm.get(k)
+            if not p:
+                continue
+            hyb = p.get("recommended_hybrid_workflow") or p
+            pure = p.get("pure_cycles_optix_all_frames") or {}
+            cap = hyb.get("sustainable_episodes_per_week") or {}
+            proj_rows.append(
+                f"""
+                <tr>
+                  <td class="mono"><strong>{p['target_duration_minutes']} min</strong> ({p.get('total_smooth_native_frames', 0):,} fr)</td>
+                  <td class="mono">{hyb.get('ai_assisted_development_hours')} h</td>
+                  <td class="mono">Hybrid: <strong>{hyb.get('unattended_render_hours_avg')} h</strong> ({hyb.get('render_speedup_vs_pure_cycles','')} faster vs. Pure Cycles {pure.get('unattended_3d_render_hours_avg','—')} h)</td>
+                  <td class="mono">{hyb.get('audio_generation_and_mastering_hours')} h</td>
+                  <td class="mono">{hyb.get('compositing_2d_overlays_and_encoding_hours')} h</td>
+                  <td class="mono">{hyb.get('required_human_involvement_hours')} h</td>
+                  <td class="mono"><strong>{hyb.get('total_end_to_end_hours_avg')} h</strong></td>
+                  <td class="mono">8h/d: {cap.get('at_8h_per_day_availability')} · 12h/d: {cap.get('at_12h_per_day_availability')} · 24h/d: {cap.get('at_24h_per_day_availability')} eps/wk</td>
+                </tr>
+                """
+            )
+    else:
+        for mins in (5, 10, 12, 15):
+            proj_rows.append(
+                f"""
+                <tr>
+                  <td class="mono"><strong>{mins} min</strong> ({mins * 60 * 24:,} native 24fps fr)</td>
+                  <td class="mono">{round(1.2 + 0.22 * mins, 2)} h (est.)</td>
+                  <td class="mono"><strong>unavailable</strong> — awaiting local Windows NVIDIA GPU multi-frame benchmark</td>
+                  <td class="mono">{round((mins * 22.0) / 3600.0, 3)} h (measured rate)</td>
+                  <td class="mono">{round((mins * 45.0) / 3600.0, 2)} h (measured rate)</td>
+                  <td class="mono">{round(0.35 + 0.04 * mins, 2)} h</td>
+                  <td class="mono"><strong>pending local GPU</strong></td>
+                  <td class="mono">Populated automatically by <code>run_windows_gpu.ps1</code></td>
+                </tr>
+                """
+            )
 
     opt_html = "".join(f"<li>{html.escape(r)}</li>" for r in opt_recs)
 

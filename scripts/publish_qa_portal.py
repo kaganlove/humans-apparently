@@ -65,11 +65,16 @@ def stage_qa_repo(target_dir: Path, push: bool = False) -> dict:
     if missing:
         raise RuntimeError(f"Missing required stable QA endpoints in review_portal/: {missing}")
 
-    target_dir.mkdir(parents=True, exist_ok=True)
     if not (target_dir / ".git").exists():
-        subprocess.run(["git", "init", "-b", "main"], cwd=str(target_dir), check=True)
-        subprocess.run(["git", "config", "user.name", "The Archivist QA Bot"], cwd=str(target_dir), check=True)
-        subprocess.run(["git", "config", "user.email", "qa@humans-apparently.local"], cwd=str(target_dir), check=True)
+        if push and not target_dir.exists():
+            clone_proc = subprocess.run(["git", "clone", QA_REPO_URL, str(target_dir)], capture_output=True, text=True)
+            if clone_proc.returncode != 0:
+                target_dir.mkdir(parents=True, exist_ok=True)
+        if not (target_dir / ".git").exists():
+            target_dir.mkdir(parents=True, exist_ok=True)
+            subprocess.run(["git", "init", "-b", "main"], cwd=str(target_dir), check=True)
+            subprocess.run(["git", "config", "user.name", "The Archivist QA Bot"], cwd=str(target_dir), check=True)
+            subprocess.run(["git", "config", "user.email", "qa@humans-apparently.local"], cwd=str(target_dir), check=True)
 
     remotes = subprocess.check_output(["git", "remote"], cwd=str(target_dir), text=True).split()
     if "origin" not in remotes:
@@ -124,11 +129,8 @@ def stage_qa_repo(target_dir: Path, push: bool = False) -> dict:
 
 
 def main() -> int:
-    default_qa = (
-        "/home/antigravity/kaganlove/humans-apparently-qa"
-        if Path("/home/antigravity/kaganlove/humans-apparently-qa").exists()
-        else "/home/antigravity/humans-apparently-qa"
-    )
+    sibling_qa = PROJECT_ROOT.parent / "humans-apparently-qa"
+    default_qa = str(sibling_qa)
     parser = argparse.ArgumentParser(description="Secret-scan and stage/publish humans-apparently-qa GitHub Pages repo.")
     parser.add_argument("--episode", default="ep001_derinkuyu")
     parser.add_argument("--target-dir", default=default_qa)

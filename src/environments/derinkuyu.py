@@ -810,25 +810,33 @@ def build_audition_still_02_cutaway(
             bpy_mod, f"ScaleInhabitant_{idx}", (hx, hy, hz), yaw_rad=hyaw, mats=mats, height=1.02, pose="stand_scale",
         )
 
-    # Muted Archival Teal (#659F9C) ~55m ventilation shaft + animated fresh-air directional chevrons & lateral vent branches!
-    bpy_mod.ops.mesh.primitive_cylinder_add(vertices=16, radius=0.065, depth=13.7, location=(2.85, 0.55, -0.35))
+    # Prominent Archival Teal (#72BDB9) ~55m ventilation shaft + enlarged fresh-air chevrons & lateral branch arrows!
+    bpy_mod.ops.mesh.primitive_cylinder_add(vertices=16, radius=0.095, depth=13.7, location=(2.85, 0.52, -0.35))
     air_line = bpy_mod.context.active_object
     air_line.data.materials.append(mats["archival_teal"])
 
-    for b_idx, (bx1, bx2, bz) in enumerate([(2.85, 4.35, 4.45), (2.85, 4.05, 2.02), (2.85, 4.55, -0.25), (2.85, 3.65, -2.55)]):
+    for b_idx, (bx1, bx2, bz) in enumerate([(2.85, 4.45, 4.45), (2.85, 4.15, 2.02), (2.85, 4.65, -0.25), (2.85, 3.75, -2.55)]):
         bpy_mod.ops.mesh.primitive_cylinder_add(
-            vertices=12, radius=0.038, depth=abs(bx2 - bx1),
-            location=(0.5 * (bx1 + bx2), 0.52, bz), rotation=(0.0, math.pi * 0.5, 0.0),
+            vertices=12, radius=0.058, depth=abs(bx2 - bx1),
+            location=(0.5 * (bx1 + bx2), 0.48, bz), rotation=(0.0, math.pi * 0.5, 0.0),
         )
         b_duct = bpy_mod.context.active_object
         b_duct.name = f"AirVentBranch_{b_idx}"
         b_duct.data.materials.append(mats["archival_teal"])
-
-    for p_idx in range(5):
-        z_p0 = 5.8 - p_idx * 2.55
+        # Prominent horizontal directional cone showing fresh air branching into each occupied level!
         bpy_mod.ops.mesh.primitive_cone_add(
-            vertices=14, radius1=0.19, radius2=0.02, depth=0.38,
-            location=(2.85, 0.42, z_p0), rotation=(math.pi, 0.0, 0.0),
+            vertices=14, radius1=0.16, radius2=0.02, depth=0.34,
+            location=(bx2 - 0.18, 0.42, bz), rotation=(0.0, math.pi * 0.5, 0.0),
+        )
+        b_arr = bpy_mod.context.active_object
+        b_arr.name = f"AirVentBranchArrow_{b_idx}"
+        b_arr.data.materials.append(mats["archival_teal"])
+
+    for p_idx in range(6):
+        z_p0 = 5.95 - p_idx * 2.25
+        bpy_mod.ops.mesh.primitive_cone_add(
+            vertices=16, radius1=0.29, radius2=0.025, depth=0.52,
+            location=(2.85, 0.36, z_p0), rotation=(math.pi, 0.0, 0.0),
         )
         pulse = bpy_mod.context.active_object
         pulse.name = f"AirflowChevron_{p_idx}"
@@ -836,29 +844,42 @@ def build_audition_still_02_cutaway(
         if animate_frames and not thumbnail_framing:
             pulse.location.z = z_p0
             pulse.keyframe_insert(data_path="location", index=2, frame=f0)
-            pulse.location.z = z_p0 - 2.35
+            pulse.location.z = z_p0 - 2.25
             pulse.keyframe_insert(data_path="location", index=2, frame=f1)
 
+    # Secondary west ventilation shaft indicator (x = -10.8) for full-network airflow clarity
+    bpy_mod.ops.mesh.primitive_cylinder_add(vertices=12, radius=0.062, depth=9.6, location=(-10.8, 0.52, 1.75))
+    west_air = bpy_mod.context.active_object
+    west_air.data.materials.append(mats["archival_teal"])
+    for wp_i, wz in enumerate((4.6, 1.8, -1.0)):
+        bpy_mod.ops.mesh.primitive_cone_add(
+            vertices=14, radius1=0.22, radius2=0.02, depth=0.42,
+            location=(-10.8, 0.38, wz), rotation=(math.pi, 0.0, 0.0),
+        )
+        wp = bpy_mod.context.active_object
+        wp.name = f"WestAirChevron_{wp_i}"
+        wp.data.materials.append(mats["archival_teal"])
+
     # ~85m Deep Water Well Shaft + Interior-Isolated Cistern Wellhead (contamination protection!)
-    bpy_mod.ops.mesh.primitive_cylinder_add(vertices=16, radius=0.065, depth=9.1, location=(2.10, 0.55, -9.85))
+    bpy_mod.ops.mesh.primitive_cylinder_add(vertices=16, radius=0.075, depth=9.1, location=(2.10, 0.55, -9.85))
     well_line = bpy_mod.context.active_object
     well_line.data.materials.append(mats["water_deep"])
 
-    bpy_mod.ops.mesh.primitive_cylinder_add(vertices=24, radius=0.78, depth=0.36, location=(2.10, 0.65, -14.38))
+    bpy_mod.ops.mesh.primitive_cylinder_add(vertices=24, radius=0.82, depth=0.40, location=(2.10, 0.65, -14.38))
     aquifer = bpy_mod.context.active_object
     aquifer.data.materials.append(mats["water_deep"])
 
     # Surface-isolated interior well curb inside L4 East Cistern
-    bpy_mod.ops.mesh.primitive_cylinder_add(vertices=20, radius=0.36, depth=0.42, location=(5.5, 0.85, -2.55))
+    bpy_mod.ops.mesh.primitive_cylinder_add(vertices=20, radius=0.38, depth=0.44, location=(5.5, 0.85, -2.55))
     iso_well = bpy_mod.context.active_object
     iso_well.name = "SurfaceIsolatedCisternCurb"
     iso_well.data.materials.append(mats["village_masonry"])
-    bpy_mod.ops.mesh.primitive_cylinder_add(vertices=14, radius=0.045, depth=3.8, location=(5.5, 0.55, -4.65))
+    bpy_mod.ops.mesh.primitive_cylinder_add(vertices=14, radius=0.055, depth=3.8, location=(5.5, 0.55, -4.65))
     iso_water = bpy_mod.context.active_object
     iso_water.data.materials.append(mats["water_deep"])
 
     if animate_frames and not thumbnail_framing:
-        bpy_mod.ops.mesh.primitive_cylinder_add(vertices=14, radius=0.14, depth=0.26, location=(2.10, 0.45, -12.6))
+        bpy_mod.ops.mesh.primitive_cylinder_add(vertices=14, radius=0.16, depth=0.28, location=(2.10, 0.45, -12.6))
         bucket = bpy_mod.context.active_object
         bucket.name = "WellWaterDrawIndicator"
         bucket.data.materials.append(mats["water_deep"])
@@ -868,7 +889,6 @@ def build_audition_still_02_cutaway(
         bucket.keyframe_insert(data_path="location", index=2, frame=f1)
 
     if thumbnail_framing:
-        # Cinematic documentary framing: sunlit village & sky across upper third, glowing amber chambers filling lower two-thirds!
         create_camera_rig(
             bpy_mod,
             "Cam_ThumbnailA_Cutaway",
@@ -878,14 +898,15 @@ def build_audition_still_02_cutaway(
             fstop=8.0,
         )
     else:
-        end_loc = (0.85, -38.4, -3.15) if animate_frames else None
-        end_tgt = (0.85, 0.5, -3.35) if animate_frames else None
+        # High screen-utilization framing (~82% vertical & horizontal fill across village, rooms, 55m shaft & 85m well)
+        end_loc = (-0.65, -30.6, -2.55) if animate_frames else None
+        end_tgt = (-0.65, 0.5, -2.85) if animate_frames else None
         create_camera_rig(
             bpy_mod,
             "Cam_Still02_Cutaway",
-            start_loc=(0.85, -40.5, -0.75 if animate_frames else -3.05),
-            target_loc=(0.85, 0.5, -0.95 if animate_frames else -3.05),
-            lens_mm=34.0,
+            start_loc=(-0.65, -31.8, -0.35 if animate_frames else -2.35),
+            target_loc=(-0.65, 0.5, -0.65 if animate_frames else -2.55),
+            lens_mm=37.0,
             fstop=8.0,
             end_loc=end_loc,
             end_target_loc=end_tgt,
@@ -895,15 +916,15 @@ def build_audition_still_02_cutaway(
 
 
 # ---------------------------------------------------------------------------
-# STILL 03 — Cinematic Rolling Stone Door & Planted-Foot Inhabitant (V4)
+# STILL 03 — Cinematic Rolling Stone Door & High-Exertion Inhabitant
 # ---------------------------------------------------------------------------
 def build_audition_still_03_stone_door(
     bpy_mod,
     bmesh_mod,
     animate_frames: Optional[Tuple[int, int]] = None,
 ) -> None:
-    """Still 3 (V4): Planted-boot Leg IK, knee flexion, shoulder drive & exact rim-locked hand contact on rolling stone door."""
-    from mathutils import Vector
+    """Still 3: High-exertion planted-boot Leg IK, knee drive, shoulder strain & rim-locked rolling stone door."""
+    from mathutils import Quaternion, Vector
 
     from src.assets.character import create_historical_inhabitant
     from src.assets.materials import build_palette_materials
@@ -923,7 +944,6 @@ def build_audition_still_03_stone_door(
     mats = build_palette_materials(bpy_mod)
     apply_lighting_preset(bpy_mod, "warm_interior")
 
-    # 1. Carved Inner Defensive Threshold Chamber (wider 6.4m vault so inhabitant has natural open room on right!)
     create_carved_cavern_shell(
         bpy_mod,
         "ThresholdChamber",
@@ -938,7 +958,6 @@ def build_audition_still_03_stone_door(
         seed=2.6,
     )
 
-    # 2. Carved Stone Threshold Track & Recessed Dark Wheel Groove + Far-Right Wall Slot Pocket
     create_rock_slab(
         bpy_mod, bmesh_mod, "ThresholdSill_Front", (2.35, 0.16, 0.09), (0.38, 1.76, 0.01),
         mats["tuff_floor"], subdiv=4, perturb=0.025, seed=9.1,
@@ -963,7 +982,6 @@ def build_audition_still_03_stone_door(
     slot_dark.scale = (0.52, 0.42, 1.96)
     slot_dark.data.materials.append(mats["tuff_soot"])
 
-    # 3. Narrow Receding Horseshoe-Arched Stepped Passage Beyond the Stone Door (glowing warm amber!)
     create_arched_tunnel_passage(
         bpy_mod,
         "SingleFileSteppedTunnel",
@@ -983,7 +1001,6 @@ def build_audition_still_03_stone_door(
         mats["tuff_interior"], subdiv=4, perturb=0.10, seed=4.9,
     )
 
-    # 4. Hand-Dressed Grey-Basalt Circular Rolling Stone Door (~1.68m diameter, R=0.84m, ~200–500 kg illustrative est.)
     door_r = 0.84
     door_x_start = 0.14 if animate_frames else 0.02
     rot_y_start = 0.24
@@ -1000,9 +1017,8 @@ def build_audition_still_03_stone_door(
     )
     ao_door = create_contact_shadow_disc(bpy_mod, "AO_StoneDoor", (door_x_start, 2.01, 0.008), 0.66, 0.36, mats["soft_shadow"])
 
-    # 5. Rigged CC0 Historical Inhabitant with World-Space Planted Boots & Rim-Locked Hand IK!
-    char_x_start = door_x_start + 1.34
-    char_z_start = -0.056 if animate_frames else -0.048
+    char_x_start = door_x_start + 1.32
+    char_z_start = -0.068 if animate_frames else -0.062
     char_obj, ik_h = create_historical_inhabitant(
         bpy_mod,
         "Inhabitant_Hero",
@@ -1015,17 +1031,14 @@ def build_audition_still_03_stone_door(
     )
     bpy_mod.context.view_layer.update()
 
-    # Place both hands directly on the chiseled cylindrical outer rim of CircularStoneDoor_Hero and parent them
-    # to door_obj so hand contact tracks BOTH stone translation AND rotation with 0.00mm slip or intersection!
-    rim_r_world = Vector((door_x_start + math.sqrt(door_r ** 2 - 0.24 ** 2) - 0.012, 2.09, 0.82 + 0.24))
-    rim_l_world = Vector((door_x_start + math.sqrt(door_r ** 2 - 0.06 ** 2) - 0.012, 1.89, 0.82 + 0.06))
+    rim_r_world = Vector((door_x_start + math.sqrt(door_r ** 2 - 0.21 ** 2) - 0.012, 2.09, 0.82 + 0.21))
+    rim_l_world = Vector((door_x_start + math.sqrt(door_r ** 2 - 0.04 ** 2) - 0.012, 1.89, 0.82 + 0.04))
     inv_door = door_obj.matrix_world.inverted()
     for hk, wpos in (("hand_R", rim_r_world), ("hand_L", rim_l_world)):
         h_obj = ik_h[hk]
         h_obj.parent = door_obj
         h_obj.location = tuple(inv_door @ wpos)
 
-    # Planted floor contact shadows beneath BOTH stationary boots!
     create_contact_shadow_disc(
         bpy_mod, "AO_Boot_FrontR", (ik_h["foot_R"].location.x - 0.03, ik_h["foot_R"].location.y, 0.006),
         0.24, 0.19, mats["soft_shadow"],
@@ -1038,16 +1051,21 @@ def build_audition_still_03_stone_door(
 
     if animate_frames:
         f0, f1 = animate_frames
-        dx_roll_total = -0.16  # Deliberate, heavy ~400kg stone rolling stroke within a single planted-foot drive!
+        dx_roll_total = -0.17
         span = max(1, f1 - f0)
+        pb_sp2 = char_obj.pose.bones["spine02"]
+        base_sp2_q = pb_sp2.rotation_quaternion.copy()
 
         for f in range(f0, f1 + 1):
             u = (f - f0) / span
-            # Heavy inertia roll curve (delayed smoothstep: first 16% loads shoulder/hip weight before stone rolls)
-            u_stone = max(0.0, (u - 0.16) / 0.84)
+            # Two-phase physical exertion:
+            # Phase 1 (0..24%): Character leans deeper & compresses knees/shoulders against static friction before stone budges
+            # Phase 2 (24..100%): Heavy ~400kg stone breaks static friction and rolls smoothly (dtheta_y = dx / R)
+            strain_load = math.sin(min(1.0, u / 0.28) * math.pi * 0.5)
+            u_stone = max(0.0, (u - 0.24) / 0.76)
             s_stone = (u_stone ** 2) * (3.0 - 2.0 * u_stone)
             dx_stone = dx_roll_total * s_stone
-            dtheta_y = dx_stone / door_r  # Exact zero-slip rolling constraint: v_center = +R * omega_y
+            dtheta_y = dx_stone / door_r
 
             door_obj.location.x = door_x_start + dx_stone
             door_obj.keyframe_insert(data_path="location", index=0, frame=f)
@@ -1057,14 +1075,18 @@ def build_audition_still_03_stone_door(
             ao_door.location.x = door_x_start + dx_stone
             ao_door.keyframe_insert(data_path="location", index=0, frame=f)
 
-            # Pelvis & shoulder weight transfer starts slightly BEFORE the stone breaks loose
-            char_obj.location.x = char_x_start - 0.022 * math.sin(min(1.0, u / 0.22) * math.pi * 0.5) + (dx_roll_total + 0.022) * s_stone
-            char_obj.location.z = char_z_start - 0.008 * math.sin(min(1.0, u / 0.22) * math.pi) + 0.022 * s_stone
+            char_obj.location.x = char_x_start - 0.034 * strain_load + (dx_roll_total + 0.034) * s_stone
+            char_obj.location.z = char_z_start - 0.015 * math.sin(min(1.0, u / 0.30) * math.pi) + 0.026 * s_stone
             char_obj.keyframe_insert(data_path="location", index=0, frame=f)
             char_obj.keyframe_insert(data_path="location", index=2, frame=f)
 
-            # Rear left ankle rises 2.0cm at peak push-off while ToeLock_L & entire right boot remain 100% locked to floor!
-            ik_h["foot_L"].location.z = 0.068 + 0.020 * s_stone
+            # Upper-torso exertion pitch into the stone
+            extra_pitch = math.radians(-4.8 * strain_load * (1.0 - 0.25 * s_stone))
+            pb_sp2.rotation_quaternion = base_sp2_q @ Quaternion((1.0, 0.0, 0.0), extra_pitch)
+            pb_sp2.keyframe_insert(data_path="rotation_quaternion", frame=f)
+
+            # Rear left heel drives upward 2.6cm while ball of foot & front boot stay 100% planted (0.00mm slip)
+            ik_h["foot_L"].location.z = 0.068 + 0.026 * s_stone
             ik_h["foot_L"].keyframe_insert(data_path="location", index=2, frame=f)
 
     # Foreground left guard-post props framing the 3/4 cinema camera shot

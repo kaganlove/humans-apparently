@@ -551,8 +551,8 @@ def build_palette_materials(bpy_mod) -> dict:
     mats["wine_must"] = make_simple("MAT_CrushedGrapeMust", "#2C1016", roughness=0.18)
     mats["distant_mesa"] = make_simple("MAT_DistantMesa", "#6E655B", roughness=0.96)
     mats["lamp_flame"] = make_simple("MAT_LampAmber", "#F4B462", roughness=0.35, emission_hex="#F0A243", emission_str=10.5)
-    mats["archival_teal"] = make_simple("MAT_ArchivalTeal", "#659F9C", roughness=0.40, emission_hex="#659F9C", emission_str=3.4)
-    mats["water_deep"] = make_simple("MAT_DeepWater", "#24474B", roughness=0.14, emission_hex="#559094", emission_str=1.2)
+    mats["archival_teal"] = make_simple("MAT_ArchivalTeal", "#72BDB9", roughness=0.35, emission_hex="#6AB5B1", emission_str=6.2)
+    mats["water_deep"] = make_simple("MAT_DeepWater", "#2A585E", roughness=0.14, emission_hex="#5CA3A8", emission_str=2.2)
     mats["parcel_paper"] = make_simple("MAT_ParcelKraft", "#BFA47E", roughness=0.88)
     mats["chicken_feather"] = make_simple("MAT_ChickenFeather", "#D4C4AE", roughness=0.90)
     return mats

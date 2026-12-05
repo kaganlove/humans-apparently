@@ -202,7 +202,7 @@ class ElevenLabsManager:
                 model_id="eleven_ttv_v3",
                 text=excerpt[:950],
                 seed=int(cinfo.get("seed", 10101)),
-                guidance_scale=3.2,
+                guidance_scale=4.2,
             )
             previews = getattr(design_resp, "previews", []) or []
             if not previews:

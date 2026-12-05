@@ -634,15 +634,16 @@ def create_historical_inhabitant(
         return ft_tgt, toe_tgt
 
     if pose == "push_door":
-        # Spine leans deeply forward (~26 deg), shoulders protract cleanly & head inclines into the stone wheel effort
-        _rotate_pose_bone_char_space(pb["spine05"], (1.0, 0.0, 0.0), -9.5)
-        _rotate_pose_bone_char_space(pb["spine04"], (1.0, 0.0, 0.0), -9.5)
-        _rotate_pose_bone_char_space(pb["spine02"], (1.0, 0.0, 0.0), -9.5)
-        _rotate_pose_bone_char_space(pb["spine02"], (0.0, 0.0, 1.0), 7.0)
-        _rotate_pose_bone_char_space(pb["clavicle.R"], (0.0, 0.0, 1.0), -8.0)
-        _rotate_pose_bone_char_space(pb["clavicle.L"], (0.0, 0.0, 1.0), 8.0)
-        _rotate_pose_bone_char_space(pb["neck01"], (1.0, 0.0, 0.0), -5.0)
-        _rotate_pose_bone_char_space(pb["head"], (0.0, 0.0, 1.0), -7.0)
+        # High-exertion ~33 deg forward lean, deep shoulder protraction & tucked chin driving into the heavy stone wheel
+        _rotate_pose_bone_char_space(pb["spine05"], (1.0, 0.0, 0.0), -11.5)
+        _rotate_pose_bone_char_space(pb["spine04"], (1.0, 0.0, 0.0), -11.0)
+        _rotate_pose_bone_char_space(pb["spine02"], (1.0, 0.0, 0.0), -11.0)
+        _rotate_pose_bone_char_space(pb["spine02"], (0.0, 0.0, 1.0), 8.5)
+        _rotate_pose_bone_char_space(pb["clavicle.R"], (0.0, 0.0, 1.0), -12.0)
+        _rotate_pose_bone_char_space(pb["clavicle.L"], (0.0, 0.0, 1.0), 11.0)
+        _rotate_pose_bone_char_space(pb["neck01"], (1.0, 0.0, 0.0), -8.5)
+        _rotate_pose_bone_char_space(pb["head"], (1.0, 0.0, 0.0), -5.0)
+        _rotate_pose_bone_char_space(pb["head"], (0.0, 0.0, 1.0), -7.5)
 
         if return_ik_handles:
             from mathutils import Vector
@@ -651,16 +652,16 @@ def create_historical_inhabitant(
             right_w = Vector((math.cos(yaw_rad), math.sin(yaw_rad), 0.0))
             base_w = Vector((location[0], location[1], 0.0))
 
-            # Balanced athletic pushing stance: front right boot braced ahead, rear left boot driving behind
-            ank_r = base_w + fwd_w * 0.17 + right_w * 0.115 + Vector((0.0, 0.0, 0.068))
-            ank_l = base_w - fwd_w * 0.17 - right_w * 0.115 + Vector((0.0, 0.0, 0.068))
+            # Wide braced athletic pushing stance: front right boot anchored ahead, rear left boot driving hard behind
+            ank_r = base_w + fwd_w * 0.20 + right_w * 0.115 + Vector((0.0, 0.0, 0.068))
+            ank_l = base_w - fwd_w * 0.20 - right_w * 0.115 + Vector((0.0, 0.0, 0.068))
             ft_r, toe_r = add_world_leg_ik("R", tuple(ank_r), (0.14, 0.62, 0.48), (0.0, 0.0, yaw_rad))
             ft_l, toe_l = add_world_leg_ik("L", tuple(ank_l), (-0.14, 0.52, 0.44), (0.0, 0.0, yaw_rad))
 
-            hand_r_w = base_w + fwd_w * 0.44 + right_w * 0.11 + Vector((0.0, 0.0, 1.08))
-            hand_l_w = base_w + fwd_w * 0.42 - right_w * 0.11 + Vector((0.0, 0.0, 0.90))
-            h_r, p_r = add_arm_ik("R", tuple(hand_r_w), (0.34, -0.10, 0.88), world_space=True)
-            h_l, p_l = add_arm_ik("L", tuple(hand_l_w), (-0.34, -0.12, 0.78), world_space=True)
+            hand_r_w = base_w + fwd_w * 0.46 + right_w * 0.11 + Vector((0.0, 0.0, 1.05))
+            hand_l_w = base_w + fwd_w * 0.44 - right_w * 0.11 + Vector((0.0, 0.0, 0.87))
+            h_r, p_r = add_arm_ik("R", tuple(hand_r_w), (0.34, -0.10, 0.86), world_space=True)
+            h_l, p_l = add_arm_ik("L", tuple(hand_l_w), (-0.34, -0.12, 0.76), world_space=True)
             ik_handles = {
                 "foot_R": ft_r,
                 "toe_R": toe_r,

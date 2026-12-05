@@ -99,12 +99,14 @@ def run_episode_qa(episode_id: str, stage: int = 1) -> Dict[str, Any]:
                     )
                 )
             else:
-                for cand in ("A", "B", "C"):
+                for cand in ("A", "B", "C", "D", "E"):
                     wav_p = ep_path / "audio" / f"audition_{cand}.wav"
-                    if wav_p.exists():
-                        ld = measure_loudness(wav_p)
-                        if abs(ld["input_i_lufs"] - (-16.0)) > 1.5 or ld["input_tp_dbtp"] > -0.9:
-                            findings.append(_finding("major", f"audition_{cand}", f"Loudness {ld}", "Re-normalize audition WAV to -16 LUFS / < -1 dBTP."))
+                    if not wav_p.exists():
+                        findings.append(_finding("major", f"audition_{cand}", f"Missing {wav_p.name}", "Synthesize all 5 narrator audition candidates."))
+                        continue
+                    ld = measure_loudness(wav_p)
+                    if abs(ld["input_i_lufs"] - (-16.0)) > 1.5 or ld["input_tp_dbtp"] > -0.9:
+                        findings.append(_finding("major", f"audition_{cand}", f"Loudness {ld}", "Re-normalize audition WAV to -16 LUFS / < -1 dBTP."))
 
     # 4. Stage 5 Master Video & Subtitles Checks (when present)
     if stage >= 5:

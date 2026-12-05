@@ -1,8 +1,8 @@
 {
-  "generated_at": "2026-12-05T19:27:11.380187+00:00",
+  "generated_at": "2026-12-05T20:48:38.905169+00:00",
   "episode_id": "ep001_derinkuyu",
   "model_id": "eleven_multilingual_v2",
-  "api_key_configured": false,
+  "api_key_configured": true,
   "max_pilot_credits_cap": 15000.0,
   "auditions_plan": {
     "candidate_count": 5,
@@ -106,8 +106,8 @@
   "combined_baseline_pilot_credits": 7820.0,
   "remaining_contingency_credits": 7180.0,
   "cache_ledger_summary": {
-    "total_billed_credits_to_date": 1329.0,
-    "total_api_requests_to_date": 3,
+    "total_billed_credits_to_date": 2681.0,
+    "total_api_requests_to_date": 5,
     "total_cache_hits_to_date": 0
   }
 }

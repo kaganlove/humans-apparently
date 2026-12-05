@@ -1,15 +1,15 @@
 {
   "episode_id": "ep001_derinkuyu",
-  "generated_at": "2026-12-05T19:27:11.381253+00:00",
-  "api_key_configured": false,
+  "generated_at": "2026-12-05T20:48:06.548535+00:00",
+  "api_key_configured": true,
   "account_subscription": {
     "tier": "creator",
-    "character_count": 1329,
+    "character_count": 1914,
     "character_limit": 131000,
-    "remaining_account_credits": 129671,
+    "remaining_account_credits": 129086,
     "commercial_license_likely": true
   },
-  "status": "candidates_abc_live_awaiting_key_for_de",
+  "status": "all_5_auditions_ready_for_human_review",
   "excerpt": "Humans generally prefer to live above ground. There is sunlight. Fresh air. And relatively little rock between the bedroom and the sky. In central Turkey, the inhabitants of Derinkuyu made other arrangements. Beneath their town lies an elaborate network of underground chambers. The ventilation system was necessary because the occupants insisted on continuing to breathe. An inconvenient biological dependency that humans have yet to address.",
   "excerpt_abc": "Humans generally prefer to live above ground. There is sunlight. Fresh air. And relatively little rock between the bedroom and the sky. In central Turkey, the inhabitants of Derinkuyu made other arrangements. Beneath their town lies an elaborate network of underground chambers. The ventilation system was necessary because the occupants insisted on continuing to breathe. An inconvenient biological dependency that humans have yet to address.",
   "excerpt_de": "Humans generally prefer to live above ground. There is sunlight. Fresh air. And relatively little rock between the bedroom and the sky.\n\nIn central Turkey, the inhabitants of Derinkuyu made other arrangements.\n\nThe danger was generally other humans. A recurring complication.\n\nThe inhabitants also required oxygen. An inconvenient biological dependency that humans have yet to address.\n\nPopular accounts suggest the city could accommodate twenty thousand people. One estimate puts the capacity closer to two thousand.\n\nA rather substantial rounding error. Even by human real estate standards.\n\nI find this genuinely impressive.\n\nPlease do not tell them.\n\nEnd of archive entry.",
@@ -144,8 +144,13 @@
     "D": {
       "label": "Candidate D — The Reluctant Archivist (Expanded Cynicism & World-Weariness)",
       "recommended": true,
-      "voice_id": null,
+      "voice_id": "GVSJ7GnM2wv4d6XLQ4fa",
       "voice_name": "Humans Apparently — Candidate D (The Reluctant Archivist)",
+      "voice_labels": {
+        "accent": "british",
+        "gender": "male",
+        "candidate": "D"
+      },
       "performance_profile": {
         "boredom": "8/10",
         "cynicism": "7/10",
@@ -154,6 +159,8 @@
         "intelligence_authority": "9/10",
         "target_wpm": "125–135"
       },
+      "voice_design_variant": "A mature British male voice with a deep, resonant lower register. Exceptionally dry, restrained and world-weary. Sounds like a highly educated archivist who has been assigned a task he considers mildly beneath him. Speaks with deliberate precision, minimal enthusiasm and subtle intellectual superiority. Slightly weary downward inflections. Effortlessly sarcastic without explicitly signaling sarcasm. Maintains excellent clarity and a comfortable, intimate recording presence.",
+      "excerpt_used": "Humans generally prefer to live above ground. There is sunlight. Fresh air. And relatively little rock between the bedroom and the sky.\n\nIn central Turkey, the inhabitants of Derinkuyu made other arrangements.\n\nThe danger was generally other humans. A recurring complication.\n\nThe inhabitants also required oxygen. An inconvenient biological dependency that humans have yet to address.\n\nPopular accounts suggest the city could accommodate twenty thousand people. One estimate puts the capacity closer to two thousand.\n\nA rather substantial rounding error. Even by human real estate standards.\n\nI find this genuinely impressive.\n\nPlease do not tell them.\n\nEnd of archive entry.",
       "settings": {
         "stability": 0.85,
         "similarity_boost": 0.78,
@@ -161,20 +168,31 @@
         "use_speaker_boost": true,
         "speed": 0.91
       },
-      "voice_design_variant": "A mature British male voice with a deep, resonant lower register. Exceptionally dry, restrained and world-weary. Sounds like a highly educated archivist who has been assigned a task he considers mildly beneath him. Speaks with deliberate precision, minimal enthusiasm and subtle intellectual superiority. Slightly weary downward inflections. Effortlessly sarcastic without explicitly signaling sarcasm. Maintains excellent clarity and a comfortable, intimate recording presence.",
-      "excerpt_used": "Humans generally prefer to live above ground. There is sunlight. Fresh air. And relatively little rock between the bedroom and the sky.\n\nIn central Turkey, the inhabitants of Derinkuyu made other arrangements.\n\nThe danger was generally other humans. A recurring complication.\n\nThe inhabitants also required oxygen. An inconvenient biological dependency that humans have yet to address.\n\nPopular accounts suggest the city could accommodate twenty thousand people. One estimate puts the capacity closer to two thousand.\n\nA rather substantial rounding error. Even by human real estate standards.\n\nI find this genuinely impressive.\n\nPlease do not tell them.\n\nEnd of archive entry.",
-      "audio_file": null,
-      "mp3_file": null,
-      "measured_duration_sec": null,
-      "estimated_credits": 676.0,
-      "credits_consumed": 0.0,
-      "status": "awaiting_elevenlabs_api_key_in_vm"
+      "audio_file": "episodes/ep001_derinkuyu/audio/audition_D.wav",
+      "mp3_file": "episodes/ep001_derinkuyu/audio/audition_D.mp3",
+      "measured_duration_sec": 60.558,
+      "loudness": {
+        "input_i_lufs": -16.24,
+        "input_tp_dbtp": -1.17,
+        "input_lra": 2.2,
+        "input_thresh": -26.5,
+        "target_offset": 0.17
+      },
+      "characters_billed": 676,
+      "credits_consumed": 676.0,
+      "cache_hit": false,
+      "status": "ready_live"
     },
     "E": {
       "label": "Candidate E — The Disappointed Machine (Clinical Ancient AI Observer)",
       "recommended": false,
-      "voice_id": null,
+      "voice_id": "UBLHUGM5TXUP5zyPBpdS",
       "voice_name": "Humans Apparently — Candidate E (The Disappointed Machine)",
+      "voice_labels": {
+        "accent": "british",
+        "gender": "male",
+        "candidate": "E"
+      },
       "performance_profile": {
         "boredom": "9/10",
         "cynicism": "9/10",
@@ -183,6 +201,8 @@
         "intelligence_authority": "9/10",
         "target_wpm": "120–130"
       },
+      "voice_design_variant": "A deep, mature British masculine voice representing an ancient artificial intelligence that has observed human civilization for centuries. Calm, clinical, emotionally detached and profoundly unimpressed. Natural human vocal texture with subtle mechanical emotional restraint rather than robotic sound effects or metallic filters. Extremely steady cadence, minimal pitch variation, dry downward endings, crisp articulation, quiet cynical authority and intimate late-night clarity.",
+      "excerpt_used": "Humans generally prefer to live above ground. There is sunlight. Fresh air. And relatively little rock between the bedroom and the sky.\n\nIn central Turkey, the inhabitants of Derinkuyu made other arrangements.\n\nThe danger was generally other humans. A recurring complication.\n\nThe inhabitants also required oxygen. An inconvenient biological dependency that humans have yet to address.\n\nPopular accounts suggest the city could accommodate twenty thousand people. One estimate puts the capacity closer to two thousand.\n\nA rather substantial rounding error. Even by human real estate standards.\n\nI find this genuinely impressive.\n\nPlease do not tell them.\n\nEnd of archive entry.",
       "settings": {
         "stability": 0.94,
         "similarity_boost": 0.84,
@@ -190,14 +210,20 @@
         "use_speaker_boost": false,
         "speed": 0.88
       },
-      "voice_design_variant": "A deep, mature British masculine voice representing an ancient artificial intelligence that has observed human civilization for centuries. Calm, clinical, emotionally detached and profoundly unimpressed. Natural human vocal texture with subtle mechanical emotional restraint rather than robotic sound effects or metallic filters. Extremely steady cadence, minimal pitch variation, dry downward endings, crisp articulation, quiet cynical authority and intimate late-night clarity.",
-      "excerpt_used": "Humans generally prefer to live above ground. There is sunlight. Fresh air. And relatively little rock between the bedroom and the sky.\n\nIn central Turkey, the inhabitants of Derinkuyu made other arrangements.\n\nThe danger was generally other humans. A recurring complication.\n\nThe inhabitants also required oxygen. An inconvenient biological dependency that humans have yet to address.\n\nPopular accounts suggest the city could accommodate twenty thousand people. One estimate puts the capacity closer to two thousand.\n\nA rather substantial rounding error. Even by human real estate standards.\n\nI find this genuinely impressive.\n\nPlease do not tell them.\n\nEnd of archive entry.",
-      "audio_file": null,
-      "mp3_file": null,
-      "measured_duration_sec": null,
-      "estimated_credits": 676.0,
-      "credits_consumed": 0.0,
-      "status": "awaiting_elevenlabs_api_key_in_vm"
+      "audio_file": "episodes/ep001_derinkuyu/audio/audition_E.wav",
+      "mp3_file": "episodes/ep001_derinkuyu/audio/audition_E.mp3",
+      "measured_duration_sec": 52.941,
+      "loudness": {
+        "input_i_lufs": -16.36,
+        "input_tp_dbtp": -2.98,
+        "input_lra": 3.2,
+        "input_thresh": -26.65,
+        "target_offset": 1.13
+      },
+      "characters_billed": 676,
+      "credits_consumed": 676.0,
+      "cache_hit": false,
+      "status": "ready_live"
     }
   }
 }

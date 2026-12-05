@@ -8,13 +8,13 @@
     "stage_1_v2_overhaul",
     "stage_1_v3_overhaul"
   ],
-  "generated_at": "2026-12-05T20:18:27Z",
+  "generated_at": "2026-12-05T20:58:04Z",
   "cache_busted_review_url": "https://kaganlove.github.io/humans-apparently-qa/v4.html",
-  "auditions_status": "candidates_abc_live_awaiting_key_for_de",
+  "auditions_status": "all_5_auditions_ready_for_human_review",
   "qa_publication_blocked": false,
   "narration_words": 730,
   "narration_characters": 5139,
-  "elevenlabs_credits_billed_to_date": 1329,
+  "elevenlabs_credits_billed_to_date": 2681,
   "planned_audition_credits_a_through_e": 2681,
   "script_credits": 5139,
   "baseline_pilot_credits": 7820,
@@ -96,7 +96,7 @@
       "rel_url": "assets/compare_still_01_v3_vs_v4_a9f2566b.jpg",
       "revision_alias": "assets/compare_still_01_v3_vs_v4.jpg",
       "visual_revision": "stage_2_v4_v3_vs_v4",
-      "generated_at": "2026-12-05T20:18:26Z",
+      "generated_at": "2026-12-05T20:58:03Z",
       "sha256": "a9f2566bd48dc602e3f3cc7495e43914c412746d188e91c07a511d9fc4a1fe56",
       "sha256_short": "a9f2566bd48d",
       "bytes": 380696
@@ -146,7 +146,7 @@
       "rel_url": "assets/compare_still_02_v3_vs_v4_85284f7e.jpg",
       "revision_alias": "assets/compare_still_02_v3_vs_v4.jpg",
       "visual_revision": "stage_2_v4_v3_vs_v4",
-      "generated_at": "2026-12-05T20:18:26Z",
+      "generated_at": "2026-12-05T20:58:03Z",
       "sha256": "85284f7ec8db3aa21c3ffc9d04f6478b8b9e0a63abb6bd2b8f1458044e14bfed",
       "sha256_short": "85284f7ec8db",
       "bytes": 395403
@@ -196,7 +196,7 @@
       "rel_url": "assets/compare_still_03_v3_vs_v4_2818bc23.jpg",
       "revision_alias": "assets/compare_still_03_v3_vs_v4.jpg",
       "visual_revision": "stage_2_v4_v3_vs_v4",
-      "generated_at": "2026-12-05T20:18:27Z",
+      "generated_at": "2026-12-05T20:58:04Z",
       "sha256": "2818bc23ab2ef9364375399bef59e049996f8a3dc6a7a413a8aa02af32296b29",
       "sha256_short": "2818bc23ab2e",
       "bytes": 326693

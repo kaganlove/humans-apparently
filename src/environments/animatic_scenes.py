@@ -170,38 +170,38 @@ def build_animatic_shot_scene(bpy_mod, bmesh_mod, shot_id: str, f0: int = 1, f1:
                 lens_mm=34.0, fstop=7.1, frame_start=f0, frame_end=f1,
             )
         elif shot_id == "1C":
-            # Wide progressive cutaway illumination reveal
+            # High-utilization architectural cutaway (~82% frame fill) with progressive downward chamber lighting
             create_camera_rig(
                 bpy_mod, "Cam_1C",
-                start_loc=(0.4, -39.5, -0.65), target_loc=(0.4, 0.5, -0.95),
-                end_loc=(0.85, -38.2, -3.05), end_target_loc=(0.85, 0.5, -3.25),
-                lens_mm=34.0, fstop=8.0, frame_start=f0, frame_end=f1,
+                start_loc=(-0.65, -28.8, 0.25), target_loc=(-0.65, 0.5, -0.35),
+                end_loc=(-0.65, -30.2, -2.15), end_target_loc=(-0.65, 0.5, -2.55),
+                lens_mm=38.0, fstop=8.0, frame_start=f0, frame_end=f1,
             )
         elif shot_id == "1D":
-            # 25-story comparison tower + subtle push toward rock-facing lower window gag!
+            # 25-story comparison tower + close push onto Floor B21 rock-facing window gag!
             _build_25_story_comparison_tower(bpy_mod, mats, f0, f1)
             create_camera_rig(
                 bpy_mod, "Cam_1D",
-                start_loc=(-3.8, -41.0, -3.4), target_loc=(-3.4, 0.5, -3.8),
-                end_loc=(-6.8, -28.5, -6.2), end_target_loc=(-8.2, 0.4, -6.8),
-                lens_mm=34.0, fstop=8.0, frame_start=f0, frame_end=f1,
+                start_loc=(-4.2, -32.5, -2.6), target_loc=(-4.2, 0.5, -3.2),
+                end_loc=(-8.6, -15.5, -9.8), end_target_loc=(-10.6, 0.4, -10.4),
+                lens_mm=38.0, fstop=8.0, frame_start=f0, frame_end=f1,
             )
         elif shot_id == "2C":
-            # Expanding network lateral-diagonal glide across linking chambers & stairs
+            # Close underground level inspection: tracking across L1 Stables -> L2 Barrel-Vaulted School Hall!
             create_camera_rig(
                 bpy_mod, "Cam_2C",
-                start_loc=(-4.8, -24.5, 2.2), target_loc=(-4.2, 0.6, 1.5),
-                end_loc=(1.8, -26.5, -1.8), end_target_loc=(1.2, 0.6, -2.2),
-                lens_mm=36.0, fstop=7.1, frame_start=f0, frame_end=f1,
+                start_loc=(-6.4, -12.8, 3.85), target_loc=(-6.2, 0.8, 3.55),
+                end_loc=(-2.6, -12.2, 1.65), end_target_loc=(-2.8, 0.8, 1.45),
+                lens_mm=44.0, fstop=6.3, frame_start=f0, frame_end=f1,
             )
         elif shot_id == "2D":
-            # Moody darkened geological drift behind archival construction-records dossier
+            # Medium-close deep tier cutaway drift behind archival construction-records dossier
             bpy_mod.context.scene.view_settings.exposure = -0.35
             create_camera_rig(
                 bpy_mod, "Cam_2D",
-                start_loc=(-1.5, -30.0, -1.5), target_loc=(-1.5, 0.5, -1.8),
-                end_loc=(0.8, -29.0, -2.4), end_target_loc=(0.8, 0.5, -2.6),
-                lens_mm=38.0, fstop=8.0, frame_start=f0, frame_end=f1,
+                start_loc=(-2.2, -19.5, -1.2), target_loc=(-2.2, 0.5, -1.5),
+                end_loc=(0.4, -19.5, -2.0), end_target_loc=(0.4, 0.5, -2.3),
+                lens_mm=40.0, fstop=8.0, frame_start=f0, frame_end=f1,
             )
         elif shot_id == "3A":
             # Dusk surface village: inhabitants carrying jars & bundles toward concealed courtyard cellar entrance!
@@ -218,7 +218,6 @@ def build_animatic_shot_scene(bpy_mod, bmesh_mod, shot_id: str, f0: int = 1, f1:
                 rx1 = rx0 + 1.15
                 ch.location = (rx1, ry0, _surface_elevation(rx1) + 0.02)
                 ch.keyframe_insert(data_path="location", frame=f1)
-            # Warm firelight glowing up out of concealed cellar doorway at x = -3.6
             clt = bpy_mod.data.lights.new("CellarRefugeGlow", type="POINT")
             clt.energy = 260.0
             clt.color = (1.0, 0.62, 0.25)
@@ -232,40 +231,40 @@ def build_animatic_shot_scene(bpy_mod, bmesh_mod, shot_id: str, f0: int = 1, f1:
                 lens_mm=38.0, fstop=5.6, frame_start=f0, frame_end=f1,
             )
         elif shot_id == "4A":
-            # Vertical ~55m ventilation shaft follow-descent
+            # Close vertical follow-shot down the ~55m ventilation shaft & glowing teal airflow chevrons
             create_camera_rig(
                 bpy_mod, "Cam_4A",
-                start_loc=(2.85, -21.0, 4.8), target_loc=(2.85, 0.5, 4.2),
-                end_loc=(2.85, -21.0, -4.6), end_target_loc=(2.85, 0.5, -5.0),
-                lens_mm=38.0, fstop=7.1, frame_start=f0, frame_end=f1,
+                start_loc=(2.85, -13.5, 5.2), target_loc=(2.85, 0.5, 4.6),
+                end_loc=(2.85, -13.5, -4.2), end_target_loc=(2.85, 0.5, -4.8),
+                lens_mm=44.0, fstop=6.3, frame_start=f0, frame_end=f1,
             )
         elif shot_id == "4B":
-            # Close sectional view of animated teal fresh-air chevrons branching into chamber vents
+            # Macro sectional inspection of prominent teal airflow chevrons branching laterally into L2 & L3 rooms!
             create_camera_rig(
                 bpy_mod, "Cam_4B",
-                start_loc=(3.4, -15.5, 1.9), target_loc=(3.4, 0.5, 1.4),
-                end_loc=(3.6, -14.2, -0.8), end_target_loc=(3.6, 0.5, -1.2),
-                lens_mm=40.0, fstop=6.3, frame_start=f0, frame_end=f1,
+                start_loc=(3.8, -9.8, 2.2), target_loc=(3.8, 0.5, 1.8),
+                end_loc=(4.1, -9.5, -0.4), end_target_loc=(4.1, 0.5, -0.7),
+                lens_mm=46.0, fstop=5.6, frame_start=f0, frame_end=f1,
             )
         elif shot_id == "4D":
-            # Side-by-side comparison of Surface-Open Shaft (x=2.85) vs Surface-Isolated Cistern Well (x=5.50)
+            # Tight side-by-side level view: Surface-Open Shaft (x=2.85) vs Surface-Isolated Cistern Well (x=5.50)
             create_camera_rig(
                 bpy_mod, "Cam_4D",
-                start_loc=(4.2, -23.5, 0.6), target_loc=(4.2, 0.6, -0.5),
-                end_loc=(4.4, -20.5, -1.8), end_target_loc=(4.4, 0.6, -2.4),
-                lens_mm=36.0, fstop=7.1, frame_start=f0, frame_end=f1,
+                start_loc=(4.2, -14.5, -0.8), target_loc=(4.2, 0.6, -1.6),
+                end_loc=(4.5, -13.2, -2.4), end_target_loc=(4.5, 0.6, -2.9),
+                lens_mm=42.0, fstop=6.3, frame_start=f0, frame_end=f1,
             )
         elif shot_id == "7A":
-            # Sparse realistic refuge occupancy clusters across rooms
+            # Closer lower-tier level scan across L3 Cellar -> L4 Refuge Hall -> L5 Cruciform Church occupants!
             for ex_i, (ex_x, ex_z) in enumerate([(-7.4, 4.46), (-2.4, 1.16), (6.2, -0.44), (-2.9, -3.44)]):
                 create_historical_inhabitant(
-                    bpy_mod, f"SparseOcc_{ex_i}", (ex_x, 0.85, ex_z), yaw_rad=0.5 * ex_i, mats=mats, height=1.02, pose="stand_scale"
+                    bpy_mod, f"SparseOcc_{ex_i}", (ex_x, 0.85, ex_z), yaw_rad=0.5 * ex_i, mats=mats, height=1.08, pose="stand_scale"
                 )
             create_camera_rig(
                 bpy_mod, "Cam_7A",
-                start_loc=(-1.5, -34.0, 0.2), target_loc=(-1.2, 0.6, -0.4),
-                end_loc=(0.5, -36.5, -2.2), end_target_loc=(0.5, 0.6, -2.6),
-                lens_mm=35.0, fstop=8.0, frame_start=f0, frame_end=f1,
+                start_loc=(-4.8, -14.8, -0.6), target_loc=(-4.6, 0.6, -1.0),
+                end_loc=(-2.8, -14.5, -4.6), end_target_loc=(-2.8, 0.6, -5.0),
+                lens_mm=42.0, fstop=6.3, frame_start=f0, frame_end=f1,
             )
         elif shot_id == "7B":
             # Disputed capacity comparison (20,000 popular claim vs ~2,000 room-count estimate)
