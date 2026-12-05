@@ -151,23 +151,23 @@
     },
     {
       "claim_id": "CLM_15",
-      "claim": "Popular accounts frequently suggest a capacity of 20,000 people, though precise capacity has not been established with confidence.",
+      "claim": "Popular accounts frequently claim a capacity of 20,000 people, whereas archaeologist Davide Tanasi notes there is no clear calculation behind that figure and cites a room-counting estimate closer to 2,000, while actual capacity remains uncertain.",
       "classification": "UNVERIFIED ESTIMATE",
       "taxonomy_group": "DISPUTED",
       "segment_ids": ["seg_07"],
       "source_ids": ["S10", "S11"],
       "spoken_qualification_present": true,
-      "notes": "S11 repeats the popular 20,000 figure; archaeologist Davide Tanasi (S10) notes there is no visible arithmetic behind 20,000 and room-count estimates suggest ~2,000."
+      "notes": "Directly supported by Prof. Davide Tanasi in S10 ('no visible arithmetic behind that number... counted the rooms, noting they average about four square meters... and arrived at roughly 2,000 people')."
     },
     {
       "claim_id": "CLM_16",
-      "claim": "Permanent year-round subterranean occupation of the entire community is not established; evidence points to periodic refuge during danger.",
-      "classification": "NOT ESTABLISHED",
-      "taxonomy_group": "DISPUTED",
+      "claim": "Evidence suggests Derinkuyu served as a temporary refuge during periods of danger rather than permanent residence, and how long inhabitants could remain underground without resupplying remains unclear.",
+      "classification": "SUPPORTED HISTORICAL INTERPRETATION",
+      "taxonomy_group": "HYPOTHESIS",
       "segment_ids": ["seg_07"],
       "source_ids": ["S01", "S05", "S10", "S11"],
       "spoken_qualification_present": true,
-      "notes": "Confirmed by Tanasi (S10: 'not intended as a place for anyone to live year-round')."
+      "notes": "Confirmed by Tanasi (S10: 'shelter thousands for a while, though not intended as a place for anyone to live year-round')."
     },
     {
       "claim_id": "CLM_17",
@@ -231,7 +231,7 @@
     },
     {
       "claim_id": "CLM_23",
-      "claim": "The Archivist's dry commentary (disappointing lower-floor views, missing construction records, oxygen as an inconvenient biological dependency, parcel delivery by stone door, wine priorities, real-estate caveat, chicken-crossing-road pun, reluctant compliment).",
+      "claim": "The Archivist's dry commentary (disappointing lower-floor views, missing construction records, oxygen as an inconvenient biological dependency, parcel delivery by stone door, wine priorities, real-estate rounding error, developing strong opinions about neighbors, chicken-crossing-road pun, reluctant compliment).",
       "classification": "HUMOR",
       "taxonomy_group": "HUMOR",
       "segment_ids": ["seg_01", "seg_02", "seg_03", "seg_04", "seg_05", "seg_06", "seg_07", "seg_08", "seg_09", "seg_10"],

@@ -3,17 +3,17 @@
     "channel": "Humans, Apparently",
     "episode_id": "ep001_derinkuyu",
     "phase": "stage_1_auditions_pending_approval",
-    "generated_at": "2026-12-05T07:20:00.804245+00:00",
-    "auditions_synthesized": false,
+    "generated_at": "2026-12-05T07:45:32.874944+00:00",
+    "auditions_synthesized": true,
     "qa_publication_blocked": false,
-    "baseline_pilot_credits": 6373.0,
+    "baseline_pilot_credits": 6468.0,
     "stills_render_elapsed_sec": 95.33
   },
   "cost_estimate": {
-    "generated_at": "2026-12-02T21:03:00.696222+00:00",
+    "generated_at": "2026-12-05T07:40:50.631144+00:00",
     "episode_id": "ep001_derinkuyu",
     "model_id": "eleven_multilingual_v2",
-    "api_key_configured": false,
+    "api_key_configured": true,
     "max_pilot_credits_cap": 15000.0,
     "auditions_plan": {
       "candidate_count": 3,
@@ -24,11 +24,11 @@
     },
     "full_narration_plan": {
       "segment_count": 10,
-      "total_characters": 5044,
-      "total_words": 715,
-      "estimated_spoken_duration_sec_at_130wpm": 336.0,
-      "total_credits": 5044.0,
-      "total_api_usd_equivalent": 0.4036,
+      "total_characters": 5139,
+      "total_words": 730,
+      "estimated_spoken_duration_sec_at_130wpm": 342.9,
+      "total_credits": 5139.0,
+      "total_api_usd_equivalent": 0.4112,
       "segments": [
         {
           "segment_id": "seg_01",
@@ -80,11 +80,11 @@
         },
         {
           "segment_id": "seg_07",
-          "words": 76,
-          "estimated_duration_sec_at_130wpm": 35.1,
-          "characters": 549,
-          "estimated_credits": 549.0,
-          "estimated_api_usd": 0.0439
+          "words": 91,
+          "estimated_duration_sec_at_130wpm": 42.0,
+          "characters": 644,
+          "estimated_credits": 644.0,
+          "estimated_api_usd": 0.0515
         },
         {
           "segment_id": "seg_08",
@@ -112,8 +112,8 @@
         }
       ]
     },
-    "combined_baseline_pilot_credits": 6373.0,
-    "remaining_contingency_credits": 8627.0,
+    "combined_baseline_pilot_credits": 6468.0,
+    "remaining_contingency_credits": 8532.0,
     "cache_ledger_summary": {
       "total_billed_credits_to_date": 0.0,
       "total_api_requests_to_date": 0,
@@ -149,56 +149,65 @@
     "episode_id": "ep001_derinkuyu",
     "environments": {
       "cloud_vm_cpu_fallback_devbox": {
-        "measured_at": "2026-12-05T07:20:00.652534+00:00",
+        "measured_at": "2026-12-05T07:44:15.444764+00:00",
         "role": "cloud_vm_cpu_fallback",
         "hostname": "devbox",
         "os": "Linux-6.18.65-x86_64-with-glibc2.39",
         "cpu_threads": 2,
         "blender_binary": "/usr/bin/blender",
         "blender_version": "4.0.2",
+        "blender_python_version": "3.12.3",
         "nvidia_smi_gpus": [],
         "cycles_gpu_backends": {},
+        "preferred_backend_tested": "CPU",
         "available_denoisers": [],
-        "benchmarks": [
+        "scene_benchmarks": [
           {
+            "scene_id": "scene_01_chamber",
             "passed": true,
             "engine": "CYCLES",
             "backend": "CPU",
             "resolution": "1920x1080",
             "samples": 9,
             "render_frame_sec": 90.78,
-            "note": "Reused measured Stage 1 Still 01 timing (zero redundant regeneration).",
-            "full_episode_projection": {
-              "assumed_episode_runtime_sec": 315.0,
-              "fps": 30,
-              "total_episode_frames": 9450,
-              "smart_3d_rendered_frames": 6806,
-              "static_hold_reused_frames": 2644,
-              "naive_all_frames_hours": 238.3,
-              "smart_cached_3d_hours": 171.62,
-              "smart_cached_3d_minutes": 10297.5
-            }
+            "note": "Measured during Stage 1 (still_01); preserved without redundant CPU regeneration."
           },
           {
+            "scene_id": "scene_02_cutaway",
             "passed": true,
-            "engine": "BLENDER_EEVEE",
+            "engine": "CYCLES",
             "backend": "CPU",
-            "resolution": "960x540",
-            "samples": 16,
-            "render_frame_sec": 34.243,
-            "process_wall_sec": 36.107,
-            "full_episode_projection": {
-              "assumed_episode_runtime_sec": 315.0,
-              "fps": 30,
-              "total_episode_frames": 9450,
-              "smart_3d_rendered_frames": 6806,
-              "static_hold_reused_frames": 2644,
-              "naive_all_frames_hours": 89.89,
-              "smart_cached_3d_hours": 64.74,
-              "smart_cached_3d_minutes": 3884.3
-            }
+            "resolution": "1920x1080",
+            "samples": 9,
+            "render_frame_sec": 24.0,
+            "note": "Measured during Stage 1 (still_02); preserved without redundant CPU regeneration."
+          },
+          {
+            "scene_id": "scene_03_stone_door",
+            "passed": true,
+            "engine": "CYCLES",
+            "backend": "CPU",
+            "resolution": "1920x1080",
+            "samples": 9,
+            "render_frame_sec": 91.54,
+            "note": "Measured during Stage 1 (still_03); preserved without redundant CPU regeneration."
           }
-        ]
+        ],
+        "episode_projection": {
+          "assumed_episode_runtime_sec": 320.0,
+          "fps": 30,
+          "total_episode_frames": 9600,
+          "smart_3d_rendered_frames": 6911,
+          "static_hold_reused_frames": 2689,
+          "average_frame_sec": 68.773,
+          "worst_case_frame_sec": 91.54,
+          "projected_hours_average_smart_3d": 132.03,
+          "projected_minutes_average_smart_3d": 7921.5,
+          "projected_hours_worst_case_smart_3d": 175.73,
+          "projected_hours_average_all_frames": 183.4,
+          "projected_hours_worst_case_all_frames": 244.11,
+          "worst_case_scene_id": "scene_03_stone_door"
+        }
       }
     }
   }

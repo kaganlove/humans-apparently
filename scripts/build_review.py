@@ -103,55 +103,45 @@ def build_dashboard(episode_id: str) -> Path:
             """
         )
 
-    # Proposed Segment 07 Historical Revision block
+    # Proposed Segment 07 Historical Revision block (shown only while pending approval)
     seg07_html = ""
-    if seg07_rev:
+    if seg07_rev and seg07_rev.get("status") == "proposed_awaiting_human_approval":
         seg07_html = f"""
         <h2>2. Proposed Historical Refinement — Segment 07 (20,000 vs. ~2,000 Capacity)</h2>
         <div class="card">
           <div class="mono-tag">SOURCE BASIS: {html.escape(seg07_rev.get('supporting_source_id', 'S10'))} — {html.escape(seg07_rev.get('supporting_specialist', ''))}</div>
           <p class="small"><em>"{html.escape(seg07_rev.get('verbatim_source_evidence', ''))}"</em></p>
-          <div class="grid-2">
-            <div class="diff-box">
-              <div class="mono-tag">CURRENT LOCKED SEGMENT 07 ({seg07_rev['metrics_comparison']['current_words']} words)</div>
-              <p>{html.escape(seg07_rev['current_approved_text']).replace(chr(10)+chr(10), '</p><p>')}</p>
-            </div>
-            <div class="diff-box proposed">
-              <div class="mono-tag">PROPOSED REVISED SEGMENT 07 ({seg07_rev['metrics_comparison']['proposed_words']} words · +{seg07_rev['metrics_comparison']['delta_credits']} credits)</div>
-              <p>{html.escape(seg07_rev['proposed_revised_text']).replace(chr(10)+chr(10), '</p><p>')}</p>
-            </div>
-          </div>
         </div>
         """
 
-    # Rendering Benchmark & Projection Rows
+    # Rendering Benchmark & Projection Rows (All 3 Representative Scenes + Average & Worst-Case)
     bench_rows = []
     for env_id, env_info in (gpu_bench.get("environments") or {}).items():
         gpu_names = ", ".join(g["name"] for g in env_info.get("nvidia_smi_gpus", [])) or "None (2 vCPU Cloud VM)"
-        for bm in env_info.get("benchmarks", []):
-            proj = bm.get("full_episode_projection") or {}
+        proj = env_info.get("episode_projection") or {}
+        for bm in env_info.get("scene_benchmarks", []):
             bench_rows.append(
                 f"""
                 <tr>
                   <td class="mono">{html.escape(env_info.get('role', env_id))}</td>
                   <td>{html.escape(gpu_names)}</td>
-                  <td class="mono">{html.escape(bm.get('engine', ''))} ({html.escape(bm.get('backend', ''))})</td>
+                  <td class="mono">{html.escape(bm.get('scene_id', ''))} · {html.escape(bm.get('engine', ''))} ({html.escape(bm.get('backend', ''))})</td>
                   <td class="mono">{html.escape(bm.get('resolution', ''))} @ {bm.get('samples')} spp</td>
                   <td class="mono">{bm.get('render_frame_sec')} s / frame</td>
-                  <td class="mono">{proj.get('smart_cached_3d_hours', '—')} hrs ({proj.get('smart_cached_3d_minutes', '—')} min)</td>
+                  <td class="mono">Avg: {proj.get('projected_hours_average_smart_3d', '—')}h · Worst: {proj.get('projected_hours_worst_case_smart_3d', '—')}h</td>
                 </tr>
                 """
             )
-    if not any("local_gpu_desktop" in k for k in (gpu_bench.get("environments") or {})):
+    if not any("local_nvidia_gpu_desktop" in k for k in (gpu_bench.get("environments") or {})):
         bench_rows.append(
             """
             <tr>
-              <td class="mono">local_gpu_desktop (Pending Run)</td>
-              <td>Your Local NVIDIA Desktop GPU (OptiX / CUDA)</td>
-              <td class="mono">CYCLES (OPTIX)</td>
+              <td class="mono">local_nvidia_gpu_desktop (Pending)</td>
+              <td>Windows Local NVIDIA GPU (OptiX)</td>
+              <td class="mono">All 3 Scenes · CYCLES (OPTIX)</td>
               <td class="mono">1920x1080 @ 64 spp + OptiX Denoise</td>
-              <td class="mono">Run <code>python3 scripts/sync_local_gpu.py --action benchmark --push</code></td>
-              <td class="mono">Measured automatically before Stage 4 commit</td>
+              <td class="mono">Run <code>.\\scripts\\run_windows_gpu.ps1 -Action benchmark -Push</code></td>
+              <td class="mono">Avg &amp; Worst-Case reported automatically</td>
             </tr>
             """
         )

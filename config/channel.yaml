@@ -6,6 +6,11 @@ channel:
   target_standard_duration_minutes: [10, 15]
   pilot_target_duration_seconds: [240, 330]
 
+repositories:
+  production_repo_url: "https://github.com/kaganlove/humans-apparently.git"
+  qa_portal_repo_url: "https://github.com/kaganlove/humans-apparently-qa.git"
+  qa_portal_public_url: "https://kaganlove.github.io/humans-apparently-qa/"
+
 palette:
   archive_charcoal: "#191D21"
   stone_brown: "#51463C"
@@ -17,11 +22,11 @@ typography:
   primary_sans: "IBM Plex Sans"
   archive_mono: "IBM Plex Mono"
   font_paths:
-    sans_regular: "/usr/share/fonts/truetype/ibm-plex/IBMPlexSans-Regular.ttf"
-    sans_medium: "/usr/share/fonts/truetype/ibm-plex/IBMPlexSans-Medium.ttf"
-    sans_bold: "/usr/share/fonts/truetype/ibm-plex/IBMPlexSans-Bold.ttf"
-    mono_regular: "/usr/share/fonts/truetype/ibm-plex/IBMPlexMono-Regular.ttf"
-    mono_medium: "/usr/share/fonts/truetype/ibm-plex/IBMPlexMono-Medium.ttf"
+    sans_regular: "assets/fonts/IBMPlexSans-Regular.ttf"
+    sans_medium: "assets/fonts/IBMPlexSans-Medium.ttf"
+    sans_bold: "assets/fonts/IBMPlexSans-Bold.ttf"
+    mono_regular: "assets/fonts/IBMPlexMono-Regular.ttf"
+    mono_medium: "assets/fonts/IBMPlexMono-Medium.ttf"
 
 audio_mastering:
   sample_rate_hz: 48000

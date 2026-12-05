@@ -1,8 +1,8 @@
 {
-  "generated_at": "2026-12-02T21:03:00.696222+00:00",
+  "generated_at": "2026-12-05T07:40:50.631144+00:00",
   "episode_id": "ep001_derinkuyu",
   "model_id": "eleven_multilingual_v2",
-  "api_key_configured": false,
+  "api_key_configured": true,
   "max_pilot_credits_cap": 15000.0,
   "auditions_plan": {
     "candidate_count": 3,
@@ -13,11 +13,11 @@
   },
   "full_narration_plan": {
     "segment_count": 10,
-    "total_characters": 5044,
-    "total_words": 715,
-    "estimated_spoken_duration_sec_at_130wpm": 336.0,
-    "total_credits": 5044.0,
-    "total_api_usd_equivalent": 0.4036,
+    "total_characters": 5139,
+    "total_words": 730,
+    "estimated_spoken_duration_sec_at_130wpm": 342.9,
+    "total_credits": 5139.0,
+    "total_api_usd_equivalent": 0.4112,
     "segments": [
       {
         "segment_id": "seg_01",
@@ -69,11 +69,11 @@
       },
       {
         "segment_id": "seg_07",
-        "words": 76,
-        "estimated_duration_sec_at_130wpm": 35.1,
-        "characters": 549,
-        "estimated_credits": 549.0,
-        "estimated_api_usd": 0.0439
+        "words": 91,
+        "estimated_duration_sec_at_130wpm": 42.0,
+        "characters": 644,
+        "estimated_credits": 644.0,
+        "estimated_api_usd": 0.0515
       },
       {
         "segment_id": "seg_08",
@@ -101,8 +101,8 @@
       }
     ]
   },
-  "combined_baseline_pilot_credits": 6373.0,
-  "remaining_contingency_credits": 8627.0,
+  "combined_baseline_pilot_credits": 6468.0,
+  "remaining_contingency_credits": 8532.0,
   "cache_ledger_summary": {
     "total_billed_credits_to_date": 0.0,
     "total_api_requests_to_date": 0,

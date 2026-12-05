@@ -61,17 +61,17 @@
     {
       "sequence_id": "seq_07",
       "segment_id": "seg_07",
-      "title": "Population Uncertainty",
-      "provisional_range_sec": [165.0, 194.0],
+      "title": "Population Uncertainty (20,000 vs. ~2,000)",
+      "provisional_range_sec": [165.0, 199.0],
       "shots": ["7A", "7B", "7C"],
-      "visual_gag": null,
-      "epistemic_guardrail": "Restrained archival label '20,000? — Unverified capacity estimate'; do not crowd scene or invent quantitative formulas."
+      "visual_gag": "Archival comparison card contrasting 'POPULAR CLAIM: 20,000' vs. 'ROOM-COUNT ESTIMATE: ~2,000 (UNCERTAIN)'.",
+      "epistemic_guardrail": "Attribute room-counting critique to archaeologist Davide Tanasi; preserve uncertainty on both capacity and refuge duration."
     },
     {
       "sequence_id": "seq_08",
       "segment_id": "seg_08",
       "title": "The 1963 Rediscovery & Chickens Anecdote",
-      "provisional_range_sec": [194.0, 224.0],
+      "provisional_range_sec": [199.0, 229.0],
       "shots": ["8A", "8B", "8C", "8D"],
       "visual_gag": "Understated stylized chicken stepping calmly through a small wall crevasse.",
       "epistemic_guardrail": "Illustrative mid-20th-century domestic room + archival note 'Popular account — unverified details'."
@@ -80,16 +80,16 @@
       "sequence_id": "seq_09",
       "segment_id": "seg_09",
       "title": "Modern Derinkuyu",
-      "provisional_range_sec": [224.0, 252.0],
+      "provisional_range_sec": [229.0, 257.0],
       "shots": ["9A", "9B", "9C"],
       "visual_gag": "Weary visitor silhouette looking up a steep narrow rock-cut staircase.",
-      "epistemic_guardrail": "Warm low-glare modern tourist walkway lighting; smooth motion."
+      "epistemic_guardrail": "Warm low-glare modern walkway lighting; smooth motion."
     },
     {
       "sequence_id": "seq_10",
       "segment_id": "seg_10",
       "title": "Reflection and Archive Completion",
-      "provisional_range_sec": [252.0, 276.0],
+      "provisional_range_sec": [257.0, 281.0],
       "shots": ["10A", "10B", "10C", "10D"],
       "visual_gag": null,
       "epistemic_guardrail": "Quiet warm pullback to surface reveal and minimal completion graphic ('ARCHIVE ENTRY 001 / DERINKUYU / RECORD STATUS: COMPLETE')."

@@ -5,7 +5,7 @@ from pathlib import Path
 
 from PIL import Image, ImageDraw, ImageFont
 
-from src.config_loader import load_yaml
+from src.config_loader import PROJECT_ROOT, load_yaml
 
 
 def render_thumbnail_pair(
@@ -31,6 +31,8 @@ def render_thumbnail_pair(
     comp = Image.alpha_composite(rgba, grad)
     draw = ImageDraw.Draw(comp)
     font_path = Path(fonts["sans_bold"])
+    if not font_path.is_absolute():
+        font_path = PROJECT_ROOT / font_path
     font = ImageFont.truetype(str(font_path), size=68) if font_path.exists() else ImageFont.load_default()
 
     # Subtle shadow + crisp warm-sand headline legible at mobile thumbnail scale

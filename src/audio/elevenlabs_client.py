@@ -152,48 +152,75 @@ class ElevenLabsManager:
         return items
 
     def select_british_archivist_candidates(self) -> Dict[str, Dict[str, Any]]:
-        """Select or design 3 distinct British masculine narrator voices prioritizing deep, dry, slightly bored delivery."""
-        voices = self.list_voices()
+        """Ensure 3 genuinely distinct original British masculine vocal identities via ElevenLabs Voice Design (cached)."""
+        registry_path = CACHE_DIR / "voice_design_registry.json"
+        from src.config_loader import load_json, save_json
 
-        def score_voice(v: Dict[str, Any]) -> tuple:
-            labels = {str(k).lower(): str(val).lower() for k, val in (v.get("labels") or {}).items()}
-            name_low = v.get("name", "").lower().split()[0].strip(" -_:")
-            is_custom_archivist = "archivist" in v.get("name", "").lower()
-            is_british = "british" in labels.get("accent", "") or "uk" in labels.get("accent", "")
-            is_male = labels.get("gender", "") == "male"
-            is_deep_or_mature = any(
-                kw in " ".join(labels.values())
-                for kw in ("deep", "middle_aged", "middle aged", "old", "mature", "calm", "narration", "authoritative")
-            )
-            pref_rank = (
-                len(PREFERRED_BRITISH_MALE_NAMES) - PREFERRED_BRITISH_MALE_NAMES.index(name_low)
-                if name_low in PREFERRED_BRITISH_MALE_NAMES
-                else 0
-            )
-            return (
-                1 if is_custom_archivist else 0,
-                1 if (is_british and is_male) else 0,
-                pref_rank,
-                1 if is_deep_or_mature else 0,
-                1 if is_male else 0,
-            )
+        registry = load_json(registry_path) if registry_path.exists() else {}
+        existing_voices = {v["voice_id"]: v for v in self.list_voices()}
+        existing_by_name = {v["name"]: v for v in existing_voices.values()}
+        client = self._client()
+        excerpt = normalize_narration_text(self.voice_cfg["audition_excerpt"])
 
-        ranked = sorted(voices, key=score_voice, reverse=True)
         chosen: Dict[str, Dict[str, Any]] = {}
         used_ids: set[str] = set()
-        for idx, cid in enumerate(("A", "B", "C")):
-            env_key = self.voice_cfg["candidates"][cid]["voice_id_env"]
+
+        for cid in ("A", "B", "C"):
+            cinfo = self.voice_cfg["candidates"][cid]
+            env_key = cinfo["voice_id_env"]
             explicit_id = os.environ.get(env_key, "").strip()
-            if explicit_id:
-                match = next((v for v in voices if v["voice_id"] == explicit_id), {"voice_id": explicit_id, "name": f"Configured_{cid}", "labels": {}})
-                chosen[cid] = match
+            if explicit_id and explicit_id in existing_voices and explicit_id not in used_ids:
+                chosen[cid] = existing_voices[explicit_id]
                 used_ids.add(explicit_id)
                 continue
-            pick = next((v for v in ranked if v["voice_id"] not in used_ids), ranked[0] if ranked else None)
-            if not pick:
-                raise RuntimeError("No voices available in ElevenLabs account.")
-            chosen[cid] = pick
-            used_ids.add(pick["voice_id"])
+
+            vname = cinfo["voice_name"]
+            # 1. Reuse if already created in registry or ElevenLabs account
+            reg_id = (registry.get(cid) or {}).get("voice_id")
+            if reg_id and reg_id in existing_voices and reg_id not in used_ids:
+                chosen[cid] = existing_voices[reg_id]
+                used_ids.add(reg_id)
+                continue
+            if vname in existing_by_name and existing_by_name[vname]["voice_id"] not in used_ids:
+                vobj = existing_by_name[vname]
+                chosen[cid] = vobj
+                used_ids.add(vobj["voice_id"])
+                registry[cid] = vobj
+                save_json(registry_path, registry)
+                continue
+
+            # 2. Generate original commercially owned voice via ElevenLabs Voice Design API
+            desc = " ".join(cinfo["voice_design_variant"].split())
+            design_resp = client.text_to_voice.design(
+                voice_description=desc,
+                model_id="eleven_ttv_v3",
+                text=excerpt,
+                seed=int(cinfo.get("seed", 10101)),
+                guidance_scale=3.0,
+            )
+            previews = getattr(design_resp, "previews", []) or []
+            if not previews:
+                raise RuntimeError(f"Voice Design returned no previews for Candidate {cid}.")
+            gen_id = previews[0].generated_voice_id
+            created = client.text_to_voice.create(
+                voice_name=vname,
+                voice_description=desc,
+                generated_voice_id=gen_id,
+                labels={"accent": "british", "gender": "male", "role": f"archivist_candidate_{cid.lower()}"},
+            )
+            vmeta = {
+                "voice_id": created.voice_id,
+                "name": vname,
+                "category": "generated_voice_design",
+                "labels": {"accent": "british", "gender": "male", "candidate": cid},
+            }
+            chosen[cid] = vmeta
+            used_ids.add(created.voice_id)
+            registry[cid] = vmeta
+            save_json(registry_path, registry)
+
+        if len({v["voice_id"] for v in chosen.values()}) != 3:
+            raise RuntimeError("Candidates A, B, and C must have 3 distinct voice IDs.")
         return chosen
 
     def synthesize_segment(
@@ -253,7 +280,7 @@ class ElevenLabsManager:
 
         for attempt in range(max_retries + 1):
             try:
-                raw_resp = client.text_to_speech.with_raw_response.convert(
+                with client.text_to_speech.with_raw_response.convert(
                     voice_id,
                     text=norm_text,
                     model_id=self.model_id,
@@ -261,11 +288,11 @@ class ElevenLabsManager:
                     voice_settings=settings_obj,
                     previous_text=previous_text,
                     next_text=next_text,
-                )
-                headers = getattr(raw_resp, "headers", {}) or {}
-                request_id = headers.get("request-id") or headers.get("x-request-id")
-                chunks = list(raw_resp.data)
-                audio_bytes = b"".join(chunks)
+                ) as raw_resp:
+                    headers = getattr(raw_resp, "headers", {}) or {}
+                    request_id = headers.get("request-id") or headers.get("x-request-id")
+                    chunks = list(raw_resp.data)
+                    audio_bytes = b"".join(chunks)
                 if not audio_bytes:
                     raise RuntimeError("Empty audio response received from ElevenLabs.")
                 break

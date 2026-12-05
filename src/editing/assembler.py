@@ -7,11 +7,13 @@ from typing import Any, Dict, List, Optional, Tuple
 
 from PIL import Image, ImageDraw, ImageFont
 
-from src.config_loader import load_yaml
+from src.config_loader import PROJECT_ROOT, load_yaml
 
 
 def _load_font(path_str: str, size: int) -> ImageFont.FreeTypeFont | ImageFont.ImageFont:
     p = Path(path_str)
+    if not p.is_absolute():
+        p = PROJECT_ROOT / p
     if p.exists():
         return ImageFont.truetype(str(p), size=size)
     return ImageFont.load_default()

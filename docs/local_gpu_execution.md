@@ -1,36 +1,33 @@
-# Local NVIDIA Desktop Execution & GPU Benchmark Path
+# Windows Local NVIDIA GPU Execution & 3-Scene Benchmark Guide
 
-## Why Split Cloud Orchestration vs. Local GPU Rendering?
+## Compatibility Verification
 
-Antigravity remote cloud workspaces execute in an isolated `2 vCPU / 7.8 GiB RAM` Linux VM without a hardware GPU (`~90.8s/frame` on CPU Cycles -> `~193 hours` for a 5-minute 30 FPS documentary). Your local desktop already has an **NVIDIA GPU** and **Blender** configured for *Vector Crash* and *Math Mishaps*.
-
-Rather than introducing cloud render farms or heavy worker daemons, `humans-apparently` uses the exact same **Git-synchronized local execution pattern**:
-
-1. **Cloud Antigravity Session** handles editorial QA, historical fact-checking, ElevenLabs voice synthesis/caching, storyboard generation, `.blend` scene authoring, and review-portal packaging.
-2. **Local NVIDIA Desktop** pulls the repo, reuses your existing local Blender + OptiX/CUDA drivers (zero modification to *Vector Crash* or *Math Mishaps*), runs deterministic rendering/benchmarking, and pushes lightweight JSON telemetry / portal updates back to GitHub.
+- **Windows Paths & Bundled Typography**: SIL-OFL `IBM Plex Sans` and `IBM Plex Mono` `.ttf` fonts are bundled directly inside `assets/fonts/` and resolved via `pathlib.Path` against `PROJECT_ROOT`, eliminating Linux-only `/usr/share/fonts` dependencies.
+- **Python Virtual Environment**: [`src/__init__.py`](../src/__init__.py) automatically resolves both Windows (`.venv\Scripts\python.exe` / `.venv\Lib\site-packages`) and Linux (`.venv/bin/python`) layouts.
+- **Blender 3.6 / 4.0 / 4.1 / 4.2 / 4.3+ Compatibility**: Scene builders in [`src/environments/derinkuyu.py`](../src/environments/derinkuyu.py) use pure `bpy` + `bmesh` + Python stdlib (zero C-extension ABI coupling to Blender's bundled Python) and dynamically adapt across `CYCLES` (`OPTIX` / `CUDA`), `OPTIX` / `OPENIMAGEDENOISE` denoisers, and `BLENDER_EEVEE` / `BLENDER_EEVEE_NEXT`.
 
 ---
 
-## One-Command Local Desktop GPU Benchmark
+## Exact Windows PowerShell Commands
 
-Once this repository is pushed to your GitHub account, run on your local desktop:
+Open **PowerShell** on your Windows NVIDIA desktop (next to your *Vector Crash* / *Math Mishaps* workspace — those projects remain untouched):
 
-```bash
-git clone https://github.com/<YOUR_GITHUB_OWNER>/humans-apparently.git
-cd humans-apparently
+```powershell
+# 1. Clone the production repository
+git clone https://github.com/kaganlove/humans-apparently.git
+Set-Location .\humans-apparently
 
-# Auto-detects local Blender + NVIDIA OptiX/CUDA, benchmarks Derinkuyu Still 01 at 1920x1080 (64 samples + OptiX denoiser),
-# computes projected full-episode render time, rebuilds review_portal/, and pushes telemetry back:
-python3 scripts/sync_local_gpu.py --action benchmark --push
+# 2. (Optional) If Blender is installed in a non-standard folder, point to blender.exe:
+# $env:BLENDER_BIN = "C:\Program Files\Blender Foundation\Blender 4.2\blender.exe"
+
+# 3. Verify NVIDIA OptiX/CUDA, create isolated .venv, benchmark ALL THREE representative Derinkuyu
+#    scenes (Chamber, Cutaway, Rolling Stone Door) at 1920x1080 (64 spp + OptiX Denoise),
+#    compute average & worst-case full-episode render projections, and push results back:
+powershell -ExecutionPolicy Bypass -File .\scripts\run_windows_gpu.ps1 -Episode ep001_derinkuyu -Action benchmark -Push
 ```
 
-*(On Windows PowerShell, use `python scripts\sync_local_gpu.py --action benchmark --push`. If Blender is not on `PATH`, set `BLENDER_BIN="C:\Program Files\Blender Foundation\Blender 4.2\blender.exe"` or `/snap/bin/blender`.)*
+To push the updated QA portal directly to your permanent mobile review endpoint (`https://kaganlove.github.io/humans-apparently-qa/`):
 
-## What `benchmark_gpu.py` Measures & Records
-
-Saved to [`episodes/ep001_derinkuyu/review/gpu_benchmark_report.json`](../episodes/ep001_derinkuyu/review/gpu_benchmark_report.json) and surfaced automatically on the mobile QA portal:
-
-- Exact GPU model, VRAM, and NVIDIA driver version (`nvidia-smi`).
-- Verified Blender Cycles compute backends (`OPTIX`, `CUDA`) and hardware denoisers (`OPTIX`, `OPENIMAGEDENOISE`).
-- Measured single-frame render time (`sec/frame`) on **Still 01 (`build_audition_still_01_chamber`, `1920×1080`, `64` final samples)** and **Animatic (`960×540` Eevee)**.
-- Projected Episode 001 render duration across `~9,450` total frames (`~7,650` active 3D frames + `~1,800` static archival card/sectional hold frames).
+```powershell
+.\.venv\Scripts\python.exe .\scripts\publish_qa_portal.py --target-dir ..\humans-apparently-qa --push
+```

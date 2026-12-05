@@ -89,13 +89,14 @@
       "sequence_id": "seq_07",
       "heading_metadata_non_spoken": "Segment 07 — Population and duration",
       "chapter_title": "Population and Duration",
-      "text": "Popular accounts frequently suggest that Derinkuyu could accommodate twenty thousand people.\n\nThe precise capacity has not been established with sufficient confidence.\n\nNor do we know exactly how long an entire community could remain below ground without resupplying.\n\nThe archaeological features are consistent with a settlement designed to shelter people during periods of danger. That does not establish that its occupants lived beneath the surface permanently.\n\nA distinction worth making, particularly if one is considering purchasing property.",
-      "pronunciation_terms": ["Derinkuyu"],
+      "text": "Popular accounts frequently claim that Derinkuyu could accommodate twenty thousand people.\n\nArchaeologist Davide Tanasi notes that there is no clear calculation behind that figure.\n\nOne estimate, based on counting individual rooms, puts the capacity closer to two thousand. The actual number remains uncertain.\n\nA rather substantial rounding error. Even by human real estate standards.\n\nThe evidence suggests that the complex served as a temporary refuge during periods of danger. How long its inhabitants could remain underground without resupplying is still unclear.\n\nLong enough, presumably, to develop strong opinions about their neighbors.",
+      "pronunciation_terms": ["Derinkuyu", "Davide Tanasi"],
       "humor_beats": [
-        "A distinction worth making, particularly if one is considering purchasing property."
+        "A rather substantial rounding error. Even by human real estate standards.",
+        "Long enough, presumably, to develop strong opinions about their neighbors."
       ],
       "provisional_start_sec": 165.0,
-      "provisional_duration_sec": 29.0
+      "provisional_duration_sec": 34.0
     },
     {
       "segment_id": "seg_08",
@@ -107,7 +108,7 @@
       "humor_beats": [
         "For once, a chicken may have gone somewhere without requiring a road."
       ],
-      "provisional_start_sec": 194.0,
+      "provisional_start_sec": 199.0,
       "provisional_duration_sec": 30.0
     },
     {
@@ -120,7 +121,7 @@
       "humor_beats": [
         "Accessibility was evidently not a prominent feature of the original design."
       ],
-      "provisional_start_sec": 224.0,
+      "provisional_start_sec": 229.0,
       "provisional_duration_sec": 28.0
     },
     {
@@ -133,7 +134,7 @@
       "humor_beats": [
         "I find this genuinely impressive. Please do not tell them."
       ],
-      "provisional_start_sec": 252.0,
+      "provisional_start_sec": 257.0,
       "provisional_duration_sec": 24.0
     }
   ]

@@ -92,15 +92,17 @@ Priorities appear to have been maintained.
 
 ## Segment 07 — Population and duration
 
-Popular accounts frequently suggest that Derinkuyu could accommodate twenty thousand people.
+Popular accounts frequently claim that Derinkuyu could accommodate twenty thousand people.
 
-The precise capacity has not been established with sufficient confidence.
+Archaeologist Davide Tanasi notes that there is no clear calculation behind that figure.
 
-Nor do we know exactly how long an entire community could remain below ground without resupplying.
+One estimate, based on counting individual rooms, puts the capacity closer to two thousand. The actual number remains uncertain.
 
-The archaeological features are consistent with a settlement designed to shelter people during periods of danger. That does not establish that its occupants lived beneath the surface permanently.
+A rather substantial rounding error. Even by human real estate standards.
 
-A distinction worth making, particularly if one is considering purchasing property.
+The evidence suggests that the complex served as a temporary refuge during periods of danger. How long its inhabitants could remain underground without resupplying is still unclear.
+
+Long enough, presumably, to develop strong opinions about their neighbors.
 
 ## Segment 08 — The discovery story
 

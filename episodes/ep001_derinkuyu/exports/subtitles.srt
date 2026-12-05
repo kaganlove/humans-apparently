@@ -263,168 +263,188 @@ Including wine production.
 Priorities appear to have been maintained.
 
 58
-00:02:45,000 --> 00:02:49,010
-Popular accounts frequently suggest that
+00:02:45,000 --> 00:02:48,919
+Popular accounts frequently claim that
 Derinkuyu could accommodate twenty
 
 59
-00:02:49,050 --> 00:02:49,874
+00:02:48,959 --> 00:02:49,786
 thousand people.
 
 60
-00:02:49,914 --> 00:02:53,817
-The precise capacity has not been
-established with sufficient confidence.
+00:02:49,826 --> 00:02:54,124
+Archaeologist Davide Tanasi notes that
+there is no clear calculation behind that
 
 61
-00:02:53,857 --> 00:02:57,975
-Nor do we know exactly how long an entire
-community could remain below ground
+00:02:54,164 --> 00:02:54,664
+figure.
 
 62
-00:02:58,015 --> 00:02:59,055
-without resupplying.
+00:02:54,598 --> 00:02:58,950
+One estimate, based on counting individual
+rooms, puts the capacity closer to two
 
 63
-00:02:59,095 --> 00:03:03,375
-The archaeological features are consistent
-with a settlement designed to shelter
+00:02:58,990 --> 00:02:59,490
+thousand.
 
 64
-00:03:03,415 --> 00:03:05,103
-people during periods of danger.
+00:02:59,478 --> 00:03:01,391
+The actual number remains uncertain.
 
 65
-00:03:05,143 --> 00:03:09,478
-That does not establish that its occupants
-lived beneath the surface permanently.
+00:03:01,431 --> 00:03:03,343
+A rather substantial rounding error.
 
 66
-00:03:09,518 --> 00:03:14,000
-A distinction worth making, particularly
-if one is considering purchasing property.
+00:03:03,383 --> 00:03:05,295
+Even by human real estate standards.
 
 67
-00:03:14,000 --> 00:03:18,063
+00:03:05,335 --> 00:03:09,308
+The evidence suggests that the complex
+served as a temporary refuge during
+
+68
+00:03:09,348 --> 00:03:10,284
+periods of danger.
+
+69
+00:03:10,324 --> 00:03:14,513
+How long its inhabitants could remain
+underground without resupplying is still
+
+70
+00:03:14,553 --> 00:03:15,053
+unclear.
+
+71
+00:03:14,987 --> 00:03:19,000
+Long enough, presumably, to develop strong
+opinions about their neighbors.
+
+72
+00:03:19,000 --> 00:03:23,063
 According to a popular story associated
 with the year nineteen sixty-three, a
 
-68
-00:03:18,103 --> 00:03:21,473
+73
+00:03:23,103 --> 00:03:26,473
 local resident discovered an entrance
 while renovating his home.
 
-69
-00:03:21,513 --> 00:03:23,818
+74
+00:03:26,513 --> 00:03:28,818
 Some versions involve disappearing
 chickens.
 
-70
-00:03:23,858 --> 00:03:27,761
+75
+00:03:28,858 --> 00:03:32,761
 The resident supposedly investigated a
 wall or passage and found something
 
-71
-00:03:27,801 --> 00:03:30,159
+76
+00:03:32,801 --> 00:03:35,159
 considerably larger than the missing
 poultry.
 
-72
-00:03:30,199 --> 00:03:34,262
+77
+00:03:35,199 --> 00:03:39,262
 Official accounts confirm that the
 underground city came to renewed attention
 
-73
-00:03:34,302 --> 00:03:38,365
+78
+00:03:39,302 --> 00:03:43,365
 during this period, although I have been
 unable to verify the chicken-related
 
-74
-00:03:38,405 --> 00:03:38,905
+79
+00:03:43,405 --> 00:03:43,905
 details.
 
-75
-00:03:38,831 --> 00:03:40,283
+80
+00:03:43,831 --> 00:03:45,283
 It is an entertaining story.
 
-76
-00:03:40,323 --> 00:03:44,000
+81
+00:03:45,323 --> 00:03:49,000
 For once, a chicken may have gone
 somewhere without requiring a road.
 
-77
-00:03:44,000 --> 00:03:47,622
+82
+00:03:49,000 --> 00:03:52,622
 The underground city opened to visitors
 during the nineteen-sixties.
 
-78
-00:03:47,662 --> 00:03:50,475
+83
+00:03:52,662 --> 00:03:55,475
 Today, visitors can descend into part of
 the complex.
 
-79
-00:03:50,515 --> 00:03:54,729
+84
+00:03:55,515 --> 00:03:59,729
 They can inspect the passages, peer into
 chambers and stand beside the enormous
 
-80
-00:03:54,769 --> 00:03:55,860
+85
+00:03:59,769 --> 00:04:00,860
 circular stone doors.
 
-81
-00:03:55,900 --> 00:04:00,437
+86
+00:04:00,900 --> 00:04:05,437
 Turkish heritage authorities describe only
 a fraction of the complex as accessible to
 
-82
-00:04:00,477 --> 00:04:00,977
+87
+00:04:05,477 --> 00:04:05,977
 visitors.
 
-83
-00:04:00,962 --> 00:04:04,906
+88
+00:04:05,962 --> 00:04:09,906
 Even with modern lighting, the narrow
 corridors and steep stairs give some
 
-84
-00:04:04,946 --> 00:04:07,922
+89
+00:04:09,946 --> 00:04:12,922
 indication of what sheltering there might
 have involved.
 
-85
-00:04:07,962 --> 00:04:12,000
+90
+00:04:12,962 --> 00:04:17,000
 Accessibility was evidently not a
 prominent feature of the original design.
 
-86
-00:04:12,000 --> 00:04:14,843
+91
+00:04:17,000 --> 00:04:19,843
 The architects remain largely anonymous.
 
-87
-00:04:14,883 --> 00:04:17,293
+92
+00:04:19,883 --> 00:04:22,293
 Their work, however, has survived.
 
-88
-00:04:17,333 --> 00:04:22,483
+93
+00:04:22,333 --> 00:04:27,483
 They understood the properties of the
 local rock, organized an elaborate
 
-89
-00:04:22,523 --> 00:04:28,320
+94
+00:04:27,523 --> 00:04:33,320
 underground refuge and addressed several
 difficult engineering problems using the
 
-90
-00:04:28,360 --> 00:04:30,338
+95
+00:04:33,360 --> 00:04:35,338
 resources available to them.
 
-91
-00:04:30,378 --> 00:04:32,717
+96
+00:04:35,378 --> 00:04:37,717
 I find this genuinely impressive.
 
-92
-00:04:32,757 --> 00:04:34,446
+97
+00:04:37,757 --> 00:04:39,446
 Please do not tell them.
 
-93
-00:04:34,486 --> 00:04:36,000
+98
+00:04:39,486 --> 00:04:41,000
 End of archive entry.

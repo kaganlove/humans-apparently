@@ -4,7 +4,7 @@ narrator:
   register: "mature_masculine_lower"
   target_wpm_range: [125, 140]
   model_id_default: "eleven_multilingual_v2"
-  output_format_preferred: "mp3_44100_128" # Highest standard format on Starter; Pro+ supports mp3_44100_192 / pcm_44100
+  output_format_preferred: "mp3_44100_128"
   working_wav_sample_rate: 48000
 
 voice_design_prompt: >
@@ -26,9 +26,11 @@ audition_excerpt: >
 
 candidates:
   A:
-    label: "Candidate A — Deep, scholarly and markedly dry"
+    label: "Candidate A — Deep, scholarly and markedly dry (Preferred)"
+    voice_name: "Humans Apparently — Archivist Candidate A (Deep Dry Scholar)"
     recommended: true
     voice_id_env: "ELEVENLABS_VOICE_CANDIDATE_A_ID"
+    seed: 10101
     settings:
       stability: 0.78
       similarity_boost: 0.75
@@ -36,12 +38,16 @@ candidates:
       use_speaker_boost: true
       speed: 0.95
     voice_design_variant: >
-      Mature British male scholar, deep resonant baritone, dry understated delivery, calm measured
-      cadence, zero theatricality, quietly weary archivist documenting historical records.
+      A mature masculine British English narrator in his late fifties with a deep, resonant lower-register
+      baritone and markedly dry scholarly delivery. Calm, unhurried, articulate Received Pronunciation,
+      restrained emotional variation, sounding like an ancient archivist quietly exhausted by centuries of
+      incomplete human records. Relaxing for late-night listening, understated deadpan wit, zero theatricality.
   B:
     label: "Candidate B — Warmer, conversational and quietly sarcastic"
+    voice_name: "Humans Apparently — Archivist Candidate B (Warm Conversational)"
     recommended: false
     voice_id_env: "ELEVENLABS_VOICE_CANDIDATE_B_ID"
+    seed: 20202
     settings:
       stability: 0.70
       similarity_boost: 0.75
@@ -49,12 +55,16 @@ candidates:
       use_speaker_boost: true
       speed: 0.96
     voice_design_variant: >
-      Articulate British male narrator, warm conversational lower-mid register, subtly ironic and
-      quietly sarcastic, relaxed late-evening radio documentary tone, composed and natural.
+      An articulate British English male narrator in his forties with a warm, velvety lower-mid baritone
+      and relaxed late-evening documentary cadence. Conversational, observant, and quietly sarcastic with
+      gentle natural phrasing, subtle irony, and comfortable warmth suitable for long drives or bedtime
+      listening without dramatic trailer inflection.
   C:
     label: "Candidate C — Slightly more detached, clinical and artificial"
+    voice_name: "Humans Apparently — Archivist Candidate C (Clinical Institutional)"
     recommended: false
     voice_id_env: "ELEVENLABS_VOICE_CANDIDATE_C_ID"
+    seed: 30303
     settings:
       stability: 0.86
       similarity_boost: 0.80
@@ -62,8 +72,10 @@ candidates:
       use_speaker_boost: false
       speed: 0.94
     voice_design_variant: >
-      Precise British male institutional archivist, cool clinical composure, minimal pitch inflection,
-      subtle machine-like precision achieved purely through stillness and diction without electronic filters.
+      A precise, composed masculine British English institutional archivist with a cool, clear baritone,
+      crisp diction, minimal pitch variation, and clinical detachment. Sounds subtly non-human purely
+      through extraordinary stillness, measured pacing, and analytical neutrality, with zero metallic or
+      electronic voice filters.
 
 pronunciation_guide:
   Derinkuyu:
@@ -74,7 +86,7 @@ pronunciation_guide:
     ipa: "ˌkæpəˈdoʊʃə"
     spoken_guidance: "kap-uh-DOH-shuh"
     turkish_form: "Kapadokya [kapadoˈkja]"
-    notes: "Standard British English scholarly pronunciation (/ˌkæpəˈdəʊʃə/ or /ˌkæpəˈdəʊsiə/)."
+    notes: "Standard British English scholarly pronunciation."
   Nevşehir:
     ipa: "ˈnevʃehiɾ"
     spoken_guidance: "NEV-sheh-heer"
@@ -86,4 +98,8 @@ pronunciation_guide:
   Byzantine:
     ipa: "bɪˈzæntaɪn"
     spoken_guidance: "bih-ZAN-tyne"
-    notes: "Standard British scholarly pronunciation (stress on first or second syllable acceptable; keep consistent)."
+    notes: "Standard British scholarly pronunciation."
+  Davide Tanasi:
+    ipa: "ˈdaːvide taˈnaːzi"
+    spoken_guidance: "DAH-vee-deh tah-NAH-zee"
+    notes: "Italian archaeologist surname stress on second syllable."

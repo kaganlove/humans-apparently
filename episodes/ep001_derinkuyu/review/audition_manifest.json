@@ -1,14 +1,28 @@
 {
   "episode_id": "ep001_derinkuyu",
-  "generated_at": "2026-12-02T21:03:00.697237+00:00",
-  "api_key_configured": false,
-  "status": "awaiting_elevenlabs_credentials",
+  "generated_at": "2026-12-05T07:44:12.996992+00:00",
+  "api_key_configured": true,
+  "account_subscription": {
+    "tier": "creator",
+    "character_count": 1329,
+    "character_limit": 131000,
+    "remaining_account_credits": 129671,
+    "commercial_license_likely": true
+  },
+  "status": "auditions_ready_for_human_review",
   "excerpt": "Humans generally prefer to live above ground. There is sunlight. Fresh air. And relatively little rock between the bedroom and the sky. In central Turkey, the inhabitants of Derinkuyu made other arrangements. Beneath their town lies an elaborate network of underground chambers. The ventilation system was necessary because the occupants insisted on continuing to breathe. An inconvenient biological dependency that humans have yet to address.",
   "recommended_candidate": "A",
   "candidates": {
     "A": {
-      "label": "Candidate A — Deep, scholarly and markedly dry",
+      "label": "Candidate A — Deep, scholarly and markedly dry (Preferred)",
       "recommended": true,
+      "voice_id": "e74wGuoncKkekKwFCvry",
+      "voice_name": "Humans Apparently — Archivist Candidate A (Deep Dry Scholar)",
+      "voice_labels": {
+        "accent": "british",
+        "gender": "male",
+        "role": "archivist_candidate_a"
+      },
       "settings": {
         "stability": 0.78,
         "similarity_boost": 0.75,
@@ -16,13 +30,28 @@
         "use_speaker_boost": true,
         "speed": 0.95
       },
-      "voice_design_variant": "Mature British male scholar, deep resonant baritone, dry understated delivery, calm measured cadence, zero theatricality, quietly weary archivist documenting historical records.",
-      "audio_file": null,
-      "estimated_credits": 443
+      "audio_file": "episodes/ep001_derinkuyu/audio/audition_A.wav",
+      "mp3_file": "episodes/ep001_derinkuyu/audio/audition_A.mp3",
+      "measured_duration_sec": 29.489,
+      "loudness": {
+        "input_i_lufs": -16.07,
+        "input_tp_dbtp": -2.62,
+        "input_lra": 4.4,
+        "input_thresh": -26.71,
+        "target_offset": 0.32
+      },
+      "cache_hit": false
     },
     "B": {
       "label": "Candidate B — Warmer, conversational and quietly sarcastic",
       "recommended": false,
+      "voice_id": "TZe72dQQusxctTBifH47",
+      "voice_name": "Humans Apparently — Archivist Candidate B (Warm Conversational)",
+      "voice_labels": {
+        "accent": "british",
+        "gender": "male",
+        "role": "archivist_candidate_b"
+      },
       "settings": {
         "stability": 0.7,
         "similarity_boost": 0.75,
@@ -30,13 +59,28 @@
         "use_speaker_boost": true,
         "speed": 0.96
       },
-      "voice_design_variant": "Articulate British male narrator, warm conversational lower-mid register, subtly ironic and quietly sarcastic, relaxed late-evening radio documentary tone, composed and natural.",
-      "audio_file": null,
-      "estimated_credits": 443
+      "audio_file": "episodes/ep001_derinkuyu/audio/audition_B.wav",
+      "mp3_file": "episodes/ep001_derinkuyu/audio/audition_B.mp3",
+      "measured_duration_sec": 31.347,
+      "loudness": {
+        "input_i_lufs": -16.07,
+        "input_tp_dbtp": -2.71,
+        "input_lra": 3.6,
+        "input_thresh": -26.33,
+        "target_offset": -0.47
+      },
+      "cache_hit": false
     },
     "C": {
       "label": "Candidate C — Slightly more detached, clinical and artificial",
       "recommended": false,
+      "voice_id": "2FLufGuGIFz1yFVhC0iN",
+      "voice_name": "Humans Apparently — Archivist Candidate C (Clinical Institutional)",
+      "voice_labels": {
+        "accent": "british",
+        "gender": "male",
+        "role": "archivist_candidate_c"
+      },
       "settings": {
         "stability": 0.86,
         "similarity_boost": 0.8,
@@ -44,9 +88,17 @@
         "use_speaker_boost": false,
         "speed": 0.94
       },
-      "voice_design_variant": "Precise British male institutional archivist, cool clinical composure, minimal pitch inflection, subtle machine-like precision achieved purely through stillness and diction without electronic filters.",
-      "audio_file": null,
-      "estimated_credits": 443
+      "audio_file": "episodes/ep001_derinkuyu/audio/audition_C.wav",
+      "mp3_file": "episodes/ep001_derinkuyu/audio/audition_C.mp3",
+      "measured_duration_sec": 31.393,
+      "loudness": {
+        "input_i_lufs": -16.04,
+        "input_tp_dbtp": -2.76,
+        "input_lra": 1.9,
+        "input_thresh": -26.31,
+        "target_offset": 0.0
+      },
+      "cache_hit": false
     }
   }
 }
