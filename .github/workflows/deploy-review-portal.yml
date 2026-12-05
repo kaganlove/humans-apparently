@@ -1,0 +1,47 @@
+name: Deploy QA Review Portal
+
+on:
+  push:
+    branches: ["main"]
+    paths:
+      - "review_portal/**"
+      - ".github/workflows/deploy-review-portal.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: "pages"
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Secret & credential leak guard
+        run: |
+          if grep -RInE 'sk_[A-Za-z0-9_\-]{20,}|ELEVENLABS_API_KEY=.+' review_portal/; then
+            echo "CRITICAL: Potential secret detected in review_portal/ — aborting Pages deploy."
+            exit 1
+          fi
+
+      - name: Configure GitHub Pages
+        uses: actions/configure-pages@v5
+
+      - name: Upload sanitized review_portal artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: "review_portal"
+
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

@@ -1,0 +1,20 @@
+{
+  "episode_id": "ep001_derinkuyu",
+  "segment_id": "seg_07",
+  "status": "proposed_awaiting_human_approval",
+  "supporting_source_id": "S10",
+  "supporting_specialist": "Prof. Davide Tanasi (Archaeologist & Professor of History, University of South Florida), quoted by Maya Chawla in Architectural Digest (12 Oct 2026)",
+  "verbatim_source_evidence": "While the oft-cited figure for Derinkuyu's population is 20,000, Tanasi notes that there is no visible arithmetic behind that number. 'The one estimate I have seen that shows its work counted the rooms, noting they average about four square meters and would suit a family of five, and arrived at roughly 2,000 people,' he continues. Placing its population ten times smaller than the headline number, this estimate might come as a surprise. That said, Tanasi agrees that Derinkuyu was most definitely large enough to shelter thousands for a while, though not intended as a place for anyone to live year-round.",
+  "current_approved_text": "Popular accounts frequently suggest that Derinkuyu could accommodate twenty thousand people.\n\nThe precise capacity has not been established with sufficient confidence.\n\nNor do we know exactly how long an entire community could remain below ground without resupplying.\n\nThe archaeological features are consistent with a settlement designed to shelter people during periods of danger. That does not establish that its occupants lived beneath the surface permanently.\n\nA distinction worth making, particularly if one is considering purchasing property.",
+  "proposed_revised_text": "Popular accounts frequently claim that Derinkuyu could hold twenty thousand people.\n\nArchaeologists have noted that this figure comes with no clear calculation behind it.\n\nOne room-by-room estimate, based on chambers averaging roughly four square meters, puts the capacity closer to two thousand, although the true figure remains uncertain.\n\nNor do we know how long an entire community could remain below ground without resupplying, and the evidence points to temporary shelter during danger rather than permanent residence.\n\nEven in antiquity, human real estate descriptions appear to have rounded generously.",
+  "metrics_comparison": {
+    "current_words": 76,
+    "proposed_words": 87,
+    "delta_words": 11,
+    "current_characters": 549,
+    "proposed_characters": 612,
+    "delta_credits": 63,
+    "estimated_duration_delta_sec_at_130wpm": 5.1
+  },
+  "visual_overlay_update_shot_7B": "POPULAR CLAIM: 20,000 | ROOM-COUNT ESTIMATE: ~2,000 (UNCERTAIN)"
+}

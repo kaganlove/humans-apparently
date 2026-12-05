@@ -1,52 +1,24 @@
 # PROJECT_STATUS.md — Humans, Apparently
 
-**Last Updated**: `2026-12-02T21:29:00Z`  
+**Last Updated**: `2026-12-05T07:21:00Z`  
 **Active Episode**: `ep001_derinkuyu` (*The City Humans Built Beneath Their Own City*)  
-**Current Pipeline State**: **STAGE 1 COMPLETE — PAUSED AT APPROVAL GATE 1**
+**Current Pipeline State**: **APPROVAL GATE 1 — AWAITING ELEVENLABS BROWSER AUTH, GITHUB CONNECTION & SEGMENT 07 SIGN-OFF**
 
 ---
 
-## 1. Completed Phases
+## 1. Completed Infrastructure & Stage 1 Work (Preserved, Zero Redundant Regeneration)
 
-- [x] **Stage 0 — Setup & Preflight**
-  - Isolated `.venv` (`Python 3.12.16`), `Blender 4.0.2`, `FFmpeg 6.1.1`, `IBM Plex Sans/Mono` verified via `scripts/doctor.py --smoke-test` (`logs/smoke_test_cycles.png`, `2.30s`).
-  - Hardware profile: 2 vCPU Linux VM (`Ubuntu 24.04.5 LTS`), `84.1 GB` free disk, CPU Cycles (`GPU/CUDA/OptiX` absent; automatic CPU Cycles scaling + `FFmpeg nlmeans` spatial denoising active).
-  - Automated unit test suite (`pytest`): **6/6 passed** (`tests/test_pipeline.py`).
-  - Historical source preflight: **11 live sources validated** (`S01–S07`, `S09–S12`, including BBC Travel folklore citation `S11` by Geena Truman, 11 Aug 2022, and specialist commentary by Prof. Davide Tanasi in `S10` and Prof. Andrea De Giorgi in `S11`). Candidate `S08` (`dosyalar.nevsehir.edu.tr`) was unreachable (`ConnectError`) and excluded from active claims and public metadata.
-  - All **23 required claim classifications** mapped in `episodes/ep001_derinkuyu/fact_check.json` with **0 blocking issues**.
-- [x] **Stage 1 — Visual Look-Dev, Thumbnails & Dry-Run Voice Audition Package**
-  - Rendered 3 representative `1920×1080` Cycles stills (`still_01_underground_chamber.png`, `still_02_architectural_cutaway.png`, `still_03_inhabitant_stone_door.png`).
-  - Generated 3 `1280×720` thumbnail candidates (`thumbnail_a.jpg`, `thumbnail_b.jpg`, `thumbnail_c.jpg` + clean textless variants).
-  - Saved reusable `.blend` scenes (`stage1_chamber.blend`, `stage1_cutaway.blend`, `stage1_stone_door.blend`).
-  - Built local review portal (`review_portal/index.html`) and ran `scripts/run_qa.py --stage 1` (**0 critical, 0 major, 0 minor, 1 informational**).
-
----
-
-## 2. Pending Human Decisions (Approval Gate 1)
-
-1. **ElevenLabs Credential Configuration**:
-   - `ELEVENLABS_API_KEY` is not yet present in `/home/antigravity/humans-apparently/.env`.
-   - Once added (Starter plan `$6/mo` includes Commercial License + `30,000` credits/mo), run:
-     ```bash
-     .venv/bin/python scripts/generate_audio.py --mode validate
-     .venv/bin/python scripts/generate_audio.py --mode audition --episode ep001_derinkuyu
-     ```
-2. **Voice Candidate Selection**:
-   - Approve **Candidate A (Recommended — Deep, scholarly, markedly dry)**, **Candidate B**, or **Candidate C** after listening to the `-16 LUFS` normalized samples.
-3. **Visual Look-Dev Sign-Off**:
-   - Confirm art direction across Stills 01–03 and Thumbnail Candidates A–C before unlocking Stage 2 (Full Narration) and Stage 3 (Full Animatic).
-
----
-
-## 3. Cumulative Resource & Cost Ledger (Measured vs. Estimated)
-
-| Metric | Value | Basis |
-|---|---|---|
-| Antigravity Agent Sessions | `1` session | Proxy count (exact platform token meter not exposed) |
-| Paid External API Requests | `0` requests (`$0.00`) | Measured (`cache/audio/manifest.json`) |
-| Queued Voice Audition Cost (3 × 443 chars) | `1,329` credits (`~$0.11` API eq.) | Exact character count on `eleven_multilingual_v2` |
-| Queued Full Episode Narration (10 segs, 715 words) | `5,044` credits (`~$0.40` API eq.) | Exact character count (`5,044` chars) |
-| Total Baseline Pilot Credit Usage | `6,373 / 15,000` credits (`42.5%` of cap) | Leaves `8,627` credits contingency |
-| Estimated Future 12-Min Episode Recurring Voice Cost | `~11,500–13,000` credits (`~$0.92–$1.04` API eq., or `<50%` of $6 Starter plan) | Extrapolated at 130 WPM (`~1,560` words) |
-| Local Smoke Test Render Time | `2.30 s` | Measured (`160×90` Cycles) |
-| Stage 1 Stills Render Time (3 × `1920×1080`) | `206.32 s` (`90.8s` + `24.0s` + `91.5s`) | Measured (`episodes/ep001_derinkuyu/review/production_metrics.json`) |
+- [x] **Stage 0 & Stage 1 Visual Assets Preserved**:
+  - `still_01_underground_chamber.png`, `still_02_architectural_cutaway.png`, `still_03_inhabitant_stone_door.png` (`1920×1080` Cycles) + `thumbnail_a/b/c.jpg` (`1280×720` text & clean) + `.blend` files preserved untouched.
+- [x] **Local NVIDIA GPU Execution & Benchmark Harness**:
+  - Added [`scripts/benchmark_gpu.py`](scripts/benchmark_gpu.py), [`scripts/sync_local_gpu.py`](scripts/sync_local_gpu.py), and [`docs/local_gpu_execution.md`](docs/local_gpu_execution.md).
+  - Measured Cloud 2-vCPU VM baseline in [`gpu_benchmark_report.json`](episodes/ep001_derinkuyu/review/gpu_benchmark_report.json):
+    - `1920×1080` Cycles CPU (`9 spp`): `90.78 s/frame` -> `171.6 hrs` (`6,806` smart-cached 3D frames) / `238.3 hrs` (`9,450` naive frames).
+    - `960×540` Eevee `llvmpipe` CPU (`16 spp`): `34.24 s/frame` -> `64.7 hrs`.
+    - Ready for 1-command local desktop NVIDIA OptiX/CUDA measurement (`python3 scripts/sync_local_gpu.py --action benchmark --push`).
+- [x] **Historical Refinement Prepared (`Segment 07` — `20,000` vs. `~2,000`)**:
+  - Verified verbatim in `S10` (Prof. Davide Tanasi, *Architectural Digest*, 12 Oct 2026) and drafted concise revision + dry real-estate rounding joke in [`proposed_segment_07_revision.json`](episodes/ep001_derinkuyu/review/proposed_segment_07_revision.json) (`+11 words`, `+63 credits`, passes `pytest` anti-slop linter `7/7`). Apply upon approval via `.venv/bin/python scripts/production.py --apply-seg07-revision`.
+- [x] **Permanent Mobile-Accessible QA Portal Ready**:
+  - Upgraded [`scripts/build_review.py`](scripts/build_review.py) (playable + downloadable MP3/WAV voice cards, `-16 LUFS` telemetry, Segment 07 diff, GPU benchmark table, stills, thumbnails, source ledger) and added [`.github/workflows/deploy-review-portal.yml`](.github/workflows/deploy-review-portal.yml) with pre-deploy secret scanning.
+- [x] **ElevenLabs British Narrator & Subscription Quota Guard**:
+  - [`ElevenLabsManager`](src/audio/elevenlabs_client.py) now enforces existing subscription credits only (blocks overage), ranks deep/mature/dry British masculine voices automatically for Candidate A (`Priority`), B, and C, caches raw synthesis, and exports `-16.0 LUFS` `48 kHz` WAV + `128 kbps` mobile MP3.

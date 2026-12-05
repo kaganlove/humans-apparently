@@ -1,4 +1,4 @@
-"""Official ElevenLabs SDK wrapper with strict budget enforcement, caching, and dry-run reporting."""
+"""Official ElevenLabs SDK wrapper with strict budget enforcement, British narrator selection, and caching."""
 from __future__ import annotations
 
 import os
@@ -20,9 +20,12 @@ from src.audio.cache import (
 from src.audio.mastering import convert_to_working_wav, normalize_to_broadcast_wav, probe_audio_duration
 from src.config_loader import PROJECT_ROOT, load_env, load_yaml, redact_secrets
 
+# Priority order of deep/mature/dry British male premade voices in ElevenLabs catalog when custom Voice Design IDs aren't preset
+PREFERRED_BRITISH_MALE_NAMES = ["daniel", "george", "archer", "arthur", "joseph", "lewis", "callum", "charlie"]
+
 
 class BudgetExceededError(RuntimeError):
-    """Raised before making a paid request that would exceed the approved credit cap."""
+    """Raised before making a paid request that would exceed the approved credit cap or subscription quota."""
 
 
 class ElevenLabsManager:
@@ -50,7 +53,7 @@ class ElevenLabsManager:
         if not self.api_key:
             raise RuntimeError(
                 "ELEVENLABS_API_KEY is not set in environment or .env. "
-                "See docs/elevenlabs_setup.md for secure configuration."
+                "Complete `npx -y @elevenlabs/cli@latest onboard init` or set .env."
             )
         return ElevenLabs(api_key=self.api_key)
 
@@ -74,7 +77,7 @@ class ElevenLabsManager:
             "estimated_api_usd": round((chars / 1000.0) * usd_per_1k, 4),
         }
 
-    def check_budget_allowance(self, needed_credits: float) -> Dict[str, float]:
+    def check_budget_allowance(self, needed_credits: float, account_remaining_credits: Optional[float] = None) -> Dict[str, float]:
         manifest = load_cache_manifest()
         spent = float(manifest.get("total_billed_credits", 0.0))
         projected = spent + needed_credits
@@ -83,15 +86,24 @@ class ElevenLabsManager:
                 f"Refusing paid TTS generation: spent={spent:.1f} + needed={needed_credits:.1f} "
                 f"= {projected:.1f} exceeds max_pilot_credits={self.max_credits:.1f}."
             )
-        return {"spent_credits": spent, "needed_credits": needed_credits, "remaining_after": self.max_credits - projected}
+        if account_remaining_credits is not None and needed_credits > account_remaining_credits:
+            raise BudgetExceededError(
+                f"Refusing TTS generation to prevent overage billing: needed={needed_credits:.1f} "
+                f"exceeds remaining subscription credits={account_remaining_credits:.1f}."
+            )
+        return {
+            "spent_credits": spent,
+            "needed_credits": needed_credits,
+            "remaining_pilot_cap_after": self.max_credits - projected,
+        }
 
     def validate_account(self) -> Dict[str, Any]:
-        """Zero-charge authentication and subscription tier check."""
+        """Zero-charge authentication and existing subscription credit verification."""
         if not self.has_api_key():
             return {
                 "configured": False,
                 "authenticated": False,
-                "message": "ELEVENLABS_API_KEY not found in environment or .env. Ready for dry-run and local setup.",
+                "message": "ELEVENLABS_API_KEY not found in environment or .env.",
             }
         client = self._client()
         result: Dict[str, Any] = {"configured": True, "authenticated": False}
@@ -104,17 +116,17 @@ class ElevenLabsManager:
             result["error"] = redact_secrets(str(exc))
             return result
 
-        # Optional subscription metadata if API key has user_read permission
         try:
             sub = client.user.subscription.get()
             tier = getattr(sub, "tier", "unknown")
             char_count = getattr(sub, "character_count", None)
             char_limit = getattr(sub, "character_limit", None)
+            rem = (char_limit - char_count) if (char_limit is not None and char_count is not None) else None
             result["subscription"] = {
                 "tier": tier,
                 "character_count": char_count,
                 "character_limit": char_limit,
-                "remaining_account_credits": (char_limit - char_count) if (char_limit is not None and char_count is not None) else None,
+                "remaining_account_credits": rem,
                 "commercial_license_likely": str(tier).lower() not in ("free", "unknown", ""),
             }
         except Exception as sub_exc:
@@ -134,10 +146,55 @@ class ElevenLabsManager:
                     "voice_id": getattr(v, "voice_id", ""),
                     "name": getattr(v, "name", ""),
                     "category": getattr(v, "category", ""),
-                    "labels": getattr(v, "labels", {}) or {},
+                    "labels": dict(getattr(v, "labels", {}) or {}),
                 }
             )
         return items
+
+    def select_british_archivist_candidates(self) -> Dict[str, Dict[str, Any]]:
+        """Select or design 3 distinct British masculine narrator voices prioritizing deep, dry, slightly bored delivery."""
+        voices = self.list_voices()
+
+        def score_voice(v: Dict[str, Any]) -> tuple:
+            labels = {str(k).lower(): str(val).lower() for k, val in (v.get("labels") or {}).items()}
+            name_low = v.get("name", "").lower().split()[0].strip(" -_:")
+            is_custom_archivist = "archivist" in v.get("name", "").lower()
+            is_british = "british" in labels.get("accent", "") or "uk" in labels.get("accent", "")
+            is_male = labels.get("gender", "") == "male"
+            is_deep_or_mature = any(
+                kw in " ".join(labels.values())
+                for kw in ("deep", "middle_aged", "middle aged", "old", "mature", "calm", "narration", "authoritative")
+            )
+            pref_rank = (
+                len(PREFERRED_BRITISH_MALE_NAMES) - PREFERRED_BRITISH_MALE_NAMES.index(name_low)
+                if name_low in PREFERRED_BRITISH_MALE_NAMES
+                else 0
+            )
+            return (
+                1 if is_custom_archivist else 0,
+                1 if (is_british and is_male) else 0,
+                pref_rank,
+                1 if is_deep_or_mature else 0,
+                1 if is_male else 0,
+            )
+
+        ranked = sorted(voices, key=score_voice, reverse=True)
+        chosen: Dict[str, Dict[str, Any]] = {}
+        used_ids: set[str] = set()
+        for idx, cid in enumerate(("A", "B", "C")):
+            env_key = self.voice_cfg["candidates"][cid]["voice_id_env"]
+            explicit_id = os.environ.get(env_key, "").strip()
+            if explicit_id:
+                match = next((v for v in voices if v["voice_id"] == explicit_id), {"voice_id": explicit_id, "name": f"Configured_{cid}", "labels": {}})
+                chosen[cid] = match
+                used_ids.add(explicit_id)
+                continue
+            pick = next((v for v in ranked if v["voice_id"] not in used_ids), ranked[0] if ranked else None)
+            if not pick:
+                raise RuntimeError("No voices available in ElevenLabs account.")
+            chosen[cid] = pick
+            used_ids.add(pick["voice_id"])
+        return chosen
 
     def synthesize_segment(
         self,
@@ -149,6 +206,7 @@ class ElevenLabsManager:
         previous_text: Optional[str] = None,
         next_text: Optional[str] = None,
         normalize_loudness: bool = True,
+        account_remaining_credits: Optional[float] = None,
     ) -> Dict[str, Any]:
         norm_text = normalize_narration_text(text)
         pron_cfg = self.voice_cfg.get("pronunciation_guide", {})
@@ -172,7 +230,7 @@ class ElevenLabsManager:
             return cached
 
         est = self.estimate_cost(norm_text, self.model_id)
-        self.check_budget_allowance(est["estimated_credits"])
+        self.check_budget_allowance(est["estimated_credits"], account_remaining_credits=account_remaining_credits)
 
         client = self._client()
         settings_obj = VoiceSettings(
@@ -213,7 +271,6 @@ class ElevenLabsManager:
                 break
             except Exception as exc:
                 msg = redact_secrets(str(exc))
-                # Never retry 401/403/422 or ambiguous timeout after payload sent if partial data arrived
                 if attempt >= max_retries or any(code in msg for code in ("401", "403", "422")):
                     raise RuntimeError(f"ElevenLabs synthesis failed on {segment_id}: {msg}") from exc
                 time.sleep(float(backoffs[min(attempt, len(backoffs) - 1)]))

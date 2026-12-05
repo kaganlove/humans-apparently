@@ -61,3 +61,13 @@ def test_fact_check_ledger_links_valid() -> None:
     fc = load_json(ROOT / "episodes" / "ep001_derinkuyu" / "fact_check.json")
     assert len(fc["claims"]) == 23
     assert fc["blocking_issues"] == []
+
+
+def test_proposed_segment_07_revision_passes_anti_slop_lint() -> None:
+    rev = load_json(ROOT / "episodes" / "ep001_derinkuyu" / "review" / "proposed_segment_07_revision.json")
+    report = lint_narration_segments([{"segment_id": "seg_07_proposed", "text": rev["proposed_revised_text"], "humor_beats": ["real estate"]}])
+    assert report["passed"] is True
+    assert "twenty thousand" in rev["proposed_revised_text"].lower()
+    assert "two thousand" in rev["proposed_revised_text"].lower()
+    assert "real estate" in rev["proposed_revised_text"].lower()
+

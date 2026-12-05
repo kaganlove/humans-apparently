@@ -110,18 +110,21 @@ def cmd_audition(mgr: ElevenLabsManager, episode_id: str) -> dict:
         save_json(ep_path / "review" / "audition_manifest.json", manifest)
         return manifest
 
-    # Live synthesis when API key & candidate voice IDs are configured
-    available_voices = mgr.list_voices()
-    fallback_voice_id = os.environ.get("ELEVENLABS_VOICE_ID", "").strip()
-    if not fallback_voice_id and available_voices:
-        fallback_voice_id = available_voices[0]["voice_id"]
+    # Verify subscription quota first so we use existing subscription credits only (never overage)
+    acct = mgr.validate_account()
+    if not acct.get("authenticated"):
+        raise RuntimeError(f"ElevenLabs authentication failed: {acct.get('error', 'unknown error')}")
+    rem_sub_credits = (acct.get("subscription") or {}).get("remaining_account_credits")
+    total_audition_credits = mgr.estimate_cost(excerpt)["estimated_credits"] * 3
+    mgr.check_budget_allowance(total_audition_credits, account_remaining_credits=rem_sub_credits)
 
+    selected_voices = mgr.select_british_archivist_candidates()
     out_candidates = {}
     for cid, cinfo in candidates_cfg.items():
-        vid = os.environ.get(cinfo["voice_id_env"], "").strip() or fallback_voice_id
-        if not vid:
-            raise RuntimeError(f"No voice ID configured for Candidate {cid} ({cinfo['voice_id_env']}).")
+        vmeta = selected_voices[cid]
+        vid = vmeta["voice_id"]
         dst_wav = ep_path / "audio" / f"audition_{cid}.wav"
+        dst_mp3 = ep_path / "audio" / f"audition_{cid}.mp3"
         entry = mgr.synthesize_segment(
             segment_id=f"audition_{cid}",
             text=excerpt,
@@ -129,14 +132,25 @@ def cmd_audition(mgr: ElevenLabsManager, episode_id: str) -> dict:
             voice_settings_dict=cinfo["settings"],
             dst_wav_path=dst_wav,
             normalize_loudness=True,
+            account_remaining_credits=rem_sub_credits,
+        )
+        # Export loudness-matched 128kbps MP3 alongside 48kHz WAV for fast mobile portal streaming & download
+        __import__("subprocess").run(
+            ["ffmpeg", "-y", "-hide_banner", "-loglevel", "error", "-i", str(dst_wav), "-c:a", "libmp3lame", "-b:a", "128k", str(dst_mp3)],
+            check=True,
         )
         loudness = measure_loudness(dst_wav)
+        if rem_sub_credits is not None and not entry["cache_hit"]:
+            rem_sub_credits = max(0.0, rem_sub_credits - entry["estimated_credits"])
         out_candidates[cid] = {
             "label": cinfo["label"],
             "recommended": cinfo["recommended"],
             "voice_id": vid,
+            "voice_name": vmeta.get("name", ""),
+            "voice_labels": vmeta.get("labels", {}),
             "settings": cinfo["settings"],
             "audio_file": str(dst_wav.relative_to(PROJECT_ROOT)),
+            "mp3_file": str(dst_mp3.relative_to(PROJECT_ROOT)),
             "measured_duration_sec": entry["measured_duration_sec"],
             "loudness": loudness,
             "cache_hit": entry["cache_hit"],
@@ -146,6 +160,7 @@ def cmd_audition(mgr: ElevenLabsManager, episode_id: str) -> dict:
         "episode_id": episode_id,
         "generated_at": datetime.now(timezone.utc).isoformat(),
         "api_key_configured": True,
+        "account_subscription": acct.get("subscription"),
         "status": "auditions_ready_for_human_review",
         "excerpt": normalize_narration_text(excerpt),
         "recommended_candidate": "A",

@@ -23,11 +23,29 @@ def main() -> int:
     parser = argparse.ArgumentParser(description="Humans, Apparently resumable production orchestrator.")
     parser.add_argument("--episode", default="ep001_derinkuyu")
     parser.add_argument("--status", action="store_true", help="Print current stage and gate status.")
+    parser.add_argument("--apply-seg07-revision", action="store_true", help="Apply proposed Segment 07 20,000 vs ~2,000 revision after approval.")
     parser.add_argument("--run-up-to-stage", type=int, default=1, choices=[0, 1, 2, 3, 4, 5])
     args = parser.parse_args()
 
     ep_path = episode_dir(args.episode)
     ep_cfg = load_yaml(ep_path / "episode.yaml")
+
+    if args.apply_seg07_revision:
+        from src.config_loader import load_json, save_json
+        rev = load_json(ep_path / "review" / "proposed_segment_07_revision.json")
+        seg_data = load_json(ep_path / "narration_segments.json")
+        for seg in seg_data["segments"]:
+            if seg["segment_id"] == "seg_07":
+                seg["text"] = rev["proposed_revised_text"]
+                seg["humor_beats"] = ["Even in antiquity, human real estate descriptions appear to have rounded generously."]
+        save_json(ep_path / "narration_segments.json", seg_data)
+        nar_md = (ep_path / "narration.md").read_text(encoding="utf-8")
+        nar_md = nar_md.replace(rev["current_approved_text"], rev["proposed_revised_text"])
+        (ep_path / "narration.md").write_text(nar_md, encoding="utf-8")
+        rev["status"] = "applied_approved"
+        save_json(ep_path / "review" / "proposed_segment_07_revision.json", rev)
+        print("[production] Applied approved Segment 07 revision to narration.md and narration_segments.json.")
+        return 0
 
     if args.status:
         print(json.dumps({"episode": args.episode, "status": ep_cfg["status"], "approvals": ep_cfg["approvals"]}, indent=2))

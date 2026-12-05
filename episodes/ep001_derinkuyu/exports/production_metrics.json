@@ -3,7 +3,8 @@
     "channel": "Humans, Apparently",
     "episode_id": "ep001_derinkuyu",
     "phase": "stage_1_auditions_pending_approval",
-    "generated_at": "2026-12-02T21:28:40.748832+00:00",
+    "generated_at": "2026-12-05T07:20:00.804245+00:00",
+    "auditions_synthesized": false,
     "qa_publication_blocked": false,
     "baseline_pilot_credits": 6373.0,
     "stills_render_elapsed_sec": 95.33
@@ -143,5 +144,62 @@
         "elapsed_sec": 91.54
       }
     ]
+  },
+  "gpu_benchmark": {
+    "episode_id": "ep001_derinkuyu",
+    "environments": {
+      "cloud_vm_cpu_fallback_devbox": {
+        "measured_at": "2026-12-05T07:20:00.652534+00:00",
+        "role": "cloud_vm_cpu_fallback",
+        "hostname": "devbox",
+        "os": "Linux-6.18.65-x86_64-with-glibc2.39",
+        "cpu_threads": 2,
+        "blender_binary": "/usr/bin/blender",
+        "blender_version": "4.0.2",
+        "nvidia_smi_gpus": [],
+        "cycles_gpu_backends": {},
+        "available_denoisers": [],
+        "benchmarks": [
+          {
+            "passed": true,
+            "engine": "CYCLES",
+            "backend": "CPU",
+            "resolution": "1920x1080",
+            "samples": 9,
+            "render_frame_sec": 90.78,
+            "note": "Reused measured Stage 1 Still 01 timing (zero redundant regeneration).",
+            "full_episode_projection": {
+              "assumed_episode_runtime_sec": 315.0,
+              "fps": 30,
+              "total_episode_frames": 9450,
+              "smart_3d_rendered_frames": 6806,
+              "static_hold_reused_frames": 2644,
+              "naive_all_frames_hours": 238.3,
+              "smart_cached_3d_hours": 171.62,
+              "smart_cached_3d_minutes": 10297.5
+            }
+          },
+          {
+            "passed": true,
+            "engine": "BLENDER_EEVEE",
+            "backend": "CPU",
+            "resolution": "960x540",
+            "samples": 16,
+            "render_frame_sec": 34.243,
+            "process_wall_sec": 36.107,
+            "full_episode_projection": {
+              "assumed_episode_runtime_sec": 315.0,
+              "fps": 30,
+              "total_episode_frames": 9450,
+              "smart_3d_rendered_frames": 6806,
+              "static_hold_reused_frames": 2644,
+              "naive_all_frames_hours": 89.89,
+              "smart_cached_3d_hours": 64.74,
+              "smart_cached_3d_minutes": 3884.3
+            }
+          }
+        ]
+      }
+    }
   }
 }
