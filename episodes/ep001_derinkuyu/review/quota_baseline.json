@@ -1,0 +1,38 @@
+{
+  "recorded_at": "2026-12-05T07:53:30Z",
+  "checkpoint": "approval_gate_1_baseline",
+  "antigravity_platform_quota": {
+    "weekly_allowance_exposed_in_vm_sandbox": false,
+    "note": "Antigravity does not expose weekly token/percentage meters inside the Linux VM environment. Record current percentage shown in your Antigravity account UI as T0 baseline before starting Stage 2.",
+    "measured_session_proxies": {
+      "conversation_user_turns": 4,
+      "subagents_invoked": 0,
+      "total_git_commits_main_repo": 4,
+      "total_git_commits_qa_repo": 3
+    }
+  },
+  "elevenlabs_measured_usage": {
+    "subscription_tier": "creator",
+    "subscription_character_limit": 131000,
+    "subscription_characters_used_at_gate_1": 1329,
+    "subscription_characters_remaining": 129671,
+    "pilot_credit_cap": 15000,
+    "pilot_credits_used_at_gate_1": 1329,
+    "pilot_credits_remaining": 13671,
+    "paid_api_requests_count": 3,
+    "projected_stage_2_full_narration_credits": 5139,
+    "projected_12min_episode_narration_credits": 11800
+  },
+  "rendering_measured_usage": {
+    "cloud_vm_total_cycles_render_sec": 300.15,
+    "cloud_vm_average_1080p_frame_sec": 68.773,
+    "cloud_vm_worst_case_1080p_frame_sec": 91.54,
+    "windows_nvidia_optix_benchmark_status": "awaiting_github_connect_and_local_powershell_run"
+  },
+  "security_verification": {
+    "elevenlabs_key_in_git_history": false,
+    "elevenlabs_key_in_logs": false,
+    "elevenlabs_key_in_qa_portal": false,
+    "elevenlabs_key_in_public_artifacts": false
+  }
+}

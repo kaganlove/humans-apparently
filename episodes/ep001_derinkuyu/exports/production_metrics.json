@@ -3,7 +3,7 @@
     "channel": "Humans, Apparently",
     "episode_id": "ep001_derinkuyu",
     "phase": "stage_1_auditions_pending_approval",
-    "generated_at": "2026-12-05T07:45:32.874944+00:00",
+    "generated_at": "2026-12-05T07:52:52.974500+00:00",
     "auditions_synthesized": true,
     "qa_publication_blocked": false,
     "baseline_pilot_credits": 6468.0,
@@ -149,7 +149,7 @@
     "episode_id": "ep001_derinkuyu",
     "environments": {
       "cloud_vm_cpu_fallback_devbox": {
-        "measured_at": "2026-12-05T07:44:15.444764+00:00",
+        "measured_at": "2026-12-05T07:52:52.798725+00:00",
         "role": "cloud_vm_cpu_fallback",
         "hostname": "devbox",
         "os": "Linux-6.18.65-x86_64-with-glibc2.39",
@@ -206,6 +206,14 @@
           "projected_hours_worst_case_smart_3d": 175.73,
           "projected_hours_average_all_frames": 183.4,
           "projected_hours_worst_case_all_frames": 244.11,
+          "comparable_12min_documentary": {
+            "runtime_sec": 720,
+            "total_frames": 21600,
+            "smart_3d_rendered_frames": 15545,
+            "projected_hours_average_smart_3d": 296.97,
+            "projected_minutes_average_smart_3d": 17818.0,
+            "projected_hours_worst_case_smart_3d": 395.27
+          },
           "worst_case_scene_id": "scene_03_stone_door"
         }
       }

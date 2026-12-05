@@ -210,6 +210,10 @@ def project_episode_durations(
     active_3d_frames = int(round(total_frames * (1.0 - static_ratio))) + sum(
         1 for s in shots if s.get("camera") in ("static_explanatory", "sectional_static")
     )
+    # Comparable 12-minute (720s @ 30fps = 21,600 frames) documentary projection using identical static/active shot ratio
+    twelve_min_total_frames = 720 * fps
+    twelve_min_active_3d_frames = int(round(twelve_min_total_frames * (1.0 - static_ratio))) + 18
+
     return {
         "assumed_episode_runtime_sec": estimated_runtime_sec,
         "fps": fps,
@@ -223,6 +227,14 @@ def project_episode_durations(
         "projected_hours_worst_case_smart_3d": round((active_3d_frames * worst_frame_sec) / 3600.0, 2),
         "projected_hours_average_all_frames": round((total_frames * avg_frame_sec) / 3600.0, 2),
         "projected_hours_worst_case_all_frames": round((total_frames * worst_frame_sec) / 3600.0, 2),
+        "comparable_12min_documentary": {
+            "runtime_sec": 720,
+            "total_frames": twelve_min_total_frames,
+            "smart_3d_rendered_frames": twelve_min_active_3d_frames,
+            "projected_hours_average_smart_3d": round((twelve_min_active_3d_frames * avg_frame_sec) / 3600.0, 2),
+            "projected_minutes_average_smart_3d": round((twelve_min_active_3d_frames * avg_frame_sec) / 60.0, 1),
+            "projected_hours_worst_case_smart_3d": round((twelve_min_active_3d_frames * worst_frame_sec) / 3600.0, 2),
+        },
     }
 
 
