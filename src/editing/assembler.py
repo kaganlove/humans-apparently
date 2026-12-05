@@ -1,9 +1,9 @@
-"""FFmpeg assembly, contact sheets, storyboards, and archival graphic overlays."""
+"""FFmpeg assembly, contact sheets, storyboards, and museum-grade archival graphic overlays."""
 from __future__ import annotations
 
 import subprocess
 from pathlib import Path
-from typing import Any, Dict, List, Optional, Tuple
+from typing import List, Optional, Tuple
 
 from PIL import Image, ImageDraw, ImageFont
 
@@ -27,7 +27,7 @@ def apply_archival_overlay(
     secondary_note: Optional[str] = None,
     scale_markers: Optional[List[Tuple[float, str]]] = None,
 ) -> Path:
-    """Composite restrained archival interface graphics (IBM Plex Mono/Sans + muted teal #659F9C)."""
+    """Composite high-contrast, mobile-readable museum archival graphics (IBM Plex Mono/Sans + #659F9C)."""
     cfg = load_yaml("config/channel.yaml")
     fonts = cfg["typography"]["font_paths"]
     img = Image.open(image_path).convert("RGBA")
@@ -35,59 +35,73 @@ def apply_archival_overlay(
     overlay = Image.new("RGBA", (w, h), (0, 0, 0, 0))
     draw = ImageDraw.Draw(overlay)
 
-    mono_sm = _load_font(fonts["mono_medium"], max(16, int(h * 0.017)))
-    sans_md = _load_font(fonts["sans_medium"], max(20, int(h * 0.022)))
-    mono_xs = _load_font(fonts["mono_regular"], max(14, int(h * 0.015)))
+    mono_tag = _load_font(fonts["mono_medium"], max(18, int(h * 0.0185)))
+    sans_title = _load_font(fonts["sans_bold"], max(24, int(h * 0.0255)))
+    mono_sub = _load_font(fonts["mono_medium"], max(16, int(h * 0.0168)))
+    mono_scale = _load_font(fonts["mono_medium"], max(22, int(h * 0.0225)))
 
-    teal = (101, 159, 156, 235)       # #659F9C
-    sand = (232, 220, 204, 240)       # readable warm sand
-    muted = (182, 161, 138, 210)      # #B6A18A
-    panel_bg = (25, 29, 33, 196)      # #191D21 translucent
+    teal = (101, 159, 156, 255)        # #659F9C
+    teal_bright = (128, 196, 192, 255) # high-contrast leader accent
+    ivory = (246, 238, 225, 255)       # crisp mobile-readable warm ivory
+    amber_soft = (226, 174, 108, 248)  # #D8A05C warm note highlight
+    panel_bg = (20, 24, 28, 228)       # high-contrast #191D21 card
 
-    margin_x = int(w * 0.06)
-    margin_y = int(h * 0.065)
+    margin_x = int(w * 0.032)
+    margin_y = int(h * 0.032)
 
-    # Restrained top-left archival badge with single muted-teal optical dot (auto-sized width)
-    dot_r = max(5, int(h * 0.006))
-    w_tag = draw.textbbox((0, 0), tag_code, font=mono_sm)[2] + dot_r * 2 + 24
-    w_lbl = draw.textbbox((0, 0), primary_label, font=sans_md)[2]
-    w_note = draw.textbbox((0, 0), secondary_note, font=mono_xs)[2] if secondary_note else 0
-    badge_w = max(w_tag, w_lbl, w_note) + 40
-    badge_h = int(h * 0.096) if secondary_note else int(h * 0.072)
+    dot_r = max(6, int(h * 0.006))
+    w_tag = draw.textbbox((0, 0), tag_code, font=mono_tag)[2] + dot_r * 2 + 28
+    w_lbl = draw.textbbox((0, 0), primary_label, font=sans_title)[2]
+    w_note = draw.textbbox((0, 0), secondary_note, font=mono_sub)[2] if secondary_note else 0
+    badge_w = max(w_tag, w_lbl, w_note) + 42
+    badge_h = int(h * 0.106) if secondary_note else int(h * 0.078)
+
     draw.rounded_rectangle(
         [margin_x, margin_y, margin_x + badge_w, margin_y + badge_h],
-        radius=6,
+        radius=8,
         fill=panel_bg,
-        outline=(101, 159, 156, 110),
-        width=1,
+        outline=(101, 159, 156, 185),
+        width=2,
     )
-    cx = margin_x + 18
-    cy = margin_y + 20
-    draw.ellipse([cx - dot_r, cy - dot_r, cx + dot_r, cy + dot_r], fill=teal)
-    draw.text((cx + 14, margin_y + 10), tag_code, font=mono_sm, fill=teal)
-    draw.text((margin_x + 16, margin_y + 34), primary_label, font=sans_md, fill=sand)
+    cx = margin_x + 20
+    cy = margin_y + 21
+    draw.ellipse([cx - dot_r, cy - dot_r, cx + dot_r, cy + dot_r], fill=teal_bright)
+    draw.text((cx + 15, margin_y + 10), tag_code, font=mono_tag, fill=teal_bright)
+    draw.text((margin_x + 18, margin_y + 36), primary_label, font=sans_title, fill=ivory)
     if secondary_note:
-        draw.text((margin_x + 16, margin_y + 64), secondary_note, font=mono_xs, fill=muted)
+        draw.text((margin_x + 18, margin_y + 72), secondary_note, font=mono_sub, fill=amber_soft)
 
-    # Optional right-side vertical depth scale markers for cutaway scenes
+    # Mobile-legible right-side vertical depth scale & callout pills aligned to cutaway surface (0.092*h) and 85m well (0.952*h)
     if scale_markers:
-        ruler_x = int(w * 0.88)
-        y_top = int(h * 0.16)
-        y_bot = int(h * 0.87)
-        draw.line([(ruler_x, y_top), (ruler_x, y_bot)], fill=(101, 159, 156, 165), width=2)
+        ruler_x = int(w * 0.955)
+        y_top = int(h * 0.094)
+        y_bot = int(h * 0.950)
+        draw.line([(ruler_x, y_top), (ruler_x, y_bot)], fill=teal_bright, width=3)
+
         for frac, label in scale_markers:
             yy = int(y_top + frac * (y_bot - y_top))
-            draw.line([(ruler_x - 12, yy), (ruler_x + 8, yy)], fill=teal, width=2)
-            bbox = draw.textbbox((0, 0), label, font=mono_xs)
+            bbox = draw.textbbox((0, 0), label, font=mono_scale)
             tw = bbox[2] - bbox[0]
             th = bbox[3] - bbox[1]
-            pad = 5
+            pad_x, pad_y = 14, 7
+            pill_r = ruler_x - 20
+            pill_l = pill_r - tw - pad_x * 2
+
+            leader_start_x = int(w * 0.56) if frac < 0.60 else int(w * 0.545)
+            draw.line([(leader_start_x, yy), (pill_l, yy)], fill=(128, 196, 192, 205), width=2)
+            draw.ellipse([leader_start_x - 5, yy - 5, leader_start_x + 5, yy + 5], fill=teal_bright)
+
+            draw.line([(pill_r, yy), (ruler_x + 10, yy)], fill=teal_bright, width=3)
+            draw.ellipse([ruler_x - 5, yy - 5, ruler_x + 5, yy + 5], fill=ivory)
+
             draw.rounded_rectangle(
-                [ruler_x - tw - 22 - pad, yy - th // 2 - pad, ruler_x - 16 + pad, yy + th // 2 + pad],
-                radius=4,
+                [pill_l, yy - th // 2 - pad_y, pill_r, yy + th // 2 + pad_y],
+                radius=6,
                 fill=panel_bg,
+                outline=(101, 159, 156, 215),
+                width=2,
             )
-            draw.text((ruler_x - tw - 20, yy - th // 2 - 1), label, font=mono_xs, fill=sand)
+            draw.text((pill_l + pad_x, yy - th // 2 - 2), label, font=mono_scale, fill=ivory)
 
     out = Image.alpha_composite(img, overlay).convert("RGB")
     dst_path.parent.mkdir(parents=True, exist_ok=True)
@@ -116,7 +130,7 @@ def build_contact_sheet(
 
     sheet = Image.new("RGB", (sheet_w, sheet_h), (25, 29, 33))
     draw = ImageDraw.Draw(sheet)
-    draw.text((pad, 20), "HUMANS, APPARENTLY — EP001 DERINKUYU VISUAL SHEET", font=sans_b, fill=(216, 160, 92))
+    draw.text((pad, 20), "HUMANS, APPARENTLY — EP001 DERINKUYU VISUAL SHEET (V2)", font=sans_b, fill=(216, 160, 92))
 
     for idx, (img_path, caption) in enumerate(images_with_captions):
         r = idx // cols

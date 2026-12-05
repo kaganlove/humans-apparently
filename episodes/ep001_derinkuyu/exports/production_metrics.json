@@ -3,11 +3,19 @@
     "channel": "Humans, Apparently",
     "episode_id": "ep001_derinkuyu",
     "phase": "stage_1_auditions_pending_approval",
-    "generated_at": "2026-12-05T07:57:56.202638+00:00",
+    "visual_revision": "stage_1_v2_overhaul",
+    "generated_at": "2026-12-05T10:16:21.858582+00:00",
     "auditions_synthesized": true,
     "qa_publication_blocked": false,
-    "baseline_pilot_credits": 6468.0,
-    "stills_render_elapsed_sec": 95.33
+    "narration_words": 730,
+    "narration_characters": 5139,
+    "audition_credits": 1329,
+    "script_credits": 5139,
+    "baseline_pilot_credits": 6468,
+    "pilot_credits_cap": 15000,
+    "classified_claims_count": 23,
+    "smart_3d_active_frames": 6911,
+    "stills_render_elapsed_sec": 465.51
   },
   "cost_estimate": {
     "generated_at": "2026-12-05T07:40:50.631144+00:00",
@@ -123,7 +131,7 @@
   "stills": {
     "episode_id": "ep001_derinkuyu",
     "mode": "audition-stills",
-    "total_elapsed_sec": 95.33,
+    "total_elapsed_sec": 465.51,
     "stills": [
       {
         "id": "still_01",
@@ -141,7 +149,13 @@
         "id": "still_03",
         "file": "episodes/ep001_derinkuyu/previews/still_03_inhabitant_stone_door.png",
         "cached": false,
-        "elapsed_sec": 91.54
+        "elapsed_sec": 464.28,
+        "hardware": {
+          "engine": "CYCLES",
+          "device_used": "CPU",
+          "denoiser_used": "OPENIMAGEDENOISE",
+          "samples_used": 18
+        }
       }
     ]
   },
@@ -149,18 +163,20 @@
     "episode_id": "ep001_derinkuyu",
     "environments": {
       "cloud_vm_cpu_fallback_devbox": {
-        "measured_at": "2026-12-05T07:52:52.798725+00:00",
+        "measured_at": "2026-12-05T10:16:15.837587+00:00",
         "role": "cloud_vm_cpu_fallback",
         "hostname": "devbox",
         "os": "Linux-6.18.65-x86_64-with-glibc2.39",
         "cpu_threads": 2,
-        "blender_binary": "/usr/bin/blender",
-        "blender_version": "4.0.2",
-        "blender_python_version": "3.12.3",
+        "blender_binary": "/home/antigravity/.local/blender-4.2.3/blender",
+        "blender_version": "4.2.3 LTS",
+        "blender_python_version": "3.11.7",
         "nvidia_smi_gpus": [],
         "cycles_gpu_backends": {},
         "preferred_backend_tested": "CPU",
-        "available_denoisers": [],
+        "available_denoisers": [
+          "OPENIMAGEDENOISE"
+        ],
         "scene_benchmarks": [
           {
             "scene_id": "scene_01_chamber",
@@ -168,9 +184,10 @@
             "engine": "CYCLES",
             "backend": "CPU",
             "resolution": "1920x1080",
-            "samples": 9,
-            "render_frame_sec": 90.78,
-            "note": "Measured during Stage 1 (still_01); preserved without redundant CPU regeneration."
+            "samples": 18,
+            "denoiser": "OPENIMAGEDENOISE",
+            "render_frame_sec": 524.04,
+            "note": "Measured during Stage 1 v2 (still_01 with OIDN); preserved without redundant CPU regeneration."
           },
           {
             "scene_id": "scene_02_cutaway",
@@ -178,9 +195,10 @@
             "engine": "CYCLES",
             "backend": "CPU",
             "resolution": "1920x1080",
-            "samples": 9,
-            "render_frame_sec": 24.0,
-            "note": "Measured during Stage 1 (still_02); preserved without redundant CPU regeneration."
+            "samples": 18,
+            "denoiser": "OPENIMAGEDENOISE",
+            "render_frame_sec": 152.38,
+            "note": "Measured during Stage 1 v2 (still_02 with OIDN); preserved without redundant CPU regeneration."
           },
           {
             "scene_id": "scene_03_stone_door",
@@ -188,9 +206,10 @@
             "engine": "CYCLES",
             "backend": "CPU",
             "resolution": "1920x1080",
-            "samples": 9,
-            "render_frame_sec": 91.54,
-            "note": "Measured during Stage 1 (still_03); preserved without redundant CPU regeneration."
+            "samples": 18,
+            "denoiser": "OPENIMAGEDENOISE",
+            "render_frame_sec": 464.28,
+            "note": "Measured during Stage 1 v2 (still_03 with OIDN); preserved without redundant CPU regeneration."
           }
         ],
         "episode_projection": {
@@ -199,22 +218,22 @@
           "total_episode_frames": 9600,
           "smart_3d_rendered_frames": 6911,
           "static_hold_reused_frames": 2689,
-          "average_frame_sec": 68.773,
-          "worst_case_frame_sec": 91.54,
-          "projected_hours_average_smart_3d": 132.03,
-          "projected_minutes_average_smart_3d": 7921.5,
-          "projected_hours_worst_case_smart_3d": 175.73,
-          "projected_hours_average_all_frames": 183.4,
-          "projected_hours_worst_case_all_frames": 244.11,
+          "average_frame_sec": 380.233,
+          "worst_case_frame_sec": 524.04,
+          "projected_hours_average_smart_3d": 729.94,
+          "projected_minutes_average_smart_3d": 43796.5,
+          "projected_hours_worst_case_smart_3d": 1006.01,
+          "projected_hours_average_all_frames": 1013.96,
+          "projected_hours_worst_case_all_frames": 1397.44,
           "comparable_12min_documentary": {
             "runtime_sec": 720,
             "total_frames": 21600,
             "smart_3d_rendered_frames": 15545,
-            "projected_hours_average_smart_3d": 296.97,
-            "projected_minutes_average_smart_3d": 17818.0,
-            "projected_hours_worst_case_smart_3d": 395.27
+            "projected_hours_average_smart_3d": 1641.87,
+            "projected_minutes_average_smart_3d": 98512.1,
+            "projected_hours_worst_case_smart_3d": 2262.83
           },
-          "worst_case_scene_id": "scene_03_stone_door"
+          "worst_case_scene_id": "scene_01_chamber"
         }
       }
     }

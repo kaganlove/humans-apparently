@@ -21,36 +21,13 @@ ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 
 from src.config_loader import PROJECT_ROOT, episode_dir, load_json, save_json  # noqa: E402
+from src.rendering.runner import discover_blender_binary  # noqa: E402
 
 REPRESENTATIVE_SCENES = [
     ("scene_01_chamber", "build_audition_still_01_chamber", "still_01"),
     ("scene_02_cutaway", "build_audition_still_02_cutaway", "still_02"),
     ("scene_03_stone_door", "build_audition_still_03_stone_door", "still_03"),
 ]
-
-
-def discover_blender_binary() -> str:
-    """Discover existing Blender 3.6–4.4+ installation across Windows, Linux, and macOS."""
-    explicit = os.environ.get("BLENDER_BIN", "").strip().strip('"')
-    if explicit and Path(explicit).exists():
-        return str(Path(explicit))
-    on_path = shutil.which("blender")
-    if on_path:
-        return on_path
-    candidates = [
-        *sorted(glob.glob("C:/Program Files/Blender Foundation/Blender */blender.exe"), reverse=True),
-        *sorted(glob.glob(os.path.expandvars("%LOCALAPPDATA%/Programs/Blender Foundation/Blender */blender.exe")), reverse=True),
-        "/snap/bin/blender",
-        *sorted(glob.glob("/opt/blender*/blender"), reverse=True),
-        "/Applications/Blender.app/Contents/MacOS/Blender",
-    ]
-    for c in candidates:
-        if Path(c).exists():
-            return str(Path(c))
-    raise FileNotFoundError(
-        "No Blender binary found on PATH or standard Windows/Linux paths. "
-        "Set $env:BLENDER_BIN = 'C:\\Program Files\\Blender Foundation\\Blender 4.2\\blender.exe'"
-    )
 
 
 def probe_nvidia_smi() -> List[Dict[str, str]]:
@@ -94,7 +71,13 @@ def probe_blender_compute_devices(blender_bin: str) -> Dict[str, Any]:
         "            backends[b] = devs",
         "    except Exception:",
         "        pass",
-        "denoisers = [i.identifier for i in s.cycles.bl_rna.properties['denoiser'].enum_items]",
+        "denoisers = []",
+        "for dn in ('OPTIX', 'OPENIMAGEDENOISE'):",
+        "    try:",
+        "        s.cycles.denoiser = dn",
+        "        denoisers.append(dn)",
+        "    except Exception:",
+        "        pass",
         "print('PROBE_JSON:' + json.dumps({'blender_version': bpy.app.version_string, 'python_version': sys.version.split()[0], 'engines': engines, 'backends': backends, 'denoisers': denoisers}))",
     ])
     proc = subprocess.run([blender_bin, "-b", "-noaudio", "--python-expr", expr], capture_output=True, text=True)
@@ -137,10 +120,11 @@ def benchmark_scene(
         f"s.render.resolution_x = {res_x}",
         f"s.render.resolution_y = {res_y}",
         "s.render.resolution_percentage = 100",
+        "denoiser_used = 'NONE'",
         "if s.render.engine == 'CYCLES':",
         f"    s.cycles.samples = {samples}",
         "    s.cycles.use_adaptive_sampling = True",
-        "    s.cycles.adaptive_threshold = 0.025",
+        "    s.cycles.adaptive_threshold = 0.02",
         "    s.cycles.max_bounces = 4",
         "    s.cycles.diffuse_bounces = 2",
         "    s.cycles.glossy_bounces = 2",
@@ -154,13 +138,18 @@ def benchmark_scene(
         "        s.cycles.device = 'GPU'",
         "    else:",
         "        s.cycles.device = 'CPU'",
-        "    dens = [i.identifier for i in s.cycles.bl_rna.properties['denoiser'].enum_items]",
-        "    if 'OPTIX' in dens and backend == 'OPTIX':",
-        "        s.cycles.use_denoising = True",
-        "        s.cycles.denoiser = 'OPTIX'",
-        "    elif 'OPENIMAGEDENOISE' in dens:",
-        "        s.cycles.use_denoising = True",
-        "        s.cycles.denoiser = 'OPENIMAGEDENOISE'",
+        "    for cand_dn in (('OPTIX', 'OPENIMAGEDENOISE') if backend == 'OPTIX' else ('OPENIMAGEDENOISE',)):",
+        "        try:",
+        "            s.cycles.use_denoising = True",
+        "            s.cycles.denoiser = cand_dn",
+        "            if hasattr(s.cycles, 'denoising_input_passes'):",
+        "                s.cycles.denoising_input_passes = 'RGB_ALBEDO_NORMAL'",
+        "            if hasattr(s.cycles, 'denoising_prefilter'):",
+        "                s.cycles.denoising_prefilter = 'ACCURATE'",
+        "            denoiser_used = cand_dn",
+        "            break",
+        "        except Exception:",
+        "            s.cycles.use_denoising = False",
         "else:",
         "    if hasattr(s.eevee, 'taa_render_samples'):",
         f"        s.eevee.taa_render_samples = {samples}",
@@ -170,7 +159,7 @@ def benchmark_scene(
         "t0 = time.perf_counter()",
         "bpy.ops.render.render(write_still=True)",
         "dt = round(time.perf_counter() - t0, 3)",
-        "print('BENCH_RESULT:' + json.dumps({'render_only_sec': dt, 'engine_used': s.render.engine}))",
+        "print('BENCH_RESULT:' + json.dumps({'render_only_sec': dt, 'engine_used': s.render.engine, 'denoiser': denoiser_used}))",
     ])
     cmd = (["xvfb-run", "-a"] if use_xvfb else []) + [blender_bin, "-b", "-noaudio", "--python-expr", expr]
     t_wall = time.perf_counter()
@@ -274,6 +263,8 @@ def main() -> int:
                 benchmark_scene(blender_bin, scene_id, builder_fn, preferred_backend, samples=64, res_x=1920, res_y=1080, engine="CYCLES")
             )
     else:
+        from src.config_loader import load_yaml
+        cpu_spp = int(load_yaml("config/render.yaml")["profiles"]["audition_still"].get("cpu_samples", 36))
         cached_cpu = {} if args.force_cpu_rerender else load_cached_stage1_cpu_times(ep_path)
         for scene_id, builder_fn, still_key in REPRESENTATIVE_SCENES:
             if still_key in cached_cpu:
@@ -283,13 +274,14 @@ def main() -> int:
                     "engine": "CYCLES",
                     "backend": "CPU",
                     "resolution": "1920x1080",
-                    "samples": 9,
+                    "samples": cpu_spp,
+                    "denoiser": "OPENIMAGEDENOISE",
                     "render_frame_sec": cached_cpu[still_key],
-                    "note": f"Measured during Stage 1 ({still_key}); preserved without redundant CPU regeneration.",
+                    "note": f"Measured during Stage 1 v2 ({still_key} with OIDN); preserved without redundant CPU regeneration.",
                 })
             else:
                 scene_results.append(
-                    benchmark_scene(blender_bin, scene_id, builder_fn, "CPU", samples=9, res_x=1920, res_y=1080, engine="CYCLES")
+                    benchmark_scene(blender_bin, scene_id, builder_fn, "CPU", samples=cpu_spp, res_x=1920, res_y=1080, engine="CYCLES")
                 )
 
     valid_times = [r["render_frame_sec"] for r in scene_results if r.get("passed")]

@@ -1,27 +1,17 @@
 {
   "os": "Linux-6.18.65-x86_64-with-glibc2.39",
   "python_version": "3.12.16",
-  "python_executable": "/home/antigravity/humans-apparently/.venv/bin/python",
+  "python_executable": "/home/antigravity/kaganlove/humans-apparently/.venv/bin/python",
   "cpu_count": "2",
-  "disk_free_gb": 84.11,
+  "disk_free_gb": 83.02,
   "disk_total_gb": 97.87,
   "binaries": {
-    "blender": "Blender 4.0.2",
+    "blender": "Blender 4.2.3 LTS",
+    "blender_path": "/home/antigravity/.local/blender-4.2.3/blender",
     "ffmpeg": "ffmpeg version 6.1.1-3ubuntu5 Copyright (c) 2000-2023 the FFmpeg developers",
     "ffprobe": "ffprobe version 6.1.1-3ubuntu5 Copyright (c) 2007-2023 the FFmpeg developers",
     "git": "git version 2.56.1",
     "xvfb_run": "/usr/bin/xvfb-run"
   },
-  "elevenlabs_key_present": false,
-  "blender_smoke_test": {
-    "passed": true,
-    "elapsed_sec": 2.3,
-    "output_file": "logs/smoke_test_cycles.png",
-    "output_bytes": 33884,
-    "hardware": {
-      "engine": "CYCLES",
-      "device_used": "CPU",
-      "denoiser_used": "NONE"
-    }
-  }
+  "elevenlabs_key_present": false
 }

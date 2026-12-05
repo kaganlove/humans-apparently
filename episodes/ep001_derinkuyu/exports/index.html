@@ -18,15 +18,16 @@
     main { max-width: 1260px; margin: 0 auto; padding: 0.85rem 4% 3rem; }
     .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1rem; }
     .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1rem; margin-top: 0.75rem; }
-    .metrics-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(155px, 1fr)); gap: 0.75rem; margin-top: 0.75rem; }
+    .metrics-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 0.75rem; margin-top: 0.75rem; }
     .metric { background: var(--panel); border: 1px solid #313840; border-radius: 6px; padding: 0.8rem 0.95rem; }
     .metric .val { font-family: 'IBM Plex Mono', ui-monospace, monospace; font-size: 1.15rem; color: var(--amber); font-weight: 600; }
     .card, .still-card { background: var(--panel); border: 1px solid #313840; border-radius: 8px; overflow: hidden; padding: 1rem; }
+    .compare-block { margin-bottom: 1rem; }
     .still-card { padding: 0; }
+    .still-card.proposed-border { border-color: var(--teal); box-shadow: 0 0 0 1px rgba(101,159,156,0.28); }
     .still-card img { width: 100%; display: block; aspect-ratio: 16/9; object-fit: cover; }
     .still-meta { padding: 0.85rem 1rem; }
-    .diff-box { background: rgba(0,0,0,0.22); border: 1px solid #333B42; border-radius: 6px; padding: 0.85rem 1rem; font-size: 0.9rem; }
-    .diff-box.proposed { border-color: var(--teal); background: rgba(101,159,156,0.08); }
+    .card-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0.5rem; }
     .badge { display: inline-block; font-family: 'IBM Plex Mono', ui-monospace, monospace; font-size: 0.72rem; padding: 0.15rem 0.45rem; border-radius: 4px; background: #2E363D; color: var(--sand); border: 1px solid var(--stone); }
     .badge.teal { background: rgba(101,159,156,0.18); color: var(--teal); border-color: var(--teal); }
     .small { font-size: 0.84rem; color: var(--muted); margin: 0.35rem 0; }
@@ -50,17 +51,141 @@
       <div class="eyebrow">Humans, Apparently · Mobile &amp; Desktop QA Portal</div>
       <h1>Episode 001: The City Humans Built Beneath Their Own City</h1>
     </div>
-    <div><span class="badge teal">APPROVAL GATE 1 — STAGE 1 REVIEW</span></div>
+    <div><span class="badge teal">APPROVAL GATE 1 — STAGE 1 VISUAL OVERHAUL (V2)</span></div>
   </header>
   <main>
     <div class="metrics-row">
-      <div class="metric"><div class="small">Narration Script</div><div class="val">730 words</div><div class="small">5139 chars (~5.1–5.5 min)</div></div>
-      <div class="metric"><div class="small">Pilot Credit Cap</div><div class="val">6468 / 15,000</div><div class="small">Auditions (1,329) + Script (5,044)</div></div>
-      <div class="metric"><div class="small">Historical Claims</div><div class="val">23 Verified</div><div class="small">10 Public Sources + S11 Folklore</div></div>
+      <div class="metric"><div class="small">Narration Script</div><div class="val">730 words</div><div class="small">5,139 chars (~5.6 min @ 130 wpm)</div></div>
+      <div class="metric"><div class="small">Pilot Credit Cap</div><div class="val">6,468 / 15,000</div><div class="small">Auditions (1,329) + Script (5,139)</div></div>
+      <div class="metric"><div class="small">Historical Ledger</div><div class="val">23 Classified Claims</div><div class="small">7 Verified · 6 Official · 10 Qualified/Humor (12 Sources)</div></div>
       <div class="metric"><div class="small">Automated QA</div><div class="val">0 Critical</div><div class="small"><a class="dl-link" href="qa-report.json">qa-report.json</a> · <a class="dl-link" href="manifest.json">manifest.json</a></div></div>
     </div>
 
-    <h2>1. Voice Audition Candidates — The Archivist (-16 LUFS Matched)</h2>
+    <h2>1. Representative 1920×1080 Cycles + OIDN Stills (v2 Visual Overhaul)</h2>
+    <div class="grid-3">
+        <div class="still-card">
+          <a href="assets/still_01_underground_chamber.png" target="_blank"><img src="assets/still_01_underground_chamber.png" alt="Still 01 — Carved Volcanic Tuff Winery &amp; Storage Cavern" loading="lazy"/></a>
+          <div class="still-meta">
+            <strong>Still 01 — Carved Volcanic Tuff Winery &amp; Storage Cavern</strong>
+            <p class="small">Unified double-vaulted cavern shell, organic in-situ rock piers, recessed soot-stained oil-lamp niches, carved pressing vat, ribbed pithoi &amp; arched rear staircase.</p>
+            <a class="dl-link" href="assets/still_01_underground_chamber.png" download="still_01_underground_chamber.png">Download 1080p PNG (v2)</a>
+          </div>
+        </div>
+        
+
+        <div class="still-card">
+          <a href="assets/still_02_architectural_cutaway.png" target="_blank"><img src="assets/still_02_architectural_cutaway.png" alt="Still 02 — Museum Subterranean Cutaway &amp; Well Depth" loading="lazy"/></a>
+          <div class="still-meta">
+            <strong>Still 02 — Museum Subterranean Cutaway &amp; Well Depth</strong>
+            <p class="small">14 staggered vaulted chambers, diagonal stepped passages, Cappadocian masonry village &amp; fairy chimneys, ~55m ventilation shaft vs. ~85m deepest well extent.</p>
+            <a class="dl-link" href="assets/still_02_architectural_cutaway.png" download="still_02_architectural_cutaway.png">Download 1080p PNG (v2)</a>
+          </div>
+        </div>
+        
+
+        <div class="still-card">
+          <a href="assets/still_03_inhabitant_stone_door.png" target="_blank"><img src="assets/still_03_inhabitant_stone_door.png" alt="Still 03 — Historical Inhabitant &amp; 500 kg Rolling Stone Door" loading="lazy"/></a>
+          <div class="still-meta">
+            <strong>Still 03 — Historical Inhabitant &amp; 500 kg Rolling Stone Door</strong>
+            <p class="small">Rigged CC0 anatomical figure in woven hooded cloak &amp; pleated tunic bracing against a chiseled millstone door in its carved wall slot and single-file stepped tunnel.</p>
+            <a class="dl-link" href="assets/still_03_inhabitant_stone_door.png" download="still_03_inhabitant_stone_door.png">Download 1080p PNG (v2)</a>
+          </div>
+        </div>
+        </div>
+
+    <h2>2. Before &amp; After Visual Comparison (Stage 1 v1 Baseline vs. v2 Overhaul)</h2>
+    <p class="small">Click any image to inspect full-resolution render fidelity, geometry detail, denoising, and typography legibility.</p>
+    
+        <div class="card compare-block">
+          <div class="card-head"><strong>Still 01 — Underground Winery &amp; Storage Chamber</strong> <span class="badge teal">BEFORE vs. AFTER</span></div>
+          <div class="grid-2">
+            <div class="still-card">
+              <a href="assets/before_still_01.png" target="_blank"><img src="assets/before_still_01.png" alt="Before: Still 01 — Underground Winery &amp; Storage Chamber" loading="lazy"/></a>
+              <div class="still-meta"><span class="badge">BEFORE (v1 — 45/100)</span><p class="small">v1: Box room, cylindrical columns, floating pink lamp saucers, raw 9-spp grain</p></div>
+            </div>
+            <div class="still-card proposed-border">
+              <a href="assets/still_01_underground_chamber.png" target="_blank"><img src="assets/still_01_underground_chamber.png" alt="After: Still 01 — Underground Winery &amp; Storage Chamber" loading="lazy"/></a>
+              <div class="still-meta"><span class="badge teal">AFTER (v2 — OVERHAULED)</span><p class="small">v2: Sculpted double-vault cavern, trapezoidal rock piers, recessed soot lamp niches, ribbed pithoi, arched rear stair, 18-spp OIDN</p></div>
+            </div>
+          </div>
+        </div>
+        
+
+        <div class="card compare-block">
+          <div class="card-head"><strong>Still 02 — Subterranean Architectural Cutaway</strong> <span class="badge teal">BEFORE vs. AFTER</span></div>
+          <div class="grid-2">
+            <div class="still-card">
+              <a href="assets/before_still_02.png" target="_blank"><img src="assets/before_still_02.png" alt="Before: Still 02 — Subterranean Architectural Cutaway" loading="lazy"/></a>
+              <div class="still-meta"><span class="badge">BEFORE (v1 — 45/100)</span><p class="small">v1: Stacked horizontal parking-garage shelves, primitive boxes/cones, tiny text</p></div>
+            </div>
+            <div class="still-card proposed-border">
+              <a href="assets/still_02_architectural_cutaway.png" target="_blank"><img src="assets/still_02_architectural_cutaway.png" alt="After: Still 02 — Subterranean Architectural Cutaway" loading="lazy"/></a>
+              <div class="still-meta"><span class="badge teal">AFTER (v2 — OVERHAULED)</span><p class="small">v2: 14 staggered vaulted chambers, diagonal stepped tunnels, stone courtyard village &amp; basalt-capped hoodoos, high-contrast mobile callouts</p></div>
+            </div>
+          </div>
+        </div>
+        
+
+        <div class="card compare-block">
+          <div class="card-head"><strong>Still 03 — Historical Inhabitant &amp; Rolling Stone Door</strong> <span class="badge teal">BEFORE vs. AFTER</span></div>
+          <div class="grid-2">
+            <div class="still-card">
+              <a href="assets/before_still_03.png" target="_blank"><img src="assets/before_still_03.png" alt="Before: Still 03 — Historical Inhabitant &amp; Rolling Stone Door" loading="lazy"/></a>
+              <div class="still-meta"><span class="badge">BEFORE (v1 — 45/100)</span><p class="small">v1: Wooden ball-jointed mannequin, rectangular cutout doorway, noisy walls</p></div>
+            </div>
+            <div class="still-card proposed-border">
+              <a href="assets/still_03_inhabitant_stone_door.png" target="_blank"><img src="assets/still_03_inhabitant_stone_door.png" alt="After: Still 03 — Historical Inhabitant &amp; Rolling Stone Door" loading="lazy"/></a>
+              <div class="still-meta"><span class="badge teal">AFTER (v2 — OVERHAULED)</span><p class="small">v2: Rigged CC0 human in woven hooded cloak &amp; belted pleated tunic bracing 500 kg chiseled stone wheel in horseshoe-arched stepped tunnel</p></div>
+            </div>
+          </div>
+        </div>
+        
+
+        <div class="card compare-block">
+          <div class="card-head"><strong>Thumbnail Candidate A (Priority) — Architectural Cutaway</strong> <span class="badge teal">BEFORE vs. AFTER</span></div>
+          <div class="grid-2">
+            <div class="still-card">
+              <a href="assets/before_thumbnail_a.jpg" target="_blank"><img src="assets/before_thumbnail_a.jpg" alt="Before: Thumbnail Candidate A (Priority) — Architectural Cutaway" loading="lazy"/></a>
+              <div class="still-meta"><span class="badge">BEFORE (v1 — 45/100)</span><p class="small">v1: Dark distant framing with ~50% empty black side margins</p></div>
+            </div>
+            <div class="still-card proposed-border">
+              <a href="assets/thumbnail_a.jpg" target="_blank"><img src="assets/thumbnail_a.jpg" alt="After: Thumbnail Candidate A (Priority) — Architectural Cutaway" loading="lazy"/></a>
+              <div class="still-meta"><span class="badge teal">AFTER (v2 — OVERHAULED)</span><p class="small">v2: Edge-to-edge sunlit Cappadocian village vs. luminous amber underground network legible at mobile size</p></div>
+            </div>
+          </div>
+        </div>
+        
+
+    <h2>3. Thumbnail Candidates (1280×720 — Prioritizing Candidate A Cutaway)</h2>
+    <div class="grid-3">
+        <div class="still-card proposed-border">
+          <a href="assets/thumbnail_a.jpg" target="_blank"><img src="assets/thumbnail_a.jpg" alt="Candidate A (Priority) — AN ENTIRE CITY BELOW" loading="lazy"/></a>
+          <div class="still-meta">
+            <strong>Candidate A (Priority) — AN ENTIRE CITY BELOW</strong>
+            <div class="dl-row"><a class="dl-link" href="assets/thumbnail_a.jpg" download>Download 720p</a> <a class="dl-link" href="assets/thumbnail_a_clean.jpg" target="_blank">Clean 720p</a></div>
+          </div>
+        </div>
+        
+
+        <div class="still-card">
+          <a href="assets/thumbnail_b.jpg" target="_blank"><img src="assets/thumbnail_b.jpg" alt="Candidate B — WHY GO UNDERGROUND?" loading="lazy"/></a>
+          <div class="still-meta">
+            <strong>Candidate B — WHY GO UNDERGROUND?</strong>
+            <div class="dl-row"><a class="dl-link" href="assets/thumbnail_b.jpg" download>Download 720p</a> <a class="dl-link" href="assets/thumbnail_b_clean.jpg" target="_blank">Clean 720p</a></div>
+          </div>
+        </div>
+        
+
+        <div class="still-card">
+          <a href="assets/thumbnail_c.jpg" target="_blank"><img src="assets/thumbnail_c.jpg" alt="Candidate C — BENEATH THE STREETS" loading="lazy"/></a>
+          <div class="still-meta">
+            <strong>Candidate C — BENEATH THE STREETS</strong>
+            <div class="dl-row"><a class="dl-link" href="assets/thumbnail_c.jpg" download>Download 720p</a> <a class="dl-link" href="assets/thumbnail_c_clean.jpg" target="_blank">Clean 720p</a></div>
+          </div>
+        </div>
+        </div>
+
+    <h2>4. Voice Audition Candidates — The Archivist (-16 LUFS Matched, Preserved)</h2>
     <p class="small">Excerpt (443 chars): "Humans generally prefer to live above ground. There is sunlight. Fresh air. And relatively little rock between the bedroom and the sky. In central Turkey, the inhabitants of Derinkuyu made other arrangements. Beneath their town lies an elaborate network of underground chambers. The ventilation system was necessary because the occupants insisted on continuing to breathe. An inconvenient biological dependency that humans have yet to address."</p>
     <div class="grid-3">
             <div class="card">
@@ -96,68 +221,7 @@
 
     
 
-    <h2>3. Representative 1920×1080 Cycles Stills</h2>
-    <div class="grid-3">
-        <div class="still-card">
-          <a href="assets/still_01_underground_chamber.png" target="_blank"><img src="assets/still_01_underground_chamber.png" alt="Still 01 — Atmospheric Volcanic Tuff Chamber" loading="lazy"/></a>
-          <div class="still-meta">
-            <strong>Still 01 — Atmospheric Volcanic Tuff Chamber</strong>
-            <p class="small">Excavated storage &amp; winery chamber, carved rock pillars, terracotta amphorae, quiet #D8A05C lamplight.</p>
-            <a class="dl-link" href="assets/still_01_underground_chamber.png" download="still_01_underground_chamber.png">Download 1080p PNG</a>
-          </div>
-        </div>
-        
-
-        <div class="still-card">
-          <a href="assets/still_02_architectural_cutaway.png" target="_blank"><img src="assets/still_02_architectural_cutaway.png" alt="Still 02 — Subterranean Architectural Cutaway" loading="lazy"/></a>
-          <div class="still-meta">
-            <strong>Still 02 — Subterranean Architectural Cutaway</strong>
-            <p class="small">Distinguishes ~40–50m occupied chamber levels from ~55m ventilation/water shaft and ~85m deep well extent.</p>
-            <a class="dl-link" href="assets/still_02_architectural_cutaway.png" download="still_02_architectural_cutaway.png">Download 1080p PNG</a>
-          </div>
-        </div>
-        
-
-        <div class="still-card">
-          <a href="assets/still_03_inhabitant_stone_door.png" target="_blank"><img src="assets/still_03_inhabitant_stone_door.png" alt="Still 03 — Inhabitant Beside Rolling Stone Door" loading="lazy"/></a>
-          <div class="still-meta">
-            <strong>Still 03 — Inhabitant Beside Rolling Stone Door</strong>
-            <p class="small">Natural ~1.70m human scale silhouette beside carved millstone door, narrow corridor, and tiny parcel gag.</p>
-            <a class="dl-link" href="assets/still_03_inhabitant_stone_door.png" download="still_03_inhabitant_stone_door.png">Download 1080p PNG</a>
-          </div>
-        </div>
-        </div>
-
-    <h2>4. Thumbnail Candidates (1280×720 Rendered Blender Assets)</h2>
-    <div class="grid-3">
-        <div class="still-card">
-          <a href="assets/thumbnail_a.jpg" target="_blank"><img src="assets/thumbnail_a.jpg" alt="Candidate A — AN ENTIRE CITY BELOW" loading="lazy"/></a>
-          <div class="still-meta">
-            <strong>Candidate A — AN ENTIRE CITY BELOW</strong>
-            <div class="dl-row"><a class="dl-link" href="assets/thumbnail_a.jpg" download>Download 720p</a> <a class="dl-link" href="assets/thumbnail_a_clean.jpg" target="_blank">Clean 720p</a></div>
-          </div>
-        </div>
-        
-
-        <div class="still-card">
-          <a href="assets/thumbnail_b.jpg" target="_blank"><img src="assets/thumbnail_b.jpg" alt="Candidate B — WHY GO UNDERGROUND?" loading="lazy"/></a>
-          <div class="still-meta">
-            <strong>Candidate B — WHY GO UNDERGROUND?</strong>
-            <div class="dl-row"><a class="dl-link" href="assets/thumbnail_b.jpg" download>Download 720p</a> <a class="dl-link" href="assets/thumbnail_b_clean.jpg" target="_blank">Clean 720p</a></div>
-          </div>
-        </div>
-        
-
-        <div class="still-card">
-          <a href="assets/thumbnail_c.jpg" target="_blank"><img src="assets/thumbnail_c.jpg" alt="Candidate C — BENEATH THE STREETS" loading="lazy"/></a>
-          <div class="still-meta">
-            <strong>Candidate C — BENEATH THE STREETS</strong>
-            <div class="dl-row"><a class="dl-link" href="assets/thumbnail_c.jpg" download>Download 720p</a> <a class="dl-link" href="assets/thumbnail_c_clean.jpg" target="_blank">Clean 720p</a></div>
-          </div>
-        </div>
-        </div>
-
-    <h2>5. Rendering Benchmark &amp; Full-Episode Duration Projection (~7,650 Active 3D Frames)</h2>
+    <h2>5. Rendering Benchmark &amp; Full-Episode Duration Projection (6,911 Active 3D Frames / 9,600 Total)</h2>
     <div class="table-wrap">
       <table>
         <thead><tr><th>Environment</th><th>GPU / Hardware</th><th>Engine</th><th>Settings</th><th>Measured Frame</th><th>Projected Ep001</th></tr></thead>
@@ -166,27 +230,27 @@
                   <td class="mono">cloud_vm_cpu_fallback</td>
                   <td>None (2 vCPU Cloud VM)</td>
                   <td class="mono">scene_01_chamber · CYCLES (CPU)</td>
-                  <td class="mono">1920x1080 @ 9 spp</td>
-                  <td class="mono">90.78 s / frame</td>
-                  <td class="mono">Avg: 132.03h · Worst: 175.73h</td>
+                  <td class="mono">1920x1080 @ 18 spp + OPENIMAGEDENOISE</td>
+                  <td class="mono">524.04 s / frame</td>
+                  <td class="mono">Avg: 729.94h · Worst: 1006.01h</td>
                 </tr>
                 
                 <tr>
                   <td class="mono">cloud_vm_cpu_fallback</td>
                   <td>None (2 vCPU Cloud VM)</td>
                   <td class="mono">scene_02_cutaway · CYCLES (CPU)</td>
-                  <td class="mono">1920x1080 @ 9 spp</td>
-                  <td class="mono">24.0 s / frame</td>
-                  <td class="mono">Avg: 132.03h · Worst: 175.73h</td>
+                  <td class="mono">1920x1080 @ 18 spp + OPENIMAGEDENOISE</td>
+                  <td class="mono">152.38 s / frame</td>
+                  <td class="mono">Avg: 729.94h · Worst: 1006.01h</td>
                 </tr>
                 
                 <tr>
                   <td class="mono">cloud_vm_cpu_fallback</td>
                   <td>None (2 vCPU Cloud VM)</td>
                   <td class="mono">scene_03_stone_door · CYCLES (CPU)</td>
-                  <td class="mono">1920x1080 @ 9 spp</td>
-                  <td class="mono">91.54 s / frame</td>
-                  <td class="mono">Avg: 132.03h · Worst: 175.73h</td>
+                  <td class="mono">1920x1080 @ 18 spp + OPENIMAGEDENOISE</td>
+                  <td class="mono">464.28 s / frame</td>
+                  <td class="mono">Avg: 729.94h · Worst: 1006.01h</td>
                 </tr>
                 
             <tr>
@@ -213,7 +277,7 @@
 <li><strong>Architectural Digest — Maya Chawla (2026), quoting archaeologist Prof. Davide Tanasi on excavation, dating uncertainty, and refuge capacity</strong> — <a class="dl-link" href="https://www.architecturaldigest.com/story/inside-derinkuyu-t%C3%BCrkiyes-massive-underground-city-carved-out-of-volcanic-rock" target="_blank" rel="noopener">https://www.architecturaldigest.com/story/inside-derinkuyu-t%C3%BCrkiyes-massive-underground-city-carved-out-of-volcanic-rock</a></li>
 <li><strong>BBC Travel — Geena Truman (11 August 2022), &#x27;Turkey&#x27;s underground city of 20,000 people&#x27; (quotes Prof. Andrea De Giorgi; also records the popular 1963 disappearing-chickens renovation anecdote, which remains unverified in official records)</strong> — <a class="dl-link" href="https://www.bbc.com/travel/article/20220810-derinkuyu-turkeys-underground-city-of-20000-people" target="_blank" rel="noopener">https://www.bbc.com/travel/article/20220810-derinkuyu-turkeys-underground-city-of-20000-people</a></li></ul></div>
 
-    <h2>7. Claim Classification Ledger (fact_check.json)</h2>
+    <h2>7. Claim Classification Ledger (fact_check.json — 23 Classified Claims)</h2>
     <div class="table-wrap">
       <table>
         <thead><tr><th>ID</th><th>Classification</th><th>Claim</th><th>Segments</th><th>Sources</th></tr></thead>
@@ -427,7 +491,7 @@
       </table>
     </div>
 
-    <h2>8. Narration Script (10 Segments)</h2>
+    <h2>8. Narration Script (10 Segments — 5,139 Characters)</h2>
     <div class="seg-grid">
         <div class="seg-item">
           <div class="mono-tag">SEG_01 — An Alternative to the Surface</div>

@@ -15,6 +15,7 @@ ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 
 from src.config_loader import PROJECT_ROOT, load_env, save_json  # noqa: E402
+from src.rendering.runner import discover_blender_binary  # noqa: E402
 
 
 def cmd_first_line(cmd: list[str]) -> str:
@@ -25,7 +26,7 @@ def cmd_first_line(cmd: list[str]) -> str:
         return f"ERROR: {exc}"
 
 
-def run_blender_smoke_test() -> dict:
+def run_blender_smoke_test(blender_bin: str) -> dict:
     out_png = PROJECT_ROOT / "logs" / "smoke_test_cycles.png"
     out_png.unlink(missing_ok=True)
     expr = (
@@ -42,7 +43,7 @@ def run_blender_smoke_test() -> dict:
         "print('SMOKE_HW_JSON:' + json.dumps(hw))"
     )
     t0 = time.monotonic()
-    proc = subprocess.run(["blender", "-b", "-noaudio", "--python-expr", expr], capture_output=True, text=True)
+    proc = subprocess.run([blender_bin, "-b", "-noaudio", "--python-expr", expr], capture_output=True, text=True)
     elapsed = round(time.monotonic() - t0, 2)
     hw = {}
     for line in proc.stdout.splitlines():
@@ -65,6 +66,10 @@ def main() -> int:
 
     load_env()
     usage = shutil.disk_usage(PROJECT_ROOT)
+    try:
+        blender_bin = discover_blender_binary()
+    except FileNotFoundError:
+        blender_bin = "blender"
     report = {
         "os": platform.platform(),
         "python_version": sys.version.split()[0],
@@ -73,7 +78,8 @@ def main() -> int:
         "disk_free_gb": round(usage.free / (1024 ** 3), 2),
         "disk_total_gb": round(usage.total / (1024 ** 3), 2),
         "binaries": {
-            "blender": cmd_first_line(["blender", "--version"]),
+            "blender": cmd_first_line([blender_bin, "--version"]),
+            "blender_path": blender_bin,
             "ffmpeg": cmd_first_line(["ffmpeg", "-version"]),
             "ffprobe": cmd_first_line(["ffprobe", "-version"]),
             "git": cmd_first_line(["git", "--version"]),
@@ -82,7 +88,7 @@ def main() -> int:
         "elevenlabs_key_present": bool(__import__("os").environ.get("ELEVENLABS_API_KEY", "").strip()),
     }
     if args.smoke_test:
-        report["blender_smoke_test"] = run_blender_smoke_test()
+        report["blender_smoke_test"] = run_blender_smoke_test(blender_bin)
 
     save_json(PROJECT_ROOT / "logs" / "doctor_report.json", report)
     health_txt = "OK" if (not args.smoke_test or report["blender_smoke_test"]["passed"]) else "FAIL"

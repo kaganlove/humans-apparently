@@ -1,7 +1,7 @@
 {
   "episode_id": "ep001_derinkuyu",
   "mode": "audition-stills",
-  "total_elapsed_sec": 95.33,
+  "total_elapsed_sec": 465.51,
   "stills": [
     {
       "id": "still_01",
@@ -19,7 +19,13 @@
       "id": "still_03",
       "file": "episodes/ep001_derinkuyu/previews/still_03_inhabitant_stone_door.png",
       "cached": false,
-      "elapsed_sec": 91.54
+      "elapsed_sec": 464.28,
+      "hardware": {
+        "engine": "CYCLES",
+        "device_used": "CPU",
+        "denoiser_used": "OPENIMAGEDENOISE",
+        "samples_used": 18
+      }
     }
   ]
 }

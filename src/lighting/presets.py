@@ -1,11 +1,11 @@
-"""Reusable lighting and camera presets for Blender scenes."""
+"""Cinematic lighting and camera presets for Derinkuyu interiors and museum architectural cutaways."""
 from __future__ import annotations
 
 import math
 from typing import Tuple
 
 
-def setup_world_background(bpy_mod, hex_col: str = "#191D21", strength: float = 0.18) -> None:
+def setup_world_background(bpy_mod, hex_col: str = "#191D21", strength: float = 0.14) -> None:
     from src.assets.materials import srgb_to_linear
 
     world = bpy_mod.context.scene.world
@@ -21,33 +21,37 @@ def setup_world_background(bpy_mod, hex_col: str = "#191D21", strength: float = 
 
 def apply_lighting_preset(bpy_mod, preset: str) -> None:
     if preset == "surface_daylight":
-        setup_world_background(bpy_mod, "#6E7F8C", strength=0.55)
+        setup_world_background(bpy_mod, "#6E7F8C", strength=0.60)
         sun = bpy_mod.data.lights.new("Sun_Cappadocia", type="SUN")
-        sun.energy = 3.2
-        sun.color = (1.0, 0.90, 0.76)
-        sun.angle = math.radians(4.5)
+        sun.energy = 3.6
+        sun.color = (1.0, 0.89, 0.74)
+        sun.angle = math.radians(3.5)
         sobj = bpy_mod.data.objects.new("Sun_Cappadocia", sun)
         bpy_mod.context.collection.objects.link(sobj)
-        sobj.rotation_euler = (math.radians(52), math.radians(18), math.radians(-38))
+        sobj.rotation_euler = (math.radians(54), math.radians(22), math.radians(-36))
 
     elif preset == "technical_cutaway":
-        setup_world_background(bpy_mod, "#191D21", strength=0.35)
+        # Rich Archive Charcoal void (#191D21) with crisp golden raking Anatolian sunlight on surface village
+        # + gentle museum gallery directional fill so dark geological section strata read clearly without crushing blacks
+        setup_world_background(bpy_mod, "#191D21", strength=0.22)
         sun = bpy_mod.data.lights.new("Sun_TopDaylight", type="SUN")
-        sun.energy = 2.6
-        sun.color = (1.0, 0.91, 0.78)
-        sun.angle = math.radians(6.0)
+        sun.energy = 4.2
+        sun.color = (1.0, 0.88, 0.70)
+        sun.angle = math.radians(2.8)
         sobj = bpy_mod.data.objects.new("Sun_TopDaylight", sun)
         bpy_mod.context.collection.objects.link(sobj)
-        sobj.rotation_euler = (math.radians(46), math.radians(12), math.radians(-28))
+        # Low-angle golden sun raking across surface terrain, village masonry, and fairy chimneys from left-front!
+        sobj.rotation_euler = (math.radians(64), math.radians(-18), math.radians(34))
 
-        fill = bpy_mod.data.lights.new("Area_CutawayFill", type="AREA")
-        fill.energy = 420.0
-        fill.size = 18.0
-        fill.color = (0.76, 0.86, 0.88)
-        fobj = bpy_mod.data.objects.new("Area_CutawayFill", fill)
+        # Restrained museum cross-section front-left fill so bedrock strata stay legible on mobile screens
+        fill = bpy_mod.data.lights.new("Area_CutawayMuseumFill", type="AREA")
+        fill.energy = 850.0
+        fill.size = 26.0
+        fill.color = (0.78, 0.85, 0.88)
+        fobj = bpy_mod.data.objects.new("Area_CutawayMuseumFill", fill)
         bpy_mod.context.collection.objects.link(fobj)
-        fobj.location = (0.0, -22.0, -6.0)
-        fobj.rotation_euler = (math.radians(82), 0.0, 0.0)
+        fobj.location = (-8.0, -32.0, 1.5)
+        fobj.rotation_euler = (math.radians(84), 0.0, math.radians(-14))
 
     elif preset == "modern_visitor":
         setup_world_background(bpy_mod, "#191D21", strength=0.14)
@@ -63,16 +67,16 @@ def apply_lighting_preset(bpy_mod, preset: str) -> None:
             lo.rotation_euler = (math.radians(-65), math.radians(20), 0.0)
 
     else:  # warm_interior / closing_atmospheric
-        setup_world_background(bpy_mod, "#191D21", strength=0.16)
-        # Soft ambient bounce fill so shadowed rock crevices stay readable without crushing blacks
+        # Very low ambient world + soft warm indirect bounce so shadows stay rich (#191D21..#51463C) without crushed black holes
+        setup_world_background(bpy_mod, "#191D21", strength=0.06)
         fill = bpy_mod.data.lights.new("InteriorBounceFill", type="AREA")
-        fill.energy = 18.0
-        fill.size = 4.5
-        fill.color = (0.85, 0.72, 0.58)
+        fill.energy = 26.0
+        fill.size = 5.0
+        fill.color = (0.92, 0.74, 0.54)
         fobj = bpy_mod.data.objects.new("InteriorBounceFill", fill)
         bpy_mod.context.collection.objects.link(fobj)
-        fobj.location = (0.0, -2.5, 1.8)
-        fobj.rotation_euler = (math.radians(75), 0.0, 0.0)
+        fobj.location = (-0.8, -2.4, 1.65)
+        fobj.rotation_euler = (math.radians(78), 0.0, math.radians(-12))
 
 
 def create_camera_rig(
@@ -81,16 +85,16 @@ def create_camera_rig(
     start_loc: Tuple[float, float, float],
     target_loc: Tuple[float, float, float],
     lens_mm: float = 32.0,
-    fstop: float = 4.0,
+    fstop: float = 5.6,
     end_loc: Tuple[float, float, float] | None = None,
     frame_start: int = 1,
     frame_end: int = 90,
 ):
-    """Create a Track-To camera with smooth Bezier keyframed motion and controlled DOF."""
+    """Create a Track-To camera with smooth Bezier keyframed motion and restrained architectural DOF."""
     cam_data = bpy_mod.data.cameras.new(name)
     cam_data.lens = lens_mm
     cam_data.clip_start = 0.12
-    cam_data.clip_end = 250.0
+    cam_data.clip_end = 300.0
     cam_obj = bpy_mod.data.objects.new(name, cam_data)
     bpy_mod.context.collection.objects.link(cam_obj)
     cam_obj.location = start_loc

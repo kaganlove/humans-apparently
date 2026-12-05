@@ -81,6 +81,138 @@
           "elapsed_sec": 91.54
         }
       ]
+    },
+    {
+      "timestamp": "2026-12-05T09:47:31.714493+00:00",
+      "phase": "stage_1_audition_stills_v2",
+      "episode_id": "ep001_derinkuyu",
+      "mode": "audition-stills",
+      "total_elapsed_sec": 525.99,
+      "stills": [
+        {
+          "id": "still_01",
+          "file": "episodes/ep001_derinkuyu/previews/still_01_underground_chamber.png",
+          "cached": false,
+          "elapsed_sec": 524.04,
+          "hardware": {
+            "engine": "CYCLES",
+            "device_used": "CPU",
+            "denoiser_used": "OPENIMAGEDENOISE",
+            "samples_used": 18
+          }
+        },
+        {
+          "id": "still_02",
+          "file": "episodes/ep001_derinkuyu/previews/still_02_architectural_cutaway.png",
+          "cached": true,
+          "elapsed_sec": 0.0
+        },
+        {
+          "id": "still_03",
+          "file": "episodes/ep001_derinkuyu/previews/still_03_inhabitant_stone_door.png",
+          "cached": true,
+          "elapsed_sec": 0.0
+        }
+      ]
+    },
+    {
+      "timestamp": "2026-12-05T09:51:45.195420+00:00",
+      "phase": "stage_1_audition_stills_v2",
+      "episode_id": "ep001_derinkuyu",
+      "mode": "audition-stills",
+      "total_elapsed_sec": 153.37,
+      "stills": [
+        {
+          "id": "still_01",
+          "file": "episodes/ep001_derinkuyu/previews/still_01_underground_chamber.png",
+          "cached": true,
+          "elapsed_sec": 0.0
+        },
+        {
+          "id": "still_02",
+          "file": "episodes/ep001_derinkuyu/previews/still_02_architectural_cutaway.png",
+          "cached": false,
+          "elapsed_sec": 152.38,
+          "hardware": {
+            "engine": "CYCLES",
+            "device_used": "CPU",
+            "denoiser_used": "OPENIMAGEDENOISE",
+            "samples_used": 18
+          }
+        },
+        {
+          "id": "still_03",
+          "file": "episodes/ep001_derinkuyu/previews/still_03_inhabitant_stone_door.png",
+          "cached": true,
+          "elapsed_sec": 0.0
+        }
+      ]
+    },
+    {
+      "timestamp": "2026-12-05T09:59:47.296994+00:00",
+      "phase": "stage_1_audition_stills_v2",
+      "episode_id": "ep001_derinkuyu",
+      "mode": "audition-stills",
+      "total_elapsed_sec": 466.76,
+      "stills": [
+        {
+          "id": "still_01",
+          "file": "episodes/ep001_derinkuyu/previews/still_01_underground_chamber.png",
+          "cached": true,
+          "elapsed_sec": 0.0
+        },
+        {
+          "id": "still_02",
+          "file": "episodes/ep001_derinkuyu/previews/still_02_architectural_cutaway.png",
+          "cached": true,
+          "elapsed_sec": 0.0
+        },
+        {
+          "id": "still_03",
+          "file": "episodes/ep001_derinkuyu/previews/still_03_inhabitant_stone_door.png",
+          "cached": false,
+          "elapsed_sec": 465.1,
+          "hardware": {
+            "engine": "CYCLES",
+            "device_used": "CPU",
+            "denoiser_used": "OPENIMAGEDENOISE",
+            "samples_used": 18
+          }
+        }
+      ]
+    },
+    {
+      "timestamp": "2026-12-05T10:15:58.570095+00:00",
+      "phase": "stage_1_audition_stills_v2",
+      "episode_id": "ep001_derinkuyu",
+      "mode": "audition-stills",
+      "total_elapsed_sec": 465.51,
+      "stills": [
+        {
+          "id": "still_01",
+          "file": "episodes/ep001_derinkuyu/previews/still_01_underground_chamber.png",
+          "cached": true,
+          "elapsed_sec": 0.0
+        },
+        {
+          "id": "still_02",
+          "file": "episodes/ep001_derinkuyu/previews/still_02_architectural_cutaway.png",
+          "cached": true,
+          "elapsed_sec": 0.0
+        },
+        {
+          "id": "still_03",
+          "file": "episodes/ep001_derinkuyu/previews/still_03_inhabitant_stone_door.png",
+          "cached": false,
+          "elapsed_sec": 464.28,
+          "hardware": {
+            "engine": "CYCLES",
+            "device_used": "CPU",
+            "denoiser_used": "OPENIMAGEDENOISE",
+            "samples_used": 18
+          }
+        }
+      ]
     }
   ]
 }

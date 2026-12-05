@@ -2,9 +2,17 @@
   "channel": "Humans, Apparently",
   "episode_id": "ep001_derinkuyu",
   "phase": "stage_1_auditions_pending_approval",
-  "generated_at": "2026-12-05T07:57:56.202638+00:00",
+  "visual_revision": "stage_1_v2_overhaul",
+  "generated_at": "2026-12-05T10:16:21.858582+00:00",
   "auditions_synthesized": true,
   "qa_publication_blocked": false,
-  "baseline_pilot_credits": 6468.0,
-  "stills_render_elapsed_sec": 95.33
+  "narration_words": 730,
+  "narration_characters": 5139,
+  "audition_credits": 1329,
+  "script_credits": 5139,
+  "baseline_pilot_credits": 6468,
+  "pilot_credits_cap": 15000,
+  "classified_claims_count": 23,
+  "smart_3d_active_frames": 6911,
+  "stills_render_elapsed_sec": 465.51
 }

@@ -1,34 +1,29 @@
 # PROJECT_STATUS.md — Humans, Apparently
 
-**Last Updated**: `2026-12-05T07:46:00Z`  
+**Last Updated**: `2026-12-05T10:16:30Z`  
 **Active Episode**: `ep001_derinkuyu` (*The City Humans Built Beneath Their Own City*)  
-**Current Pipeline State**: **APPROVAL GATE 1 — VOICE AUDITIONS SYNTHESIZED, SEGMENT 07 UPDATED, QA PORTAL STAGED**
+**Current Pipeline State**: **APPROVAL GATE 1 — STAGE 1 VISUAL OVERHAUL (V2) PUBLISHED TO LIVE QA PORTAL**
 
 ---
 
 ## 1. Completed Stage 1 Tasks
 
-- [x] **ElevenLabs Official CLI Onboarding & Quota Guard**:
-  - Verified via `npx -y @elevenlabs/cli@latest onboard check --written` against `/home/antigravity/humans-apparently/.env` (`chmod 600`, `.gitignore`d).
-  - Account tier: `creator` (`131,000` monthly credits; **Commercial License active**).
-  - Measured credit spend: **`1,329` credits** (`129,671` remaining on subscription; `13,671 / 15,000` remaining under pilot cap).
-- [x] **Three Distinct Original British Voice Design Candidates Synthesized & Normalized**:
-  - **Candidate A (Preferred — Deep, scholarly, dry)**: `Humans Apparently — Archivist Candidate A (Deep Dry Scholar)` · `29.49 s` · **`-16.07 LUFS`** / `-2.62 dBTP`.
-  - **Candidate B (Warmer, conversational, quietly sarcastic)**: `Humans Apparently — Archivist Candidate B (Warm Conversational)` (`TZe72dQQusxctTBifH47`) · `31.35 s` · **`-16.07 LUFS`** / `-2.71 dBTP`.
-  - **Candidate C (Slightly more detached, clinical, institutional)**: `Humans Apparently — Archivist Candidate C (Clinical Institutional)` (`2FLufGuGIFz1yFVhC0iN`) · `31.39 s` · **`-16.04 LUFS`** / `-2.76 dBTP`.
-  - Raw outputs preserved in `cache/audio/`; `.wav` (`48 kHz`) and `.mp3` (`128 kbps`) exported to `review_portal/assets/`.
-- [x] **Approved Segment 07 Historical Revision Applied**:
-  - Updated [`narration.md`](episodes/ep001_derinkuyu/narration.md), [`narration_segments.json`](episodes/ep001_derinkuyu/narration_segments.json), [`fact_check.json`](episodes/ep001_derinkuyu/fact_check.json), [`storyboard.json`](episodes/ep001_derinkuyu/storyboard.json), [`shot_list.json`](episodes/ep001_derinkuyu/shot_list.json), [`subtitles.srt`](episodes/ep001_derinkuyu/exports/subtitles.srt), [`youtube_metadata.json`](episodes/ep001_derinkuyu/exports/youtube_metadata.json), and [`cost_estimate_report.json`](episodes/ep001_derinkuyu/review/cost_estimate_report.json) (`730` words, `5,139` chars across 10 segments; `0` QA defects).
-- [x] **Windows Local NVIDIA Desktop Path & All-3-Scene Benchmark**:
-  - Bundled `IBM Plex Sans/Mono` `.ttf` fonts into `assets/fonts/` for Windows/Linux parity; added [`scripts/run_windows_gpu.ps1`](scripts/run_windows_gpu.ps1).
-  - Measured Cloud 2-vCPU VM baseline across all 3 representative scenes (`90.78s`, `24.00s`, `91.54s` -> **Average: `68.77 s/frame`**, **Worst-case: `91.54 s/frame`** on `scene_03_stone_door` -> `132.0 hrs` avg / `175.7 hrs` worst-case for `6,911` smart-cached 3D frames).
-- [x] **Permanent Mobile QA Portal Staged & Secret-Scanned**:
-  - Staged in `/home/antigravity/humans-apparently-qa` (`remote origin`: `https://github.com/kaganlove/humans-apparently-qa.git` -> `https://kaganlove.github.io/humans-apparently-qa/`), passing automated secret scan (`0` violations) and exposing all stable endpoints (`index.html`, `latest.jpg`, `storyboard.jpg`, `contact_sheet.jpg`, `timeline.json`, `manifest.json`, `health.txt`, `qa-report.json`).
+- [x] **Stage 1 Independent Creative Review — Visual Overhaul (v1 -> v2)**:
+  - Studied Wikimedia Commons archival reference photographs of Derinkuyu's vaulted tuff chambers, trapezoidal rock-cut piers, recessed lamp niches, stepped single-file tunnels, and circular rolling stone doors.
+  - **Still 01 (`still_01_underground_chamber.png`)**: Replaced box room, cylindrical pillars, and floating pink saucers with a sculpted double-vaulted volcanic tuff cavern shell, trapezoidal flaring in-situ rock piers, recessed soot-stained oil-lamp niches, carved wine-pressing vat & spouted basin, wheel-ribbed two-handled terracotta pithoi, and receding horseshoe-arched staircases.
+  - **Still 02 (`still_02_architectural_cutaway.png`)**: Replaced stacked flat shelves with an illustrative museum cutaway of 14 staggered barrel/domed chambers, cruciform church ribs, diagonal stepped passages, Cappadocian cut-stone courtyard village, and basalt-capped fairy chimneys, with mobile-legible depth callouts (`0 m`, `~18 m`, `~45 m` occupied chambers, `~55 m` ventilation shaft, `~85 m` max well depth) and explicit non-survey disclaimer.
+  - **Still 03 (`still_03_inhabitant_stone_door.png`)**: Replaced wooden ball-jointed mannequin with a rigged CC0 anatomical human inhabitant (`MakeHuman CC0 1.0 Universal`, documented in [`asset_licenses.json`](assets/licenses/asset_licenses.json)) with 37 deform bones, Blender IK hand placement, woven hooded cowl, sculpted back mantle cloak, leather belt, pleated tunic, and grounded leather-wrapped boots bracing against a chiseled 500 kg circular rolling stone door across a horseshoe-arched stepped tunnel.
+  - **Cycles + OpenImageDenoise Rendering Quality**: Installed official Blender `4.2.3 LTS` with Intel OpenImageDenoise (`OPENIMAGEDENOISE`, `RGB_ALBEDO_NORMAL`, `ACCURATE`) and AgX color management, eliminating sampling grain (`524.04s`, `152.38s`, `464.28s` @ `1920x1080`, `18 spp + OIDN` on 2-vCPU Cloud VM; `380.23 s/frame` avg).
+  - **Thumbnails Rebuilt (`1280x720`)**: Rebuilt Candidates A, B, and C (with & without text), prioritizing Candidate A's edge-to-edge contrast between the sunlit surface settlement and luminous amber subterranean network.
+  - **Before & After Comparisons + Manifest-Driven QA Portal**: Preserved v1 baselines under `episodes/ep001_derinkuyu/previews/baseline_v1/` and `review_portal/assets/before_*`; eliminated stale hardcoded portal values so [`build_review.py`](scripts/build_review.py) derives `5,139` script chars (`6,468 / 15,000` credits), `6,911 Active 3D Frames`, and `23 Classified Claims` directly from authoritative JSON manifests.
+- [x] **Preserved Stage 1 Assets & Infrastructure (Zero Redundant Regeneration)**:
+  - **Three Original British Voice Design Candidates Preserved Untouched**: Candidate A (`-16.07 LUFS` / `-2.62 dBTP`, `29.49 s`), Candidate B (`-16.07 LUFS` / `-2.71 dBTP`, `31.35 s`), Candidate C (`-16.04 LUFS` / `-2.76 dBTP`, `31.39 s`); ElevenLabs spend unchanged at **`1,329` credits** (`13,671 / 15,000` remaining under pilot cap).
+  - **Narration, Historical Ledger & Automated QA Preserved**: `730` words, `5,139` chars across 10 segments; `23` classified claims across `12` sources; `0` critical/major/minor QA findings; `7/7` `pytest` checks passing.
 
 ---
 
 ## 2. Pending Human Review at Approval Gate 1
 
-1. **Connect GitHub Plugin**: Authorize push to `https://github.com/kaganlove/humans-apparently-qa.git` (`https://kaganlove.github.io/humans-apparently-qa/`) and `https://github.com/kaganlove/humans-apparently.git`.
-2. **Select Final Narrator Voice**: Approve **Candidate A (Preferred)**, **B**, or **C**.
-3. **Run Local Windows NVIDIA OptiX Benchmark**: Execute `.\scripts\run_windows_gpu.ps1 -Episode ep001_derinkuyu -Action benchmark -Push` and review measured GPU frame times before Stage 2/3/4 execution.
+1. **Inspect Live Before/After Visual Overhaul**: Review v1 vs. v2 1080p stills and 720p thumbnails at `https://kaganlove.github.io/humans-apparently-qa/`.
+2. **Approve Visual Direction & Select Narrator Voice**: Confirm visual quality (`>= 85/100` target) and select **Candidate A (Preferred)**, **B**, or **C**.
+3. **Run Local Windows NVIDIA OptiX Benchmark (Optional/Recommended Before Stage 3–4)**: Execute `.\scripts\run_windows_gpu.ps1 -Episode ep001_derinkuyu -Action benchmark -Push` to record local GPU frame times before full documentary rendering.
