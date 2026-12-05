@@ -26,83 +26,84 @@ def _build_multiscale_tuff(
     col_ash: str,
     col_high: str,
     macro_scale: float = 0.72,
-    clast_scale: float = 8.0,
-    chisel_scale: float = 11.5,
-    bump_strength: float = 0.65,
+    clast_scale: float = 16.0,
+    chisel_scale: float = 12.5,
+    bump_strength: float = 0.68,
     rough_base: float = 0.92,
     basal_darken: float = 0.0,
 ) -> None:
-    """Fast physically plausible Cappadocian pyroclastic tuff:
-    - Multi-hue mineral variation (warm buff ochre + cool pale volcanic ash + dark crevices + chalky chipped edges)
-    - Localized diagonal pickaxe/adze chisel marks + fractured rock relief in a fast 2-node Bump subgraph
-    - Optional basal floor-junction contact darkening (z < 0.45m) at zero raytracing cost.
+    """Fast physically plausible Cappadocian pyroclastic tuff (V4 anti-mottling calibration):
+    - Cohesive dusty volcanic stone albedo (subtle multi-meter mineral drift + fine lithic/pumice flecks + Pointiness edge wear;
+      avoids blotchy high-contrast medium-scale noise spots).
+    - Crisp localized surface relief: directional adze/pickaxe tool grooves + fractured tuff micro-crags in Bump & Roughness.
+    - Optional basal floor-junction contact darkening (z < 0.48m) at zero raytracing cost.
     """
     nt.nodes.clear()
     out = nt.nodes.new("ShaderNodeOutputMaterial")
     bsdf = nt.nodes.new("ShaderNodeBsdfPrincipled")
     geom = nt.nodes.new("ShaderNodeNewGeometry")
 
-    # 1. Broad mineral & moisture zones (shifts rock between warm ochre and cool grey-buff volcanic ash!)
+    # 1. Broad multi-meter mineral & moisture drift (gentle shift between warm ochre and cool volcanic ash)
     map_macro = nt.nodes.new("ShaderNodeMapping")
-    map_macro.inputs["Scale"].default_value = (macro_scale, macro_scale * 0.9, macro_scale * 1.25)
+    map_macro.inputs["Scale"].default_value = (macro_scale * 0.75, macro_scale * 0.70, macro_scale * 0.95)
     noise_mineral = nt.nodes.new("ShaderNodeTexNoise")
-    noise_mineral.inputs["Scale"].default_value = 1.15
-    noise_mineral.inputs["Detail"].default_value = 3.0
-    noise_mineral.inputs["Roughness"].default_value = 0.58
-    noise_mineral.inputs["Distortion"].default_value = 0.55
+    noise_mineral.inputs["Scale"].default_value = 0.85
+    noise_mineral.inputs["Detail"].default_value = 2.5
+    noise_mineral.inputs["Roughness"].default_value = 0.52
+    noise_mineral.inputs["Distortion"].default_value = 0.35
 
-    # 2. Meso rock fracture & surface relief (evaluated in Bump + Base Color)
+    # 2. Meso rock fracture relief (primarily drives Bump & Roughness, with only subtle 14% albedo modulation!)
     noise_meso = nt.nodes.new("ShaderNodeTexNoise")
-    noise_meso.inputs["Scale"].default_value = 4.6
-    noise_meso.inputs["Detail"].default_value = 3.5
-    noise_meso.inputs["Roughness"].default_value = 0.66
+    noise_meso.inputs["Scale"].default_value = 3.2
+    noise_meso.inputs["Detail"].default_value = 4.5
+    noise_meso.inputs["Roughness"].default_value = 0.68
 
-    # 3. Volcanic pumice / lithic clast speckles (connected ONLY to Base Color — avoids 3x Bump cost!)
+    # 3. Fine volcanic pumice / lithic mineral flecks (connected ONLY to Base Color — realistic close-up grain without blotches)
     vor_clast = nt.nodes.new("ShaderNodeTexVoronoi")
     vor_clast.feature = "F1"
     vor_clast.inputs["Scale"].default_value = clast_scale
-    vor_clast.inputs["Randomness"].default_value = 0.92
+    vor_clast.inputs["Randomness"].default_value = 0.95
 
-    # 4. Crisp fractured stone & subtle diagonal pickaxe/adze dressing (no squiggly worm lines!)
+    # 4. Localized directional adze/pickaxe excavation tool marks + crisp micro-stone grain
     map_chisel = nt.nodes.new("ShaderNodeMapping")
-    map_chisel.inputs["Rotation"].default_value = (0.48, -0.36, 0.55)
-    map_chisel.inputs["Scale"].default_value = (1.0, 2.6, 1.15)
+    map_chisel.inputs["Rotation"].default_value = (0.52, -0.38, 0.58)
+    map_chisel.inputs["Scale"].default_value = (1.0, 3.8, 1.15)
     noise_chisel = nt.nodes.new("ShaderNodeTexNoise")
-    noise_chisel.inputs["Scale"].default_value = chisel_scale * 1.45
-    noise_chisel.inputs["Detail"].default_value = 4.5
-    noise_chisel.inputs["Roughness"].default_value = 0.74
-    noise_chisel.inputs["Distortion"].default_value = 0.35
+    noise_chisel.inputs["Scale"].default_value = chisel_scale * 1.65
+    noise_chisel.inputs["Detail"].default_value = 5.0
+    noise_chisel.inputs["Roughness"].default_value = 0.76
+    noise_chisel.inputs["Distortion"].default_value = 0.28
 
-    # Base color ramp 1: Warm iron-ochre to pale pumice buff
+    # Cohesive stone albedo: Pointiness edge highlights + subtle fine clast flecks + restrained meso tone
     mix_f1 = nt.nodes.new("ShaderNodeMix")
     mix_f1.data_type = "FLOAT"
-    mix_f1.inputs["Factor"].default_value = 0.28
+    mix_f1.inputs["Factor"].default_value = 0.22
     nt.links.new(noise_meso.outputs["Fac"], mix_f1.inputs[2])
     nt.links.new(vor_clast.outputs["Distance"], mix_f1.inputs[3])
 
     mix_curv = nt.nodes.new("ShaderNodeMix")
     mix_curv.data_type = "FLOAT"
-    mix_curv.inputs["Factor"].default_value = 0.38
+    mix_curv.inputs["Factor"].default_value = 0.62
     nt.links.new(mix_f1.outputs[0], mix_curv.inputs[2])
     nt.links.new(geom.outputs["Pointiness"], mix_curv.inputs[3])
 
     ramp_warm = nt.nodes.new("ShaderNodeValToRGB")
     el_w = ramp_warm.color_ramp.elements
-    el_w[0].position = 0.26
+    el_w[0].position = 0.16
     el_w[0].color = srgb_to_linear(col_deep)
-    m_w = el_w.new(0.51)
+    m_w = el_w.new(0.50)
     m_w.color = srgb_to_linear(col_mid)
-    el_w[-1].position = 0.74
+    el_w[-1].position = 0.86
     el_w[-1].color = srgb_to_linear(col_high)
 
     mix_ash = nt.nodes.new("ShaderNodeMix")
     mix_ash.data_type = "RGBA"
     mix_ash.blend_type = "MIX"
     ash_mask = nt.nodes.new("ShaderNodeMapRange")
-    ash_mask.inputs["From Min"].default_value = 0.44
-    ash_mask.inputs["From Max"].default_value = 0.74
+    ash_mask.inputs["From Min"].default_value = 0.36
+    ash_mask.inputs["From Max"].default_value = 0.78
     ash_mask.inputs["To Min"].default_value = 0.0
-    ash_mask.inputs["To Max"].default_value = 0.62
+    ash_mask.inputs["To Max"].default_value = 0.46
     nt.links.new(noise_mineral.outputs["Fac"], ash_mask.inputs["Value"])
     nt.links.new(ash_mask.outputs["Result"], mix_ash.inputs["Factor"])
     nt.links.new(ramp_warm.outputs["Color"], mix_ash.inputs[6])
@@ -128,20 +129,20 @@ def _build_multiscale_tuff(
         nt.links.new(z_ao.outputs["Result"], mul_col.inputs[7])
         final_col_out = mul_col.outputs[2]
 
-    # Fast 2-Noise Bump (meso crags + fine directional chisel grain — crisp stone, zero squiggly stripes!)
+    # Fast 2-Noise Bump (localized directional chisel scoring + fractured stone relief)
     h_mix = nt.nodes.new("ShaderNodeMath")
     h_mix.operation = "MULTIPLY_ADD"
-    h_mix.inputs[1].default_value = 0.36
+    h_mix.inputs[1].default_value = 0.52
     nt.links.new(noise_chisel.outputs["Fac"], h_mix.inputs[0])
     nt.links.new(noise_meso.outputs["Fac"], h_mix.inputs[2])
 
     bump = nt.nodes.new("ShaderNodeBump")
     bump.inputs["Strength"].default_value = bump_strength
-    bump.inputs["Distance"].default_value = 0.028
+    bump.inputs["Distance"].default_value = 0.024
 
     rough_ramp = nt.nodes.new("ShaderNodeMapRange")
-    rough_ramp.inputs["From Min"].default_value = 0.25
-    rough_ramp.inputs["From Max"].default_value = 0.78
+    rough_ramp.inputs["From Min"].default_value = 0.22
+    rough_ramp.inputs["From Max"].default_value = 0.80
     rough_ramp.inputs["To Min"].default_value = max(0.76, rough_base - 0.08)
     rough_ramp.inputs["To Max"].default_value = min(0.99, rough_base + 0.05)
 
@@ -156,7 +157,7 @@ def _build_multiscale_tuff(
 
     nt.links.new(mix_curv.outputs[0], ramp_warm.inputs["Fac"])
     nt.links.new(final_col_out, bsdf.inputs["Base Color"])
-    nt.links.new(noise_meso.outputs["Fac"], rough_ramp.inputs["Value"])
+    nt.links.new(h_mix.outputs["Value"], rough_ramp.inputs["Value"])
     nt.links.new(rough_ramp.outputs["Result"], bsdf.inputs["Roughness"])
 
     nt.links.new(h_mix.outputs["Value"], bump.inputs["Height"])
@@ -165,7 +166,7 @@ def _build_multiscale_tuff(
 
 
 def build_palette_materials(bpy_mod) -> dict:
-    """Create and cache tactile V3 procedural materials inside the active Blender scene."""
+    """Create and cache tactile V4 procedural materials inside the active Blender scene."""
     mats = {}
 
     def get_or_new(name: str):
@@ -175,36 +176,36 @@ def build_palette_materials(bpy_mod) -> dict:
         m.use_nodes = True
         return m
 
-    # 1. Carved Volcanic Tuff (Multi-mineral interior walls/vaults/piers: warm buff + cool ash-grey + pale chipped edges!)
+    # 1. Carved Volcanic Tuff (Cohesive dusty Cappadocian tuff: restrained tonal range + sharp Pointiness edges & chisel relief)
     tuff = get_or_new("MAT_VolcanicTuff_Interior")
     _build_multiscale_tuff(
         tuff.node_tree,
-        col_deep="#292420",
-        col_mid="#7E6B56",
-        col_ash="#8B867D",
-        col_high="#C8BCA8",
-        macro_scale=0.62,
-        clast_scale=8.5,
-        chisel_scale=11.0,
-        bump_strength=0.68,
+        col_deep="#4E4237",
+        col_mid="#7D6B58",
+        col_ash="#878178",
+        col_high="#B5A692",
+        macro_scale=0.55,
+        clast_scale=18.5,
+        chisel_scale=13.5,
+        bump_strength=0.72,
         rough_base=0.92,
-        basal_darken=0.38,
+        basal_darken=0.34,
     )
     mats["tuff_interior"] = tuff
 
-    # 1b. Worn Subterranean Dust & compacted Ash Floor Tuff (cooler dusty grey-taupe contrast against warm walls!)
+    # 1b. Worn Subterranean Dust & Compacted Ash Floor Tuff (smoothly worn, cooler dusty taupe without dark blotches)
     tuff_floor = get_or_new("MAT_VolcanicTuff_Floor")
     _build_multiscale_tuff(
         tuff_floor.node_tree,
-        col_deep="#26221E",
-        col_mid="#675A4D",
-        col_ash="#78726A",
-        col_high="#A69885",
-        macro_scale=0.55,
-        clast_scale=10.5,
-        chisel_scale=8.5,
-        bump_strength=0.34,
-        rough_base=0.90,
+        col_deep="#433B33",
+        col_mid="#665A4E",
+        col_ash="#736D66",
+        col_high="#948777",
+        macro_scale=0.48,
+        clast_scale=22.0,
+        chisel_scale=9.5,
+        bump_strength=0.32,
+        rough_base=0.91,
         basal_darken=0.0,
     )
     mats["tuff_floor"] = tuff_floor
@@ -213,14 +214,14 @@ def build_palette_materials(bpy_mod) -> dict:
     tuff_soot = get_or_new("MAT_VolcanicTuff_Soot")
     _build_multiscale_tuff(
         tuff_soot.node_tree,
-        col_deep="#0B0A09",
+        col_deep="#0D0B0A",
         col_mid="#1A1613",
-        col_ash="#24201D",
-        col_high="#332A23",
-        macro_scale=1.4,
-        clast_scale=12.0,
+        col_ash="#231F1C",
+        col_high="#2F2721",
+        macro_scale=1.2,
+        clast_scale=20.0,
         chisel_scale=16.0,
-        bump_strength=0.45,
+        bump_strength=0.44,
         rough_base=0.98,
     )
     mats["tuff_soot"] = tuff_soot
@@ -229,13 +230,13 @@ def build_palette_materials(bpy_mod) -> dict:
     surf = get_or_new("MAT_SurfaceTuff_Sand")
     _build_multiscale_tuff(
         surf.node_tree,
-        col_deep="#7A6855",
-        col_mid="#B8A287",
-        col_ash="#C6C0B4",
-        col_high="#E6D7C1",
-        macro_scale=0.48,
-        clast_scale=6.0,
-        chisel_scale=7.5,
+        col_deep="#8A7762",
+        col_mid="#BAA489",
+        col_ash="#C5BFB3",
+        col_high="#E2D4BF",
+        macro_scale=0.46,
+        clast_scale=14.0,
+        chisel_scale=8.5,
         bump_strength=0.42,
         rough_base=0.92,
     )
@@ -245,12 +246,12 @@ def build_palette_materials(bpy_mod) -> dict:
     caprock = get_or_new("MAT_BasaltCaprock")
     _build_multiscale_tuff(
         caprock.node_tree,
-        col_deep="#2B2623",
-        col_mid="#524840",
-        col_ash="#5E5B57",
-        col_high="#7D7064",
-        macro_scale=0.85,
-        clast_scale=9.0,
+        col_deep="#36302C",
+        col_mid="#554B43",
+        col_ash="#605D59",
+        col_high="#7A6E63",
+        macro_scale=0.80,
+        clast_scale=16.0,
         chisel_scale=12.0,
         bump_strength=0.52,
         rough_base=0.90,
@@ -434,20 +435,20 @@ def build_palette_materials(bpy_mod) -> dict:
         "MAT_SkyDaylight", "#E3C89E", "#8FB0C6", "#4D7393", z_min=6.0, z_max=13.2, emit_str=1.35
     )
 
-    # 4. Rolling Stone Door (Cool dressed grey-basalt / dense ash millstone with pale chipped bevel dust!)
+    # 4. Rolling Stone Door (Cool dressed grey-basalt / dense ash millstone with crisp chisel marks & pale bevel dust!)
     door = get_or_new("MAT_RollingStoneDoor")
     _build_multiscale_tuff(
         door.node_tree,
-        col_deep="#242220",
-        col_mid="#595550",
-        col_ash="#75716B",
-        col_high="#B5ABA0",
-        macro_scale=0.95,
-        clast_scale=11.0,
-        chisel_scale=15.5,
-        bump_strength=0.76,
+        col_deep="#3A3633",
+        col_mid="#5D5852",
+        col_ash="#74706A",
+        col_high="#A69D92",
+        macro_scale=0.85,
+        clast_scale=19.0,
+        chisel_scale=16.5,
+        bump_strength=0.78,
         rough_base=0.87,
-        basal_darken=0.22,
+        basal_darken=0.18,
     )
     mats["stone_door"] = door
 

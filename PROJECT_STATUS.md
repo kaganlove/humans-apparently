@@ -1,28 +1,31 @@
 # PROJECT_STATUS.md — Humans, Apparently
 
-**Last Updated**: `2026-12-05T17:37:00Z`  
+**Last Updated**: `2026-12-05T20:18:00Z`  
 **Active Episode**: `ep001_derinkuyu` (*The City Humans Built Beneath Their Own City*)  
-**Current Pipeline State**: **APPROVAL GATE 1 — STAGE 1 V3 VISUAL OVERHAUL & 11.7s MOTION PREVIEW PUBLISHED (`v3.html`)**
+**Current Pipeline State**: **STAGE 2 ANIMATIC & EXPANDED NARRATOR AUDITIONS PUBLISHED (`v4.html`) — AWAITING VOICE SELECTION (A–E) & LOCAL WINDOWS NVIDIA GPU BENCHMARK**
 
 ---
 
-## 1. Completed Stage 1 Tasks
+## 1. Completed Stage 1 -> Stage 2 Tasks
 
-- [x] **Stage 1 V3 Visual & Performance Overhaul (Addressing 71/100 Independent Review -> Target >= 85/100)**:
-  - **Recoverable Baselines Preserved**: Original V1 (`baseline_v1/`) and V2 (`baseline_v2/`) renders & thumbnails preserved on disk and SHA-256 catalogued in [`manifest.json`](review_portal/manifest.json).
-  - **Still 01 (`still_01_underground_chamber.png`)**: Replaced uniform brown tuff with multi-mineral ochre + pale volcanic ash + basal floor darkening, added upward charcoal soot smoke stains above lamp niches, cool air-shaft staircase bounce contrasting warm oil lamps, feathered radial floor contact shadows, and an active rock-cut grape-pressing vat (`şirahane`) filled with dark must, catch basin, and leaning wooden mash paddle (`310.80s` @ `1920x1080`, `14 spp + OIDN` — **41% faster than V2's `524.04s`**).
-  - **Still 02 (`still_02_architectural_cutaway.png`)**: Eliminated horizontal geological stripes in both geometry and shader; built irregular fractured volcanic bedrock, rectilinear excavated halls with pillars, mangers, benches, and rear arched doorways (replacing bubble ovals), added Cappadocian sky/mesa landscape context and terraced village courtyards, and enlarged high-contrast mobile depth callouts + survey disclaimer (`149.89s` @ `1920x1080`).
-  - **Still 03 (`still_03_inhabitant_stone_door.png`)**: Upgraded to a low three-quarter `36mm` cinema composition; deepened forward lunging drive (`~28°` spine pitch, hooded face naturally shadowed), sculpted an asymmetric bronze-fibula-clasped slate-wool cloak hanging plumb under gravity, positioned both hands pressing squarely onto the chiseled basalt outer rim across a recessed floor track groove and glowing stepped tunnel crescent, and explicitly qualified the stone door weight as `~200–500 kg (UNVERIFIED RANGE)` (`294.44s` @ `1920x1080` — **37% faster than V2's `464.28s`**).
-  - **Thumbnails Rebuilt + `160x90` Readability Verified**: Rebuilt Candidate A (`thumbnail_a.jpg`) as documentary key art with sunlit Cappadocian sky & terraced village above vs. dark fractured rock & glowing amber halls below, verified at `160x90` pixels (`thumbnail_a_160x90.jpg`).
-  - **11.67s Representative Animation Preview (`preview_v3_motion.mp4`)**: Rendered `105` native path-traced Cycles+OIDN 3D frames across all 3 hero shots (Chamber dolly, Cutaway descent, and coordinated Inhabitant + Rolling Stone Door motion) paired with the preserved `-16 LUFS` Candidate A voice audition (`0` new TTS credits).
-  - **Engine Comparison & Performance**: Optimized 2-node fast Bump + adaptive Cycles settings reduced average 1080p CPU render time by **34%** (`380.23s` -> `251.71s`); benchmarked `BLENDER_EEVEE_NEXT` vs. `CYCLES` and configured side-by-side `OPTIX` (`48 spp`) vs. `BLENDER_EEVEE_NEXT` (`16 spp`) benchmarking in [`benchmark_gpu.py`](scripts/benchmark_gpu.py).
-- [x] **Preserved Stage 1 Assets & Infrastructure (Zero Redundant Regeneration)**:
-  - Voice auditions (`audition_A/B/C`), narration (`730` words, `5,139` chars), historical ledger (`23` classified claims across `12` sources), and pilot credit spend (`1,329 / 15,000` spent; `6,468 / 15,000` planned total) preserved untouched (`0` QA defects; `7/7` `pytest` passing).
+- [x] **Recoverable Baselines Preserved**:
+  - `baseline_v1/` (`45/100`), `baseline_v2/` (`71/100`), and `baseline_v3/` (`79/100` — stills, thumbnails, and `preview_v3_motion.mp4`) preserved on disk and SHA-256 catalogued in [`manifest.json`](review_portal/manifest.json).
+- [x] **Targeted V4 Visual & Biomechanics Corrections (`v4.html`)**:
+  - **Underground Chamber (`still_01_underground_chamber.png`)**: Eliminated medium-scale procedural mottling on volcanic tuff surfaces while strengthening localized directional adze/chisel scoring, fine pumice flecks, and Pointiness edge wear; preserved warm oil-lamp vs. cool air-shaft lighting contrast (`276.74s` @ `1920x1080`, `14 spp + OIDN`).
+  - **Architectural Cutaway (`still_02_architectural_cutaway.png`)**: Added progressive tier-by-tier chamber illumination, animated muted-teal directional airflow chevrons & lateral vent branches (`~55 m` shaft), surface-isolated interior cistern well vs. `~85 m` max well depth, and 6 human-scale figures across chambers (`140.27s` @ `1920x1080`).
+  - **Rolling Stone Door & Inhabitant (`still_03_inhabitant_stone_door.png` & `preview_v4_motion.mp4`)**: Added world-space planted-boot Leg IK (`0.00 mm` foot slip + rear heel push-off), natural knee flexion & forward hip/shoulder weight transfer, smooth root-blended wool tunic drape, and rim-parented Hand IK synchronized to exact physical stone rolling (`dx = R * dtheta_y`) along a heavy inertia ease curve (`270.63s` @ `1920x1080`).
+- [x] **Full 10-Segment Low-Resolution Documentary Animatic (`animatic_ep001_v4.mp4`)**:
+  - Rendered and assembled all **36 purposeful animated 3D shots** across all **10 segments** (`281.0s` / `4m 41s`, `144` native path-traced Cycles+OIDN 3D frames upscaled & blended to `960x540 @ 24 fps` with archival telemetry HUD, animated infographics, provisional 128 WPM subtitles, and `-26 LUFS` subterranean room tone), plus full 36-shot storyboard sheet (`storyboard_full_35shots.jpg`) and `provisional_subtitles.srt`.
+- [x] **Expanded Narrator Auditions Configured (Candidates A–E)**:
+  - Preserved **Candidates A, B, and C** untouched (`1,329` billed credits, `0` regeneration).
+  - Configured **Candidate D (*The Reluctant Archivist*)** and **Candidate E (*The Disappointed Machine*)** in [`config/voice.yaml`](config/voice.yaml) and [`scripts/generate_audio.py`](scripts/generate_audio.py) using the exact expanded 9-paragraph audition script (`~1,252` est. credits total for 1 initial audition each; awaiting `ELEVENLABS_API_KEY` in VM).
+- [x] **Section 7 Mandatory Production Performance Report (`production_benchmark.json`)**:
+  - Upgraded [`scripts/benchmark_gpu.py`](scripts/benchmark_gpu.py) and [`scripts/run_windows_gpu.ps1`](scripts/run_windows_gpu.ps1) with live `nvidia-smi` GPU/VRAM utilization sampling, scene init vs. compile vs. steady-frame timing, `CYCLES (OPTIX)` vs. `BLENDER_EEVEE_NEXT` comparison, **5, 10, 12, and 15-minute** documentary projections, and **8h / 12h / 24h daily availability** weekly capacity. Unavailable local GPU and internal Antigravity quota metrics are explicitly marked `"unavailable"` (zero fabricated values).
 
 ---
 
-## 2. Pending Human Review at Approval Gate 1
+## 2. Pending Human Actions Before Final Narration & 1080p Production Render
 
-1. **Inspect Live V3 QA Portal & V2-vs-V3 Comparisons**: Review `https://kaganlove.github.io/humans-apparently-qa/v3.html` (stills, `160x90` thumbnail proof, and `11.67s` motion preview).
-2. **Approve Visual Direction & Final Narrator Voice**: Confirm V3 visual & motion approval (`>= 85/100`) and lock **Candidate A (Preferred)**, **B**, or **C** before full documentary rendering.
-3. **Run Local Windows NVIDIA OptiX vs. Eevee Benchmark**: Execute `.\scripts\run_windows_gpu.ps1 -Episode ep001_derinkuyu -Action benchmark -Push` prior to full episode rendering.
+1. **Provide `ELEVENLABS_API_KEY` via Secure Credential Card**: Enables 1-shot Voice Design synthesis of **Candidates D & E** (`~1,252` credits) without touching Candidates A–C.
+2. **Execute Local Windows NVIDIA GPU Benchmark**: Run `.\scripts\run_windows_gpu.ps1 -Episode ep001_derinkuyu -Action benchmark -Push` on the local NVIDIA desktop to populate measured OptiX vs. Eevee hardware numbers in `production_benchmark.json`.
+3. **Approve Final Narrator Voice (A, B, C, D, or E) & Full Animatic (Approval Gate 2)**: Required before synthesizing full episode narration or rendering full-resolution 1080p sequences.

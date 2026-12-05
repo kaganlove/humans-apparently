@@ -1,62 +1,105 @@
 {
   "channel": "Humans, Apparently",
   "episode_id": "ep001_derinkuyu",
-  "phase": "stage_1_auditions_pending_approval",
-  "visual_revision": "stage_1_v3_overhaul",
+  "phase": "stage_2_animatic_and_expanded_voice_auditions",
+  "visual_revision": "stage_2_v4_animatic_and_targeted_fixes",
   "recoverable_baselines": [
     "stage_1_v1_baseline",
-    "stage_1_v2_overhaul"
+    "stage_1_v2_overhaul",
+    "stage_1_v3_overhaul"
   ],
-  "generated_at": "2026-12-05T17:37:17Z",
-  "cache_busted_review_url": "https://kaganlove.github.io/humans-apparently-qa/v3.html",
-  "auditions_synthesized": true,
+  "generated_at": "2026-12-05T20:18:27Z",
+  "cache_busted_review_url": "https://kaganlove.github.io/humans-apparently-qa/v4.html",
+  "auditions_status": "candidates_abc_live_awaiting_key_for_de",
   "qa_publication_blocked": false,
   "narration_words": 730,
   "narration_characters": 5139,
-  "audition_credits": 1329,
+  "elevenlabs_credits_billed_to_date": 1329,
+  "planned_audition_credits_a_through_e": 2681,
   "script_credits": 5139,
-  "baseline_pilot_credits": 6468,
+  "baseline_pilot_credits": 7820,
   "pilot_credits_cap": 15000,
   "classified_claims_count": 23,
-  "smart_3d_active_frames": 6911,
-  "stills_render_elapsed_sec": 755.13,
+  "animatic": {
+    "episode_id": "ep001_derinkuyu",
+    "generated_at": "2026-12-05T20:16:54.979817+00:00",
+    "visual_revision": "stage_2_v4_full_animatic",
+    "file": "episodes/ep001_derinkuyu/previews/animatic_ep001_v4.mp4",
+    "storyboard_sheet": "episodes/ep001_derinkuyu/exports/storyboard_full_35shots.jpg",
+    "provisional_srt": "episodes/ep001_derinkuyu/exports/provisional_subtitles.srt",
+    "duration_sec": 281.0,
+    "shot_count": 36,
+    "segment_count": 10,
+    "native_3d_frames_per_shot": 4,
+    "total_native_3d_frames": 144,
+    "output_resolution": "960x540 @ 24 fps (upscaled from 384x216 Cycles + OIDN)",
+    "narration_sync_status": "Provisional 128 WPM timing + burned-in reference captions (awaiting final narrator approval A–E before paid TTS synthesis)",
+    "assembly_elapsed_sec": 179.4
+  },
   "motion_preview": {
     "episode_id": "ep001_derinkuyu",
-    "visual_revision": "stage_1_v3_overhaul",
-    "file": "episodes/ep001_derinkuyu/previews/preview_v3_motion.mp4",
-    "duration_sec": 11.67,
-    "native_3d_frames": 105,
-    "native_fps": 9,
-    "output_resolution": "1280x720 (upscaled from 640x360 @ 5 spp Cycles + OIDN)",
+    "visual_revision": "stage_2_v4_targeted_fixes",
+    "file": "episodes/ep001_derinkuyu/previews/preview_v4_motion.mp4",
+    "duration_sec": 10.8,
+    "native_3d_frames": 54,
+    "native_fps": 5,
+    "output_resolution": "1280x720 @ 20 fps (upscaled from 512x288 @ 3 spp Cycles + OIDN)",
     "audio_track": "Candidate A Archivist excerpt (preserved, -16 LUFS, zero new TTS spend)",
     "shots": [
       {
         "shot_id": "shot_01_chamber",
-        "frames": 35,
-        "cached": true
+        "frames": 18,
+        "cached": false,
+        "elapsed_sec": 120.11,
+        "sec_per_frame": 6.67
       },
       {
         "shot_id": "shot_02_cutaway",
-        "frames": 35,
-        "cached": true
+        "frames": 18,
+        "cached": false,
+        "elapsed_sec": 95.08,
+        "sec_per_frame": 5.28
       },
       {
         "shot_id": "shot_03_stone_door",
-        "frames": 35,
-        "cached": true
+        "frames": 18,
+        "cached": false,
+        "elapsed_sec": 121.48,
+        "sec_per_frame": 6.75
       }
     ]
   },
+  "production_benchmark_url": "https://kaganlove.github.io/humans-apparently-qa/production_benchmark.json",
   "assets_sha256": {
+    "still_01_v4": {
+      "filename": "still_01_underground_chamber_v4_b42dd4fa.png",
+      "rel_url": "assets/still_01_underground_chamber_v4_b42dd4fa.png",
+      "revision_alias": "assets/still_01_underground_chamber_v4.png",
+      "visual_revision": "stage_2_v4_targeted_fixes",
+      "generated_at": "2026-12-05T19:31:57Z",
+      "sha256": "b42dd4fabf24807f355c8fc3e101ff48d9642087c68a132488526e11b6279248",
+      "sha256_short": "b42dd4fabf24",
+      "bytes": 1938644
+    },
     "still_01_v3": {
-      "filename": "still_01_underground_chamber_v3_941a3d5b.png",
-      "rel_url": "assets/still_01_underground_chamber_v3_941a3d5b.png",
-      "revision_alias": "assets/still_01_underground_chamber_v3.png",
+      "filename": "still_01_v3_941a3d5b.png",
+      "rel_url": "assets/still_01_v3_941a3d5b.png",
+      "revision_alias": "assets/still_01_v3.png",
       "visual_revision": "stage_1_v3_overhaul",
-      "generated_at": "2026-12-05T17:02:59Z",
+      "generated_at": "2026-12-05T17:38:13Z",
       "sha256": "941a3d5bc4ed76cde874384c1fdef2da3c2f4a48adeefbfbb77c96d8127e135b",
       "sha256_short": "941a3d5bc4ed",
       "bytes": 2015550
+    },
+    "compare_still_01_v3_vs_v4": {
+      "filename": "compare_still_01_v3_vs_v4_a9f2566b.jpg",
+      "rel_url": "assets/compare_still_01_v3_vs_v4_a9f2566b.jpg",
+      "revision_alias": "assets/compare_still_01_v3_vs_v4.jpg",
+      "visual_revision": "stage_2_v4_v3_vs_v4",
+      "generated_at": "2026-12-05T20:18:26Z",
+      "sha256": "a9f2566bd48dc602e3f3cc7495e43914c412746d188e91c07a511d9fc4a1fe56",
+      "sha256_short": "a9f2566bd48d",
+      "bytes": 380696
     },
     "still_01_v2": {
       "filename": "still_01_v2_bfba665b.png",
@@ -78,25 +121,35 @@
       "sha256_short": "b1236d188089",
       "bytes": 3892028
     },
-    "compare_still_01_v2_vs_v3": {
-      "filename": "compare_still_01_v2_vs_v3_7729435c.jpg",
-      "rel_url": "assets/compare_still_01_v2_vs_v3_7729435c.jpg",
-      "revision_alias": "assets/compare_still_01_v2_vs_v3.jpg",
-      "visual_revision": "stage_1_v3_overhaul_v2_vs_v3",
-      "generated_at": "2026-12-05T17:37:16Z",
-      "sha256": "7729435c6894b06a9e94a6d04d49c963d9b3e12899fb24a49b068e67b8ddc1cc",
-      "sha256_short": "7729435c6894",
-      "bytes": 389062
+    "still_02_v4": {
+      "filename": "still_02_architectural_cutaway_v4_41d8592f.png",
+      "rel_url": "assets/still_02_architectural_cutaway_v4_41d8592f.png",
+      "revision_alias": "assets/still_02_architectural_cutaway_v4.png",
+      "visual_revision": "stage_2_v4_targeted_fixes",
+      "generated_at": "2026-12-05T19:34:19Z",
+      "sha256": "41d8592f6b8ff38a1dd57bf61fad38a23984d5cc5ecc2a1b6fefb1de4ef1f6ec",
+      "sha256_short": "41d8592f6b8f",
+      "bytes": 1743631
     },
     "still_02_v3": {
-      "filename": "still_02_architectural_cutaway_v3_3f92bbc9.png",
-      "rel_url": "assets/still_02_architectural_cutaway_v3_3f92bbc9.png",
-      "revision_alias": "assets/still_02_architectural_cutaway_v3.png",
+      "filename": "still_02_v3_3f92bbc9.png",
+      "rel_url": "assets/still_02_v3_3f92bbc9.png",
+      "revision_alias": "assets/still_02_v3.png",
       "visual_revision": "stage_1_v3_overhaul",
-      "generated_at": "2026-12-05T17:22:43Z",
+      "generated_at": "2026-12-05T17:38:13Z",
       "sha256": "3f92bbc9a6840efba5f33caa0e901884c2a0f93c118e9467bdcc0f53d4925d88",
       "sha256_short": "3f92bbc9a684",
       "bytes": 1851557
+    },
+    "compare_still_02_v3_vs_v4": {
+      "filename": "compare_still_02_v3_vs_v4_85284f7e.jpg",
+      "rel_url": "assets/compare_still_02_v3_vs_v4_85284f7e.jpg",
+      "revision_alias": "assets/compare_still_02_v3_vs_v4.jpg",
+      "visual_revision": "stage_2_v4_v3_vs_v4",
+      "generated_at": "2026-12-05T20:18:26Z",
+      "sha256": "85284f7ec8db3aa21c3ffc9d04f6478b8b9e0a63abb6bd2b8f1458044e14bfed",
+      "sha256_short": "85284f7ec8db",
+      "bytes": 395403
     },
     "still_02_v2": {
       "filename": "still_02_v2_7e76fd99.png",
@@ -118,25 +171,35 @@
       "sha256_short": "effdbe356f8b",
       "bytes": 852159
     },
-    "compare_still_02_v2_vs_v3": {
-      "filename": "compare_still_02_v2_vs_v3_28767c07.jpg",
-      "rel_url": "assets/compare_still_02_v2_vs_v3_28767c07.jpg",
-      "revision_alias": "assets/compare_still_02_v2_vs_v3.jpg",
-      "visual_revision": "stage_1_v3_overhaul_v2_vs_v3",
-      "generated_at": "2026-12-05T17:37:16Z",
-      "sha256": "28767c07eabeda02c50b0c36bf13dcfc4f215481c5b832774e7e1fd38afa7a52",
-      "sha256_short": "28767c07eabe",
-      "bytes": 391647
+    "still_03_v4": {
+      "filename": "still_03_inhabitant_stone_door_v4_08a7afed.png",
+      "rel_url": "assets/still_03_inhabitant_stone_door_v4_08a7afed.png",
+      "revision_alias": "assets/still_03_inhabitant_stone_door_v4.png",
+      "visual_revision": "stage_2_v4_targeted_fixes",
+      "generated_at": "2026-12-05T19:51:32Z",
+      "sha256": "08a7afed0126ca40b48ff148526e422a3c1b45aa065ea8457c99abb240ab6ed1",
+      "sha256_short": "08a7afed0126",
+      "bytes": 1808927
     },
     "still_03_v3": {
-      "filename": "still_03_inhabitant_stone_door_v3_0f270e5e.png",
-      "rel_url": "assets/still_03_inhabitant_stone_door_v3_0f270e5e.png",
-      "revision_alias": "assets/still_03_inhabitant_stone_door_v3.png",
+      "filename": "still_03_v3_0f270e5e.png",
+      "rel_url": "assets/still_03_v3_0f270e5e.png",
+      "revision_alias": "assets/still_03_v3.png",
       "visual_revision": "stage_1_v3_overhaul",
-      "generated_at": "2026-12-05T17:11:28Z",
+      "generated_at": "2026-12-05T17:38:13Z",
       "sha256": "0f270e5efa9896828f09965812be203e1f9d96b05f264d2adc85599795c12808",
       "sha256_short": "0f270e5efa98",
       "bytes": 1764420
+    },
+    "compare_still_03_v3_vs_v4": {
+      "filename": "compare_still_03_v3_vs_v4_2818bc23.jpg",
+      "rel_url": "assets/compare_still_03_v3_vs_v4_2818bc23.jpg",
+      "revision_alias": "assets/compare_still_03_v3_vs_v4.jpg",
+      "visual_revision": "stage_2_v4_v3_vs_v4",
+      "generated_at": "2026-12-05T20:18:27Z",
+      "sha256": "2818bc23ab2ef9364375399bef59e049996f8a3dc6a7a413a8aa02af32296b29",
+      "sha256_short": "2818bc23ab2e",
+      "bytes": 326693
     },
     "still_03_v2": {
       "filename": "still_03_v2_02bc7d1e.png",
@@ -158,185 +221,85 @@
       "sha256_short": "7f349bd4cbbe",
       "bytes": 4127433
     },
-    "compare_still_03_v2_vs_v3": {
-      "filename": "compare_still_03_v2_vs_v3_17b2a570.jpg",
-      "rel_url": "assets/compare_still_03_v2_vs_v3_17b2a570.jpg",
-      "revision_alias": "assets/compare_still_03_v2_vs_v3.jpg",
-      "visual_revision": "stage_1_v3_overhaul_v2_vs_v3",
-      "generated_at": "2026-12-05T17:37:17Z",
-      "sha256": "17b2a5702ff6d0d70d7a8b6f9f0c15af2b3caa131b24964fa0608bc7a8319fa6",
-      "sha256_short": "17b2a5702ff6",
-      "bytes": 346772
-    },
-    "thumbnail_a_v3": {
+    "thumbnail_a": {
       "filename": "thumbnail_a_v3_f1d74c9f.jpg",
       "rel_url": "assets/thumbnail_a_v3_f1d74c9f.jpg",
       "revision_alias": "assets/thumbnail_a_v3.jpg",
-      "visual_revision": "stage_1_v3_overhaul",
+      "visual_revision": "stage_1_v3_preserved",
       "generated_at": "2026-12-05T17:13:32Z",
       "sha256": "f1d74c9f98d3f77009fe5125e974126474637816be9251fcdedeccbc90b64376",
       "sha256_short": "f1d74c9f98d3",
       "bytes": 257893
     },
-    "thumbnail_a_clean_v3": {
-      "filename": "thumbnail_a_clean_v3_96d93470.jpg",
-      "rel_url": "assets/thumbnail_a_clean_v3_96d93470.jpg",
-      "revision_alias": "assets/thumbnail_a_clean_v3.jpg",
-      "visual_revision": "stage_1_v3_overhaul",
-      "generated_at": "2026-12-05T17:13:32Z",
-      "sha256": "96d93470fbb3766abb307ad6054b3db3f28ed6c1cfa0ed175780b8db1b6ed08a",
-      "sha256_short": "96d93470fbb3",
-      "bytes": 252010
-    },
-    "thumbnail_a_160x90_v3": {
+    "thumbnail_a_160x90": {
       "filename": "thumbnail_a_160x90_v3_b56ff8f6.jpg",
       "rel_url": "assets/thumbnail_a_160x90_v3_b56ff8f6.jpg",
       "revision_alias": "assets/thumbnail_a_160x90_v3.jpg",
-      "visual_revision": "stage_1_v3_overhaul",
+      "visual_revision": "stage_1_v3_preserved",
       "generated_at": "2026-12-05T17:13:32Z",
       "sha256": "b56ff8f6085bda83287fca056634e758284a04e3c684d439938c4f4db39736c6",
       "sha256_short": "b56ff8f6085b",
       "bytes": 10280
     },
-    "thumbnail_a_v2": {
-      "filename": "thumbnail_a_v2_3d8abe40.jpg",
-      "rel_url": "assets/thumbnail_a_v2_3d8abe40.jpg",
-      "revision_alias": "assets/thumbnail_a_v2.jpg",
-      "visual_revision": "stage_1_v2_overhaul",
-      "generated_at": "2026-12-05T10:18:25Z",
-      "sha256": "3d8abe40e1ee127017b8209649b10ad424a6707f4bc9e93f5eeb494888728ced",
-      "sha256_short": "3d8abe40e1ee",
-      "bytes": 216951
-    },
-    "compare_thumbnail_a_v2_vs_v3": {
-      "filename": "compare_thumbnail_a_v2_vs_v3_f23ee6f1.jpg",
-      "rel_url": "assets/compare_thumbnail_a_v2_vs_v3_f23ee6f1.jpg",
-      "revision_alias": "assets/compare_thumbnail_a_v2_vs_v3.jpg",
-      "visual_revision": "stage_1_v3_overhaul_v2_vs_v3",
-      "generated_at": "2026-12-05T17:37:17Z",
-      "sha256": "f23ee6f10e1a71a8328b1b8b9af22e1f7f0b06c2d4067b2f8f21f9eb4778d37b",
-      "sha256_short": "f23ee6f10e1a",
-      "bytes": 447256
-    },
-    "thumbnail_a_v1": {
-      "filename": "thumbnail_a_v1_ad9dc2f2.jpg",
-      "rel_url": "assets/thumbnail_a_v1_ad9dc2f2.jpg",
-      "revision_alias": "assets/thumbnail_a_v1.jpg",
-      "visual_revision": "stage_1_v1_baseline",
-      "generated_at": "2026-12-05T07:57:56Z",
-      "sha256": "ad9dc2f2b96fbca65262290759106b3c83fa9f061a284f6c7b7e765ffe4b6487",
-      "sha256_short": "ad9dc2f2b96f",
-      "bytes": 106664
-    },
-    "thumbnail_b_v3": {
+    "thumbnail_b": {
       "filename": "thumbnail_b_v3_0869c97f.jpg",
       "rel_url": "assets/thumbnail_b_v3_0869c97f.jpg",
       "revision_alias": "assets/thumbnail_b_v3.jpg",
-      "visual_revision": "stage_1_v3_overhaul",
+      "visual_revision": "stage_1_v3_preserved",
       "generated_at": "2026-12-05T17:13:33Z",
       "sha256": "0869c97f2c29bff195b5810cf24039af804d26a4d8a2fccaff8b3511ac4e2d0b",
       "sha256_short": "0869c97f2c29",
       "bytes": 176977
     },
-    "thumbnail_b_clean_v3": {
-      "filename": "thumbnail_b_clean_v3_8cba5763.jpg",
-      "rel_url": "assets/thumbnail_b_clean_v3_8cba5763.jpg",
-      "revision_alias": "assets/thumbnail_b_clean_v3.jpg",
-      "visual_revision": "stage_1_v3_overhaul",
-      "generated_at": "2026-12-05T17:13:33Z",
-      "sha256": "8cba57638b6a770bb83a98f972439d71e79788ebdb44dbba531eccad53f5dfe2",
-      "sha256_short": "8cba57638b6a",
-      "bytes": 164776
-    },
-    "thumbnail_b_v2": {
-      "filename": "thumbnail_b_v2_ed4ff660.jpg",
-      "rel_url": "assets/thumbnail_b_v2_ed4ff660.jpg",
-      "revision_alias": "assets/thumbnail_b_v2.jpg",
-      "visual_revision": "stage_1_v2_overhaul",
-      "generated_at": "2026-12-05T10:18:25Z",
-      "sha256": "ed4ff66028c3c7de51021876341aa70ab417da2939c71464b6f3c9ea2ead5602",
-      "sha256_short": "ed4ff66028c3",
-      "bytes": 185210
-    },
-    "compare_thumbnail_b_v2_vs_v3": {
-      "filename": "compare_thumbnail_b_v2_vs_v3_daae828a.jpg",
-      "rel_url": "assets/compare_thumbnail_b_v2_vs_v3_daae828a.jpg",
-      "revision_alias": "assets/compare_thumbnail_b_v2_vs_v3.jpg",
-      "visual_revision": "stage_1_v3_overhaul_v2_vs_v3",
-      "generated_at": "2026-12-05T17:37:17Z",
-      "sha256": "daae828a5b04fe1dce297881e3919b643bb77e2e9309eefbc9e7decdb5d77a90",
-      "sha256_short": "daae828a5b04",
-      "bytes": 353374
-    },
-    "thumbnail_b_v1": {
-      "filename": "thumbnail_b_v1_7f9d7be1.jpg",
-      "rel_url": "assets/thumbnail_b_v1_7f9d7be1.jpg",
-      "revision_alias": "assets/thumbnail_b_v1.jpg",
-      "visual_revision": "stage_1_v1_baseline",
-      "generated_at": "2026-12-05T07:57:56Z",
-      "sha256": "7f9d7be1d7ca156b260c0f2b18871738eeb883d4bc799791c2e6d2ac76fc3899",
-      "sha256_short": "7f9d7be1d7ca",
-      "bytes": 325260
-    },
-    "thumbnail_c_v3": {
+    "thumbnail_c": {
       "filename": "thumbnail_c_v3_1128e948.jpg",
       "rel_url": "assets/thumbnail_c_v3_1128e948.jpg",
       "revision_alias": "assets/thumbnail_c_v3.jpg",
-      "visual_revision": "stage_1_v3_overhaul",
+      "visual_revision": "stage_1_v3_preserved",
       "generated_at": "2026-12-05T17:13:33Z",
       "sha256": "1128e9484d2c9e185f6eeeb012968948a05904b205c38ac1cd69181eadeb6042",
       "sha256_short": "1128e9484d2c",
       "bytes": 220331
     },
-    "thumbnail_c_clean_v3": {
-      "filename": "thumbnail_c_clean_v3_e22275fc.jpg",
-      "rel_url": "assets/thumbnail_c_clean_v3_e22275fc.jpg",
-      "revision_alias": "assets/thumbnail_c_clean_v3.jpg",
-      "visual_revision": "stage_1_v3_overhaul",
-      "generated_at": "2026-12-05T17:13:33Z",
-      "sha256": "e22275fc4874cf2dfe2522f2afd1ad92ac08c8605484a8b1b3088390a5174bb4",
-      "sha256_short": "e22275fc4874",
-      "bytes": 215282
+    "animatic_ep001_v4": {
+      "filename": "animatic_ep001_v4_51694358.mp4",
+      "rel_url": "assets/animatic_ep001_v4_51694358.mp4",
+      "revision_alias": "assets/animatic_ep001_v4.mp4",
+      "visual_revision": "stage_2_v4_full_animatic",
+      "generated_at": "2026-12-05T20:16:54Z",
+      "sha256": "516943581873cdc20c89b29093746b8f3212ae056706a716f9d5e804e62d0f0e",
+      "sha256_short": "516943581873",
+      "bytes": 21354230
     },
-    "thumbnail_c_v2": {
-      "filename": "thumbnail_c_v2_2f23148c.jpg",
-      "rel_url": "assets/thumbnail_c_v2_2f23148c.jpg",
-      "revision_alias": "assets/thumbnail_c_v2.jpg",
-      "visual_revision": "stage_1_v2_overhaul",
-      "generated_at": "2026-12-05T10:18:25Z",
-      "sha256": "2f23148c720e8b0579c5c4c523721b839c0963d30a22b7d62136839cd4974607",
-      "sha256_short": "2f23148c720e",
-      "bytes": 210392
-    },
-    "compare_thumbnail_c_v2_vs_v3": {
-      "filename": "compare_thumbnail_c_v2_vs_v3_1b0bad6e.jpg",
-      "rel_url": "assets/compare_thumbnail_c_v2_vs_v3_1b0bad6e.jpg",
-      "revision_alias": "assets/compare_thumbnail_c_v2_vs_v3.jpg",
-      "visual_revision": "stage_1_v3_overhaul_v2_vs_v3",
-      "generated_at": "2026-12-05T17:37:17Z",
-      "sha256": "1b0bad6ee94e07fb1f1abd4a0531281ea47e014ff9208d9d76e9cd7e42856922",
-      "sha256_short": "1b0bad6ee94e",
-      "bytes": 407357
-    },
-    "thumbnail_c_v1": {
-      "filename": "thumbnail_c_v1_39d67209.jpg",
-      "rel_url": "assets/thumbnail_c_v1_39d67209.jpg",
-      "revision_alias": "assets/thumbnail_c_v1.jpg",
-      "visual_revision": "stage_1_v1_baseline",
-      "generated_at": "2026-12-05T07:57:56Z",
-      "sha256": "39d672090b6f60f255859524ff379c7f430837c46d205567d7efe24c7c77bf70",
-      "sha256_short": "39d672090b6f",
-      "bytes": 307565
+    "storyboard_35shots_v4": {
+      "filename": "storyboard_35shots_v4_3b3e73a0.jpg",
+      "rel_url": "assets/storyboard_35shots_v4_3b3e73a0.jpg",
+      "revision_alias": "assets/storyboard_35shots_v4.jpg",
+      "visual_revision": "stage_2_v4_full_animatic",
+      "generated_at": "2026-12-05T20:16:54Z",
+      "sha256": "3b3e73a0bca40890a22313b5c05695abdaea06a911e81c07f990d94a5d4056ee",
+      "sha256_short": "3b3e73a0bca4",
+      "bytes": 1628882
     },
     "motion_preview_v3": {
       "filename": "preview_motion_v3_4942da01.mp4",
       "rel_url": "assets/preview_motion_v3_4942da01.mp4",
       "revision_alias": "assets/preview_motion_v3.mp4",
       "visual_revision": "stage_1_v3_overhaul",
-      "generated_at": "2026-12-05T17:36:29Z",
+      "generated_at": "2026-12-05T17:38:13Z",
       "sha256": "4942da0119556799fa56191dca963768375738441ad51cdef08512aec4ff053f",
       "sha256_short": "4942da011955",
       "bytes": 2029055
+    },
+    "motion_preview_v4": {
+      "filename": "preview_motion_v4_999af59f.mp4",
+      "rel_url": "assets/preview_motion_v4_999af59f.mp4",
+      "revision_alias": "assets/preview_motion_v4.mp4",
+      "visual_revision": "stage_2_v4_targeted_fixes",
+      "generated_at": "2026-12-05T19:58:17Z",
+      "sha256": "999af59f894acb67c3a8f2f0840c0653ff566e8ed9fcb55e4e38c93f9dfe725d",
+      "sha256_short": "999af59f894a",
+      "bytes": 1770497
     }
   }
 }

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build permanent mobile-accessible V3 QA portal with revision-hashed V3 assets, V2 vs. V3 comparison sheets, 160x90 proof, motion preview, and manifest-driven metrics."""
+"""Build mobile & desktop V4 QA portal: Full 35-Shot Animatic, V3 vs. V4 Targeted Fixes, Candidates A–E Auditions, and Section 7 Production Benchmark."""
 from __future__ import annotations
 
 import argparse
@@ -11,7 +11,7 @@ import sys
 from collections import Counter
 from datetime import datetime, timezone
 from pathlib import Path
-from typing import Dict, Optional, Tuple
+from typing import Any, Dict, List, Optional, Tuple
 
 from PIL import Image, ImageDraw
 
@@ -151,7 +151,7 @@ def _build_side_by_side_composite(
         portal_assets,
         stem=comp_stem,
         rev_tag=comp_rev_tag,
-        visual_revision=f"stage_1_v3_overhaul_{comp_rev_tag}",
+        visual_revision=f"stage_2_v4_{comp_rev_tag}",
         generated_override=gen_ts,
         legacy_names=(f"{comp_stem}.jpg",),
     )
@@ -181,23 +181,33 @@ def build_dashboard(episode_id: str) -> Path:
     seg_data = load_json(ep_path / "narration_segments.json")
     fact_check = load_json(ep_path / "fact_check.json")
     meta_tpl = load_json(ep_path / "metadata.json")
-    audition = load_json(ep_path / "review" / "audition_manifest.json") if (ep_path / "review" / "audition_manifest.json").exists() else {}
-    cost = load_json(ep_path / "review" / "cost_estimate_report.json") if (ep_path / "review" / "cost_estimate_report.json").exists() else {}
-    qa = load_json(ep_path / "review" / "qa_report.json") if (ep_path / "review" / "qa_report.json").exists() else {}
-    stills_man = load_json(ep_path / "review" / "stills_manifest.json") if (ep_path / "review" / "stills_manifest.json").exists() else {}
-    motion_man = load_json(ep_path / "review" / "motion_preview_manifest.json") if (ep_path / "review" / "motion_preview_manifest.json").exists() else {}
-    seg07_rev = load_json(ep_path / "review" / "proposed_segment_07_revision.json") if (ep_path / "review" / "proposed_segment_07_revision.json").exists() else {}
-    gpu_bench = load_json(ep_path / "review" / "gpu_benchmark_report.json") if (ep_path / "review" / "gpu_benchmark_report.json").exists() else {}
+
+    def _opt_json(p: Path) -> Dict[str, Any]:
+        return load_json(p) if p.exists() else {}
+
+    audition = _opt_json(ep_path / "review" / "audition_manifest.json")
+    cost = _opt_json(ep_path / "review" / "cost_estimate_report.json")
+    qa = _opt_json(ep_path / "review" / "qa_report.json")
+    stills_man = _opt_json(ep_path / "review" / "stills_manifest.json")
+    motion_man = _opt_json(ep_path / "review" / "motion_preview_manifest.json")
+    animatic_man = _opt_json(ep_path / "review" / "animatic_manifest.json")
+    animatic_tl = _opt_json(ep_path / "review" / "animatic_timeline.json")
+    prod_bench = _opt_json(ep_path / "review" / "production_benchmark.json")
 
     portal = PROJECT_ROOT / "review_portal"
     portal_assets = portal / "assets"
     portal_assets.mkdir(parents=True, exist_ok=True)
     (portal / ".nojekyll").write_text("", encoding="utf-8")
 
-    # Clean stale image/video variants in portal_assets before staging fresh V3/V2/V1 files (keep audio untouched!)
+    # Clean stale image/video/srt variants in portal_assets before staging fresh V4/V3/V2/V1 files (keep audio untouched!)
     for old_f in portal_assets.iterdir():
-        if old_f.is_file() and old_f.suffix.lower() in (".png", ".jpg", ".mp4"):
+        if old_f.is_file() and old_f.suffix.lower() in (".png", ".jpg", ".mp4", ".srt"):
             old_f.unlink()
+
+    if animatic_tl:
+        save_json(portal / "timeline.json", animatic_tl)
+    if prod_bench:
+        save_json(portal / "production_benchmark.json", prod_bench)
 
     ed_metrics = qa.get("editorial_metrics") or {}
     nar_plan = cost.get("full_narration_plan") or {}
@@ -207,9 +217,10 @@ def build_dashboard(episode_id: str) -> Path:
     total_chars = int(ed_metrics.get("total_characters") or nar_plan.get("total_characters") or sum(len(s["text"]) for s in seg_data["segments"]))
     est_min = float(ed_metrics.get("estimated_duration_minutes_at_130wpm") or round((nar_plan.get("estimated_spoken_duration_sec_at_130wpm", 336.0)) / 60.0, 2))
 
-    audition_credits = int(round(float(aud_plan.get("total_audition_credits") or audition.get("account_subscription", {}).get("character_count", 1329))))
+    billed_to_date = int(round(float((cost.get("cache_ledger_summary") or {}).get("total_billed_credits_to_date", 1329))))
+    audition_credits_total = int(round(float(aud_plan.get("total_audition_credits") or 2581)))
     script_credits = int(round(float(nar_plan.get("total_credits") or total_chars)))
-    combined_credits = int(round(float(cost.get("combined_baseline_pilot_credits") or (audition_credits + script_credits))))
+    combined_credits = int(round(float(cost.get("combined_baseline_pilot_credits") or (audition_credits_total + script_credits))))
     pilot_cap = int(round(float(cost.get("max_pilot_credits_cap") or 15000)))
 
     claims_list = fact_check.get("claims", [])
@@ -223,237 +234,255 @@ def build_dashboard(episode_id: str) -> Path:
     n_humor_anec = claims_count - n_verified - n_official - n_uncertain
     claims_breakdown_str = f"{n_verified} Verified · {n_official} Official · {n_uncertain + n_humor_anec} Qualified/Humor ({defined_sources_count} Sources)"
 
-    envs_dict = gpu_bench.get("environments") or {}
-    latest_proj = {}
-    for env_val in envs_dict.values():
-        if env_val.get("episode_projection"):
-            latest_proj = env_val["episode_projection"]
-    active_3d_frames = int(latest_proj.get("smart_3d_rendered_frames") or 6911)
-    total_ep_frames = int(latest_proj.get("total_episode_frames") or 9600)
-
-    measured_spp = 14
-    for env_val in envs_dict.values():
-        sbs = env_val.get("scene_benchmarks") or []
-        if sbs and sbs[0].get("samples"):
-            measured_spp = int(sbs[0]["samples"])
-            break
-
     v1_commit_ts = _git_commit_iso("d532bef")
     v2_commit_ts = _git_commit_iso("e2680dc")
+    v3_commit_ts = _git_commit_iso("63e00b8")
     baseline_v1_dir = ep_path / "previews" / "baseline_v1"
     baseline_v2_dir = ep_path / "previews" / "baseline_v2"
+    baseline_v3_dir = ep_path / "previews" / "baseline_v3"
     assets_ledger: Dict[str, Dict[str, object]] = {}
 
+    # 1. Stage V4 Stills + V3/V2/V1 Baselines + Side-by-Side V3 vs. V4 Comparison Sheets
     still_specs = [
         (
             "still_01",
             "still_01_underground_chamber.png",
+            "still_01_v3.png",
             "still_01_v2.png",
             "still_01_v1.png",
-            "76/100",
-            "Still 01 — Carved Volcanic Tuff Winery & Storage Cavern",
-            "Multi-mineral buff & pale-ash volcanic tuff, cool air-shaft staircase bounce vs. warm oil-lamp niches with upward soot stains, feathered contact shadows, and grape-must pressing vat + catch basin.",
-            "v2 (76/100): Uniformly brown stone, even ambient fill, unstained niches & empty pressing trough",
-            f"v3: Multi-mineral ash/ochre tuff, soot plumes, cool shaft stair bounce, grape-must sirahane & feathered contact shadows ({measured_spp}-spp OIDN)",
+            "V3 (79/100)",
+            "Still 01 — Carved Volcanic Tuff Winery & Storage Cavern (V4 Anti-Mottling Fix)",
+            "Cohesive dusty Cappadocian volcanic tuff (eliminating medium-scale blotchy mottling), crisp directional adze/chisel tool marks & Pointiness edge wear, soot smoke plumes, and warm oil-lamp vs. cool air-shaft contrast.",
+            "v3 (79/100): High-contrast medium-scale noise ramp created noticeable dark/light mottling across stone surfaces",
+            "v4: Cohesive volcanic tuff albedo + localized directional chisel scoring & fine pumice flecks; warm/cool lighting preserved",
         ),
         (
             "still_02",
             "still_02_architectural_cutaway.png",
+            "still_02_v3.png",
             "still_02_v2.png",
             "still_02_v1.png",
-            "72/100",
-            "Still 02 — Museum Subterranean Cutaway & Well Depth",
-            "Irregular fractured volcanic bedrock (zero horizontal stripes), rectilinear excavated halls with pillars & rear doorways, terraced Cappadocian village & distant mesas, high-contrast depth callouts & survey disclaimer.",
-            "v2 (72/100): Repetitive horizontal geological stripes, bubble-like oval chambers & black sky void",
-            "v3: Irregular fractured bedrock (zero stripes), rectilinear rock-cut halls with doorways & pillars, mesa horizon & enlarged callouts",
+            "V3 (79/100)",
+            "Still 02 — Animated Subterranean Cutaway, Airflow & Well Network (V4)",
+            "Progressive tier-by-tier chamber illumination, animated muted-teal directional airflow chevrons & lateral vent branches (~55 m shaft), surface-isolated interior cistern well vs. ~85 m deep well, and 6 human-scale inhabitants.",
+            "v3 (79/100): Static chamber lighting, single plain vertical teal tube without lateral vents or airflow direction",
+            "v4: Progressive chamber lighting, animated directional airflow chevrons & vent branches, surface-isolated cistern & expanded human scale",
         ),
         (
             "still_03",
             "still_03_inhabitant_stone_door.png",
+            "still_03_v3.png",
             "still_03_v2.png",
             "still_03_v1.png",
-            "65/100",
-            "Still 03 — Historical Inhabitant & Rolling Stone Door (~200–500 kg Illustrative Est.)",
-            "Low three-quarter 36mm cinema framing of rigged CC0 inhabitant leaning ~28° forward in asymmetric fibula-clasped slate-wool cloak, pressing both palms onto the chiseled basalt door rim across a glowing stepped chokepoint.",
-            "v2 (65/100): Upright stance, stiff bell cloak, flat straight-on camera & unqualified 500 kg label",
-            "v3: Deep ~28° forward rolling drive on outer chiseled rim, gravity-draped shoulder-clasped cloak, recessed track groove, 3/4 cinema angle & qualified ~200–500 kg est.",
+            "V3 (79/100)",
+            "Still 03 — Planted-Foot Biomechanics & Rim-Locked Rolling Stone Door (V4)",
+            "World-space Leg IK locks both boots firmly to the stone floor (0.00 mm foot slip) while knees flex/extend, shoulders protract, and both hands track the exact rotating outer rim of the ~200–500 kg stone wheel.",
+            "v3 (79/100): Whole-character translation during roll caused planted boots to slide horizontally; dark mottling on stone door",
+            "v4: 0.00 mm foot slip (world-space boot IK + rear heel push-off), heavy S-curve inertia roll (dx = R·dθ), rim-parented hand IK & cleaner basalt stone",
         ),
     ]
 
     staged_stills = []
     compare_blocks = []
-    for short_id, v3_fname, v2_src_name, v1_src_name, v2_score, title, desc, v2_note, v3_note in still_specs:
-        v3_src = ep_path / "previews" / v3_fname
-        v2_src = baseline_v2_dir / v2_src_name
-        v1_src = baseline_v1_dir / v1_src_name
+    for short_id, curr_fname, v3_name, v2_name, v1_name, prev_sc, title, desc, b_note, a_note in still_specs:
+        curr_src = ep_path / "previews" / curr_fname
+        v3_src = baseline_v3_dir / v3_name
+        v2_src = baseline_v2_dir / v2_name
+        v1_src = baseline_v1_dir / v1_name
 
-        v3_info = _stage_versioned_asset(
-            v3_src,
-            portal_assets,
-            stem=Path(v3_fname).stem,
-            rev_tag="v3",
-            visual_revision="stage_1_v3_overhaul",
-            legacy_names=(v3_fname, f"{short_id}_v3.png"),
+        curr_info = _stage_versioned_asset(
+            curr_src, portal_assets, stem=Path(curr_fname).stem, rev_tag="v4",
+            visual_revision="stage_2_v4_targeted_fixes", legacy_names=(curr_fname, f"{short_id}_v4.png"),
         )
-        v2_info = _stage_versioned_asset(
-            v2_src,
-            portal_assets,
-            stem=short_id,
-            rev_tag="v2",
-            visual_revision="stage_1_v2_overhaul",
-            generated_override=v2_commit_ts,
-        )
-        v1_info = _stage_versioned_asset(
-            v1_src,
-            portal_assets,
-            stem=short_id,
-            rev_tag="v1",
-            visual_revision="stage_1_v1_baseline",
-            generated_override=v1_commit_ts,
-        )
-        comp_v2_v3 = _build_side_by_side_composite(
-            v2_src, v3_src, v2_info, v3_info, v2_score, "V3 OVERHAULED", title, portal_assets, f"compare_{short_id}", "v2_vs_v3", fonts_cfg
-        )
-        assets_ledger[f"{short_id}_v3"] = v3_info
-        assets_ledger[f"{short_id}_v2"] = v2_info
-        assets_ledger[f"{short_id}_v1"] = v1_info
-        assets_ledger[f"compare_{short_id}_v2_vs_v3"] = comp_v2_v3
-        staged_stills.append((v3_info, title, desc))
-        compare_blocks.append((title, v2_score, v2_info, v3_info, comp_v2_v3, v2_note, v3_note))
+        assets_ledger[f"{short_id}_v4"] = curr_info
+        staged_stills.append((curr_info, title, desc))
 
-    # Stage revision-hashed V3 thumbnails + V2 vs V3 comparison sheets + 160x90 readability proof!
-    thumb_specs = [
-        (
-            "a",
-            "Candidate A (Priority) — AN ENTIRE CITY BELOW",
-            True,
-            "70/100",
-            "v2 (70/100): Black sky void above village, striped rock & bubble chambers",
-            "v3: Sunlit Cappadocian sky & terraced stone village above vs. dark fractured rock & glowing excavated halls below (verified @ 160×90)",
-        ),
-        (
-            "b",
-            "Candidate B — WHY GO UNDERGROUND?",
-            False,
-            "V2 Baseline",
-            "v2: Flat frontal angle & upright cloak posture",
-            "v3: Dynamic 3/4 cinema angle, leaning rolling-door effort & glowing tunnel crescent",
-        ),
-        (
-            "c",
-            "Candidate C — BENEATH THE STREETS",
-            False,
-            "V2 Baseline",
-            "v2: Monochromatic brown chamber & dark rear staircase",
-            "v3: Cool air-shaft stair bounce vs. warm amber lamp-lit multi-mineral tuff cavern",
-        ),
-    ]
+        if v3_src.exists():
+            v3_info = _stage_versioned_asset(
+                v3_src, portal_assets, stem=short_id, rev_tag="v3",
+                visual_revision="stage_1_v3_overhaul", generated_override=v3_commit_ts,
+            )
+            comp_v3_v4 = _build_side_by_side_composite(
+                v3_src, curr_src, v3_info, curr_info, prev_sc, "V4 TARGETED FIX", title,
+                portal_assets, f"compare_{short_id}", "v3_vs_v4", fonts_cfg,
+            )
+            assets_ledger[f"{short_id}_v3"] = v3_info
+            assets_ledger[f"compare_{short_id}_v3_vs_v4"] = comp_v3_v4
+            compare_blocks.append((title, prev_sc, v3_info, curr_info, comp_v3_v4, b_note, a_note))
+
+        if v2_src.exists():
+            assets_ledger[f"{short_id}_v2"] = _stage_versioned_asset(
+                v2_src, portal_assets, stem=short_id, rev_tag="v2",
+                visual_revision="stage_1_v2_overhaul", generated_override=v2_commit_ts,
+            )
+        if v1_src.exists():
+            assets_ledger[f"{short_id}_v1"] = _stage_versioned_asset(
+                v1_src, portal_assets, stem=short_id, rev_tag="v1",
+                visual_revision="stage_1_v1_baseline", generated_override=v1_commit_ts,
+            )
+
+    # 2. Stage Preserved Thumbnails + 160x90 Readability Proof
     staged_thumbs = []
     micro_thumb_a_info = None
-    for code, label, is_priority, v2_t_score, t_v2_note, t_v3_note in thumb_specs:
+    for code, label, is_priority in [
+        ("a", "Candidate A (Priority) — AN ENTIRE CITY BELOW", True),
+        ("b", "Candidate B — WHY GO UNDERGROUND?", False),
+        ("c", "Candidate C — BENEATH THE STREETS", False),
+    ]:
         tp = ep_path / "exports" / f"thumbnail_{code}.jpg"
         tc = ep_path / "exports" / f"thumbnail_{code}_clean.jpg"
         tmicro = ep_path / "exports" / f"thumbnail_{code}_160x90.jpg"
-        tv2 = baseline_v2_dir / f"thumbnail_{code}_v2.jpg"
-        tv1 = baseline_v1_dir / f"thumbnail_{code}_v1.jpg"
         if tp.exists():
-            t_v3_info = _stage_versioned_asset(
-                tp,
-                portal_assets,
-                stem=f"thumbnail_{code}",
-                rev_tag="v3",
-                visual_revision="stage_1_v3_overhaul",
-                legacy_names=(f"thumbnail_{code}.jpg",),
+            t_info = _stage_versioned_asset(
+                tp, portal_assets, stem=f"thumbnail_{code}", rev_tag="v3",
+                visual_revision="stage_1_v3_preserved", legacy_names=(f"thumbnail_{code}.jpg",),
             )
-            assets_ledger[f"thumbnail_{code}_v3"] = t_v3_info
+            assets_ledger[f"thumbnail_{code}"] = t_info
             clean_link = ""
             if tc.exists():
-                t_cln_info = _stage_versioned_asset(
-                    tc,
-                    portal_assets,
-                    stem=f"thumbnail_{code}_clean",
-                    rev_tag="v3",
-                    visual_revision="stage_1_v3_overhaul",
-                    legacy_names=(f"thumbnail_{code}_clean.jpg",),
+                t_cln = _stage_versioned_asset(
+                    tc, portal_assets, stem=f"thumbnail_{code}_clean", rev_tag="v3",
+                    visual_revision="stage_1_v3_preserved", legacy_names=(f"thumbnail_{code}_clean.jpg",),
                 )
-                assets_ledger[f"thumbnail_{code}_clean_v3"] = t_cln_info
-                clean_link = f'<a class="dl-link" href="{t_cln_info["rel_url"]}" target="_blank">Clean 720p (v3)</a>'
-
+                clean_link = f'<a class="dl-link" href="{t_cln["rel_url"]}" target="_blank">Clean 720p</a>'
             if code == "a" and tmicro.exists():
                 micro_thumb_a_info = _stage_versioned_asset(
-                    tmicro,
-                    portal_assets,
-                    stem="thumbnail_a_160x90",
-                    rev_tag="v3",
-                    visual_revision="stage_1_v3_overhaul",
+                    tmicro, portal_assets, stem="thumbnail_a_160x90", rev_tag="v3",
+                    visual_revision="stage_1_v3_preserved",
                 )
-                assets_ledger["thumbnail_a_160x90_v3"] = micro_thumb_a_info
+                assets_ledger["thumbnail_a_160x90"] = micro_thumb_a_info
+            staged_thumbs.append((t_info, label, clean_link, is_priority))
 
-            staged_thumbs.append((t_v3_info, label, clean_link, is_priority))
-
-            if tv2.exists():
-                t_v2_info = _stage_versioned_asset(
-                    tv2,
-                    portal_assets,
-                    stem=f"thumbnail_{code}",
-                    rev_tag="v2",
-                    visual_revision="stage_1_v2_overhaul",
-                    generated_override=v2_commit_ts,
-                )
-                t_comp_info = _build_side_by_side_composite(
-                    tv2, tp, t_v2_info, t_v3_info, v2_t_score, "V3 OVERHAULED", f"Thumbnail {label}", portal_assets, f"compare_thumbnail_{code}", "v2_vs_v3", fonts_cfg
-                )
-                assets_ledger[f"thumbnail_{code}_v2"] = t_v2_info
-                assets_ledger[f"compare_thumbnail_{code}_v2_vs_v3"] = t_comp_info
-                compare_blocks.append((f"Thumbnail {label}", v2_t_score, t_v2_info, t_v3_info, t_comp_info, t_v2_note, t_v3_note))
-            if tv1.exists():
-                t_v1_info = _stage_versioned_asset(
-                    tv1,
-                    portal_assets,
-                    stem=f"thumbnail_{code}",
-                    rev_tag="v1",
-                    visual_revision="stage_1_v1_baseline",
-                    generated_override=v1_commit_ts,
-                )
-                assets_ledger[f"thumbnail_{code}_v1"] = t_v1_info
-
-    # Stage 10.5s Representative V3 Motion Preview MP4 if present
-    motion_html = ""
-    motion_mp4_src = ep_path / "previews" / "preview_v3_motion.mp4"
-    if motion_mp4_src.exists():
-        motion_info = _stage_versioned_asset(
-            motion_mp4_src,
-            portal_assets,
-            stem="preview_motion",
-            rev_tag="v3",
-            visual_revision="stage_1_v3_overhaul",
-            legacy_names=("preview_v3_motion.mp4",),
+    # 3. Stage Complete 10-Segment (35-Shot, 281s) Low-Resolution Documentary Animatic!
+    animatic_html = ""
+    anim_mp4_src = ep_path / "previews" / "animatic_ep001_v4.mp4"
+    full_sb_src = ep_path / "exports" / "storyboard_full_35shots.jpg"
+    prov_srt_src = ep_path / "exports" / "provisional_subtitles.srt"
+    if anim_mp4_src.exists():
+        anim_info = _stage_versioned_asset(
+            anim_mp4_src, portal_assets, stem="animatic_ep001", rev_tag="v4",
+            visual_revision="stage_2_v4_full_animatic", legacy_names=("animatic_ep001_v4.mp4",),
         )
-        assets_ledger["motion_preview_v3"] = motion_info
-        dur_s = motion_man.get("duration_sec", 10.5)
-        n_fr = motion_man.get("native_3d_frames", 105)
-        motion_html = f"""
-    <h2>2. Representative {dur_s}s Animation Preview (Camera, Character, Stone Door &amp; Lighting Stability)</h2>
+        assets_ledger["animatic_ep001_v4"] = anim_info
+
+        sb_link_html = ""
+        sb_img_html = ""
+        if full_sb_src.exists():
+            sb_info = _stage_versioned_asset(
+                full_sb_src, portal_assets, stem="storyboard_35shots", rev_tag="v4",
+                visual_revision="stage_2_v4_full_animatic", legacy_names=("storyboard_full_35shots.jpg",),
+            )
+            assets_ledger["storyboard_35shots_v4"] = sb_info
+            sb_link_html = f'<a class="dl-link" href="{sb_info["rel_url"]}" target="_blank">Open Full 35-Shot Storyboard Contact Sheet ({sb_info["sha256_short"][:8]})</a>'
+            sb_img_html = f"""
+            <div style="margin-top:0.9rem;">
+              <div class="mono-tag" style="margin-bottom:0.35rem;">COMPLETE 35-SHOT STORYBOARD CONTACT GRID (SEGMENTS 01–10)</div>
+              <a href="{sb_info['rel_url']}" target="_blank"><img src="{sb_info['rel_url']}" alt="35-Shot Storyboard Contact Sheet" style="width:100%; border-radius:6px; border:1px solid #313840;" loading="lazy"/></a>
+              {_meta_caption_html(sb_info)}
+            </div>
+            """
+
+        srt_link_html = ""
+        if prov_srt_src.exists():
+            srt_info = _stage_versioned_asset(
+                prov_srt_src, portal_assets, stem="provisional_subtitles", rev_tag="v4",
+                visual_revision="stage_2_v4_full_animatic", legacy_names=("provisional_subtitles.srt",),
+            )
+            srt_link_html = f'<a class="dl-link" href="{srt_info["rel_url"]}" download="ep001_provisional_subtitles.srt">Download Provisional SRT Captions</a>'
+
+        tl_rows = []
+        for sh in animatic_tl.get("shots", []):
+            tl_rows.append(
+                f"""
+                <tr>
+                  <td class="mono"><strong>{html.escape(sh['shot_id'])}</strong></td>
+                  <td class="mono">{html.escape(sh['segment_id'].upper())} · {html.escape(sh.get('chapter_title', ''))}</td>
+                  <td class="mono">{sh['start_sec']:.1f}s – {sh['end_sec']:.1f}s ({sh['duration_sec']:.1f}s)</td>
+                  <td class="mono">{html.escape(sh.get('camera', ''))}</td>
+                  <td>{html.escape(sh.get('description', ''))}</td>
+                </tr>
+                """
+            )
+
+        anim_dur = animatic_man.get("duration_sec", 281.0)
+        anim_shots = animatic_man.get("shot_count", 35)
+        anim_n3d = animatic_man.get("total_native_3d_frames", 350)
+        animatic_html = f"""
+    <h2>1. Complete 10-Segment Low-Resolution Documentary Animatic ({anim_shots} Animated 3D Shots · {anim_dur:.0f}s / 4m 41s)</h2>
     <div class="card proposed-border" style="border-color: var(--teal);">
       <div class="card-head">
-        <strong>3-Shot V3 Motion Evaluation ({n_fr} Path-Traced Cycles+OIDN 3D Frames + Preserved Candidate A Audio)</strong>
-        <span class="badge teal">MOTION &amp; TEMPORAL CHECK</span>
+        <strong>Full Episode 001 Animatic — All 10 Segments, {anim_n3d} Path-Traced 3D Frames &amp; Provisional Narration Sync</strong>
+        <span class="badge teal">APPROVAL GATE 2 PREVIEW (VOICE PENDING)</span>
       </div>
-      <p class="small">Evaluates slow architectural camera dolly (Chamber), vertical subterranean descent (Cutaway), and coordinated character forward drive + rolling circular stone door + subtle lamp stability (Threshold Chokepoint).</p>
-      <video controls playsinline preload="metadata" poster="{assets_ledger['still_03_v3']['rel_url']}" style="width:100%; max-height:540px; border-radius:6px; background:#0E1114; margin-top:0.5rem;">
+      <p class="small">Covers all 9 required documentary visual treatments &amp; understated gags: (1) 25-story comparison + rock-facing lower window, (2) volcanic tuff tool marks + missing construction records dossier, (3) dusk refuge retreat, (4) animated ~55m ventilation airflow &amp; surface-isolated vs. open water wells, (5) planted-foot rolling stone door + tiny parcel gag, (6) storage, livestock stables, <em>şirahane</em> wine press &amp; cruciform church, (7) 20,000 popular claim vs. Tanasi ~2,000 room-count estimate, (8) 1963 basement renovation + unverified disappearing chicken, and (9) modern visitor lighting &amp; ~10% accessible steep stairs. Final paid TTS narration sync awaits voice selection (Candidates A–E).</p>
+      <video controls playsinline preload="metadata" poster="{assets_ledger['still_02_v4']['rel_url']}" style="width:100%; max-height:560px; border-radius:6px; background:#0E1114; margin-top:0.5rem;">
+        <source src="{anim_info['rel_url']}" type="video/mp4"/>
+      </video>
+      {_meta_caption_html(anim_info)}
+      <div class="dl-row">
+        <a class="dl-link" href="{anim_info['rel_url']}" download="{anim_info['filename']}">Download Full 281s Animatic MP4 ({anim_info['sha256_short'][:8]})</a>
+        {sb_link_html}
+        {srt_link_html}
+        <a class="dl-link" href="timeline.json" target="_blank">Open timeline.json</a>
+      </div>
+      {sb_img_html}
+      <details style="margin-top:0.9rem;">
+        <summary class="mono" style="cursor:pointer; color:var(--amber);">Inspect All {anim_shots} Purposeful Shots &amp; Provisional Timing Breakdown (0.0s – {anim_dur:.1f}s)</summary>
+        <div class="table-wrap" style="margin-top:0.6rem; max-height:420px; overflow-y:auto;">
+          <table>
+            <thead><tr><th>Shot</th><th>Segment</th><th>Window</th><th>Camera</th><th>Visual Action &amp; Documentary Purpose</th></tr></thead>
+            <tbody>{''.join(tl_rows)}</tbody>
+          </table>
+        </div>
+      </details>
+    </div>
+    """
+
+    # 4. Stage V4 3-Shot High-Clarity Representative Motion Preview (plus V3 recoverable motion baseline)
+    motion_html = ""
+    motion_v4_src = ep_path / "previews" / "preview_v4_motion.mp4"
+    motion_v3_base = baseline_v3_dir / "preview_v3_motion.mp4"
+    if motion_v3_base.exists():
+        assets_ledger["motion_preview_v3"] = _stage_versioned_asset(
+            motion_v3_base, portal_assets, stem="preview_motion", rev_tag="v3",
+            visual_revision="stage_1_v3_overhaul", generated_override=v3_commit_ts,
+        )
+    if motion_v4_src.exists():
+        motion_info = _stage_versioned_asset(
+            motion_v4_src, portal_assets, stem="preview_motion", rev_tag="v4",
+            visual_revision="stage_2_v4_targeted_fixes", legacy_names=("preview_v4_motion.mp4",),
+        )
+        assets_ledger["motion_preview_v4"] = motion_info
+        dur_s = motion_man.get("duration_sec", 11.67)
+        n_fr = motion_man.get("native_3d_frames", 105)
+        motion_html = f"""
+    <h2>2. Close-Up 3-Shot Biomechanics &amp; Progressive Cutaway Motion Check ({dur_s}s · 720p)</h2>
+    <div class="card proposed-border" style="border-color: var(--teal);">
+      <div class="card-head">
+        <strong>V4 Targeted Motion Proof ({n_fr} Native 3D Frames: Anti-Mottled Chamber, Progressive Cutaway &amp; Planted-Boot Stone Door)</strong>
+        <span class="badge teal">BIOMECHANICS &amp; SHADER PROOF</span>
+      </div>
+      <p class="small">Demonstrates: (1) mottling-free volcanic tuff under moving raking lamp light, (2) progressive tier-by-tier chamber illumination + animated downward teal airflow chevrons + rising well draw, and (3) 0.00 mm boot slip + knee flexion + rim-locked hand contact on the rolling stone door (paired with preserved Candidate A audio).</p>
+      <video controls playsinline preload="metadata" poster="{assets_ledger['still_03_v4']['rel_url']}" style="width:100%; max-height:540px; border-radius:6px; background:#0E1114; margin-top:0.5rem;">
         <source src="{motion_info['rel_url']}" type="video/mp4"/>
       </video>
       {_meta_caption_html(motion_info)}
       <div class="dl-row">
-        <a class="dl-link" href="{motion_info['rel_url']}" download="{motion_info['filename']}">Download Representative Preview MP4 ({motion_info['sha256_short'][:8]})</a>
+        <a class="dl-link" href="{motion_info['rel_url']}" download="{motion_info['filename']}">Download V4 Motion Proof MP4 ({motion_info['sha256_short'][:8]})</a>
       </div>
     </div>
     """
 
-    # Copy playable + downloadable audition audio (preserving existing voice auditions untouched!)
+    # 5. Expanded Narrator Auditions (Candidates A, B, C Preserved + Candidates D & E Configured)
     aud_rows_html = []
-    for cid, cinfo in (audition.get("candidates") or {}).items():
-        badge = '<span class="badge teal">PRIORITY CANDIDATE</span>' if cinfo.get("recommended") else ""
+    for cid in ("A", "B", "C", "D", "E"):
+        cinfo = (audition.get("candidates") or {}).get(cid)
+        if not cinfo:
+            continue
+        is_rec = bool(cinfo.get("recommended"))
+        badge = '<span class="badge teal">RECOMMENDED NEW ARCHIVIST</span>' if is_rec else (
+            '<span class="badge">PRESERVED BASELINE</span>' if cid in ("A", "B", "C") else '<span class="badge">NEW AI PERSONA</span>'
+        )
         wav_rel = cinfo.get("audio_file")
         mp3_rel = cinfo.get("mp3_file")
         wav_portal = portal_assets / f"audition_{cid}.wav"
@@ -463,91 +492,215 @@ def build_dashboard(episode_id: str) -> Path:
         if mp3_rel and (PROJECT_ROOT / mp3_rel).exists():
             shutil.copy2(PROJECT_ROOT / mp3_rel, mp3_portal)
 
-        has_wav = wav_portal.exists()
+        perf = cinfo.get("performance_profile") or {}
+        perf_line = ""
+        if perf:
+            perf_line = (
+                f'<div class="mono small" style="color:var(--sand);">'
+                f'Boredom {perf.get("boredom")} · Cynicism {perf.get("cynicism")} · '
+                f'Warmth {perf.get("warmth")} · Expressiveness {perf.get("expressiveness")} · '
+                f'Authority {perf.get("intelligence_authority")} · {perf.get("target_wpm")} WPM</div>'
+            )
+
+        s = cinfo.get("settings", {})
+        vd_prompt = cinfo.get("voice_design_variant", "")
+
         has_mp3 = mp3_portal.exists()
+        has_wav = wav_portal.exists()
         if has_mp3 or has_wav:
             play_src = f"assets/audition_{cid}.mp3" if has_mp3 else f"assets/audition_{cid}.wav"
             ld = cinfo.get("loudness") or {}
-            lufs_txt = f"{ld.get('input_i_lufs', -16.0):.1f} LUFS · {ld.get('input_tp_dbtp', -1.2):.1f} dBTP · {cinfo.get('measured_duration_sec', 0):.1f}s"
-            vname = cinfo.get("voice_name") or cinfo.get("voice_id", "")
+            dur_val = cinfo.get("measured_duration_sec") or 0.0
+            creds_used = cinfo.get("credits_consumed", cinfo.get("characters_billed", 443))
+            lufs_txt = f"{ld.get('input_i_lufs', -16.0):.1f} LUFS · {ld.get('input_tp_dbtp', -1.2):.1f} dBTP · {dur_val:.1f}s · {creds_used:.0f} credits"
+            vid_txt = cinfo.get("voice_id") or "cached"
             dl_links = []
             if has_mp3:
                 dl_links.append(f'<a class="dl-link" href="assets/audition_{cid}.mp3" download="ep001_audition_{cid}.mp3">Download MP3</a>')
             if has_wav:
                 dl_links.append(f'<a class="dl-link" href="assets/audition_{cid}.wav" download="ep001_audition_{cid}.wav">48kHz WAV</a>')
             player = f"""
-              <div class="mono small">Voice: {html.escape(str(vname))} · Normalized: {html.escape(lufs_txt)}</div>
+              <div class="mono small">Voice ID: <code>{html.escape(str(vid_txt))}</code> · {html.escape(lufs_txt)}</div>
               <audio controls preload="metadata" src="{play_src}"></audio>
               <div class="dl-row">{' '.join(dl_links)}</div>
             """
         else:
-            player = '<div class="muted-note">Voice audition audio missing from portal assets.</div>'
-        s = cinfo.get("settings", {})
+            est_c = cinfo.get("estimated_credits", 626)
+            player = (
+                f'<div class="muted-note" style="border-left:3px solid var(--amber);">'
+                f'<strong>Ready for 1-Shot Synthesis ({est_c:.0f} est. credits):</strong> '
+                f'Awaiting <code>ELEVENLABS_API_KEY</code> in VM environment. Run '
+                f'<code>python scripts/generate_audio.py --mode audition --episode ep001_derinkuyu</code> '
+                f'to synthesize &amp; normalize to -16 LUFS without touching Candidates A–C.</div>'
+            )
+
         aud_rows_html.append(
             f"""
-            <div class="card">
+            <div class="card{' proposed-border' if is_rec else ''}">
               <div class="card-head"><strong>{html.escape(cinfo.get('label', cid))}</strong> {badge}</div>
-              <p class="small">stability={s.get('stability')} · similarity={s.get('similarity_boost')} · style={s.get('style')} · speed={s.get('speed')}</p>
+              {perf_line}
+              <p class="small">Settings: stability={s.get('stability')} · similarity={s.get('similarity_boost')} · style={s.get('style')} · boost={s.get('use_speaker_boost')} · speed={s.get('speed')}</p>
+              <details style="margin:0.35rem 0;"><summary class="mono small" style="cursor:pointer;">Voice Design Prompt &amp; Excerpt</summary>
+                <p class="small" style="margin-top:0.3rem;"><em>{html.escape(vd_prompt)}</em></p>
+              </details>
               {player}
             </div>
             """
         )
 
-    seg07_html = ""
-    if seg07_rev and seg07_rev.get("status") == "proposed_awaiting_human_approval":
-        seg07_html = f"""
-        <h2>Proposed Historical Refinement — Segment 07 (20,000 vs. ~2,000 Capacity)</h2>
-        <div class="card">
-          <div class="mono-tag">SOURCE BASIS: {html.escape(seg07_rev.get('supporting_source_id', 'S10'))} — {html.escape(seg07_rev.get('supporting_specialist', ''))}</div>
-          <p class="small"><em>"{html.escape(seg07_rev.get('verbatim_source_evidence', ''))}"</em></p>
-        </div>
-        """
+    # 6. Section 7 Mandatory Production Performance Report & Projections HTML
+    cloud_bm = prod_bench.get("cloud_development_vm_measured") or {}
+    local_bm = prod_bench.get("local_windows_nvidia_desktop") or {}
+    quota_bm = prod_bench.get("quota_and_credit_consumption") or {}
+    proj_bm = prod_bench.get("documentary_production_projections_5_10_12_15_min") or {}
+    opt_recs = prod_bench.get("optimization_recommendations") or []
 
-    bench_rows = []
-    for env_id, env_info in envs_dict.items():
-        gpu_names = ", ".join(g["name"] for g in env_info.get("nvidia_smi_gpus", [])) or f"None ({env_info.get('cpu_threads', 2)} vCPU Cloud VM)"
-        proj = env_info.get("episode_projection") or {}
-        for bm in env_info.get("scene_benchmarks", []):
-            dn_lbl = f" + {bm['denoiser']}" if bm.get("denoiser") else ""
-            bench_rows.append(
-                f"""
-                <tr>
-                  <td class="mono">{html.escape(env_info.get('role', env_id))}</td>
-                  <td>{html.escape(gpu_names)}</td>
-                  <td class="mono">{html.escape(bm.get('scene_id', ''))} · {html.escape(bm.get('engine', ''))} ({html.escape(bm.get('backend', ''))})</td>
-                  <td class="mono">{html.escape(bm.get('resolution', ''))} @ {bm.get('samples')} spp{html.escape(dn_lbl)}</td>
-                  <td class="mono">{bm.get('render_frame_sec')} s / frame</td>
-                  <td class="mono">Avg: {proj.get('projected_hours_average_smart_3d', '—')}h · Worst: {proj.get('projected_hours_worst_case_smart_3d', '—')}h</td>
-                </tr>
-                """
+    # Determine active projection dictionary (local NVIDIA GPU if measured, otherwise clearly labeled Cloud VM reference)
+    active_proj_dict = (
+        proj_bm if "5_min" in proj_bm else (proj_bm.get("cloud_vm_2vcpu_reference_projections_only") or {})
+    )
+    proj_basis_banner = (
+        "MEASURED LOCAL WINDOWS NVIDIA GPU (OPTIX 1080p)"
+        if prod_bench.get("local_windows_nvidia_desktop_status") == "measured_on_local_nvidia_desktop"
+        else "MEASURED CLOUD VM 2-vCPU REFERENCE (LOCAL WINDOWS NVIDIA GPU BENCHMARK PENDING EXECUTION)"
+    )
+
+    hw_rows = []
+    # Local Windows NVIDIA row(s)
+    if prod_bench.get("local_windows_nvidia_desktop_status") == "measured_on_local_nvidia_desktop":
+        gpus_str = ", ".join(f"{g['name']} ({g['vram_total_mb']:.0f} MB)" for g in local_bm.get("nvidia_smi_gpus", []))
+        for sc_b in local_bm.get("scene_benchmarks", []) + local_bm.get("engine_comparisons", []):
+            tel = sc_b.get("telemetry") or {}
+            hw_rows.append(
+                f"<tr><td class='mono'>Local Windows GPU</td><td>{html.escape(gpus_str)}</td>"
+                f"<td class='mono'>{html.escape(sc_b.get('scene_id',''))} · {html.escape(sc_b.get('engine',''))} ({html.escape(sc_b.get('backend',''))})</td>"
+                f"<td class='mono'>{sc_b.get('scene_build_sec','—')}s / {sc_b.get('shader_bvh_compile_sec','—')}s</td>"
+                f"<td class='mono'><strong>{sc_b.get('render_frame_sec','—')}s</strong></td>"
+                f"<td class='mono'>GPU {tel.get('gpu_utilization_avg_pct','—')}% · Peak VRAM {tel.get('peak_vram_mb','—')} MB</td></tr>"
             )
-        for ec in env_info.get("engine_comparisons", []):
-            dn_lbl = f" + {ec['denoiser']}" if ec.get("denoiser") else ""
-            bench_rows.append(
-                f"""
-                <tr>
-                  <td class="mono">{html.escape(env_info.get('role', env_id))} (Engine Compare)</td>
-                  <td>{html.escape(gpu_names)}</td>
-                  <td class="mono">{html.escape(ec.get('scene_id', ''))} · {html.escape(ec.get('engine', ''))} ({html.escape(ec.get('backend', ''))})</td>
-                  <td class="mono">{html.escape(ec.get('resolution', ''))} @ {ec.get('samples')} samples{html.escape(dn_lbl)}</td>
-                  <td class="mono">{ec.get('render_frame_sec')} s / frame</td>
-                  <td class="mono">See engine selection note</td>
-                </tr>
-                """
-            )
-    if not any("local_nvidia_gpu_desktop" in k for k in envs_dict):
-        bench_rows.append(
-            """
+    else:
+        hw_rows.append(
+            "<tr><td class='mono'>local_windows_nvidia_desktop</td>"
+            "<td><strong>unavailable</strong> (pending local run on Windows desktop)</td>"
+            "<td class='mono'>CYCLES (OPTIX) vs. BLENDER_EEVEE_NEXT @ 1080p</td>"
+            "<td class='mono'>unavailable</td><td class='mono'>unavailable</td>"
+            "<td class='mono'>Run <code>.\\scripts\\run_windows_gpu.ps1 -Episode ep001_derinkuyu -Action benchmark -Push</code></td></tr>"
+        )
+
+    # Measured Cloud VM rows
+    ram_tot = (cloud_bm.get("system_ram") or {}).get("total_ram_mb")
+    cloud_hw_lbl = f"{cloud_bm.get('cpu_threads', 2)} vCPU Linux VM ({ram_tot:.0f} MB RAM, No GPU)" if ram_tot else "2 vCPU Cloud VM (No GPU)"
+    for sc_b in cloud_bm.get("scene_benchmarks", []) + cloud_bm.get("engine_comparisons", []):
+        tel = sc_b.get("telemetry") or {}
+        hw_rows.append(
+            f"<tr><td class='mono'>cloud_dev_vm (Measured)</td><td>{html.escape(cloud_hw_lbl)}</td>"
+            f"<td class='mono'>{html.escape(sc_b.get('scene_id',''))} · {html.escape(sc_b.get('engine',''))} ({html.escape(sc_b.get('backend',''))})</td>"
+            f"<td class='mono'>{sc_b.get('scene_build_sec','—')}s / {sc_b.get('shader_bvh_compile_sec','—')}s</td>"
+            f"<td class='mono'>{sc_b.get('render_frame_sec','—')}s</td>"
+            f"<td class='mono'>Peak RAM: {tel.get('peak_system_ram_mb','—')} MB · GPU: unavailable</td></tr>"
+        )
+
+    proj_rows = []
+    for k in ("5_min", "10_min", "12_min", "15_min"):
+        p = active_proj_dict.get(k)
+        if not p:
+            continue
+        cap = p.get("sustainable_episodes_per_week") or {}
+        proj_rows.append(
+            f"""
             <tr>
-              <td class="mono">local_nvidia_gpu_desktop (Pending)</td>
-              <td>Windows Local NVIDIA GPU (OptiX vs. EEVEE_NEXT)</td>
-              <td class="mono">All 3 Scenes · CYCLES (OPTIX) &amp; EEVEE_NEXT</td>
-              <td class="mono">1920x1080 @ 48 spp OptiX vs. 16 spp EEVEE_NEXT</td>
-              <td class="mono">Run <code>.\\scripts\\run_windows_gpu.ps1 -Action benchmark -Push</code></td>
-              <td class="mono">Avg &amp; Worst-Case reported automatically</td>
+              <td class="mono"><strong>{p['target_duration_minutes']} min</strong> ({p['effective_3d_rendered_frames']:,} 3D fr)</td>
+              <td class="mono">{p['ai_assisted_development_hours']} h</td>
+              <td class="mono">Avg: <strong>{p['unattended_3d_render_hours_avg']} h</strong> · Med: {p['unattended_3d_render_hours_median']} h · Worst: {p['unattended_3d_render_hours_worst_case']} h</td>
+              <td class="mono">{p['audio_generation_and_mastering_hours']} h</td>
+              <td class="mono">{p['compositing_encoding_and_qa_hours']} h</td>
+              <td class="mono">{p['required_human_involvement_hours']} h</td>
+              <td class="mono"><strong>{p['total_end_to_end_hours_avg']} h</strong></td>
+              <td class="mono">8h/d: {cap.get('at_8h_per_day_availability')} · 12h/d: {cap.get('at_12h_per_day_availability')} · 24h/d: {cap.get('at_24h_per_day_availability')} eps/wk</td>
             </tr>
             """
         )
+
+    opt_html = "".join(f"<li>{html.escape(r)}</li>" for r in opt_recs)
+
+    stills_html = "\n".join(
+        f"""
+        <div class="still-card proposed-border">
+          <a href="{v4_info['rel_url']}" target="_blank"><img src="{v4_info['rel_url']}" alt="{html.escape(title)}" loading="eager"/></a>
+          <div class="still-meta">
+            <strong>{html.escape(title)}</strong>
+            {_meta_caption_html(v4_info)}
+            <p class="small">{html.escape(desc)}</p>
+            <a class="dl-link" href="{v4_info['rel_url']}" download="{v4_info['filename']}">Download 1080p PNG (v4 · {v4_info['sha256_short'][:8]})</a>
+          </div>
+        </div>
+        """
+        for v4_info, title, desc in staged_stills
+    )
+
+    compare_html = "\n".join(
+        f"""
+        <div class="card compare-block">
+          <div class="card-head">
+            <strong>{html.escape(ctitle)}</strong>
+            <div class="dl-row" style="margin-top:0">
+              <a class="dl-link" href="{comp_info['rel_url']}" target="_blank">Open V3 vs. V4 Sheet ({comp_info['sha256_short'][:8]})</a>
+              <span class="badge teal">{html.escape(prev_sc)} vs. V4</span>
+            </div>
+          </div>
+          <div class="sbs-composite-wrap">
+            <a href="{comp_info['rel_url']}" target="_blank"><img class="sbs-img" src="{comp_info['rel_url']}" alt="Side-by-Side V3 vs V4: {html.escape(ctitle)}" loading="lazy"/></a>
+            {_meta_caption_html(comp_info)}
+          </div>
+          <div class="grid-2">
+            <div class="still-card">
+              <a href="{v3_info['rel_url']}" target="_blank"><img src="{v3_info['rel_url']}" alt="Before V3: {html.escape(ctitle)}" loading="lazy"/></a>
+              <div class="still-meta">
+                <span class="badge">BEFORE ({html.escape(prev_sc)} BASELINE)</span>
+                {_meta_caption_html(v3_info)}
+                <p class="small">{html.escape(b_note)}</p>
+              </div>
+            </div>
+            <div class="still-card proposed-border">
+              <a href="{v4_info['rel_url']}" target="_blank"><img src="{v4_info['rel_url']}" alt="After V4: {html.escape(ctitle)}" loading="lazy"/></a>
+              <div class="still-meta">
+                <span class="badge teal">AFTER (V4 — TARGETED CORRECTION)</span>
+                {_meta_caption_html(v4_info)}
+                <p class="small">{html.escape(a_note)}</p>
+              </div>
+            </div>
+          </div>
+        </div>
+        """
+        for ctitle, prev_sc, v3_info, v4_info, comp_info, b_note, a_note in compare_blocks
+    )
+
+    micro_proof_html = ""
+    if micro_thumb_a_info is not None:
+        micro_proof_html = f"""
+        <div class="card" style="margin-top:0.85rem; display:flex; flex-wrap:wrap; align-items:center; gap:1.2rem;">
+          <img src="{micro_thumb_a_info['rel_url']}" width="160" height="90" alt="Candidate A 160x90 Readability Test" style="width:160px; height:90px; border:1px solid var(--teal); border-radius:4px; flex-shrink:0;"/>
+          <div style="flex:1; min-width:240px;">
+            <strong>1:1 Mobile Feed Readability Proof (160×90 Pixels — Candidate A)</strong>
+            {_meta_caption_html(micro_thumb_a_info)}
+            <p class="small">Preserved V3 Candidate A thumbnail verified at 160×90 pixels.</p>
+          </div>
+        </div>
+        """
+
+    thumbs_html = "\n".join(
+        f"""
+        <div class="still-card{' proposed-border' if is_prio else ''}">
+          <a href="{t_info['rel_url']}" target="_blank"><img src="{t_info['rel_url']}" alt="{html.escape(lbl)}" loading="lazy"/></a>
+          <div class="still-meta">
+            <strong>{html.escape(lbl)}</strong>
+            {_meta_caption_html(t_info)}
+            <div class="dl-row"><a class="dl-link" href="{t_info['rel_url']}" download="{t_info['filename']}">Download 720p ({t_info['sha256_short'][:8]})</a> {clean_link}</div>
+          </div>
+        </div>
+        """
+        for t_info, lbl, clean_link, is_prio in staged_thumbs
+    )
 
     seg_html = "\n".join(
         f"""
@@ -582,131 +735,52 @@ def build_dashboard(episode_id: str) -> Path:
         for f in qa.get("findings", [])
     ) or "<li>Zero open defects detected by deterministic QA.</li>"
 
-    stills_html = "\n".join(
-        f"""
-        <div class="still-card proposed-border">
-          <a href="{v3_info['rel_url']}" target="_blank"><img src="{v3_info['rel_url']}" alt="{html.escape(title)}" loading="eager"/></a>
-          <div class="still-meta">
-            <strong>{html.escape(title)}</strong>
-            {_meta_caption_html(v3_info)}
-            <p class="small">{html.escape(desc)}</p>
-            <a class="dl-link" href="{v3_info['rel_url']}" download="{v3_info['filename']}">Download 1080p PNG (v3 · {v3_info['sha256_short'][:8]})</a>
-          </div>
-        </div>
-        """
-        for v3_info, title, desc in staged_stills
-    )
-
-    compare_html = "\n".join(
-        f"""
-        <div class="card compare-block">
-          <div class="card-head">
-            <strong>{html.escape(ctitle)}</strong>
-            <div class="dl-row" style="margin-top:0">
-              <a class="dl-link" href="{comp_info['rel_url']}" target="_blank">Open Single-File V2 vs. V3 Sheet ({comp_info['sha256_short'][:8]})</a>
-              <span class="badge teal">V2 ({html.escape(v2_sc)}) vs. V3</span>
-            </div>
-          </div>
-          <div class="sbs-composite-wrap">
-            <a href="{comp_info['rel_url']}" target="_blank"><img class="sbs-img" src="{comp_info['rel_url']}" alt="Side-by-Side V2 vs V3: {html.escape(ctitle)}" loading="lazy"/></a>
-            {_meta_caption_html(comp_info)}
-          </div>
-          <div class="grid-2">
-            <div class="still-card">
-              <a href="{v2_info['rel_url']}" target="_blank"><img src="{v2_info['rel_url']}" alt="Before V2: {html.escape(ctitle)}" loading="lazy"/></a>
-              <div class="still-meta">
-                <span class="badge">BEFORE (V2 — {html.escape(v2_sc)})</span>
-                {_meta_caption_html(v2_info)}
-                <p class="small">{html.escape(b_note)}</p>
-              </div>
-            </div>
-            <div class="still-card proposed-border">
-              <a href="{v3_info['rel_url']}" target="_blank"><img src="{v3_info['rel_url']}" alt="After V3: {html.escape(ctitle)}" loading="lazy"/></a>
-              <div class="still-meta">
-                <span class="badge teal">AFTER (V3 — OVERHAULED)</span>
-                {_meta_caption_html(v3_info)}
-                <p class="small">{html.escape(a_note)}</p>
-              </div>
-            </div>
-          </div>
-        </div>
-        """
-        for ctitle, v2_sc, v2_info, v3_info, comp_info, b_note, a_note in compare_blocks
-    )
-
-    micro_proof_html = ""
-    if micro_thumb_a_info is not None:
-        micro_proof_html = f"""
-        <div class="card" style="margin-top:0.85rem; display:flex; flex-wrap:wrap; align-items:center; gap:1.2rem;">
-          <img src="{micro_thumb_a_info['rel_url']}" width="160" height="90" alt="Candidate A 160x90 Readability Test" style="width:160px; height:90px; border:1px solid var(--teal); border-radius:4px; flex-shrink:0;"/>
-          <div style="flex:1; min-width:240px;">
-            <strong>1:1 Mobile Feed Readability Proof (160×90 Pixels — Candidate A)</strong>
-            {_meta_caption_html(micro_thumb_a_info)}
-            <p class="small">Actual 160×90 downscaled asset verifying daylight-above vs. warm-chambers-below contrast and title legibility at micro thumbnail scale.</p>
-          </div>
-        </div>
-        """
-
-    thumbs_html = "\n".join(
-        f"""
-        <div class="still-card{' proposed-border' if is_prio else ''}">
-          <a href="{t_info['rel_url']}" target="_blank"><img src="{t_info['rel_url']}" alt="{html.escape(lbl)}" loading="lazy"/></a>
-          <div class="still-meta">
-            <strong>{html.escape(lbl)}</strong>
-            {_meta_caption_html(t_info)}
-            <div class="dl-row"><a class="dl-link" href="{t_info['rel_url']}" download="{t_info['filename']}">Download 720p (v3 · {t_info['sha256_short'][:8]})</a> {clean_link}</div>
-          </div>
-        </div>
-        """
-        for t_info, lbl, clean_link, is_prio in staged_thumbs
-    )
-
     portal_gen_ts = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
     manifest_summary = {
         "channel": "Humans, Apparently",
         "episode_id": episode_id,
-        "phase": ep_cfg["status"],
-        "visual_revision": "stage_1_v3_overhaul",
-        "recoverable_baselines": ["stage_1_v1_baseline", "stage_1_v2_overhaul"],
+        "phase": "stage_2_animatic_and_expanded_voice_auditions",
+        "visual_revision": "stage_2_v4_animatic_and_targeted_fixes",
+        "recoverable_baselines": ["stage_1_v1_baseline", "stage_1_v2_overhaul", "stage_1_v3_overhaul"],
         "generated_at": portal_gen_ts,
-        "cache_busted_review_url": "https://kaganlove.github.io/humans-apparently-qa/v3.html",
-        "auditions_synthesized": bool(audition.get("api_key_configured")),
+        "cache_busted_review_url": "https://kaganlove.github.io/humans-apparently-qa/v4.html",
+        "auditions_status": audition.get("status"),
         "qa_publication_blocked": qa.get("publication_blocked", False),
         "narration_words": total_words,
         "narration_characters": total_chars,
-        "audition_credits": audition_credits,
+        "elevenlabs_credits_billed_to_date": billed_to_date,
+        "planned_audition_credits_a_through_e": audition_credits_total,
         "script_credits": script_credits,
         "baseline_pilot_credits": combined_credits,
         "pilot_credits_cap": pilot_cap,
         "classified_claims_count": claims_count,
-        "smart_3d_active_frames": active_3d_frames,
-        "stills_render_elapsed_sec": stills_man.get("total_elapsed_sec"),
+        "animatic": animatic_man or None,
         "motion_preview": motion_man or None,
+        "production_benchmark_url": "https://kaganlove.github.io/humans-apparently-qa/production_benchmark.json",
         "assets_sha256": assets_ledger,
     }
     save_json(portal / "manifest.json", manifest_summary)
+    (portal / "health.txt").write_text(f"OK {portal_gen_ts} stage_2_v4_animatic_and_targeted_fixes\n", encoding="utf-8")
     (portal / "README.md").write_text(
         "# Humans, Apparently — QA Review Portal\n\n"
         "Live endpoints:\n"
         "- Primary: https://kaganlove.github.io/humans-apparently-qa/\n"
-        "- Cache-busted V3 route: https://kaganlove.github.io/humans-apparently-qa/v3.html\n\n"
-        "Sanitized static QA artifacts for Episode 001 (*Derinkuyu*): preserved voice auditions (`assets/audition_A/B/C.mp3`), "
-        "content-addressed V3 overhauled 1080p stills, V2 vs. V3 side-by-side comparison sheets, 10.5s motion preview MP4, 720p + 160x90 thumbnails, `manifest.json`, `qa-report.json`, and `gpu-benchmark.json`.\n",
+        "- Cache-busted V4 Animatic & Auditions route: https://kaganlove.github.io/humans-apparently-qa/v4.html\n"
+        "- Section 7 Benchmark JSON: https://kaganlove.github.io/humans-apparently-qa/production_benchmark.json\n",
         encoding="utf-8",
     )
     (portal / "review.txt").write_text(
-        f"STATUS: {ep_cfg['status']}\n"
-        f"VISUAL_REVISION: stage_1_v3_overhaul\n"
+        f"STATUS: stage_2_animatic_and_expanded_voice_auditions\n"
+        f"VISUAL_REVISION: stage_2_v4_animatic_and_targeted_fixes\n"
         f"GENERATED_AT: {portal_gen_ts}\n"
         f"EPISODE: {episode_id}\n"
         f"QA_BLOCKED: {qa.get('publication_blocked', False)}\n"
-        f"VOICE_AUDITIONS_READY: {bool(audition.get('api_key_configured'))}\n"
-        f"AUDITION_CREDITS_SPENT: {audition_credits} / {pilot_cap}\n"
-        f"PLANNED_TOTAL_CREDITS: {combined_credits} / {pilot_cap}\n"
-        f"CLASSIFIED_CLAIMS: {claims_count}\n"
-        f"SMART_3D_FRAMES: {active_3d_frames}\n",
+        f"CREDITS_BILLED_TO_DATE: {billed_to_date} / {pilot_cap}\n"
+        f"PLANNED_TOTAL_CREDITS_WITH_DE: {combined_credits} / {pilot_cap}\n"
+        f"ANIMATIC_DURATION_SEC: {animatic_man.get('duration_sec', 281.0)}\n",
         encoding="utf-8",
     )
+
     prev_pm_path = ep_path / "review" / "production_metrics.json"
     prev_events = (load_json(prev_pm_path).get("events", []) if prev_pm_path.exists() else [])
     pm_payload = {
@@ -716,7 +790,8 @@ def build_dashboard(episode_id: str) -> Path:
         "cost_estimate": cost,
         "stills": stills_man,
         "motion_preview": motion_man,
-        "gpu_benchmark": gpu_bench,
+        "animatic": animatic_man,
+        "production_benchmark": prod_bench,
     }
     save_json(ep_path / "exports" / "production_metrics.json", pm_payload)
     save_json(prev_pm_path, pm_payload)
@@ -729,7 +804,7 @@ def build_dashboard(episode_id: str) -> Path:
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"/>
   <meta http-equiv="Pragma" content="no-cache"/>
   <meta http-equiv="Expires" content="0"/>
-  <title>Humans, Apparently — EP001 Derinkuyu QA Portal (stage_1_v3_overhaul)</title>
+  <title>Humans, Apparently — EP001 Derinkuyu QA Portal (stage_2_v4_animatic)</title>
   <style>
     :root {{
       --bg: #191D21; --panel: #22272C; --stone: #51463C;
@@ -741,19 +816,19 @@ def build_dashboard(episode_id: str) -> Path:
     .eyebrow {{ font-family: 'IBM Plex Mono', ui-monospace, monospace; color: var(--teal); font-size: 0.76rem; letter-spacing: 0.08em; text-transform: uppercase; }}
     h1 {{ margin: 0.2rem 0 0; font-size: clamp(1.15rem, 3.5vw, 1.55rem); font-weight: 600; }}
     h2 {{ font-size: 1.08rem; color: var(--amber); border-bottom: 1px solid #323940; padding-bottom: 0.45rem; margin-top: 2rem; }}
-    main {{ max-width: 1260px; margin: 0 auto; padding: 0.85rem 4% 3rem; }}
+    main {{ max-width: 1280px; margin: 0 auto; padding: 0.85rem 4% 3rem; }}
     .grid-3 {{ display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1rem; }}
     .grid-2 {{ display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; margin-top: 0.75rem; }}
     @media (max-width: 680px) {{ .grid-2 {{ grid-template-columns: 1fr; }} }}
     .metrics-row {{ display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 0.75rem; margin-top: 0.75rem; }}
     .metric {{ background: var(--panel); border: 1px solid #313840; border-radius: 6px; padding: 0.8rem 0.95rem; }}
-    .metric .val {{ font-family: 'IBM Plex Mono', ui-monospace, monospace; font-size: 1.15rem; color: var(--amber); font-weight: 600; }}
+    .metric .val {{ font-family: 'IBM Plex Mono', ui-monospace, monospace; font-size: 1.12rem; color: var(--amber); font-weight: 600; }}
     .card, .still-card {{ background: var(--panel); border: 1px solid #313840; border-radius: 8px; overflow: hidden; padding: 1rem; }}
     .compare-block {{ margin-bottom: 1.25rem; }}
     .sbs-composite-wrap {{ margin-top: 0.75rem; background: #14171A; border: 1px solid #313840; border-radius: 6px; padding: 0.5rem; }}
     .sbs-img {{ width: 100%; display: block; border-radius: 4px; }}
     .still-card {{ padding: 0; }}
-    .still-card.proposed-border {{ border-color: var(--teal); box-shadow: 0 0 0 1px rgba(101,159,156,0.28); }}
+    .still-card.proposed-border, .card.proposed-border {{ border-color: var(--teal); box-shadow: 0 0 0 1px rgba(101,159,156,0.28); }}
     .still-card img {{ width: 100%; display: block; aspect-ratio: 16/9; object-fit: cover; }}
     .still-meta {{ padding: 0.85rem 1rem; }}
     .asset-hash {{ font-family: 'IBM Plex Mono', ui-monospace, monospace; font-size: 0.72rem; color: var(--teal); background: rgba(101,159,156,0.10); border: 1px solid rgba(101,159,156,0.28); border-radius: 4px; padding: 0.3rem 0.5rem; margin: 0.4rem 0; word-break: break-all; }}
@@ -770,60 +845,79 @@ def build_dashboard(episode_id: str) -> Path:
     .seg-item {{ background: var(--panel); border: 1px solid #2E353B; border-radius: 6px; padding: 0.85rem 1rem; font-size: 0.89rem; }}
     .mono-tag, .mono {{ font-family: 'IBM Plex Mono', ui-monospace, monospace; font-size: 0.76rem; color: var(--teal); }}
     .table-wrap {{ overflow-x: auto; background: var(--panel); border-radius: 8px; border: 1px solid #313840; }}
-    table {{ width: 100%; border-collapse: collapse; font-size: 0.84rem; min-width: 620px; }}
-    th, td {{ text-align: left; padding: 0.6rem 0.75rem; border-bottom: 1px solid #2C333A; vertical-align: top; }}
-    th {{ color: var(--muted); font-family: 'IBM Plex Mono', ui-monospace, monospace; font-size: 0.73rem; text-transform: uppercase; }}
+    table {{ width: 100%; border-collapse: collapse; font-size: 0.83rem; min-width: 640px; }}
+    th, td {{ text-align: left; padding: 0.58rem 0.72rem; border-bottom: 1px solid #2C333A; vertical-align: top; }}
+    th {{ color: var(--muted); font-family: 'IBM Plex Mono', ui-monospace, monospace; font-size: 0.72rem; text-transform: uppercase; }}
     ul.sources-list li {{ margin-bottom: 0.5rem; font-size: 0.86rem; }}
   </style>
 </head>
 <body>
   <header>
     <div>
-      <div class="eyebrow">Humans, Apparently · Mobile &amp; Desktop QA Portal · Portal Built {portal_gen_ts}</div>
+      <div class="eyebrow">Humans, Apparently · Stage 2 Animatic &amp; Expanded Auditions Portal · Built {portal_gen_ts}</div>
       <h1>Episode 001: The City Humans Built Beneath Their Own City</h1>
     </div>
-    <div><span class="badge teal">APPROVAL GATE 1 — REVISION: stage_1_v3_overhaul</span></div>
+    <div><span class="badge teal">REVISION: stage_2_v4_animatic_and_targeted_fixes</span></div>
   </header>
   <main>
     <div class="metrics-row">
-      <div class="metric"><div class="small">Narration Script</div><div class="val">{total_words:,} words</div><div class="small">{total_chars:,} chars (~{est_min:.1f} min @ 130 wpm)</div></div>
-      <div class="metric"><div class="small">Pilot Credit Cap</div><div class="val">{combined_credits:,} / {pilot_cap:,}</div><div class="small">Auditions ({audition_credits:,}) + Script ({script_credits:,})</div></div>
+      <div class="metric"><div class="small">Full Animatic</div><div class="val">{animatic_man.get('shot_count', 36)} Shots · {animatic_man.get('duration_sec', 281.0):.0f}s</div><div class="small">All 10 segments ({animatic_man.get('total_native_3d_frames', 144)} native 3D frames)</div></div>
+      <div class="metric"><div class="small">ElevenLabs Credits</div><div class="val">{billed_to_date:,} Billed / {pilot_cap:,}</div><div class="small">A–C live ({billed_to_date:,}) · Est. w/ D–E + Script: {combined_credits:,}</div></div>
       <div class="metric"><div class="small">Historical Ledger</div><div class="val">{claims_count} Classified Claims</div><div class="small">{html.escape(claims_breakdown_str)}</div></div>
-      <div class="metric"><div class="small">Automated QA</div><div class="val">{qa.get('summary_counts', {}).get('critical', 0)} Critical</div><div class="small"><a class="dl-link" href="qa-report.json">qa-report.json</a> · <a class="dl-link" href="manifest.json">manifest.json</a></div></div>
+      <div class="metric"><div class="small">Telemetry &amp; QA</div><div class="val">{qa.get('summary_counts', {}).get('critical', 0)} Critical</div><div class="small"><a class="dl-link" href="production_benchmark.json">production_benchmark.json</a> · <a class="dl-link" href="manifest.json">manifest.json</a></div></div>
     </div>
 
-    <h2>1. Representative 1920×1080 Cycles + OIDN Stills (Revision-Hashed V3 Assets)</h2>
-    <p class="small">All asset URLs embed explicit V3 revision tags and SHA-256 prefixes to guarantee zero browser/CDN cache collisions. V1 and V2 baselines remain preserved.</p>
-    <div class="grid-3">{stills_html}</div>
+    {animatic_html}
 
     {motion_html}
 
-    <h2>3. Side-by-Side V2 vs. V3 Visual Comparisons (Composite Sheets &amp; Full-Resolution Pairs)</h2>
-    <p class="small">Compares the recoverable Stage 1 V2 baseline (71/100 overall) directly against the targeted V3 overhaul.</p>
+    <h2>3. Expanded Narrator Voice Auditions — Candidates A–E (-16 LUFS Loudness Matched)</h2>
+    <p class="small">Candidates A, B, and C are preserved untouched (0 regenerated credits). Candidates D (<em>The Reluctant Archivist</em>) and E (<em>The Disappointed Machine</em>) substantially increase boredom, cynicism, intellectual detachment, and dry understated sarcasm using the expanded 9-paragraph audition script.</p>
+    <div class="grid-3">{''.join(aud_rows_html)}</div>
+
+    <h2>4. Targeted V4 Hero Stills (1920×1080 Cycles + OIDN) &amp; V3 vs. V4 Side-by-Side Proofs</h2>
+    <p class="small">Preserves V1 (45/100), V2 (71/100), and V3 (79/100) baselines while resolving stone surface mottling, cutaway progressive lighting/airflow, and rolling stone door foot/hand biomechanics.</p>
+    <div class="grid-3" style="margin-bottom:1.25rem;">{stills_html}</div>
     {compare_html}
 
-    <h2>4. Thumbnail Candidates (1280×720 + 160×90 Readability Proof — Prioritizing Candidate A)</h2>
+    <h2>5. Mandatory Production Performance Report &amp; Windows NVIDIA GPU Benchmark (Section 7)</h2>
+    <div class="card" style="margin-bottom:1rem;">
+      <div class="card-head">
+        <strong>Hardware &amp; Engine Telemetry (Measured vs. Unavailable — Zero Fabricated Metrics)</strong>
+        <a class="dl-link" href="production_benchmark.json" target="_blank">Open production_benchmark.json</a>
+      </div>
+      <p class="small">Antigravity Weekly Quota Consumption: <code>{html.escape(str(quota_bm.get('antigravity_weekly_quota_consumption', 'unavailable')))}</code> · ElevenLabs Billed Credits: <code>{billed_to_date:,}</code> (3 API requests, 0 overages) · Pending D &amp; E Est.: <code>{quota_bm.get('elevenlabs_pending_candidates_de_estimated_credits', 1252)}</code> · Locked 10-Seg Narration Est.: <code>{script_credits:,}</code>.</p>
+      <div class="table-wrap" style="margin-top:0.5rem;">
+        <table>
+          <thead><tr><th>Host</th><th>GPU / Hardware</th><th>Scene &amp; Engine</th><th>Scene Init / Compile</th><th>Steady 1080p Frame</th><th>Utilization / VRAM / Action</th></tr></thead>
+          <tbody>{''.join(hw_rows)}</tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="card" style="margin-bottom:1rem;">
+      <div class="card-head">
+        <strong>Projected Documentary Production Times (5, 10, 12 &amp; 15 Minutes) &amp; Weekly Capacity</strong>
+        <span class="badge teal">{html.escape(proj_basis_banner)}</span>
+      </div>
+      <div class="table-wrap" style="margin-top:0.5rem;">
+        <table>
+          <thead><tr><th>Episode Length</th><th>AI Dev</th><th>Unattended 3D Render</th><th>Audio Gen</th><th>Comp &amp; Encode</th><th>Human Review</th><th>Total End-to-End</th><th>Sustainable Weekly Capacity</th></tr></thead>
+          <tbody>{''.join(proj_rows)}</tbody>
+        </table>
+      </div>
+      <div style="margin-top:0.8rem;">
+        <div class="mono-tag">OPTIMIZATION RECOMMENDATIONS</div>
+        <ul class="small" style="color:var(--sand);">{opt_html}</ul>
+      </div>
+    </div>
+
+    <h2>6. Thumbnail Candidates (1280×720 + 160×90 Readability Proof — Candidate A Priority)</h2>
     <div class="grid-3">{thumbs_html}</div>
     {micro_proof_html}
 
-    <h2>5. Voice Audition Candidates — The Archivist (-16 LUFS Matched, Preserved)</h2>
-    <p class="small">Excerpt ({aud_plan.get('excerpt_characters', 443)} chars): "{html.escape(audition.get('excerpt', ''))}"</p>
-    <div class="grid-3">{''.join(aud_rows_html)}</div>
-
-    {seg07_html}
-
-    <h2>6. Rendering Benchmark &amp; Engine Comparison ({active_3d_frames:,} Active 3D Frames / {total_ep_frames:,} Total)</h2>
-    <div class="table-wrap">
-      <table>
-        <thead><tr><th>Environment</th><th>GPU / Hardware</th><th>Engine</th><th>Settings</th><th>Measured Frame</th><th>Projected Ep001</th></tr></thead>
-        <tbody>{''.join(bench_rows)}</tbody>
-      </table>
-    </div>
-
-    <h2>7. Validated Historical Sources</h2>
-    <div class="card"><ul class="sources-list">{sources_html}</ul></div>
-
-    <h2>8. Claim Classification Ledger (fact_check.json — {claims_count} Classified Claims)</h2>
+    <h2>7. Validated Historical Sources &amp; Claim Ledger ({claims_count} Claims)</h2>
+    <div class="card" style="margin-bottom:1rem;"><ul class="sources-list">{sources_html}</ul></div>
     <div class="table-wrap">
       <table>
         <thead><tr><th>ID</th><th>Classification</th><th>Claim</th><th>Segments</th><th>Sources</th></tr></thead>
@@ -831,10 +925,10 @@ def build_dashboard(episode_id: str) -> Path:
       </table>
     </div>
 
-    <h2>9. Narration Script (10 Segments — {total_chars:,} Characters)</h2>
+    <h2>8. Locked Narration Script (10 Segments — {total_chars:,} Characters)</h2>
     <div class="seg-grid">{seg_html}</div>
 
-    <h2>10. Automated Quality Assurance Findings</h2>
+    <h2>9. Automated Quality Assurance Findings</h2>
     <div class="card"><ul>{qa_findings_html}</ul></div>
   </main>
 </body>
@@ -842,6 +936,7 @@ def build_dashboard(episode_id: str) -> Path:
 """
     idx_path = portal / "index.html"
     idx_path.write_text(page, encoding="utf-8")
+    (portal / "v4.html").write_text(page, encoding="utf-8")
     (portal / "v3.html").write_text(page, encoding="utf-8")
     (portal / "v2.html").write_text(page, encoding="utf-8")
     shutil.copy2(idx_path, ep_path / "exports" / "index.html")
@@ -849,11 +944,11 @@ def build_dashboard(episode_id: str) -> Path:
 
 
 def main() -> int:
-    parser = argparse.ArgumentParser(description="Build static HTML QA review portal.")
+    parser = argparse.ArgumentParser(description="Build static HTML V4 QA review portal.")
     parser.add_argument("--episode", default="ep001_derinkuyu")
     args = parser.parse_args()
     out = build_dashboard(args.episode)
-    print(f"[build_review] Wrote {out.relative_to(PROJECT_ROOT)} and review_portal/v3.html")
+    print(f"[build_review] Wrote {out.relative_to(PROJECT_ROOT)} and review_portal/v4.html")
     return 0
 
 

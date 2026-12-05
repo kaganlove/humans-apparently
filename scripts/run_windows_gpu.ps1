@@ -70,7 +70,8 @@ if ($Action -eq "benchmark") {
 # 5. Optional commit & push of benchmark report and sanitized QA portal
 if ($Push) {
     & $VenvPython scripts\run_qa.py --episode $Episode --stage 1
-    & git add "episodes/$Episode/review/gpu_benchmark_report.json" "review_portal/"
-    & git commit -m "Record Windows NVIDIA OptiX 3-scene benchmark for $Episode"
+    & $VenvPython scripts\publish_qa_portal.py --episode $Episode
+    & git add "episodes/$Episode/review/gpu_benchmark_report.json" "episodes/$Episode/review/production_benchmark.json" "review_portal/"
+    & git commit -m "Record measured Windows NVIDIA GPU Section 7 production benchmark for $Episode"
     & git push origin main
 }

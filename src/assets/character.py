@@ -402,8 +402,9 @@ def create_historical_inhabitant(
     mats: dict,
     height: float = 1.70,
     pose: str = "push_door",
+    return_ik_handles: bool = False,
 ):
-    """Build a rigged CC0 anatomical human inhabitant in layered woven Anatolian garments with IK hand placement."""
+    """Build a rigged CC0 anatomical human inhabitant in layered woven Anatolian garments with planted-foot & hand IK."""
     rig_data = _load_or_compile_cc0_rig()
     bone_names: List[str] = [str(x) for x in rig_data["bone_names"].tolist()]
     bone_parents: List[str] = [str(x) for x in rig_data["bone_parents"].tolist()]
@@ -461,9 +462,10 @@ def create_historical_inhabitant(
         if 0.20 < arm_dist < 0.44:
             tunic_top_v[vi, 2] -= 0.018 * math.sin(min(math.pi, (arm_dist - 0.20) * 11.0))
 
+    top_mat = mats["garment_cloak"] if pose == "modern_visitor" else mats["garment_wool"]
     _create_weighted_mesh_obj(
         bpy_mod, f"{name}_TunicUpper", tunic_top_v, tights_f[upper_face_mask], tights_w,
-        bone_names, arm_obj, mats["garment_wool"], solidify_thickness=0.003, subsurf_levels=1,
+        bone_names, arm_obj, top_mat, solidify_thickness=0.003, subsurf_levels=1,
     )
 
     boots_v = tights_v.copy()
@@ -478,18 +480,27 @@ def create_historical_inhabitant(
         bone_names, arm_obj, mats["leather_dark"], solidify_thickness=0.003, subsurf_levels=1,
     )
 
-    # Flowing Pleated Anatolian Tunic Skirt (cinched neatly inside leather belt at z=1.01m, flaring to z=0.35m)
+    # Flowing Pleated Anatolian Tunic Skirt (or modern trousers silhouette for modern_visitor)
     skirt_v = rig_data["skirt_v"].copy()
     skirt_f = rig_data["skirt_f"]
     skirt_w = rig_data["skirt_w"].copy()
+    if pose != "modern_visitor":
+        # Blend 48% root weight into lower skirt so woven wool hem drapes smoothly across wide strides without creasing!
+        i_rt = bone_names.index("root")
+        z_min_w, z_max_w = float(skirt_v[:, 2].min()), float(skirt_v[:, 2].max())
+        for vi in range(len(skirt_v)):
+            tw_hem = (z_max_w - skirt_v[vi, 2]) / max(z_max_w - z_min_w, 1e-4)
+            blend_rt = 0.25 + 0.35 * tw_hem
+            skirt_w[vi] *= (1.0 - blend_rt)
+            skirt_w[vi, i_rt] += blend_rt
     z_min_s, z_max_s = float(skirt_v[:, 2].min()), float(skirt_v[:, 2].max())
     for vi in range(len(skirt_v)):
         x, y, z = skirt_v[vi]
         t = (z_max_s - z) / max(z_max_s - z_min_s, 1e-4)
-        new_z = 1.02 - 0.67 * t
+        new_z = 1.02 - (0.56 if pose == "modern_visitor" else 0.67) * t
         ang = math.atan2(y, x)
-        cinch = 0.88 + 0.30 * (t ** 0.62)
-        pleat = (
+        cinch = (0.84 + 0.14 * t) if pose == "modern_visitor" else (0.88 + 0.30 * (t ** 0.62))
+        pleat = 0.008 * _cloth_fold(ang, 8.0, 0.3) if pose == "modern_visitor" else (
             0.026 * (t ** 0.76) * _cloth_fold(ang, 10.0, 0.3)
             + 0.012 * (t ** 1.02) * _cloth_fold(ang, 17.0, 1.4 - t)
         )
@@ -501,10 +512,11 @@ def create_historical_inhabitant(
         skirt_v[vi, 2] = new_z
     _create_weighted_mesh_obj(
         bpy_mod, f"{name}_TunicSkirt", skirt_v, skirt_f, skirt_w,
-        bone_names, arm_obj, mats["garment_wool"], solidify_thickness=0.005, subsurf_levels=1,
+        bone_names, arm_obj, mats["garment_linen"] if pose == "modern_visitor" else mats["garment_wool"],
+        solidify_thickness=0.005, subsurf_levels=1,
     )
 
-    # Visible Cinched Leather Waist Belt (outside tunic waist at z=0.985..1.038m)
+    # Visible Cinched Leather Waist Belt
     belt_segs = 32
     belt_v = []
     belt_f = []
@@ -525,39 +537,51 @@ def create_historical_inhabitant(
         bone_names, arm_obj, mats["leather_dark"], solidify_thickness=0.008, subsurf_levels=1,
     )
 
-    # Continuous Hooded Cowl + Tailored Back Mantle Cloak
-    hood_v, hood_f, hood_w, cloak_v, cloak_f, cloak_w = _build_hooded_cowl_and_mantle(body_v, body_w, bone_names)
-    _create_weighted_mesh_obj(
-        bpy_mod, f"{name}_HoodCowl", hood_v, hood_f, hood_w,
-        bone_names, arm_obj, mats["garment_cloak"], solidify_thickness=0.005, subsurf_levels=1,
-    )
-    _create_weighted_mesh_obj(
-        bpy_mod, f"{name}_MantleCloak", cloak_v, cloak_f, cloak_w,
-        bone_names, arm_obj, mats["garment_cloak"], solidify_thickness=0.006, subsurf_levels=1,
-    )
-
-    # Small circular bronze chlamys fibula clasp at right shoulder collar
-    if "bronze_clasp" in mats:
-        bpy_mod.ops.mesh.primitive_torus_add(
-            major_radius=0.024, minor_radius=0.0055, major_segments=20, minor_segments=8,
-            location=(0.118, 0.088, 1.375), rotation=(math.radians(68), math.radians(18), math.radians(-28)),
+    # Continuous Hooded Cowl + Tailored Back Mantle Cloak (omitted on modern_visitor so modern silhouette is unmistakable)
+    if pose != "modern_visitor":
+        hood_v, hood_f, hood_w, cloak_v, cloak_f, cloak_w = _build_hooded_cowl_and_mantle(body_v, body_w, bone_names)
+        _create_weighted_mesh_obj(
+            bpy_mod, f"{name}_HoodCowl", hood_v, hood_f, hood_w,
+            bone_names, arm_obj, mats["garment_cloak"], solidify_thickness=0.005, subsurf_levels=1,
         )
-        fib = bpy_mod.context.active_object
-        fib.name = f"{name}_BronzeFibula"
-        fib.parent = arm_obj
-        for p in fib.data.polygons:
-            p.use_smooth = True
-        fib.data.materials.append(mats["bronze_clasp"])
+        _create_weighted_mesh_obj(
+            bpy_mod, f"{name}_MantleCloak", cloak_v, cloak_f, cloak_w,
+            bone_names, arm_obj, mats["garment_cloak"], solidify_thickness=0.006, subsurf_levels=1,
+        )
+        if "bronze_clasp" in mats:
+            bpy_mod.ops.mesh.primitive_torus_add(
+                major_radius=0.024, minor_radius=0.0055, major_segments=20, minor_segments=8,
+                location=(0.118, 0.088, 1.375), rotation=(math.radians(68), math.radians(18), math.radians(-28)),
+            )
+            fib = bpy_mod.context.active_object
+            fib.name = f"{name}_BronzeFibula"
+            fib.parent = arm_obj
+            for p in fib.data.polygons:
+                p.use_smooth = True
+            fib.data.materials.append(mats["bronze_clasp"])
 
-    # Pose Skeleton cleanly using character-space rotations + exact 3D IK hand targets!
+    scale_fac = height / 1.70
+    arm_obj.scale = (scale_fac, scale_fac, scale_fac)
+    arm_obj.location = location
+    arm_obj.rotation_euler = (0.0, 0.0, yaw_rad)
+    bpy_mod.context.view_layer.update()
+
+    # Pose Skeleton cleanly using character-space rotations + IK hand & planted-foot targets
     bpy_mod.context.view_layer.objects.active = arm_obj
     bpy_mod.ops.object.mode_set(mode="POSE")
     pb = arm_obj.pose.bones
+    ik_handles = {}
 
-    def add_arm_ik(side: str, hand_loc: Tuple[float, float, float], pole_loc: Tuple[float, float, float]):
+    def add_arm_ik(
+        side: str,
+        hand_loc: Tuple[float, float, float],
+        pole_loc: Tuple[float, float, float],
+        world_space: bool = False,
+    ):
         tgt = bpy_mod.data.objects.new(f"{name}_IK_{side}", None)
         bpy_mod.context.collection.objects.link(tgt)
-        tgt.parent = arm_obj
+        if not world_space:
+            tgt.parent = arm_obj
         tgt.location = hand_loc
 
         pole = bpy_mod.data.objects.new(f"{name}_Pole_{side}", None)
@@ -570,35 +594,110 @@ def create_historical_inhabitant(
         cns.pole_target = pole
         cns.pole_angle = math.radians(-90.0 if side == "R" else 90.0)
         cns.chain_count = 4
-        return tgt
+        return tgt, pole
+
+    def add_world_leg_ik(
+        side: str,
+        ankle_world: Tuple[float, float, float],
+        knee_pole_local: Tuple[float, float, float],
+        foot_world_rot_euler: Tuple[float, float, float],
+    ):
+        # Gentle pose-space knee pre-bend so 4-bone leg IK solves cleanly forward without twisting tunic skirt!
+        _rotate_pose_bone_char_space(pb[f"upperleg01.{side}"], (1.0, 0.0, 0.0), -8.0)
+        _rotate_pose_bone_char_space(pb[f"lowerleg01.{side}"], (1.0, 0.0, 0.0), 16.0)
+
+        ft_tgt = bpy_mod.data.objects.new(f"{name}_FootIK_{side}", None)
+        bpy_mod.context.collection.objects.link(ft_tgt)
+        ft_tgt.location = ankle_world
+        ft_tgt.rotation_euler = foot_world_rot_euler
+
+        kpole = bpy_mod.data.objects.new(f"{name}_KneePole_{side}", None)
+        bpy_mod.context.collection.objects.link(kpole)
+        kpole.parent = arm_obj
+        kpole.location = knee_pole_local
+
+        cns = pb[f"lowerleg02.{side}"].constraints.new(type="IK")
+        cns.target = ft_tgt
+        cns.pole_target = kpole
+        cns.pole_angle = math.radians(-90.0)
+        cns.chain_count = 4
+
+        toe_tgt = bpy_mod.data.objects.new(f"{name}_ToeLock_{side}", None)
+        bpy_mod.context.collection.objects.link(toe_tgt)
+        dx_f = -math.sin(yaw_rad) * 0.14
+        dy_f = math.cos(yaw_rad) * 0.14
+        toe_tgt.location = (ankle_world[0] + dx_f, ankle_world[1] + dy_f, 0.024)
+
+        trk = pb[f"foot.{side}"].constraints.new(type="DAMPED_TRACK")
+        trk.target = toe_tgt
+        trk.track_axis = "TRACK_Y"
+        return ft_tgt, toe_tgt
 
     if pose == "push_door":
-        # Athletic low-center-of-gravity rolling drive:
-        # Back leg (left) extended pushing firmly off grounded boot sole; front leg (right) bent driving forward;
-        # pelvis & spine pitched ~22 deg forward into the thick stone wheel rim!
-        _rotate_pose_bone_char_space(pb["upperleg01.L"], (0.0, 1.0, 0.0), -6.5)
-        _rotate_pose_bone_char_space(pb["upperleg01.R"], (0.0, 1.0, 0.0), 6.5)
-
-        _rotate_pose_bone_char_space(pb["upperleg01.L"], (1.0, 0.0, 0.0), 17.5)   # rear driving leg extended back
-        _rotate_pose_bone_char_space(pb["lowerleg01.L"], (1.0, 0.0, 0.0), -9.5)
-        _rotate_pose_bone_char_space(pb["foot.L"], (1.0, 0.0, 0.0), -8.0)         # boot sole flat on carved floor!
-
-        _rotate_pose_bone_char_space(pb["upperleg01.R"], (1.0, 0.0, 0.0), -21.0)  # front bracing leg stepped forward
-        _rotate_pose_bone_char_space(pb["lowerleg01.R"], (1.0, 0.0, 0.0), 26.0)
-        _rotate_pose_bone_char_space(pb["foot.R"], (1.0, 0.0, 0.0), -5.0)         # front boot sole flat on floor!
-
-        # Spine leans deeply forward (~28 deg) & inclines hooded head downward into the heavy stone wheel effort!
-        _rotate_pose_bone_char_space(pb["spine05"], (1.0, 0.0, 0.0), -10.5)
-        _rotate_pose_bone_char_space(pb["spine04"], (1.0, 0.0, 0.0), -10.5)
-        _rotate_pose_bone_char_space(pb["spine02"], (1.0, 0.0, 0.0), -10.0)
-        _rotate_pose_bone_char_space(pb["spine02"], (0.0, 0.0, 1.0), 8.0)
+        # Spine leans deeply forward (~26 deg), shoulders protract cleanly & head inclines into the stone wheel effort
+        _rotate_pose_bone_char_space(pb["spine05"], (1.0, 0.0, 0.0), -9.5)
+        _rotate_pose_bone_char_space(pb["spine04"], (1.0, 0.0, 0.0), -9.5)
+        _rotate_pose_bone_char_space(pb["spine02"], (1.0, 0.0, 0.0), -9.5)
+        _rotate_pose_bone_char_space(pb["spine02"], (0.0, 0.0, 1.0), 7.0)
+        _rotate_pose_bone_char_space(pb["clavicle.R"], (0.0, 0.0, 1.0), -8.0)
+        _rotate_pose_bone_char_space(pb["clavicle.L"], (0.0, 0.0, 1.0), 8.0)
         _rotate_pose_bone_char_space(pb["neck01"], (1.0, 0.0, 0.0), -5.0)
-        _rotate_pose_bone_char_space(pb["head"], (0.0, 0.0, 1.0), -8.0)
-        bpy_mod.context.view_layer.update()
+        _rotate_pose_bone_char_space(pb["head"], (0.0, 0.0, 1.0), -7.0)
 
-        # Upper right hand braces chest-height stone rim; left hand levers mid-lower outer rim!
-        add_arm_ik("R", hand_loc=(0.13, 0.58, 1.18), pole_loc=(0.34, -0.10, 0.88))
-        add_arm_ik("L", hand_loc=(-0.11, 0.55, 0.96), pole_loc=(-0.34, -0.12, 0.78))
+        if return_ik_handles:
+            from mathutils import Vector
+
+            fwd_w = Vector((-math.sin(yaw_rad), math.cos(yaw_rad), 0.0))
+            right_w = Vector((math.cos(yaw_rad), math.sin(yaw_rad), 0.0))
+            base_w = Vector((location[0], location[1], 0.0))
+
+            # Balanced athletic pushing stance: front right boot braced ahead, rear left boot driving behind
+            ank_r = base_w + fwd_w * 0.17 + right_w * 0.115 + Vector((0.0, 0.0, 0.068))
+            ank_l = base_w - fwd_w * 0.17 - right_w * 0.115 + Vector((0.0, 0.0, 0.068))
+            ft_r, toe_r = add_world_leg_ik("R", tuple(ank_r), (0.14, 0.62, 0.48), (0.0, 0.0, yaw_rad))
+            ft_l, toe_l = add_world_leg_ik("L", tuple(ank_l), (-0.14, 0.52, 0.44), (0.0, 0.0, yaw_rad))
+
+            hand_r_w = base_w + fwd_w * 0.44 + right_w * 0.11 + Vector((0.0, 0.0, 1.08))
+            hand_l_w = base_w + fwd_w * 0.42 - right_w * 0.11 + Vector((0.0, 0.0, 0.90))
+            h_r, p_r = add_arm_ik("R", tuple(hand_r_w), (0.34, -0.10, 0.88), world_space=True)
+            h_l, p_l = add_arm_ik("L", tuple(hand_l_w), (-0.34, -0.12, 0.78), world_space=True)
+            ik_handles = {
+                "foot_R": ft_r,
+                "toe_R": toe_r,
+                "foot_L": ft_l,
+                "toe_L": toe_l,
+                "hand_R": h_r,
+                "hand_L": h_l,
+            }
+        else:
+            _rotate_pose_bone_char_space(pb["upperleg01.L"], (0.0, 1.0, 0.0), -6.5)
+            _rotate_pose_bone_char_space(pb["upperleg01.R"], (0.0, 1.0, 0.0), 6.5)
+            _rotate_pose_bone_char_space(pb["upperleg01.L"], (1.0, 0.0, 0.0), 17.5)
+            _rotate_pose_bone_char_space(pb["lowerleg01.L"], (1.0, 0.0, 0.0), -9.5)
+            _rotate_pose_bone_char_space(pb["foot.L"], (1.0, 0.0, 0.0), -8.0)
+            _rotate_pose_bone_char_space(pb["upperleg01.R"], (1.0, 0.0, 0.0), -21.0)
+            _rotate_pose_bone_char_space(pb["lowerleg01.R"], (1.0, 0.0, 0.0), 26.0)
+            _rotate_pose_bone_char_space(pb["foot.R"], (1.0, 0.0, 0.0), -5.0)
+            bpy_mod.context.view_layer.update()
+            add_arm_ik("R", hand_loc=(0.13, 0.56, 1.15), pole_loc=(0.34, -0.10, 0.88))
+            add_arm_ik("L", hand_loc=(-0.11, 0.53, 0.94), pole_loc=(-0.34, -0.12, 0.78))
+    elif pose == "carry_vessel":
+        _rotate_pose_bone_char_space(pb["upperleg01.L"], (1.0, 0.0, 0.0), 10.0)
+        _rotate_pose_bone_char_space(pb["lowerleg01.L"], (1.0, 0.0, 0.0), 8.0)
+        _rotate_pose_bone_char_space(pb["upperleg01.R"], (1.0, 0.0, 0.0), -12.0)
+        _rotate_pose_bone_char_space(pb["lowerleg01.R"], (1.0, 0.0, 0.0), 14.0)
+        _rotate_pose_bone_char_space(pb["spine04"], (1.0, 0.0, 0.0), -6.0)
+        bpy_mod.context.view_layer.update()
+        add_arm_ik("R", hand_loc=(0.16, 0.30, 1.02), pole_loc=(0.34, -0.18, 0.92))
+        add_arm_ik("L", hand_loc=(-0.16, 0.30, 0.98), pole_loc=(-0.34, -0.18, 0.90))
+    elif pose == "inspect_wall":
+        _rotate_pose_bone_char_space(pb["upperleg01.L"], (0.0, 1.0, 0.0), -6.0)
+        _rotate_pose_bone_char_space(pb["upperleg01.R"], (0.0, 1.0, 0.0), 6.0)
+        _rotate_pose_bone_char_space(pb["spine04"], (1.0, 0.0, 0.0), -11.0)
+        _rotate_pose_bone_char_space(pb["head"], (1.0, 0.0, 0.0), -8.0)
+        bpy_mod.context.view_layer.update()
+        add_arm_ik("R", hand_loc=(0.18, 0.38, 1.24), pole_loc=(0.34, -0.15, 0.96))
+        add_arm_ik("L", hand_loc=(-0.20, 0.12, 0.92), pole_loc=(-0.34, -0.22, 0.95))
     else:
         _rotate_pose_bone_char_space(pb["upperleg01.L"], (0.0, 1.0, 0.0), -7.5)
         _rotate_pose_bone_char_space(pb["upperleg01.R"], (0.0, 1.0, 0.0), 7.5)
@@ -611,10 +710,7 @@ def create_historical_inhabitant(
         add_arm_ik("L", hand_loc=(-0.21, 0.06, 0.86), pole_loc=(-0.34, -0.25, 1.02))
 
     bpy_mod.ops.object.mode_set(mode="OBJECT")
-
-    scale_fac = height / 1.70
-    arm_obj.scale = (scale_fac, scale_fac, scale_fac)
-    arm_obj.location = location
-    arm_obj.rotation_euler = (0.0, 0.0, yaw_rad)
     bpy_mod.context.view_layer.update()
+    if return_ik_handles:
+        return arm_obj, ik_handles
     return arm_obj

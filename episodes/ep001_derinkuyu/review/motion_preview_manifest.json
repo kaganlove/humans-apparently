@@ -1,27 +1,33 @@
 {
   "episode_id": "ep001_derinkuyu",
-  "visual_revision": "stage_1_v3_overhaul",
-  "file": "episodes/ep001_derinkuyu/previews/preview_v3_motion.mp4",
-  "duration_sec": 11.67,
-  "native_3d_frames": 105,
-  "native_fps": 9,
-  "output_resolution": "1280x720 (upscaled from 640x360 @ 5 spp Cycles + OIDN)",
+  "visual_revision": "stage_2_v4_targeted_fixes",
+  "file": "episodes/ep001_derinkuyu/previews/preview_v4_motion.mp4",
+  "duration_sec": 10.8,
+  "native_3d_frames": 54,
+  "native_fps": 5,
+  "output_resolution": "1280x720 @ 20 fps (upscaled from 512x288 @ 3 spp Cycles + OIDN)",
   "audio_track": "Candidate A Archivist excerpt (preserved, -16 LUFS, zero new TTS spend)",
   "shots": [
     {
       "shot_id": "shot_01_chamber",
-      "frames": 35,
-      "cached": true
+      "frames": 18,
+      "cached": false,
+      "elapsed_sec": 120.11,
+      "sec_per_frame": 6.67
     },
     {
       "shot_id": "shot_02_cutaway",
-      "frames": 35,
-      "cached": true
+      "frames": 18,
+      "cached": false,
+      "elapsed_sec": 95.08,
+      "sec_per_frame": 5.28
     },
     {
       "shot_id": "shot_03_stone_door",
-      "frames": 35,
-      "cached": true
+      "frames": 18,
+      "cached": false,
+      "elapsed_sec": 121.48,
+      "sec_per_frame": 6.75
     }
   ]
 }

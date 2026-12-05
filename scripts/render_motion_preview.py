@@ -18,15 +18,15 @@ from src.rendering.runner import run_blender_script  # noqa: E402
 
 
 SHOT_SPECS = [
-    ("shot_01_chamber", "build_audition_still_01_chamber", 35),
-    ("shot_02_cutaway", "build_audition_still_02_cutaway", 35),
-    ("shot_03_stone_door", "build_audition_still_03_stone_door", 35),
+    ("shot_01_chamber", "build_audition_still_01_chamber", 18),
+    ("shot_02_cutaway", "build_audition_still_02_cutaway", 18),
+    ("shot_03_stone_door", "build_audition_still_03_stone_door", 18),
 ]
 
 
 def render_shot_frames(episode_id: str, shot_id: str, force: bool = False) -> dict:
     ep_path = episode_dir(episode_id)
-    frames_root = ep_path / "previews" / "motion_v3_frames" / shot_id
+    frames_root = ep_path / "previews" / "motion_v4_frames" / shot_id
     frames_root.mkdir(parents=True, exist_ok=True)
 
     spec = next((s for s in SHOT_SPECS if s[0] == shot_id), None)
@@ -49,14 +49,14 @@ n_f = {n_frames}
 {builder_name}(bpy, bmesh, animate_frames=(1, n_f))
 cfg = {{
     "engine": "CYCLES",
-    "resolution_x": 640,
-    "resolution_y": 360,
-    "fps": 9,
+    "resolution_x": 512,
+    "resolution_y": 288,
+    "fps": 5,
     "samples": 32,
-    "cpu_samples": 4,
+    "cpu_samples": 3,
     "use_denoising": True,
     "denoiser": "OPENIMAGEDENOISE",
-    "adaptive_threshold": 0.065,
+    "adaptive_threshold": 0.07,
 }}
 configure_render_engine(bpy, cfg)
 sc = bpy.context.scene
@@ -84,14 +84,14 @@ for f in range(1, n_f + 1):
 
 def assemble_motion_preview(episode_id: str, shot_metrics: list[dict]) -> dict:
     ep_path = episode_dir(episode_id)
-    seq_dir = ep_path / "previews" / "motion_v3_frames" / "_combined"
+    seq_dir = ep_path / "previews" / "motion_v4_frames" / "_combined"
     if seq_dir.exists():
         shutil.rmtree(seq_dir)
     seq_dir.mkdir(parents=True, exist_ok=True)
 
     idx = 1
     for shot_id, _, n_frames in SHOT_SPECS:
-        sdir = ep_path / "previews" / "motion_v3_frames" / shot_id
+        sdir = ep_path / "previews" / "motion_v4_frames" / shot_id
         for f in range(1, n_frames + 1):
             src = sdir / f"frame_{f:04d}.png"
             if not src.exists():
@@ -100,13 +100,13 @@ def assemble_motion_preview(episode_id: str, shot_metrics: list[dict]) -> dict:
             idx += 1
 
     total_frames = idx - 1
-    fps = 9
+    fps = 5
     duration_sec = round(total_frames / fps, 2)
 
-    out_mp4 = ep_path / "previews" / "preview_v3_motion.mp4"
+    out_mp4 = ep_path / "previews" / "preview_v4_motion.mp4"
     aud_wav = PROJECT_ROOT / "review_portal" / "assets" / "audition_A.wav"
 
-    # Encode crisp 1280x720 Lanczos upscaled H.264 MP4 (browser-universal yuv420p + faststart)
+    # Encode crisp 1280x720 Lanczos upscaled H.264 MP4 with smooth frame interpolation
     cmd = [
         "ffmpeg", "-y", "-hide_banner", "-loglevel", "error",
         "-framerate", str(fps),
@@ -115,8 +115,7 @@ def assemble_motion_preview(episode_id: str, shot_metrics: list[dict]) -> dict:
     if aud_wav.exists():
         cmd += ["-i", str(aud_wav), "-t", f"{duration_sec:.2f}", "-af", f"afade=t=out:st={duration_sec - 1.2:.2f}:d=1.2"]
     cmd += [
-        "-vf", "scale=1280:720:flags=lanczos",
-        "-r", "20",
+        "-vf", "scale=1280:720:flags=lanczos,minterpolate=fps=20:mi_mode=blend",
         "-c:v", "libx264",
         "-crf", "20",
         "-preset", "medium",
@@ -129,12 +128,12 @@ def assemble_motion_preview(episode_id: str, shot_metrics: list[dict]) -> dict:
 
     manifest = {
         "episode_id": episode_id,
-        "visual_revision": "stage_1_v3_overhaul",
+        "visual_revision": "stage_2_v4_targeted_fixes",
         "file": str(out_mp4.relative_to(PROJECT_ROOT)),
         "duration_sec": duration_sec,
         "native_3d_frames": total_frames,
         "native_fps": fps,
-        "output_resolution": "1280x720 (upscaled from 640x360 @ 5 spp Cycles + OIDN)",
+        "output_resolution": "1280x720 @ 20 fps (upscaled from 512x288 @ 3 spp Cycles + OIDN)",
         "audio_track": "Candidate A Archivist excerpt (preserved, -16 LUFS, zero new TTS spend)",
         "shots": shot_metrics,
     }

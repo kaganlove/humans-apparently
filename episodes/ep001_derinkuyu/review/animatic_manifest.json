@@ -1,0 +1,16 @@
+{
+  "episode_id": "ep001_derinkuyu",
+  "generated_at": "2026-12-05T20:16:54.979817+00:00",
+  "visual_revision": "stage_2_v4_full_animatic",
+  "file": "episodes/ep001_derinkuyu/previews/animatic_ep001_v4.mp4",
+  "storyboard_sheet": "episodes/ep001_derinkuyu/exports/storyboard_full_35shots.jpg",
+  "provisional_srt": "episodes/ep001_derinkuyu/exports/provisional_subtitles.srt",
+  "duration_sec": 281.0,
+  "shot_count": 36,
+  "segment_count": 10,
+  "native_3d_frames_per_shot": 4,
+  "total_native_3d_frames": 144,
+  "output_resolution": "960x540 @ 24 fps (upscaled from 384x216 Cycles + OIDN)",
+  "narration_sync_status": "Provisional 128 WPM timing + burned-in reference captions (awaiting final narrator approval A–E before paid TTS synthesis)",
+  "assembly_elapsed_sec": 179.4
+}

@@ -124,8 +124,14 @@ def stage_qa_repo(target_dir: Path, push: bool = False) -> dict:
 
 
 def main() -> int:
+    default_qa = (
+        "/home/antigravity/kaganlove/humans-apparently-qa"
+        if Path("/home/antigravity/kaganlove/humans-apparently-qa").exists()
+        else "/home/antigravity/humans-apparently-qa"
+    )
     parser = argparse.ArgumentParser(description="Secret-scan and stage/publish humans-apparently-qa GitHub Pages repo.")
-    parser.add_argument("--target-dir", default="/home/antigravity/humans-apparently-qa")
+    parser.add_argument("--episode", default="ep001_derinkuyu")
+    parser.add_argument("--target-dir", default=default_qa)
     parser.add_argument("--push", action="store_true")
     args = parser.parse_args()
 

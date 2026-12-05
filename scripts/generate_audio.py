@@ -23,7 +23,8 @@ def cmd_dry_run(mgr: ElevenLabsManager, episode_id: str) -> dict:
     voice_cfg = load_yaml("config/voice.yaml")
     seg_data = load_json(ep_path / "narration_segments.json")
 
-    aud_est = mgr.estimate_cost(voice_cfg["audition_excerpt"])
+    aud_est_abc = mgr.estimate_cost(voice_cfg["audition_excerpt"])
+    aud_est_de = mgr.estimate_cost(voice_cfg["audition_excerpt_expanded"])
     seg_estimates = []
     total_seg_chars = 0
     total_seg_credits = 0.0
@@ -46,6 +47,7 @@ def cmd_dry_run(mgr: ElevenLabsManager, episode_id: str) -> dict:
         total_seg_usd += est["estimated_api_usd"]
 
     cache_manifest = load_cache_manifest()
+    total_aud_credits = round(aud_est_abc["estimated_credits"] * 3 + aud_est_de["estimated_credits"] * 2, 2)
     report = {
         "generated_at": datetime.now(timezone.utc).isoformat(),
         "episode_id": episode_id,
@@ -53,11 +55,13 @@ def cmd_dry_run(mgr: ElevenLabsManager, episode_id: str) -> dict:
         "api_key_configured": mgr.has_api_key(),
         "max_pilot_credits_cap": mgr.max_credits,
         "auditions_plan": {
-            "candidate_count": 3,
-            "excerpt_characters": aud_est["characters"],
-            "total_audition_characters": aud_est["characters"] * 3,
-            "total_audition_credits": round(aud_est["estimated_credits"] * 3, 2),
-            "total_audition_api_usd_equivalent": round(aud_est["estimated_api_usd"] * 3, 4),
+            "candidate_count": 5,
+            "preserved_abc_characters_each": aud_est_abc["characters"],
+            "expanded_de_characters_each": aud_est_de["characters"],
+            "expanded_de_credits_needed": round(aud_est_de["estimated_credits"] * 2, 2),
+            "total_audition_characters": aud_est_abc["characters"] * 3 + aud_est_de["characters"] * 2,
+            "total_audition_credits": total_aud_credits,
+            "total_audition_api_usd_equivalent": round(aud_est_abc["estimated_api_usd"] * 3 + aud_est_de["estimated_api_usd"] * 2, 4),
         },
         "full_narration_plan": {
             "segment_count": len(seg_estimates),
@@ -68,8 +72,8 @@ def cmd_dry_run(mgr: ElevenLabsManager, episode_id: str) -> dict:
             "total_api_usd_equivalent": round(total_seg_usd, 4),
             "segments": seg_estimates,
         },
-        "combined_baseline_pilot_credits": round(aud_est["estimated_credits"] * 3 + total_seg_credits, 2),
-        "remaining_contingency_credits": round(mgr.max_credits - (aud_est["estimated_credits"] * 3 + total_seg_credits), 2),
+        "combined_baseline_pilot_credits": round(total_aud_credits + total_seg_credits, 2),
+        "remaining_contingency_credits": round(mgr.max_credits - (total_aud_credits + total_seg_credits), 2),
         "cache_ledger_summary": {
             "total_billed_credits_to_date": cache_manifest.get("total_billed_credits", 0.0),
             "total_api_requests_to_date": cache_manifest.get("total_api_requests", 0),
@@ -83,58 +87,118 @@ def cmd_dry_run(mgr: ElevenLabsManager, episode_id: str) -> dict:
 def cmd_audition(mgr: ElevenLabsManager, episode_id: str) -> dict:
     ep_path = episode_dir(episode_id)
     voice_cfg = load_yaml("config/voice.yaml")
-    excerpt = voice_cfg["audition_excerpt"]
     candidates_cfg = voice_cfg["candidates"]
+    existing_manifest_path = ep_path / "review" / "audition_manifest.json"
+    existing_manifest = load_json(existing_manifest_path) if existing_manifest_path.exists() else {}
+    existing_cands = existing_manifest.get("candidates", {})
+
+    out_candidates: dict = {}
+    missing_cids: list[str] = []
+
+    # 1. Strictly preserve any already-synthesized candidates (A, B, C — zero regeneration!)
+    for cid, cinfo in candidates_cfg.items():
+        dst_wav = ep_path / "audio" / f"audition_{cid}.wav"
+        dst_mp3 = ep_path / "audio" / f"audition_{cid}.mp3"
+        prev_c = existing_cands.get(cid, {})
+        excerpt_key = cinfo.get("excerpt_key", "audition_excerpt")
+        c_excerpt = normalize_narration_text(voice_cfg[excerpt_key])
+        est = mgr.estimate_cost(c_excerpt)
+
+        if dst_wav.exists() and prev_c.get("voice_id"):
+            preserved = dict(prev_c)
+            preserved["label"] = cinfo["label"]
+            preserved["recommended"] = cinfo["recommended"]
+            preserved["performance_profile"] = cinfo.get("performance_profile", {})
+            preserved["voice_design_variant"] = " ".join(cinfo["voice_design_variant"].split())
+            preserved["excerpt_used"] = c_excerpt
+            preserved["characters_billed"] = preserved.get("characters_billed", est["characters"])
+            preserved["credits_consumed"] = preserved.get("credits_consumed", est["estimated_credits"])
+            preserved["status"] = "ready_preserved"
+            out_candidates[cid] = preserved
+        else:
+            missing_cids.append(cid)
+
+    if not missing_cids:
+        manifest = {
+            **existing_manifest,
+            "episode_id": episode_id,
+            "generated_at": datetime.now(timezone.utc).isoformat(),
+            "status": "all_5_auditions_ready_for_human_review",
+            "excerpt_abc": normalize_narration_text(voice_cfg["audition_excerpt"]),
+            "excerpt_de": normalize_narration_text(voice_cfg["audition_excerpt_expanded"]),
+            "recommended_candidate": "D",
+            "candidates": out_candidates,
+        }
+        save_json(existing_manifest_path, manifest)
+        return manifest
 
     if not mgr.has_api_key():
-        dry = cmd_dry_run(mgr, episode_id)
+        cmd_dry_run(mgr, episode_id)
+        for cid in missing_cids:
+            cinfo = candidates_cfg[cid]
+            excerpt_key = cinfo.get("excerpt_key", "audition_excerpt")
+            c_excerpt = normalize_narration_text(voice_cfg[excerpt_key])
+            est = mgr.estimate_cost(c_excerpt)
+            out_candidates[cid] = {
+                "label": cinfo["label"],
+                "recommended": cinfo["recommended"],
+                "voice_id": None,
+                "voice_name": cinfo["voice_name"],
+                "performance_profile": cinfo.get("performance_profile", {}),
+                "settings": cinfo["settings"],
+                "voice_design_variant": " ".join(cinfo["voice_design_variant"].split()),
+                "excerpt_used": c_excerpt,
+                "audio_file": None,
+                "mp3_file": None,
+                "measured_duration_sec": None,
+                "estimated_credits": est["estimated_credits"],
+                "credits_consumed": 0.0,
+                "status": "awaiting_elevenlabs_api_key_in_vm",
+            }
         manifest = {
             "episode_id": episode_id,
             "generated_at": datetime.now(timezone.utc).isoformat(),
             "api_key_configured": False,
-            "status": "awaiting_elevenlabs_credentials",
-            "excerpt": normalize_narration_text(excerpt),
-            "recommended_candidate": "A",
-            "candidates": {
-                cid: {
-                    "label": cinfo["label"],
-                    "recommended": cinfo["recommended"],
-                    "settings": cinfo["settings"],
-                    "voice_design_variant": cinfo["voice_design_variant"].strip(),
-                    "audio_file": None,
-                    "estimated_credits": dry["auditions_plan"]["excerpt_characters"],
-                }
-                for cid, cinfo in candidates_cfg.items()
-            },
+            "account_subscription": existing_manifest.get("account_subscription"),
+            "status": "candidates_abc_live_awaiting_key_for_de",
+            "excerpt": normalize_narration_text(voice_cfg["audition_excerpt"]),
+            "excerpt_abc": normalize_narration_text(voice_cfg["audition_excerpt"]),
+            "excerpt_de": normalize_narration_text(voice_cfg["audition_excerpt_expanded"]),
+            "recommended_candidate": "D",
+            "candidates": out_candidates,
         }
-        save_json(ep_path / "review" / "audition_manifest.json", manifest)
+        save_json(existing_manifest_path, manifest)
         return manifest
 
-    # Verify subscription quota first so we use existing subscription credits only (never overage)
+    # Synthesize ONLY the missing new candidates (D and E — 1 initial audition each!)
     acct = mgr.validate_account()
     if not acct.get("authenticated"):
         raise RuntimeError(f"ElevenLabs authentication failed: {acct.get('error', 'unknown error')}")
     rem_sub_credits = (acct.get("subscription") or {}).get("remaining_account_credits")
-    total_audition_credits = mgr.estimate_cost(excerpt)["estimated_credits"] * 3
-    mgr.check_budget_allowance(total_audition_credits, account_remaining_credits=rem_sub_credits)
+    needed_new_credits = sum(
+        mgr.estimate_cost(voice_cfg[candidates_cfg[cid].get("excerpt_key", "audition_excerpt")])["estimated_credits"]
+        for cid in missing_cids
+    )
+    mgr.check_budget_allowance(needed_new_credits, account_remaining_credits=rem_sub_credits)
 
-    selected_voices = mgr.select_british_archivist_candidates()
-    out_candidates = {}
-    for cid, cinfo in candidates_cfg.items():
+    selected_voices = mgr.select_british_archivist_candidates(target_ids=missing_cids)
+    for cid in missing_cids:
+        cinfo = candidates_cfg[cid]
+        excerpt_key = cinfo.get("excerpt_key", "audition_excerpt")
+        c_excerpt = voice_cfg[excerpt_key]
         vmeta = selected_voices[cid]
         vid = vmeta["voice_id"]
         dst_wav = ep_path / "audio" / f"audition_{cid}.wav"
         dst_mp3 = ep_path / "audio" / f"audition_{cid}.mp3"
         entry = mgr.synthesize_segment(
             segment_id=f"audition_{cid}",
-            text=excerpt,
+            text=c_excerpt,
             voice_id=vid,
             voice_settings_dict=cinfo["settings"],
             dst_wav_path=dst_wav,
             normalize_loudness=True,
             account_remaining_credits=rem_sub_credits,
         )
-        # Export loudness-matched 128kbps MP3 alongside 48kHz WAV for fast mobile portal streaming & download
         __import__("subprocess").run(
             ["ffmpeg", "-y", "-hide_banner", "-loglevel", "error", "-i", str(dst_wav), "-c:a", "libmp3lame", "-b:a", "128k", str(dst_mp3)],
             check=True,
@@ -148,12 +212,18 @@ def cmd_audition(mgr: ElevenLabsManager, episode_id: str) -> dict:
             "voice_id": vid,
             "voice_name": vmeta.get("name", ""),
             "voice_labels": vmeta.get("labels", {}),
+            "performance_profile": cinfo.get("performance_profile", {}),
+            "voice_design_variant": " ".join(cinfo["voice_design_variant"].split()),
+            "excerpt_used": normalize_narration_text(c_excerpt),
             "settings": cinfo["settings"],
             "audio_file": str(dst_wav.relative_to(PROJECT_ROOT)),
             "mp3_file": str(dst_mp3.relative_to(PROJECT_ROOT)),
             "measured_duration_sec": entry["measured_duration_sec"],
             "loudness": loudness,
+            "characters_billed": len(normalize_narration_text(c_excerpt)),
+            "credits_consumed": 0.0 if entry["cache_hit"] else entry["estimated_credits"],
             "cache_hit": entry["cache_hit"],
+            "status": "ready_live",
         }
 
     manifest = {
@@ -161,12 +231,14 @@ def cmd_audition(mgr: ElevenLabsManager, episode_id: str) -> dict:
         "generated_at": datetime.now(timezone.utc).isoformat(),
         "api_key_configured": True,
         "account_subscription": acct.get("subscription"),
-        "status": "auditions_ready_for_human_review",
-        "excerpt": normalize_narration_text(excerpt),
-        "recommended_candidate": "A",
+        "status": "all_5_auditions_ready_for_human_review",
+        "excerpt": normalize_narration_text(voice_cfg["audition_excerpt"]),
+        "excerpt_abc": normalize_narration_text(voice_cfg["audition_excerpt"]),
+        "excerpt_de": normalize_narration_text(voice_cfg["audition_excerpt_expanded"]),
+        "recommended_candidate": "D",
         "candidates": out_candidates,
     }
-    save_json(ep_path / "review" / "audition_manifest.json", manifest)
+    save_json(existing_manifest_path, manifest)
     return manifest
 
 

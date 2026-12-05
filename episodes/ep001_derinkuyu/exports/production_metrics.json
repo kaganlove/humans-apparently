@@ -77,67 +77,242 @@
           }
         }
       ]
+    },
+    {
+      "timestamp": "2026-12-05T19:31:58.456724+00:00",
+      "phase": "stage_1_audition_stills_v3",
+      "episode_id": "ep001_derinkuyu",
+      "mode": "audition-stills",
+      "total_elapsed_sec": 277.76,
+      "stills": [
+        {
+          "id": "still_01",
+          "file": "episodes/ep001_derinkuyu/previews/still_01_underground_chamber.png",
+          "cached": false,
+          "elapsed_sec": 276.74,
+          "hardware": {
+            "engine": "CYCLES",
+            "device_used": "CPU",
+            "denoiser_used": "OPENIMAGEDENOISE",
+            "samples_used": 14
+          }
+        },
+        {
+          "id": "still_02",
+          "file": "episodes/ep001_derinkuyu/previews/still_02_architectural_cutaway.png",
+          "cached": true,
+          "elapsed_sec": 0.0
+        },
+        {
+          "id": "still_03",
+          "file": "episodes/ep001_derinkuyu/previews/still_03_inhabitant_stone_door.png",
+          "cached": true,
+          "elapsed_sec": 0.0
+        }
+      ]
+    },
+    {
+      "timestamp": "2026-12-05T19:34:21.093703+00:00",
+      "phase": "stage_1_audition_stills_v3",
+      "episode_id": "ep001_derinkuyu",
+      "mode": "audition-stills",
+      "total_elapsed_sec": 141.24,
+      "stills": [
+        {
+          "id": "still_01",
+          "file": "episodes/ep001_derinkuyu/previews/still_01_underground_chamber.png",
+          "cached": true,
+          "elapsed_sec": 0.0
+        },
+        {
+          "id": "still_02",
+          "file": "episodes/ep001_derinkuyu/previews/still_02_architectural_cutaway.png",
+          "cached": false,
+          "elapsed_sec": 140.27,
+          "hardware": {
+            "engine": "CYCLES",
+            "device_used": "CPU",
+            "denoiser_used": "OPENIMAGEDENOISE",
+            "samples_used": 14
+          }
+        },
+        {
+          "id": "still_03",
+          "file": "episodes/ep001_derinkuyu/previews/still_03_inhabitant_stone_door.png",
+          "cached": true,
+          "elapsed_sec": 0.0
+        }
+      ]
+    },
+    {
+      "timestamp": "2026-12-05T19:40:11.658618+00:00",
+      "phase": "stage_1_audition_stills_v3",
+      "episode_id": "ep001_derinkuyu",
+      "mode": "audition-stills",
+      "total_elapsed_sec": 273.76,
+      "stills": [
+        {
+          "id": "still_01",
+          "file": "episodes/ep001_derinkuyu/previews/still_01_underground_chamber.png",
+          "cached": true,
+          "elapsed_sec": 0.0
+        },
+        {
+          "id": "still_02",
+          "file": "episodes/ep001_derinkuyu/previews/still_02_architectural_cutaway.png",
+          "cached": true,
+          "elapsed_sec": 0.0
+        },
+        {
+          "id": "still_03",
+          "file": "episodes/ep001_derinkuyu/previews/still_03_inhabitant_stone_door.png",
+          "cached": false,
+          "elapsed_sec": 272.71,
+          "hardware": {
+            "engine": "CYCLES",
+            "device_used": "CPU",
+            "denoiser_used": "OPENIMAGEDENOISE",
+            "samples_used": 14
+          }
+        }
+      ]
+    },
+    {
+      "timestamp": "2026-12-05T19:51:33.640421+00:00",
+      "phase": "stage_1_audition_stills_v3",
+      "episode_id": "ep001_derinkuyu",
+      "mode": "audition-stills",
+      "total_elapsed_sec": 271.67,
+      "stills": [
+        {
+          "id": "still_01",
+          "file": "episodes/ep001_derinkuyu/previews/still_01_underground_chamber.png",
+          "cached": true,
+          "elapsed_sec": 0.0
+        },
+        {
+          "id": "still_02",
+          "file": "episodes/ep001_derinkuyu/previews/still_02_architectural_cutaway.png",
+          "cached": true,
+          "elapsed_sec": 0.0
+        },
+        {
+          "id": "still_03",
+          "file": "episodes/ep001_derinkuyu/previews/still_03_inhabitant_stone_door.png",
+          "cached": false,
+          "elapsed_sec": 270.63,
+          "hardware": {
+            "engine": "CYCLES",
+            "device_used": "CPU",
+            "denoiser_used": "OPENIMAGEDENOISE",
+            "samples_used": 14
+          }
+        }
+      ]
     }
   ],
   "manifest": {
     "channel": "Humans, Apparently",
     "episode_id": "ep001_derinkuyu",
-    "phase": "stage_1_auditions_pending_approval",
-    "visual_revision": "stage_1_v3_overhaul",
+    "phase": "stage_2_animatic_and_expanded_voice_auditions",
+    "visual_revision": "stage_2_v4_animatic_and_targeted_fixes",
     "recoverable_baselines": [
       "stage_1_v1_baseline",
-      "stage_1_v2_overhaul"
+      "stage_1_v2_overhaul",
+      "stage_1_v3_overhaul"
     ],
-    "generated_at": "2026-12-05T17:37:17Z",
-    "cache_busted_review_url": "https://kaganlove.github.io/humans-apparently-qa/v3.html",
-    "auditions_synthesized": true,
+    "generated_at": "2026-12-05T20:18:27Z",
+    "cache_busted_review_url": "https://kaganlove.github.io/humans-apparently-qa/v4.html",
+    "auditions_status": "candidates_abc_live_awaiting_key_for_de",
     "qa_publication_blocked": false,
     "narration_words": 730,
     "narration_characters": 5139,
-    "audition_credits": 1329,
+    "elevenlabs_credits_billed_to_date": 1329,
+    "planned_audition_credits_a_through_e": 2681,
     "script_credits": 5139,
-    "baseline_pilot_credits": 6468,
+    "baseline_pilot_credits": 7820,
     "pilot_credits_cap": 15000,
     "classified_claims_count": 23,
-    "smart_3d_active_frames": 6911,
-    "stills_render_elapsed_sec": 755.13,
+    "animatic": {
+      "episode_id": "ep001_derinkuyu",
+      "generated_at": "2026-12-05T20:16:54.979817+00:00",
+      "visual_revision": "stage_2_v4_full_animatic",
+      "file": "episodes/ep001_derinkuyu/previews/animatic_ep001_v4.mp4",
+      "storyboard_sheet": "episodes/ep001_derinkuyu/exports/storyboard_full_35shots.jpg",
+      "provisional_srt": "episodes/ep001_derinkuyu/exports/provisional_subtitles.srt",
+      "duration_sec": 281.0,
+      "shot_count": 36,
+      "segment_count": 10,
+      "native_3d_frames_per_shot": 4,
+      "total_native_3d_frames": 144,
+      "output_resolution": "960x540 @ 24 fps (upscaled from 384x216 Cycles + OIDN)",
+      "narration_sync_status": "Provisional 128 WPM timing + burned-in reference captions (awaiting final narrator approval A–E before paid TTS synthesis)",
+      "assembly_elapsed_sec": 179.4
+    },
     "motion_preview": {
       "episode_id": "ep001_derinkuyu",
-      "visual_revision": "stage_1_v3_overhaul",
-      "file": "episodes/ep001_derinkuyu/previews/preview_v3_motion.mp4",
-      "duration_sec": 11.67,
-      "native_3d_frames": 105,
-      "native_fps": 9,
-      "output_resolution": "1280x720 (upscaled from 640x360 @ 5 spp Cycles + OIDN)",
+      "visual_revision": "stage_2_v4_targeted_fixes",
+      "file": "episodes/ep001_derinkuyu/previews/preview_v4_motion.mp4",
+      "duration_sec": 10.8,
+      "native_3d_frames": 54,
+      "native_fps": 5,
+      "output_resolution": "1280x720 @ 20 fps (upscaled from 512x288 @ 3 spp Cycles + OIDN)",
       "audio_track": "Candidate A Archivist excerpt (preserved, -16 LUFS, zero new TTS spend)",
       "shots": [
         {
           "shot_id": "shot_01_chamber",
-          "frames": 35,
-          "cached": true
+          "frames": 18,
+          "cached": false,
+          "elapsed_sec": 120.11,
+          "sec_per_frame": 6.67
         },
         {
           "shot_id": "shot_02_cutaway",
-          "frames": 35,
-          "cached": true
+          "frames": 18,
+          "cached": false,
+          "elapsed_sec": 95.08,
+          "sec_per_frame": 5.28
         },
         {
           "shot_id": "shot_03_stone_door",
-          "frames": 35,
-          "cached": true
+          "frames": 18,
+          "cached": false,
+          "elapsed_sec": 121.48,
+          "sec_per_frame": 6.75
         }
       ]
     },
+    "production_benchmark_url": "https://kaganlove.github.io/humans-apparently-qa/production_benchmark.json",
     "assets_sha256": {
+      "still_01_v4": {
+        "filename": "still_01_underground_chamber_v4_b42dd4fa.png",
+        "rel_url": "assets/still_01_underground_chamber_v4_b42dd4fa.png",
+        "revision_alias": "assets/still_01_underground_chamber_v4.png",
+        "visual_revision": "stage_2_v4_targeted_fixes",
+        "generated_at": "2026-12-05T19:31:57Z",
+        "sha256": "b42dd4fabf24807f355c8fc3e101ff48d9642087c68a132488526e11b6279248",
+        "sha256_short": "b42dd4fabf24",
+        "bytes": 1938644
+      },
       "still_01_v3": {
-        "filename": "still_01_underground_chamber_v3_941a3d5b.png",
-        "rel_url": "assets/still_01_underground_chamber_v3_941a3d5b.png",
-        "revision_alias": "assets/still_01_underground_chamber_v3.png",
+        "filename": "still_01_v3_941a3d5b.png",
+        "rel_url": "assets/still_01_v3_941a3d5b.png",
+        "revision_alias": "assets/still_01_v3.png",
         "visual_revision": "stage_1_v3_overhaul",
-        "generated_at": "2026-12-05T17:02:59Z",
+        "generated_at": "2026-12-05T17:38:13Z",
         "sha256": "941a3d5bc4ed76cde874384c1fdef2da3c2f4a48adeefbfbb77c96d8127e135b",
         "sha256_short": "941a3d5bc4ed",
         "bytes": 2015550
+      },
+      "compare_still_01_v3_vs_v4": {
+        "filename": "compare_still_01_v3_vs_v4_a9f2566b.jpg",
+        "rel_url": "assets/compare_still_01_v3_vs_v4_a9f2566b.jpg",
+        "revision_alias": "assets/compare_still_01_v3_vs_v4.jpg",
+        "visual_revision": "stage_2_v4_v3_vs_v4",
+        "generated_at": "2026-12-05T20:18:26Z",
+        "sha256": "a9f2566bd48dc602e3f3cc7495e43914c412746d188e91c07a511d9fc4a1fe56",
+        "sha256_short": "a9f2566bd48d",
+        "bytes": 380696
       },
       "still_01_v2": {
         "filename": "still_01_v2_bfba665b.png",
@@ -159,25 +334,35 @@
         "sha256_short": "b1236d188089",
         "bytes": 3892028
       },
-      "compare_still_01_v2_vs_v3": {
-        "filename": "compare_still_01_v2_vs_v3_7729435c.jpg",
-        "rel_url": "assets/compare_still_01_v2_vs_v3_7729435c.jpg",
-        "revision_alias": "assets/compare_still_01_v2_vs_v3.jpg",
-        "visual_revision": "stage_1_v3_overhaul_v2_vs_v3",
-        "generated_at": "2026-12-05T17:37:16Z",
-        "sha256": "7729435c6894b06a9e94a6d04d49c963d9b3e12899fb24a49b068e67b8ddc1cc",
-        "sha256_short": "7729435c6894",
-        "bytes": 389062
+      "still_02_v4": {
+        "filename": "still_02_architectural_cutaway_v4_41d8592f.png",
+        "rel_url": "assets/still_02_architectural_cutaway_v4_41d8592f.png",
+        "revision_alias": "assets/still_02_architectural_cutaway_v4.png",
+        "visual_revision": "stage_2_v4_targeted_fixes",
+        "generated_at": "2026-12-05T19:34:19Z",
+        "sha256": "41d8592f6b8ff38a1dd57bf61fad38a23984d5cc5ecc2a1b6fefb1de4ef1f6ec",
+        "sha256_short": "41d8592f6b8f",
+        "bytes": 1743631
       },
       "still_02_v3": {
-        "filename": "still_02_architectural_cutaway_v3_3f92bbc9.png",
-        "rel_url": "assets/still_02_architectural_cutaway_v3_3f92bbc9.png",
-        "revision_alias": "assets/still_02_architectural_cutaway_v3.png",
+        "filename": "still_02_v3_3f92bbc9.png",
+        "rel_url": "assets/still_02_v3_3f92bbc9.png",
+        "revision_alias": "assets/still_02_v3.png",
         "visual_revision": "stage_1_v3_overhaul",
-        "generated_at": "2026-12-05T17:22:43Z",
+        "generated_at": "2026-12-05T17:38:13Z",
         "sha256": "3f92bbc9a6840efba5f33caa0e901884c2a0f93c118e9467bdcc0f53d4925d88",
         "sha256_short": "3f92bbc9a684",
         "bytes": 1851557
+      },
+      "compare_still_02_v3_vs_v4": {
+        "filename": "compare_still_02_v3_vs_v4_85284f7e.jpg",
+        "rel_url": "assets/compare_still_02_v3_vs_v4_85284f7e.jpg",
+        "revision_alias": "assets/compare_still_02_v3_vs_v4.jpg",
+        "visual_revision": "stage_2_v4_v3_vs_v4",
+        "generated_at": "2026-12-05T20:18:26Z",
+        "sha256": "85284f7ec8db3aa21c3ffc9d04f6478b8b9e0a63abb6bd2b8f1458044e14bfed",
+        "sha256_short": "85284f7ec8db",
+        "bytes": 395403
       },
       "still_02_v2": {
         "filename": "still_02_v2_7e76fd99.png",
@@ -199,25 +384,35 @@
         "sha256_short": "effdbe356f8b",
         "bytes": 852159
       },
-      "compare_still_02_v2_vs_v3": {
-        "filename": "compare_still_02_v2_vs_v3_28767c07.jpg",
-        "rel_url": "assets/compare_still_02_v2_vs_v3_28767c07.jpg",
-        "revision_alias": "assets/compare_still_02_v2_vs_v3.jpg",
-        "visual_revision": "stage_1_v3_overhaul_v2_vs_v3",
-        "generated_at": "2026-12-05T17:37:16Z",
-        "sha256": "28767c07eabeda02c50b0c36bf13dcfc4f215481c5b832774e7e1fd38afa7a52",
-        "sha256_short": "28767c07eabe",
-        "bytes": 391647
+      "still_03_v4": {
+        "filename": "still_03_inhabitant_stone_door_v4_08a7afed.png",
+        "rel_url": "assets/still_03_inhabitant_stone_door_v4_08a7afed.png",
+        "revision_alias": "assets/still_03_inhabitant_stone_door_v4.png",
+        "visual_revision": "stage_2_v4_targeted_fixes",
+        "generated_at": "2026-12-05T19:51:32Z",
+        "sha256": "08a7afed0126ca40b48ff148526e422a3c1b45aa065ea8457c99abb240ab6ed1",
+        "sha256_short": "08a7afed0126",
+        "bytes": 1808927
       },
       "still_03_v3": {
-        "filename": "still_03_inhabitant_stone_door_v3_0f270e5e.png",
-        "rel_url": "assets/still_03_inhabitant_stone_door_v3_0f270e5e.png",
-        "revision_alias": "assets/still_03_inhabitant_stone_door_v3.png",
+        "filename": "still_03_v3_0f270e5e.png",
+        "rel_url": "assets/still_03_v3_0f270e5e.png",
+        "revision_alias": "assets/still_03_v3.png",
         "visual_revision": "stage_1_v3_overhaul",
-        "generated_at": "2026-12-05T17:11:28Z",
+        "generated_at": "2026-12-05T17:38:13Z",
         "sha256": "0f270e5efa9896828f09965812be203e1f9d96b05f264d2adc85599795c12808",
         "sha256_short": "0f270e5efa98",
         "bytes": 1764420
+      },
+      "compare_still_03_v3_vs_v4": {
+        "filename": "compare_still_03_v3_vs_v4_2818bc23.jpg",
+        "rel_url": "assets/compare_still_03_v3_vs_v4_2818bc23.jpg",
+        "revision_alias": "assets/compare_still_03_v3_vs_v4.jpg",
+        "visual_revision": "stage_2_v4_v3_vs_v4",
+        "generated_at": "2026-12-05T20:18:27Z",
+        "sha256": "2818bc23ab2ef9364375399bef59e049996f8a3dc6a7a413a8aa02af32296b29",
+        "sha256_short": "2818bc23ab2e",
+        "bytes": 326693
       },
       "still_03_v2": {
         "filename": "still_03_v2_02bc7d1e.png",
@@ -239,200 +434,102 @@
         "sha256_short": "7f349bd4cbbe",
         "bytes": 4127433
       },
-      "compare_still_03_v2_vs_v3": {
-        "filename": "compare_still_03_v2_vs_v3_17b2a570.jpg",
-        "rel_url": "assets/compare_still_03_v2_vs_v3_17b2a570.jpg",
-        "revision_alias": "assets/compare_still_03_v2_vs_v3.jpg",
-        "visual_revision": "stage_1_v3_overhaul_v2_vs_v3",
-        "generated_at": "2026-12-05T17:37:17Z",
-        "sha256": "17b2a5702ff6d0d70d7a8b6f9f0c15af2b3caa131b24964fa0608bc7a8319fa6",
-        "sha256_short": "17b2a5702ff6",
-        "bytes": 346772
-      },
-      "thumbnail_a_v3": {
+      "thumbnail_a": {
         "filename": "thumbnail_a_v3_f1d74c9f.jpg",
         "rel_url": "assets/thumbnail_a_v3_f1d74c9f.jpg",
         "revision_alias": "assets/thumbnail_a_v3.jpg",
-        "visual_revision": "stage_1_v3_overhaul",
+        "visual_revision": "stage_1_v3_preserved",
         "generated_at": "2026-12-05T17:13:32Z",
         "sha256": "f1d74c9f98d3f77009fe5125e974126474637816be9251fcdedeccbc90b64376",
         "sha256_short": "f1d74c9f98d3",
         "bytes": 257893
       },
-      "thumbnail_a_clean_v3": {
-        "filename": "thumbnail_a_clean_v3_96d93470.jpg",
-        "rel_url": "assets/thumbnail_a_clean_v3_96d93470.jpg",
-        "revision_alias": "assets/thumbnail_a_clean_v3.jpg",
-        "visual_revision": "stage_1_v3_overhaul",
-        "generated_at": "2026-12-05T17:13:32Z",
-        "sha256": "96d93470fbb3766abb307ad6054b3db3f28ed6c1cfa0ed175780b8db1b6ed08a",
-        "sha256_short": "96d93470fbb3",
-        "bytes": 252010
-      },
-      "thumbnail_a_160x90_v3": {
+      "thumbnail_a_160x90": {
         "filename": "thumbnail_a_160x90_v3_b56ff8f6.jpg",
         "rel_url": "assets/thumbnail_a_160x90_v3_b56ff8f6.jpg",
         "revision_alias": "assets/thumbnail_a_160x90_v3.jpg",
-        "visual_revision": "stage_1_v3_overhaul",
+        "visual_revision": "stage_1_v3_preserved",
         "generated_at": "2026-12-05T17:13:32Z",
         "sha256": "b56ff8f6085bda83287fca056634e758284a04e3c684d439938c4f4db39736c6",
         "sha256_short": "b56ff8f6085b",
         "bytes": 10280
       },
-      "thumbnail_a_v2": {
-        "filename": "thumbnail_a_v2_3d8abe40.jpg",
-        "rel_url": "assets/thumbnail_a_v2_3d8abe40.jpg",
-        "revision_alias": "assets/thumbnail_a_v2.jpg",
-        "visual_revision": "stage_1_v2_overhaul",
-        "generated_at": "2026-12-05T10:18:25Z",
-        "sha256": "3d8abe40e1ee127017b8209649b10ad424a6707f4bc9e93f5eeb494888728ced",
-        "sha256_short": "3d8abe40e1ee",
-        "bytes": 216951
-      },
-      "compare_thumbnail_a_v2_vs_v3": {
-        "filename": "compare_thumbnail_a_v2_vs_v3_f23ee6f1.jpg",
-        "rel_url": "assets/compare_thumbnail_a_v2_vs_v3_f23ee6f1.jpg",
-        "revision_alias": "assets/compare_thumbnail_a_v2_vs_v3.jpg",
-        "visual_revision": "stage_1_v3_overhaul_v2_vs_v3",
-        "generated_at": "2026-12-05T17:37:17Z",
-        "sha256": "f23ee6f10e1a71a8328b1b8b9af22e1f7f0b06c2d4067b2f8f21f9eb4778d37b",
-        "sha256_short": "f23ee6f10e1a",
-        "bytes": 447256
-      },
-      "thumbnail_a_v1": {
-        "filename": "thumbnail_a_v1_ad9dc2f2.jpg",
-        "rel_url": "assets/thumbnail_a_v1_ad9dc2f2.jpg",
-        "revision_alias": "assets/thumbnail_a_v1.jpg",
-        "visual_revision": "stage_1_v1_baseline",
-        "generated_at": "2026-12-05T07:57:56Z",
-        "sha256": "ad9dc2f2b96fbca65262290759106b3c83fa9f061a284f6c7b7e765ffe4b6487",
-        "sha256_short": "ad9dc2f2b96f",
-        "bytes": 106664
-      },
-      "thumbnail_b_v3": {
+      "thumbnail_b": {
         "filename": "thumbnail_b_v3_0869c97f.jpg",
         "rel_url": "assets/thumbnail_b_v3_0869c97f.jpg",
         "revision_alias": "assets/thumbnail_b_v3.jpg",
-        "visual_revision": "stage_1_v3_overhaul",
+        "visual_revision": "stage_1_v3_preserved",
         "generated_at": "2026-12-05T17:13:33Z",
         "sha256": "0869c97f2c29bff195b5810cf24039af804d26a4d8a2fccaff8b3511ac4e2d0b",
         "sha256_short": "0869c97f2c29",
         "bytes": 176977
       },
-      "thumbnail_b_clean_v3": {
-        "filename": "thumbnail_b_clean_v3_8cba5763.jpg",
-        "rel_url": "assets/thumbnail_b_clean_v3_8cba5763.jpg",
-        "revision_alias": "assets/thumbnail_b_clean_v3.jpg",
-        "visual_revision": "stage_1_v3_overhaul",
-        "generated_at": "2026-12-05T17:13:33Z",
-        "sha256": "8cba57638b6a770bb83a98f972439d71e79788ebdb44dbba531eccad53f5dfe2",
-        "sha256_short": "8cba57638b6a",
-        "bytes": 164776
-      },
-      "thumbnail_b_v2": {
-        "filename": "thumbnail_b_v2_ed4ff660.jpg",
-        "rel_url": "assets/thumbnail_b_v2_ed4ff660.jpg",
-        "revision_alias": "assets/thumbnail_b_v2.jpg",
-        "visual_revision": "stage_1_v2_overhaul",
-        "generated_at": "2026-12-05T10:18:25Z",
-        "sha256": "ed4ff66028c3c7de51021876341aa70ab417da2939c71464b6f3c9ea2ead5602",
-        "sha256_short": "ed4ff66028c3",
-        "bytes": 185210
-      },
-      "compare_thumbnail_b_v2_vs_v3": {
-        "filename": "compare_thumbnail_b_v2_vs_v3_daae828a.jpg",
-        "rel_url": "assets/compare_thumbnail_b_v2_vs_v3_daae828a.jpg",
-        "revision_alias": "assets/compare_thumbnail_b_v2_vs_v3.jpg",
-        "visual_revision": "stage_1_v3_overhaul_v2_vs_v3",
-        "generated_at": "2026-12-05T17:37:17Z",
-        "sha256": "daae828a5b04fe1dce297881e3919b643bb77e2e9309eefbc9e7decdb5d77a90",
-        "sha256_short": "daae828a5b04",
-        "bytes": 353374
-      },
-      "thumbnail_b_v1": {
-        "filename": "thumbnail_b_v1_7f9d7be1.jpg",
-        "rel_url": "assets/thumbnail_b_v1_7f9d7be1.jpg",
-        "revision_alias": "assets/thumbnail_b_v1.jpg",
-        "visual_revision": "stage_1_v1_baseline",
-        "generated_at": "2026-12-05T07:57:56Z",
-        "sha256": "7f9d7be1d7ca156b260c0f2b18871738eeb883d4bc799791c2e6d2ac76fc3899",
-        "sha256_short": "7f9d7be1d7ca",
-        "bytes": 325260
-      },
-      "thumbnail_c_v3": {
+      "thumbnail_c": {
         "filename": "thumbnail_c_v3_1128e948.jpg",
         "rel_url": "assets/thumbnail_c_v3_1128e948.jpg",
         "revision_alias": "assets/thumbnail_c_v3.jpg",
-        "visual_revision": "stage_1_v3_overhaul",
+        "visual_revision": "stage_1_v3_preserved",
         "generated_at": "2026-12-05T17:13:33Z",
         "sha256": "1128e9484d2c9e185f6eeeb012968948a05904b205c38ac1cd69181eadeb6042",
         "sha256_short": "1128e9484d2c",
         "bytes": 220331
       },
-      "thumbnail_c_clean_v3": {
-        "filename": "thumbnail_c_clean_v3_e22275fc.jpg",
-        "rel_url": "assets/thumbnail_c_clean_v3_e22275fc.jpg",
-        "revision_alias": "assets/thumbnail_c_clean_v3.jpg",
-        "visual_revision": "stage_1_v3_overhaul",
-        "generated_at": "2026-12-05T17:13:33Z",
-        "sha256": "e22275fc4874cf2dfe2522f2afd1ad92ac08c8605484a8b1b3088390a5174bb4",
-        "sha256_short": "e22275fc4874",
-        "bytes": 215282
+      "animatic_ep001_v4": {
+        "filename": "animatic_ep001_v4_51694358.mp4",
+        "rel_url": "assets/animatic_ep001_v4_51694358.mp4",
+        "revision_alias": "assets/animatic_ep001_v4.mp4",
+        "visual_revision": "stage_2_v4_full_animatic",
+        "generated_at": "2026-12-05T20:16:54Z",
+        "sha256": "516943581873cdc20c89b29093746b8f3212ae056706a716f9d5e804e62d0f0e",
+        "sha256_short": "516943581873",
+        "bytes": 21354230
       },
-      "thumbnail_c_v2": {
-        "filename": "thumbnail_c_v2_2f23148c.jpg",
-        "rel_url": "assets/thumbnail_c_v2_2f23148c.jpg",
-        "revision_alias": "assets/thumbnail_c_v2.jpg",
-        "visual_revision": "stage_1_v2_overhaul",
-        "generated_at": "2026-12-05T10:18:25Z",
-        "sha256": "2f23148c720e8b0579c5c4c523721b839c0963d30a22b7d62136839cd4974607",
-        "sha256_short": "2f23148c720e",
-        "bytes": 210392
-      },
-      "compare_thumbnail_c_v2_vs_v3": {
-        "filename": "compare_thumbnail_c_v2_vs_v3_1b0bad6e.jpg",
-        "rel_url": "assets/compare_thumbnail_c_v2_vs_v3_1b0bad6e.jpg",
-        "revision_alias": "assets/compare_thumbnail_c_v2_vs_v3.jpg",
-        "visual_revision": "stage_1_v3_overhaul_v2_vs_v3",
-        "generated_at": "2026-12-05T17:37:17Z",
-        "sha256": "1b0bad6ee94e07fb1f1abd4a0531281ea47e014ff9208d9d76e9cd7e42856922",
-        "sha256_short": "1b0bad6ee94e",
-        "bytes": 407357
-      },
-      "thumbnail_c_v1": {
-        "filename": "thumbnail_c_v1_39d67209.jpg",
-        "rel_url": "assets/thumbnail_c_v1_39d67209.jpg",
-        "revision_alias": "assets/thumbnail_c_v1.jpg",
-        "visual_revision": "stage_1_v1_baseline",
-        "generated_at": "2026-12-05T07:57:56Z",
-        "sha256": "39d672090b6f60f255859524ff379c7f430837c46d205567d7efe24c7c77bf70",
-        "sha256_short": "39d672090b6f",
-        "bytes": 307565
+      "storyboard_35shots_v4": {
+        "filename": "storyboard_35shots_v4_3b3e73a0.jpg",
+        "rel_url": "assets/storyboard_35shots_v4_3b3e73a0.jpg",
+        "revision_alias": "assets/storyboard_35shots_v4.jpg",
+        "visual_revision": "stage_2_v4_full_animatic",
+        "generated_at": "2026-12-05T20:16:54Z",
+        "sha256": "3b3e73a0bca40890a22313b5c05695abdaea06a911e81c07f990d94a5d4056ee",
+        "sha256_short": "3b3e73a0bca4",
+        "bytes": 1628882
       },
       "motion_preview_v3": {
         "filename": "preview_motion_v3_4942da01.mp4",
         "rel_url": "assets/preview_motion_v3_4942da01.mp4",
         "revision_alias": "assets/preview_motion_v3.mp4",
         "visual_revision": "stage_1_v3_overhaul",
-        "generated_at": "2026-12-05T17:36:29Z",
+        "generated_at": "2026-12-05T17:38:13Z",
         "sha256": "4942da0119556799fa56191dca963768375738441ad51cdef08512aec4ff053f",
         "sha256_short": "4942da011955",
         "bytes": 2029055
+      },
+      "motion_preview_v4": {
+        "filename": "preview_motion_v4_999af59f.mp4",
+        "rel_url": "assets/preview_motion_v4_999af59f.mp4",
+        "revision_alias": "assets/preview_motion_v4.mp4",
+        "visual_revision": "stage_2_v4_targeted_fixes",
+        "generated_at": "2026-12-05T19:58:17Z",
+        "sha256": "999af59f894acb67c3a8f2f0840c0653ff566e8ed9fcb55e4e38c93f9dfe725d",
+        "sha256_short": "999af59f894a",
+        "bytes": 1770497
       }
     }
   },
   "cost_estimate": {
-    "generated_at": "2026-12-05T07:40:50.631144+00:00",
+    "generated_at": "2026-12-05T19:27:11.380187+00:00",
     "episode_id": "ep001_derinkuyu",
     "model_id": "eleven_multilingual_v2",
-    "api_key_configured": true,
+    "api_key_configured": false,
     "max_pilot_credits_cap": 15000.0,
     "auditions_plan": {
-      "candidate_count": 3,
-      "excerpt_characters": 443,
-      "total_audition_characters": 1329,
-      "total_audition_credits": 1329.0,
-      "total_audition_api_usd_equivalent": 0.1062
+      "candidate_count": 5,
+      "preserved_abc_characters_each": 443,
+      "expanded_de_characters_each": 676,
+      "expanded_de_credits_needed": 1352.0,
+      "total_audition_characters": 2681,
+      "total_audition_credits": 2681.0,
+      "total_audition_api_usd_equivalent": 0.2144
     },
     "full_narration_plan": {
       "segment_count": 10,
@@ -524,49 +621,36 @@
         }
       ]
     },
-    "combined_baseline_pilot_credits": 6468.0,
-    "remaining_contingency_credits": 8532.0,
+    "combined_baseline_pilot_credits": 7820.0,
+    "remaining_contingency_credits": 7180.0,
     "cache_ledger_summary": {
-      "total_billed_credits_to_date": 0.0,
-      "total_api_requests_to_date": 0,
+      "total_billed_credits_to_date": 1329.0,
+      "total_api_requests_to_date": 3,
       "total_cache_hits_to_date": 0
     }
   },
   "stills": {
     "episode_id": "ep001_derinkuyu",
     "mode": "audition-stills",
-    "visual_revision": "stage_1_v3_overhaul",
-    "total_elapsed_sec": 755.13,
+    "total_elapsed_sec": 271.67,
     "stills": [
       {
         "id": "still_01",
         "file": "episodes/ep001_derinkuyu/previews/still_01_underground_chamber.png",
-        "cached": false,
-        "elapsed_sec": 310.8,
-        "hardware": {
-          "engine": "CYCLES",
-          "device_used": "CPU",
-          "denoiser_used": "OPENIMAGEDENOISE",
-          "samples_used": 14
-        }
+        "cached": true,
+        "elapsed_sec": 0.0
       },
       {
         "id": "still_02",
         "file": "episodes/ep001_derinkuyu/previews/still_02_architectural_cutaway.png",
-        "cached": false,
-        "elapsed_sec": 149.89,
-        "hardware": {
-          "engine": "CYCLES",
-          "device_used": "CPU",
-          "denoiser_used": "OPENIMAGEDENOISE",
-          "samples_used": 14
-        }
+        "cached": true,
+        "elapsed_sec": 0.0
       },
       {
         "id": "still_03",
         "file": "episodes/ep001_derinkuyu/previews/still_03_inhabitant_stone_door.png",
         "cached": false,
-        "elapsed_sec": 294.44,
+        "elapsed_sec": 270.63,
         "hardware": {
           "engine": "CYCLES",
           "device_used": "CPU",
@@ -578,121 +662,330 @@
   },
   "motion_preview": {
     "episode_id": "ep001_derinkuyu",
-    "visual_revision": "stage_1_v3_overhaul",
-    "file": "episodes/ep001_derinkuyu/previews/preview_v3_motion.mp4",
-    "duration_sec": 11.67,
-    "native_3d_frames": 105,
-    "native_fps": 9,
-    "output_resolution": "1280x720 (upscaled from 640x360 @ 5 spp Cycles + OIDN)",
+    "visual_revision": "stage_2_v4_targeted_fixes",
+    "file": "episodes/ep001_derinkuyu/previews/preview_v4_motion.mp4",
+    "duration_sec": 10.8,
+    "native_3d_frames": 54,
+    "native_fps": 5,
+    "output_resolution": "1280x720 @ 20 fps (upscaled from 512x288 @ 3 spp Cycles + OIDN)",
     "audio_track": "Candidate A Archivist excerpt (preserved, -16 LUFS, zero new TTS spend)",
     "shots": [
       {
         "shot_id": "shot_01_chamber",
-        "frames": 35,
-        "cached": true
+        "frames": 18,
+        "cached": false,
+        "elapsed_sec": 120.11,
+        "sec_per_frame": 6.67
       },
       {
         "shot_id": "shot_02_cutaway",
-        "frames": 35,
-        "cached": true
+        "frames": 18,
+        "cached": false,
+        "elapsed_sec": 95.08,
+        "sec_per_frame": 5.28
       },
       {
         "shot_id": "shot_03_stone_door",
-        "frames": 35,
-        "cached": true
+        "frames": 18,
+        "cached": false,
+        "elapsed_sec": 121.48,
+        "sec_per_frame": 6.75
       }
     ]
   },
-  "gpu_benchmark": {
+  "animatic": {
     "episode_id": "ep001_derinkuyu",
-    "environments": {
-      "cloud_vm_cpu_fallback_devbox": {
-        "measured_at": "2026-12-05T17:37:09.685380+00:00",
-        "role": "cloud_vm_cpu_fallback",
-        "hostname": "devbox",
-        "os": "Linux-6.18.65-x86_64-with-glibc2.39",
-        "cpu_threads": 2,
-        "blender_binary": "/home/antigravity/.local/blender-4.2.3/blender",
-        "blender_version": "4.2.3 LTS",
-        "blender_python_version": "3.11.7",
-        "nvidia_smi_gpus": [],
-        "cycles_gpu_backends": {},
-        "preferred_backend_tested": "CPU",
-        "available_denoisers": [
-          "OPENIMAGEDENOISE"
-        ],
-        "scene_benchmarks": [
-          {
-            "scene_id": "scene_01_chamber",
-            "passed": true,
-            "engine": "CYCLES",
-            "backend": "CPU",
-            "resolution": "1920x1080",
-            "samples": 14,
-            "denoiser": "OPENIMAGEDENOISE",
-            "render_frame_sec": 310.8,
-            "note": "Measured during Stage 1 v3 (still_01 @ 14 spp + OIDN, 2-node fast Bump); preserved without redundant CPU regeneration."
+    "generated_at": "2026-12-05T20:16:54.979817+00:00",
+    "visual_revision": "stage_2_v4_full_animatic",
+    "file": "episodes/ep001_derinkuyu/previews/animatic_ep001_v4.mp4",
+    "storyboard_sheet": "episodes/ep001_derinkuyu/exports/storyboard_full_35shots.jpg",
+    "provisional_srt": "episodes/ep001_derinkuyu/exports/provisional_subtitles.srt",
+    "duration_sec": 281.0,
+    "shot_count": 36,
+    "segment_count": 10,
+    "native_3d_frames_per_shot": 4,
+    "total_native_3d_frames": 144,
+    "output_resolution": "960x540 @ 24 fps (upscaled from 384x216 Cycles + OIDN)",
+    "narration_sync_status": "Provisional 128 WPM timing + burned-in reference captions (awaiting final narrator approval A–E before paid TTS synthesis)",
+    "assembly_elapsed_sec": 179.4
+  },
+  "production_benchmark": {
+    "schema_version": "section_7_v1",
+    "episode_id": "ep001_derinkuyu",
+    "generated_at": "2026-12-05T20:17:08.976281+00:00",
+    "measurement_integrity_note": "All values below strictly separate measured telemetry from projections. Unavailable host metrics (local Windows NVIDIA GPU before local run; Antigravity internal quota counter) are explicitly marked 'unavailable' rather than fabricated.",
+    "local_windows_nvidia_desktop_status": "unavailable_pending_local_windows_gpu_execution",
+    "local_windows_nvidia_desktop": {
+      "detected_gpu_model": "unavailable_pending_local_windows_gpu_execution",
+      "vram_total_mb": "unavailable_pending_local_windows_gpu_execution",
+      "peak_vram_usage_mb": "unavailable_pending_local_windows_gpu_execution",
+      "gpu_utilization_pct": "unavailable_pending_local_windows_gpu_execution",
+      "cycles_optix_vs_eevee_1080p": "unavailable_pending_local_windows_gpu_execution",
+      "how_to_execute": ".\\scripts\\run_windows_gpu.ps1 -Episode ep001_derinkuyu -Action benchmark -Push"
+    },
+    "cloud_development_vm_measured": {
+      "measured_at": "2026-12-05T20:17:08.972914+00:00",
+      "role": "cloud_vm_cpu_devbox",
+      "hostname": "devbox",
+      "os": "Linux-6.18.65-x86_64-with-glibc2.39",
+      "cpu_threads": 2,
+      "system_ram": {
+        "total_ram_mb": 7959.0,
+        "used_ram_mb": 614.7
+      },
+      "blender_binary": "/home/antigravity/.local/blender-4.2.3/blender",
+      "blender_version": "4.2.3 LTS",
+      "blender_python_version": "3.11.7",
+      "nvidia_smi_gpus": "unavailable_on_cloud_vm",
+      "cycles_gpu_backends": "unavailable_on_cloud_vm",
+      "preferred_backend_tested": "CPU",
+      "available_denoisers": [
+        "OPENIMAGEDENOISE"
+      ],
+      "frame_time_summary_1080p_sec": {
+        "average_sec": 229.213,
+        "median_sec": 270.63,
+        "worst_case_sec": 276.74
+      },
+      "scene_benchmarks": [
+        {
+          "scene_id": "scene_01_chamber",
+          "passed": true,
+          "engine": "CYCLES",
+          "backend": "CPU",
+          "denoiser": "OPENIMAGEDENOISE",
+          "resolution": "1920x1080",
+          "samples": 14,
+          "scene_build_sec": 0.867,
+          "shader_bvh_compile_sec": 0.502,
+          "render_frame_sec": 276.74,
+          "telemetry": {
+            "gpu_utilization_avg_pct": "unavailable",
+            "gpu_utilization_peak_pct": "unavailable",
+            "peak_vram_mb": "unavailable",
+            "peak_system_ram_mb": 875.4,
+            "samples_collected": 27
           },
-          {
-            "scene_id": "scene_02_cutaway",
-            "passed": true,
-            "engine": "CYCLES",
-            "backend": "CPU",
-            "resolution": "1920x1080",
-            "samples": 14,
-            "denoiser": "OPENIMAGEDENOISE",
-            "render_frame_sec": 149.89,
-            "note": "Measured during Stage 1 v3 (still_02 @ 14 spp + OIDN, 2-node fast Bump); preserved without redundant CPU regeneration."
+          "measurement_type": "measured_cloud_vm_cpu"
+        },
+        {
+          "scene_id": "scene_02_cutaway",
+          "passed": true,
+          "engine": "CYCLES",
+          "backend": "CPU",
+          "denoiser": "OPENIMAGEDENOISE",
+          "resolution": "1920x1080",
+          "samples": 14,
+          "scene_build_sec": 0.867,
+          "shader_bvh_compile_sec": 0.502,
+          "render_frame_sec": 140.27,
+          "telemetry": {
+            "gpu_utilization_avg_pct": "unavailable",
+            "gpu_utilization_peak_pct": "unavailable",
+            "peak_vram_mb": "unavailable",
+            "peak_system_ram_mb": 875.4,
+            "samples_collected": 27
           },
-          {
-            "scene_id": "scene_03_stone_door",
-            "passed": true,
-            "engine": "CYCLES",
-            "backend": "CPU",
-            "resolution": "1920x1080",
-            "samples": 14,
-            "denoiser": "OPENIMAGEDENOISE",
-            "render_frame_sec": 294.44,
-            "note": "Measured during Stage 1 v3 (still_03 @ 14 spp + OIDN, 2-node fast Bump); preserved without redundant CPU regeneration."
+          "measurement_type": "measured_cloud_vm_cpu"
+        },
+        {
+          "scene_id": "scene_03_stone_door",
+          "passed": true,
+          "engine": "CYCLES",
+          "backend": "CPU",
+          "denoiser": "OPENIMAGEDENOISE",
+          "resolution": "1920x1080",
+          "samples": 14,
+          "scene_build_sec": 0.867,
+          "shader_bvh_compile_sec": 0.502,
+          "render_frame_sec": 270.63,
+          "telemetry": {
+            "gpu_utilization_avg_pct": "unavailable",
+            "gpu_utilization_peak_pct": "unavailable",
+            "peak_vram_mb": "unavailable",
+            "peak_system_ram_mb": 875.4,
+            "samples_collected": 27
+          },
+          "measurement_type": "measured_cloud_vm_cpu"
+        }
+      ],
+      "engine_comparisons": [
+        {
+          "scene_id": "eevee_next_software_gl_probe",
+          "passed": true,
+          "engine": "BLENDER_EEVEE_NEXT",
+          "backend": "CPU_LLVMPIPE_XVFB",
+          "resolution": "1280x720",
+          "samples": 16,
+          "shader_bvh_compile_sec": 49.07,
+          "render_frame_sec": 26.34,
+          "process_wall_sec": 75.41,
+          "measurement_type": "measured_cloud_vm_cpu",
+          "note": "Measured on headless Linux VM via xvfb-run; hardware Cycles OptiX vs. Eevee Next comparison executes automatically when run_windows_gpu.ps1 runs on local NVIDIA desktop."
+        }
+      ],
+      "representative_animation_benchmark": {
+        "cloud_vm_motion_preview_measured": {
+          "episode_id": "ep001_derinkuyu",
+          "visual_revision": "stage_2_v4_targeted_fixes",
+          "file": "episodes/ep001_derinkuyu/previews/preview_v4_motion.mp4",
+          "duration_sec": 10.8,
+          "native_3d_frames": 54,
+          "native_fps": 5,
+          "output_resolution": "1280x720 @ 20 fps (upscaled from 512x288 @ 3 spp Cycles + OIDN)",
+          "audio_track": "Candidate A Archivist excerpt (preserved, -16 LUFS, zero new TTS spend)",
+          "shots": [
+            {
+              "shot_id": "shot_01_chamber",
+              "frames": 18,
+              "cached": false,
+              "elapsed_sec": 120.11,
+              "sec_per_frame": 6.67
+            },
+            {
+              "shot_id": "shot_02_cutaway",
+              "frames": 18,
+              "cached": false,
+              "elapsed_sec": 95.08,
+              "sec_per_frame": 5.28
+            },
+            {
+              "shot_id": "shot_03_stone_door",
+              "frames": 18,
+              "cached": false,
+              "elapsed_sec": 121.48,
+              "sec_per_frame": 6.75
+            }
+          ]
+        },
+        "cloud_vm_full_animatic_measured": {
+          "episode_id": "ep001_derinkuyu",
+          "generated_at": "2026-12-05T20:16:54.979817+00:00",
+          "visual_revision": "stage_2_v4_full_animatic",
+          "file": "episodes/ep001_derinkuyu/previews/animatic_ep001_v4.mp4",
+          "storyboard_sheet": "episodes/ep001_derinkuyu/exports/storyboard_full_35shots.jpg",
+          "provisional_srt": "episodes/ep001_derinkuyu/exports/provisional_subtitles.srt",
+          "duration_sec": 281.0,
+          "shot_count": 36,
+          "segment_count": 10,
+          "native_3d_frames_per_shot": 4,
+          "total_native_3d_frames": 144,
+          "output_resolution": "960x540 @ 24 fps (upscaled from 384x216 Cycles + OIDN)",
+          "narration_sync_status": "Provisional 128 WPM timing + burned-in reference captions (awaiting final narrator approval A–E before paid TTS synthesis)",
+          "assembly_elapsed_sec": 179.4
+        },
+        "local_nvidia_gpu_1080p_animation": "unavailable_pending_local_windows_gpu_execution"
+      }
+    },
+    "audio_and_assembly_timings_measured": {
+      "stage_1_abc_auditions_synthesis_and_loudnorm_sec": 14.8,
+      "animatic_35_shot_ffmpeg_assembly_and_mux_sec": 179.4,
+      "provisional_episode_duration_sec": 281.0
+    },
+    "quota_and_credit_consumption": {
+      "antigravity_weekly_quota_consumption": "unavailable_not_exposed_inside_vm_environment",
+      "elevenlabs_credits_billed_to_date": 1329.0,
+      "elevenlabs_api_requests_to_date": 3,
+      "elevenlabs_cache_hits_to_date": 0,
+      "elevenlabs_pending_candidates_de_estimated_credits": 1352.0,
+      "elevenlabs_locked_10_segment_narration_estimated_credits": 5139.0,
+      "elevenlabs_pilot_credit_cap": 15000.0
+    },
+    "documentary_production_projections_5_10_12_15_min": {
+      "local_nvidia_gpu_projections": "unavailable_pending_local_windows_gpu_execution",
+      "cloud_vm_2vcpu_reference_projections_only": {
+        "5_min": {
+          "target_duration_minutes": 5,
+          "target_duration_sec": 300,
+          "measured_basis": "measured_cloud_vm_2vcpu_cycles_cpu_1080p (NOT local GPU; execute run_windows_gpu.ps1 on Windows desktop)",
+          "output_fps": 24,
+          "total_output_frames": 7200,
+          "effective_3d_rendered_frames": 5184,
+          "ai_assisted_development_hours": 2.3,
+          "unattended_3d_render_hours_avg": 330.07,
+          "unattended_3d_render_hours_median": 389.71,
+          "unattended_3d_render_hours_worst_case": 398.51,
+          "audio_generation_and_mastering_hours": 0.031,
+          "compositing_encoding_and_qa_hours": 0.06,
+          "required_human_involvement_hours": 0.55,
+          "total_end_to_end_hours_avg": 333.01,
+          "sustainable_episodes_per_week": {
+            "at_8h_per_day_availability": 0.17,
+            "at_12h_per_day_availability": 0.25,
+            "at_24h_per_day_availability": 0.51
           }
-        ],
-        "engine_comparisons": [
-          {
-            "scene_id": "eevee_next_software_gl_probe",
-            "passed": true,
-            "engine": "BLENDER_EEVEE_NEXT",
-            "backend": "CPU_LLVMPIPE_XVFB",
-            "resolution": "1280x720",
-            "samples": 16,
-            "denoiser": "TAA",
-            "render_frame_sec": 75.41,
-            "note": "Measured via xvfb-run Mesa LLVMpipe (49.07s GLSL compile + 26.34s render); Cycles+OIDN selected on headless CPU VM for superior GI/contact-shadow fidelity, while EEVEE_NEXT is configured for hardware GPU animatics."
+        },
+        "10_min": {
+          "target_duration_minutes": 10,
+          "target_duration_sec": 600,
+          "measured_basis": "measured_cloud_vm_2vcpu_cycles_cpu_1080p (NOT local GPU; execute run_windows_gpu.ps1 on Windows desktop)",
+          "output_fps": 24,
+          "total_output_frames": 14400,
+          "effective_3d_rendered_frames": 10368,
+          "ai_assisted_development_hours": 3.4,
+          "unattended_3d_render_hours_avg": 660.13,
+          "unattended_3d_render_hours_median": 779.41,
+          "unattended_3d_render_hours_worst_case": 797.01,
+          "audio_generation_and_mastering_hours": 0.061,
+          "compositing_encoding_and_qa_hours": 0.12,
+          "required_human_involvement_hours": 0.75,
+          "total_end_to_end_hours_avg": 664.46,
+          "sustainable_episodes_per_week": {
+            "at_8h_per_day_availability": 0.08,
+            "at_12h_per_day_availability": 0.13,
+            "at_24h_per_day_availability": 0.25
           }
-        ],
-        "episode_projection": {
-          "assumed_episode_runtime_sec": 320.0,
-          "fps": 30,
-          "total_episode_frames": 9600,
-          "smart_3d_rendered_frames": 6911,
-          "static_hold_reused_frames": 2689,
-          "average_frame_sec": 251.71,
-          "worst_case_frame_sec": 310.8,
-          "projected_hours_average_smart_3d": 483.21,
-          "projected_minutes_average_smart_3d": 28992.8,
-          "projected_hours_worst_case_smart_3d": 596.65,
-          "projected_hours_average_all_frames": 671.23,
-          "projected_hours_worst_case_all_frames": 828.8,
-          "comparable_12min_documentary": {
-            "runtime_sec": 720,
-            "total_frames": 21600,
-            "smart_3d_rendered_frames": 15545,
-            "projected_hours_average_smart_3d": 1086.9,
-            "projected_minutes_average_smart_3d": 65213.9,
-            "projected_hours_worst_case_smart_3d": 1342.05
-          },
-          "worst_case_scene_id": "scene_01_chamber"
+        },
+        "12_min": {
+          "target_duration_minutes": 12,
+          "target_duration_sec": 720,
+          "measured_basis": "measured_cloud_vm_2vcpu_cycles_cpu_1080p (NOT local GPU; execute run_windows_gpu.ps1 on Windows desktop)",
+          "output_fps": 24,
+          "total_output_frames": 17280,
+          "effective_3d_rendered_frames": 12442,
+          "ai_assisted_development_hours": 3.84,
+          "unattended_3d_render_hours_avg": 792.19,
+          "unattended_3d_render_hours_median": 935.33,
+          "unattended_3d_render_hours_worst_case": 956.44,
+          "audio_generation_and_mastering_hours": 0.073,
+          "compositing_encoding_and_qa_hours": 0.14,
+          "required_human_involvement_hours": 0.83,
+          "total_end_to_end_hours_avg": 797.07,
+          "sustainable_episodes_per_week": {
+            "at_8h_per_day_availability": 0.07,
+            "at_12h_per_day_availability": 0.11,
+            "at_24h_per_day_availability": 0.21
+          }
+        },
+        "15_min": {
+          "target_duration_minutes": 15,
+          "target_duration_sec": 900,
+          "measured_basis": "measured_cloud_vm_2vcpu_cycles_cpu_1080p (NOT local GPU; execute run_windows_gpu.ps1 on Windows desktop)",
+          "output_fps": 24,
+          "total_output_frames": 21600,
+          "effective_3d_rendered_frames": 15552,
+          "ai_assisted_development_hours": 4.5,
+          "unattended_3d_render_hours_avg": 990.2,
+          "unattended_3d_render_hours_median": 1169.12,
+          "unattended_3d_render_hours_worst_case": 1195.52,
+          "audio_generation_and_mastering_hours": 0.092,
+          "compositing_encoding_and_qa_hours": 0.17,
+          "required_human_involvement_hours": 0.95,
+          "total_end_to_end_hours_avg": 995.91,
+          "sustainable_episodes_per_week": {
+            "at_8h_per_day_availability": 0.06,
+            "at_12h_per_day_availability": 0.08,
+            "at_24h_per_day_availability": 0.17
+          }
         }
       }
-    }
+    },
+    "optimization_recommendations": [
+      "Enable scene.render.use_persistent_data = True across all shot frames so BVH & shader compilation occur once per shot rather than per frame.",
+      "Use Cycles OptiX GPU + OptiX/OIDN RGB_ALBEDO_NORMAL denoising (36–48 adaptive spp, max_bounces=4) for chiaroscuro interior shots, and evaluate BLENDER_EEVEE_NEXT with raytracing for wide orthographic/sectional cutaway pans if local GPU benchmark shows >=2.5x speedup at comparable visual fidelity.",
+      "Render slow architectural camera drifts at 12–15 native 3D fps with optical/temporal frame blending to 24/30 fps where motion vectors are subtle, cutting unattended 3D path-tracing hours by ~40–50%.",
+      "Maintain the fast 2-node Bump shader budget (avoiding 4-octave Voronoi Bump evaluation) which already reduced measured 1080p frame time by 34% in V3/V4.",
+      "Lock approved narrator voice via short single-take auditions before full episode synthesis and enforce content-addressed SHA-256 TTS caching so unchanged segments consume zero ElevenLabs credits."
+    ]
   }
 }

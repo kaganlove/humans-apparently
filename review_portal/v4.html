@@ -1,0 +1,1024 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"/>
+  <meta http-equiv="Pragma" content="no-cache"/>
+  <meta http-equiv="Expires" content="0"/>
+  <title>Humans, Apparently — EP001 Derinkuyu QA Portal (stage_2_v4_animatic)</title>
+  <style>
+    :root {
+      --bg: #191D21; --panel: #22272C; --stone: #51463C;
+      --sand: #E6DAC8; --muted: #B6A18A; --amber: #D8A05C; --teal: #659F9C;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: 'IBM Plex Sans', -apple-system, BlinkMacSystemFont, system-ui, sans-serif; background: var(--bg); color: var(--sand); line-height: 1.55; }
+    header { padding: 1.25rem 4%; border-bottom: 1px solid #323940; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0.75rem; }
+    .eyebrow { font-family: 'IBM Plex Mono', ui-monospace, monospace; color: var(--teal); font-size: 0.76rem; letter-spacing: 0.08em; text-transform: uppercase; }
+    h1 { margin: 0.2rem 0 0; font-size: clamp(1.15rem, 3.5vw, 1.55rem); font-weight: 600; }
+    h2 { font-size: 1.08rem; color: var(--amber); border-bottom: 1px solid #323940; padding-bottom: 0.45rem; margin-top: 2rem; }
+    main { max-width: 1280px; margin: 0 auto; padding: 0.85rem 4% 3rem; }
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1rem; }
+    .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; margin-top: 0.75rem; }
+    @media (max-width: 680px) { .grid-2 { grid-template-columns: 1fr; } }
+    .metrics-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 0.75rem; margin-top: 0.75rem; }
+    .metric { background: var(--panel); border: 1px solid #313840; border-radius: 6px; padding: 0.8rem 0.95rem; }
+    .metric .val { font-family: 'IBM Plex Mono', ui-monospace, monospace; font-size: 1.12rem; color: var(--amber); font-weight: 600; }
+    .card, .still-card { background: var(--panel); border: 1px solid #313840; border-radius: 8px; overflow: hidden; padding: 1rem; }
+    .compare-block { margin-bottom: 1.25rem; }
+    .sbs-composite-wrap { margin-top: 0.75rem; background: #14171A; border: 1px solid #313840; border-radius: 6px; padding: 0.5rem; }
+    .sbs-img { width: 100%; display: block; border-radius: 4px; }
+    .still-card { padding: 0; }
+    .still-card.proposed-border, .card.proposed-border { border-color: var(--teal); box-shadow: 0 0 0 1px rgba(101,159,156,0.28); }
+    .still-card img { width: 100%; display: block; aspect-ratio: 16/9; object-fit: cover; }
+    .still-meta { padding: 0.85rem 1rem; }
+    .asset-hash { font-family: 'IBM Plex Mono', ui-monospace, monospace; font-size: 0.72rem; color: var(--teal); background: rgba(101,159,156,0.10); border: 1px solid rgba(101,159,156,0.28); border-radius: 4px; padding: 0.3rem 0.5rem; margin: 0.4rem 0; word-break: break-all; }
+    .asset-hash code { color: var(--amber); }
+    .card-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0.5rem; }
+    .badge { display: inline-block; font-family: 'IBM Plex Mono', ui-monospace, monospace; font-size: 0.72rem; padding: 0.15rem 0.45rem; border-radius: 4px; background: #2E363D; color: var(--sand); border: 1px solid var(--stone); }
+    .badge.teal { background: rgba(101,159,156,0.18); color: var(--teal); border-color: var(--teal); }
+    .small { font-size: 0.84rem; color: var(--muted); margin: 0.35rem 0; }
+    .muted-note { font-size: 0.82rem; color: var(--muted); padding: 0.55rem 0.75rem; background: rgba(0,0,0,0.24); border-radius: 4px; }
+    audio { width: 100%; margin-top: 0.45rem; height: 40px; }
+    .dl-row { display: flex; flex-wrap: wrap; gap: 0.65rem; margin-top: 0.5rem; }
+    .dl-link { color: var(--teal); font-family: 'IBM Plex Mono', ui-monospace, monospace; font-size: 0.76rem; text-decoration: none; border-bottom: 1px dotted var(--teal); word-break: break-all; }
+    .seg-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 0.85rem; }
+    .seg-item { background: var(--panel); border: 1px solid #2E353B; border-radius: 6px; padding: 0.85rem 1rem; font-size: 0.89rem; }
+    .mono-tag, .mono { font-family: 'IBM Plex Mono', ui-monospace, monospace; font-size: 0.76rem; color: var(--teal); }
+    .table-wrap { overflow-x: auto; background: var(--panel); border-radius: 8px; border: 1px solid #313840; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.83rem; min-width: 640px; }
+    th, td { text-align: left; padding: 0.58rem 0.72rem; border-bottom: 1px solid #2C333A; vertical-align: top; }
+    th { color: var(--muted); font-family: 'IBM Plex Mono', ui-monospace, monospace; font-size: 0.72rem; text-transform: uppercase; }
+    ul.sources-list li { margin-bottom: 0.5rem; font-size: 0.86rem; }
+  </style>
+</head>
+<body>
+  <header>
+    <div>
+      <div class="eyebrow">Humans, Apparently · Stage 2 Animatic &amp; Expanded Auditions Portal · Built 2026-12-05T20:18:27Z</div>
+      <h1>Episode 001: The City Humans Built Beneath Their Own City</h1>
+    </div>
+    <div><span class="badge teal">REVISION: stage_2_v4_animatic_and_targeted_fixes</span></div>
+  </header>
+  <main>
+    <div class="metrics-row">
+      <div class="metric"><div class="small">Full Animatic</div><div class="val">36 Shots · 281s</div><div class="small">All 10 segments (144 native 3D frames)</div></div>
+      <div class="metric"><div class="small">ElevenLabs Credits</div><div class="val">1,329 Billed / 15,000</div><div class="small">A–C live (1,329) · Est. w/ D–E + Script: 7,820</div></div>
+      <div class="metric"><div class="small">Historical Ledger</div><div class="val">23 Classified Claims</div><div class="small">7 Verified · 6 Official · 10 Qualified/Humor (12 Sources)</div></div>
+      <div class="metric"><div class="small">Telemetry &amp; QA</div><div class="val">0 Critical</div><div class="small"><a class="dl-link" href="production_benchmark.json">production_benchmark.json</a> · <a class="dl-link" href="manifest.json">manifest.json</a></div></div>
+    </div>
+
+    
+    <h2>1. Complete 10-Segment Low-Resolution Documentary Animatic (36 Animated 3D Shots · 281s / 4m 41s)</h2>
+    <div class="card proposed-border" style="border-color: var(--teal);">
+      <div class="card-head">
+        <strong>Full Episode 001 Animatic — All 10 Segments, 144 Path-Traced 3D Frames &amp; Provisional Narration Sync</strong>
+        <span class="badge teal">APPROVAL GATE 2 PREVIEW (VOICE PENDING)</span>
+      </div>
+      <p class="small">Covers all 9 required documentary visual treatments &amp; understated gags: (1) 25-story comparison + rock-facing lower window, (2) volcanic tuff tool marks + missing construction records dossier, (3) dusk refuge retreat, (4) animated ~55m ventilation airflow &amp; surface-isolated vs. open water wells, (5) planted-foot rolling stone door + tiny parcel gag, (6) storage, livestock stables, <em>şirahane</em> wine press &amp; cruciform church, (7) 20,000 popular claim vs. Tanasi ~2,000 room-count estimate, (8) 1963 basement renovation + unverified disappearing chicken, and (9) modern visitor lighting &amp; ~10% accessible steep stairs. Final paid TTS narration sync awaits voice selection (Candidates A–E).</p>
+      <video controls playsinline preload="metadata" poster="assets/still_02_architectural_cutaway_v4_41d8592f.png" style="width:100%; max-height:560px; border-radius:6px; background:#0E1114; margin-top:0.5rem;">
+        <source src="assets/animatic_ep001_v4_51694358.mp4" type="video/mp4"/>
+      </video>
+      <div class="asset-hash" title="Full SHA-256: 516943581873cdc20c89b29093746b8f3212ae056706a716f9d5e804e62d0f0e">Rev: <strong>stage_2_v4_full_animatic</strong> · Generated: 2026-12-05T20:16:54Z · SHA-256: <code>516943581873</code></div>
+      <div class="dl-row">
+        <a class="dl-link" href="assets/animatic_ep001_v4_51694358.mp4" download="animatic_ep001_v4_51694358.mp4">Download Full 281s Animatic MP4 (51694358)</a>
+        <a class="dl-link" href="assets/storyboard_35shots_v4_3b3e73a0.jpg" target="_blank">Open Full 35-Shot Storyboard Contact Sheet (3b3e73a0)</a>
+        <a class="dl-link" href="assets/provisional_subtitles_v4_85830490.srt" download="ep001_provisional_subtitles.srt">Download Provisional SRT Captions</a>
+        <a class="dl-link" href="timeline.json" target="_blank">Open timeline.json</a>
+      </div>
+      
+            <div style="margin-top:0.9rem;">
+              <div class="mono-tag" style="margin-bottom:0.35rem;">COMPLETE 35-SHOT STORYBOARD CONTACT GRID (SEGMENTS 01–10)</div>
+              <a href="assets/storyboard_35shots_v4_3b3e73a0.jpg" target="_blank"><img src="assets/storyboard_35shots_v4_3b3e73a0.jpg" alt="35-Shot Storyboard Contact Sheet" style="width:100%; border-radius:6px; border:1px solid #313840;" loading="lazy"/></a>
+              <div class="asset-hash" title="Full SHA-256: 3b3e73a0bca40890a22313b5c05695abdaea06a911e81c07f990d94a5d4056ee">Rev: <strong>stage_2_v4_full_animatic</strong> · Generated: 2026-12-05T20:16:54Z · SHA-256: <code>3b3e73a0bca4</code></div>
+            </div>
+            
+      <details style="margin-top:0.9rem;">
+        <summary class="mono" style="cursor:pointer; color:var(--amber);">Inspect All 36 Purposeful Shots &amp; Provisional Timing Breakdown (0.0s – 281.0s)</summary>
+        <div class="table-wrap" style="margin-top:0.6rem; max-height:420px; overflow-y:auto;">
+          <table>
+            <thead><tr><th>Shot</th><th>Segment</th><th>Window</th><th>Camera</th><th>Visual Action &amp; Documentary Purpose</th></tr></thead>
+            <tbody>
+                <tr>
+                  <td class="mono"><strong>1A</strong></td>
+                  <td class="mono">SEG_01 · An Alternative to the Surface</td>
+                  <td class="mono">0.0s – 7.0s (7.0s)</td>
+                  <td class="mono">slow_dolly</td>
+                  <td>Wide atmospheric view of Cappadocian village houses and volcanic tuff formations in late-afternoon sun.</td>
+                </tr>
+                
+                <tr>
+                  <td class="mono"><strong>1B</strong></td>
+                  <td class="mono">SEG_01 · An Alternative to the Surface</td>
+                  <td class="mono">7.0s – 14.0s (7.0s)</td>
+                  <td class="mono">controlled_reveal</td>
+                  <td>Slow descent past surface stone foundations into an illustrative subsurface reveal within the first 12 seconds.</td>
+                </tr>
+                
+                <tr>
+                  <td class="mono"><strong>1C</strong></td>
+                  <td class="mono">SEG_01 · An Alternative to the Surface</td>
+                  <td class="mono">14.0s – 21.5s (7.5s)</td>
+                  <td class="mono">sectional_wide</td>
+                  <td>Wide architectural cutaway showing interconnected subterranean chambers, stairs, and shafts.</td>
+                </tr>
+                
+                <tr>
+                  <td class="mono"><strong>1D</strong></td>
+                  <td class="mono">SEG_01 · An Alternative to the Surface</td>
+                  <td class="mono">21.5s – 29.0s (7.5s)</td>
+                  <td class="mono">sectional_static</td>
+                  <td>Translucent 25-story scale reference alongside chambers (~40-50m) and deeper well shaft (~85m max extent); subtle rock-facing window gag.</td>
+                </tr>
+                
+                <tr>
+                  <td class="mono"><strong>2A</strong></td>
+                  <td class="mono">SEG_02 · Construction and Uncertainty</td>
+                  <td class="mono">29.0s – 36.0s (7.0s)</td>
+                  <td class="mono">detail_closeup</td>
+                  <td>Tactile macro pass across carved volcanic tuff showing chisel marks and porous stone grain.</td>
+                </tr>
+                
+                <tr>
+                  <td class="mono"><strong>2B</strong></td>
+                  <td class="mono">SEG_02 · Construction and Uncertainty</td>
+                  <td class="mono">36.0s – 43.0s (7.0s)</td>
+                  <td class="mono">slow_dolly</td>
+                  <td>Restrained geometric progression illustrating room carving into self-supporting tuff.</td>
+                </tr>
+                
+                <tr>
+                  <td class="mono"><strong>2C</strong></td>
+                  <td class="mono">SEG_02 · Construction and Uncertainty</td>
+                  <td class="mono">43.0s – 50.5s (7.5s)</td>
+                  <td class="mono">sectional_wide</td>
+                  <td>Cross-section showing isolated rooms linking into multi-level passages over time.</td>
+                </tr>
+                
+                <tr>
+                  <td class="mono"><strong>2D</strong></td>
+                  <td class="mono">SEG_02 · Construction and Uncertainty</td>
+                  <td class="mono">50.5s – 58.0s (7.5s)</td>
+                  <td class="mono">static_explanatory</td>
+                  <td>Minimal archival classification panel showing disputed origins and blank construction records field.</td>
+                </tr>
+                
+                <tr>
+                  <td class="mono"><strong>3A</strong></td>
+                  <td class="mono">SEG_03 · Why Live Underground?</td>
+                  <td class="mono">58.0s – 67.0s (9.0s)</td>
+                  <td class="mono">slow_dolly</td>
+                  <td>Earth-toned human silhouettes carrying storage vessels and provisions toward a concealed entrance.</td>
+                </tr>
+                
+                <tr>
+                  <td class="mono"><strong>3B</strong></td>
+                  <td class="mono">SEG_03 · Why Live Underground?</td>
+                  <td class="mono">67.0s – 76.5s (9.5s)</td>
+                  <td class="mono">first_person_traversal</td>
+                  <td>Controlled descent down carved tuff steps through a narrow subterranean corridor.</td>
+                </tr>
+                
+                <tr>
+                  <td class="mono"><strong>3C</strong></td>
+                  <td class="mono">SEG_03 · Why Live Underground?</td>
+                  <td class="mono">76.5s – 86.0s (9.5s)</td>
+                  <td class="mono">controlled_reveal</td>
+                  <td>Warm lamplit chamber holding amphorae, baskets, and resting inhabitants.</td>
+                </tr>
+                
+                <tr>
+                  <td class="mono"><strong>4A</strong></td>
+                  <td class="mono">SEG_04 · Air and Water</td>
+                  <td class="mono">86.0s – 92.5s (6.5s)</td>
+                  <td class="mono">sectional_wide</td>
+                  <td>Vertical ventilation shaft cutting cleanly from surface down through multiple chamber levels.</td>
+                </tr>
+                
+                <tr>
+                  <td class="mono"><strong>4B</strong></td>
+                  <td class="mono">SEG_04 · Air and Water</td>
+                  <td class="mono">92.5s – 99.0s (6.5s)</td>
+                  <td class="mono">sectional_static</td>
+                  <td>Muted archival teal directional indicators illustrating conceptual fresh-air distribution into side vents.</td>
+                </tr>
+                
+                <tr>
+                  <td class="mono"><strong>4C</strong></td>
+                  <td class="mono">SEG_04 · Air and Water</td>
+                  <td class="mono">99.0s – 105.5s (6.5s)</td>
+                  <td class="mono">detail_closeup</td>
+                  <td>Cross-section of subterranean well curb drawing groundwater at lower depth.</td>
+                </tr>
+                
+                <tr>
+                  <td class="mono"><strong>4D</strong></td>
+                  <td class="mono">SEG_04 · Air and Water</td>
+                  <td class="mono">105.5s – 112.0s (6.5s)</td>
+                  <td class="mono">static_explanatory</td>
+                  <td>Side-by-side sectional comparison of surface-open shaft vs. concealed interior-only water well.</td>
+                </tr>
+                
+                <tr>
+                  <td class="mono"><strong>5A</strong></td>
+                  <td class="mono">SEG_05 · Defensive Engineering</td>
+                  <td class="mono">112.0s – 120.5s (8.5s)</td>
+                  <td class="mono">detail_closeup</td>
+                  <td>Close study of a carved circular volcanic-stone door resting upright in its wall recess with center hole.</td>
+                </tr>
+                
+                <tr>
+                  <td class="mono"><strong>5B</strong></td>
+                  <td class="mono">SEG_05 · Defensive Engineering</td>
+                  <td class="mono">120.5s – 129.5s (9.0s)</td>
+                  <td class="mono">sectional_static</td>
+                  <td>Side-angle view of inhabitant silhouette beside the circular stone door rolling cleanly across the threshold; tiny parcel gag on outer ledge.</td>
+                </tr>
+                
+                <tr>
+                  <td class="mono"><strong>5C</strong></td>
+                  <td class="mono">SEG_05 · Defensive Engineering</td>
+                  <td class="mono">129.5s – 138.0s (8.5s)</td>
+                  <td class="mono">first_person_traversal</td>
+                  <td>Low, narrow single-person corridor looking toward the sealed circular stone door.</td>
+                </tr>
+                
+                <tr>
+                  <td class="mono"><strong>6A</strong></td>
+                  <td class="mono">SEG_06 · Life Underground</td>
+                  <td class="mono">138.0s – 144.5s (6.5s)</td>
+                  <td class="mono">slow_dolly</td>
+                  <td>Atmospheric underground storage chamber lined with clay amphorae, baskets, and carved wall niches.</td>
+                </tr>
+                
+                <tr>
+                  <td class="mono"><strong>6B</strong></td>
+                  <td class="mono">SEG_06 · Life Underground</td>
+                  <td class="mono">144.5s – 151.0s (6.5s)</td>
+                  <td class="mono">slow_dolly</td>
+                  <td>Upper-level stable chamber with carved stone mangers and simplified animal silhouettes.</td>
+                </tr>
+                
+                <tr>
+                  <td class="mono"><strong>6C</strong></td>
+                  <td class="mono">SEG_06 · Life Underground</td>
+                  <td class="mono">151.0s – 158.0s (7.0s)</td>
+                  <td class="mono">detail_closeup</td>
+                  <td>Carved pressing vat, spout, and amphorae lingering quietly as narrator notes maintained priorities.</td>
+                </tr>
+                
+                <tr>
+                  <td class="mono"><strong>6D</strong></td>
+                  <td class="mono">SEG_06 · Life Underground</td>
+                  <td class="mono">158.0s – 165.0s (7.0s)</td>
+                  <td class="mono">controlled_reveal</td>
+                  <td>High-angle architectural reveal of the lower-level cross-shaped rock-cut church with barrel vaulting.</td>
+                </tr>
+                
+                <tr>
+                  <td class="mono"><strong>7A</strong></td>
+                  <td class="mono">SEG_07 · Population and Duration</td>
+                  <td class="mono">165.0s – 176.0s (11.0s)</td>
+                  <td class="mono">sectional_wide</td>
+                  <td>Wide sectional overview of Derinkuyu with sparse, realistic clusters of refuge occupants.</td>
+                </tr>
+                
+                <tr>
+                  <td class="mono"><strong>7B</strong></td>
+                  <td class="mono">SEG_07 · Population and Duration</td>
+                  <td class="mono">176.0s – 187.5s (11.5s)</td>
+                  <td class="mono">static_explanatory</td>
+                  <td>Restrained archival comparison contrasting uncalculated 20,000 claim with ~2,000 room-counting estimate.</td>
+                </tr>
+                
+                <tr>
+                  <td class="mono"><strong>7C</strong></td>
+                  <td class="mono">SEG_07 · Population and Duration</td>
+                  <td class="mono">187.5s – 199.0s (11.5s)</td>
+                  <td class="mono">slow_dolly</td>
+                  <td>Compact chamber module emphasizing temporary refuge and close quarters with neighbors.</td>
+                </tr>
+                
+                <tr>
+                  <td class="mono"><strong>8A</strong></td>
+                  <td class="mono">SEG_08 · The 1963 Rediscovery Story</td>
+                  <td class="mono">199.0s – 206.5s (7.5s)</td>
+                  <td class="mono">slow_dolly</td>
+                  <td>Simplified, illustrative 1960s Anatolian stone basement undergoing wall repair.</td>
+                </tr>
+                
+                <tr>
+                  <td class="mono"><strong>8B</strong></td>
+                  <td class="mono">SEG_08 · The 1963 Rediscovery Story</td>
+                  <td class="mono">206.5s – 214.0s (7.5s)</td>
+                  <td class="mono">static_explanatory</td>
+                  <td>Understated stylized chicken stepping quietly through a small masonry gap into shadow.</td>
+                </tr>
+                
+                <tr>
+                  <td class="mono"><strong>8C</strong></td>
+                  <td class="mono">SEG_08 · The 1963 Rediscovery Story</td>
+                  <td class="mono">214.0s – 221.5s (7.5s)</td>
+                  <td class="mono">controlled_reveal</td>
+                  <td>Camera drifts past the breached basement wall to reveal descending ancient rock-cut tunnels.</td>
+                </tr>
+                
+                <tr>
+                  <td class="mono"><strong>8D</strong></td>
+                  <td class="mono">SEG_08 · The 1963 Rediscovery Story</td>
+                  <td class="mono">221.5s – 229.0s (7.5s)</td>
+                  <td class="mono">static_explanatory</td>
+                  <td>Restrained archival note distinguishing verified 1963 rediscovery from unverified poultry lore.</td>
+                </tr>
+                
+                <tr>
+                  <td class="mono"><strong>9A</strong></td>
+                  <td class="mono">SEG_09 · Derinkuyu Today</td>
+                  <td class="mono">229.0s – 238.0s (9.0s)</td>
+                  <td class="mono">slow_dolly</td>
+                  <td>Low-mounted modern electric walkway fixtures illuminating carved tuff walls and guide cables.</td>
+                </tr>
+                
+                <tr>
+                  <td class="mono"><strong>9B</strong></td>
+                  <td class="mono">SEG_09 · Derinkuyu Today</td>
+                  <td class="mono">238.0s – 247.5s (9.5s)</td>
+                  <td class="mono">first_person_traversal</td>
+                  <td>Smooth, steady descent down steep narrow visitor stairs.</td>
+                </tr>
+                
+                <tr>
+                  <td class="mono"><strong>9C</strong></td>
+                  <td class="mono">SEG_09 · Derinkuyu Today</td>
+                  <td class="mono">247.5s – 257.0s (9.5s)</td>
+                  <td class="mono">static_explanatory</td>
+                  <td>Modern visitor silhouette standing beside an ancient circular stone door for human scale.</td>
+                </tr>
+                
+                <tr>
+                  <td class="mono"><strong>10A</strong></td>
+                  <td class="mono">SEG_10 · Closing Observation</td>
+                  <td class="mono">257.0s – 263.0s (6.0s)</td>
+                  <td class="mono">slow_dolly</td>
+                  <td>Quiet empty chamber bathed in warm amber light.</td>
+                </tr>
+                
+                <tr>
+                  <td class="mono"><strong>10B</strong></td>
+                  <td class="mono">SEG_10 · Closing Observation</td>
+                  <td class="mono">263.0s – 269.0s (6.0s)</td>
+                  <td class="mono">gradual_pullback</td>
+                  <td>Slow pullback from individual rooms into the full subterranean cross-section.</td>
+                </tr>
+                
+                <tr>
+                  <td class="mono"><strong>10C</strong></td>
+                  <td class="mono">SEG_10 · Closing Observation</td>
+                  <td class="mono">269.0s – 275.0s (6.0s)</td>
+                  <td class="mono">gradual_pullback</td>
+                  <td>Above-ground village resting calmly over the faintly glowing underground refuge.</td>
+                </tr>
+                
+                <tr>
+                  <td class="mono"><strong>10D</strong></td>
+                  <td class="mono">SEG_10 · Closing Observation</td>
+                  <td class="mono">275.0s – 281.0s (6.0s)</td>
+                  <td class="mono">static_explanatory</td>
+                  <td>Minimalist charcoal and muted-teal archival completion card.</td>
+                </tr>
+                </tbody>
+          </table>
+        </div>
+      </details>
+    </div>
+    
+
+    
+    <h2>2. Close-Up 3-Shot Biomechanics &amp; Progressive Cutaway Motion Check (10.8s · 720p)</h2>
+    <div class="card proposed-border" style="border-color: var(--teal);">
+      <div class="card-head">
+        <strong>V4 Targeted Motion Proof (54 Native 3D Frames: Anti-Mottled Chamber, Progressive Cutaway &amp; Planted-Boot Stone Door)</strong>
+        <span class="badge teal">BIOMECHANICS &amp; SHADER PROOF</span>
+      </div>
+      <p class="small">Demonstrates: (1) mottling-free volcanic tuff under moving raking lamp light, (2) progressive tier-by-tier chamber illumination + animated downward teal airflow chevrons + rising well draw, and (3) 0.00 mm boot slip + knee flexion + rim-locked hand contact on the rolling stone door (paired with preserved Candidate A audio).</p>
+      <video controls playsinline preload="metadata" poster="assets/still_03_inhabitant_stone_door_v4_08a7afed.png" style="width:100%; max-height:540px; border-radius:6px; background:#0E1114; margin-top:0.5rem;">
+        <source src="assets/preview_motion_v4_999af59f.mp4" type="video/mp4"/>
+      </video>
+      <div class="asset-hash" title="Full SHA-256: 999af59f894acb67c3a8f2f0840c0653ff566e8ed9fcb55e4e38c93f9dfe725d">Rev: <strong>stage_2_v4_targeted_fixes</strong> · Generated: 2026-12-05T19:58:17Z · SHA-256: <code>999af59f894a</code></div>
+      <div class="dl-row">
+        <a class="dl-link" href="assets/preview_motion_v4_999af59f.mp4" download="preview_motion_v4_999af59f.mp4">Download V4 Motion Proof MP4 (999af59f)</a>
+      </div>
+    </div>
+    
+
+    <h2>3. Expanded Narrator Voice Auditions — Candidates A–E (-16 LUFS Loudness Matched)</h2>
+    <p class="small">Candidates A, B, and C are preserved untouched (0 regenerated credits). Candidates D (<em>The Reluctant Archivist</em>) and E (<em>The Disappointed Machine</em>) substantially increase boredom, cynicism, intellectual detachment, and dry understated sarcasm using the expanded 9-paragraph audition script.</p>
+    <div class="grid-3">
+            <div class="card">
+              <div class="card-head"><strong>Candidate A — Deep, scholarly and markedly dry (Stage 1 Baseline)</strong> <span class="badge">PRESERVED BASELINE</span></div>
+              <div class="mono small" style="color:var(--sand);">Boredom 6/10 · Cynicism 5/10 · Warmth 5/10 · Expressiveness 4/10 · Authority 9/10 · 130–138 WPM</div>
+              <p class="small">Settings: stability=0.78 · similarity=0.75 · style=0.05 · boost=True · speed=0.95</p>
+              <details style="margin:0.35rem 0;"><summary class="mono small" style="cursor:pointer;">Voice Design Prompt &amp; Excerpt</summary>
+                <p class="small" style="margin-top:0.3rem;"><em>A mature masculine British English narrator in his late fifties with a deep, resonant lower-register baritone and markedly dry scholarly delivery. Calm, unhurried, articulate Received Pronunciation, restrained emotional variation, sounding like an ancient archivist quietly exhausted by centuries of incomplete human records. Relaxing for late-night listening, understated deadpan wit, zero theatricality.</em></p>
+              </details>
+              
+              <div class="mono small">Voice ID: <code>e74wGuoncKkekKwFCvry</code> · -16.1 LUFS · -2.6 dBTP · 29.5s · 443 credits</div>
+              <audio controls preload="metadata" src="assets/audition_A.mp3"></audio>
+              <div class="dl-row"><a class="dl-link" href="assets/audition_A.mp3" download="ep001_audition_A.mp3">Download MP3</a> <a class="dl-link" href="assets/audition_A.wav" download="ep001_audition_A.wav">48kHz WAV</a></div>
+            
+            </div>
+            
+            <div class="card">
+              <div class="card-head"><strong>Candidate B — Warmer, conversational and quietly sarcastic</strong> <span class="badge">PRESERVED BASELINE</span></div>
+              <div class="mono small" style="color:var(--sand);">Boredom 4/10 · Cynicism 5/10 · Warmth 7/10 · Expressiveness 5/10 · Authority 8/10 · 132–140 WPM</div>
+              <p class="small">Settings: stability=0.7 · similarity=0.75 · style=0.08 · boost=True · speed=0.96</p>
+              <details style="margin:0.35rem 0;"><summary class="mono small" style="cursor:pointer;">Voice Design Prompt &amp; Excerpt</summary>
+                <p class="small" style="margin-top:0.3rem;"><em>An articulate British English male narrator in his forties with a warm, velvety lower-mid baritone and relaxed late-evening documentary cadence. Conversational, observant, and quietly sarcastic with gentle natural phrasing, subtle irony, and comfortable warmth suitable for long drives or bedtime listening without dramatic trailer inflection.</em></p>
+              </details>
+              
+              <div class="mono small">Voice ID: <code>TZe72dQQusxctTBifH47</code> · -16.1 LUFS · -2.7 dBTP · 31.3s · 443 credits</div>
+              <audio controls preload="metadata" src="assets/audition_B.mp3"></audio>
+              <div class="dl-row"><a class="dl-link" href="assets/audition_B.mp3" download="ep001_audition_B.mp3">Download MP3</a> <a class="dl-link" href="assets/audition_B.wav" download="ep001_audition_B.wav">48kHz WAV</a></div>
+            
+            </div>
+            
+            <div class="card">
+              <div class="card-head"><strong>Candidate C — Slightly more detached, clinical and artificial</strong> <span class="badge">PRESERVED BASELINE</span></div>
+              <div class="mono small" style="color:var(--sand);">Boredom 7/10 · Cynicism 6/10 · Warmth 3/10 · Expressiveness 2/10 · Authority 9/10 · 128–135 WPM</div>
+              <p class="small">Settings: stability=0.86 · similarity=0.8 · style=0.0 · boost=False · speed=0.94</p>
+              <details style="margin:0.35rem 0;"><summary class="mono small" style="cursor:pointer;">Voice Design Prompt &amp; Excerpt</summary>
+                <p class="small" style="margin-top:0.3rem;"><em>A precise, composed masculine British English institutional archivist with a cool, clear baritone, crisp diction, minimal pitch variation, and clinical detachment. Sounds subtly non-human purely through extraordinary stillness, measured pacing, and analytical neutrality, with zero metallic or electronic voice filters.</em></p>
+              </details>
+              
+              <div class="mono small">Voice ID: <code>2FLufGuGIFz1yFVhC0iN</code> · -16.0 LUFS · -2.8 dBTP · 31.4s · 443 credits</div>
+              <audio controls preload="metadata" src="assets/audition_C.mp3"></audio>
+              <div class="dl-row"><a class="dl-link" href="assets/audition_C.mp3" download="ep001_audition_C.mp3">Download MP3</a> <a class="dl-link" href="assets/audition_C.wav" download="ep001_audition_C.wav">48kHz WAV</a></div>
+            
+            </div>
+            
+            <div class="card proposed-border">
+              <div class="card-head"><strong>Candidate D — The Reluctant Archivist (Expanded Cynicism &amp; World-Weariness)</strong> <span class="badge teal">RECOMMENDED NEW ARCHIVIST</span></div>
+              <div class="mono small" style="color:var(--sand);">Boredom 8/10 · Cynicism 7/10 · Warmth 3/10 · Expressiveness 2/10 · Authority 9/10 · 125–135 WPM</div>
+              <p class="small">Settings: stability=0.85 · similarity=0.78 · style=0.02 · boost=True · speed=0.91</p>
+              <details style="margin:0.35rem 0;"><summary class="mono small" style="cursor:pointer;">Voice Design Prompt &amp; Excerpt</summary>
+                <p class="small" style="margin-top:0.3rem;"><em>A mature British male voice with a deep, resonant lower register. Exceptionally dry, restrained and world-weary. Sounds like a highly educated archivist who has been assigned a task he considers mildly beneath him. Speaks with deliberate precision, minimal enthusiasm and subtle intellectual superiority. Slightly weary downward inflections. Effortlessly sarcastic without explicitly signaling sarcasm. Maintains excellent clarity and a comfortable, intimate recording presence.</em></p>
+              </details>
+              <div class="muted-note" style="border-left:3px solid var(--amber);"><strong>Ready for 1-Shot Synthesis (676 est. credits):</strong> Awaiting <code>ELEVENLABS_API_KEY</code> in VM environment. Run <code>python scripts/generate_audio.py --mode audition --episode ep001_derinkuyu</code> to synthesize &amp; normalize to -16 LUFS without touching Candidates A–C.</div>
+            </div>
+            
+            <div class="card">
+              <div class="card-head"><strong>Candidate E — The Disappointed Machine (Clinical Ancient AI Observer)</strong> <span class="badge">NEW AI PERSONA</span></div>
+              <div class="mono small" style="color:var(--sand);">Boredom 9/10 · Cynicism 9/10 · Warmth 2/10 · Expressiveness 1/10 · Authority 9/10 · 120–130 WPM</div>
+              <p class="small">Settings: stability=0.94 · similarity=0.84 · style=0.0 · boost=False · speed=0.88</p>
+              <details style="margin:0.35rem 0;"><summary class="mono small" style="cursor:pointer;">Voice Design Prompt &amp; Excerpt</summary>
+                <p class="small" style="margin-top:0.3rem;"><em>A deep, mature British masculine voice representing an ancient artificial intelligence that has observed human civilization for centuries. Calm, clinical, emotionally detached and profoundly unimpressed. Natural human vocal texture with subtle mechanical emotional restraint rather than robotic sound effects or metallic filters. Extremely steady cadence, minimal pitch variation, dry downward endings, crisp articulation, quiet cynical authority and intimate late-night clarity.</em></p>
+              </details>
+              <div class="muted-note" style="border-left:3px solid var(--amber);"><strong>Ready for 1-Shot Synthesis (676 est. credits):</strong> Awaiting <code>ELEVENLABS_API_KEY</code> in VM environment. Run <code>python scripts/generate_audio.py --mode audition --episode ep001_derinkuyu</code> to synthesize &amp; normalize to -16 LUFS without touching Candidates A–C.</div>
+            </div>
+            </div>
+
+    <h2>4. Targeted V4 Hero Stills (1920×1080 Cycles + OIDN) &amp; V3 vs. V4 Side-by-Side Proofs</h2>
+    <p class="small">Preserves V1 (45/100), V2 (71/100), and V3 (79/100) baselines while resolving stone surface mottling, cutaway progressive lighting/airflow, and rolling stone door foot/hand biomechanics.</p>
+    <div class="grid-3" style="margin-bottom:1.25rem;">
+        <div class="still-card proposed-border">
+          <a href="assets/still_01_underground_chamber_v4_b42dd4fa.png" target="_blank"><img src="assets/still_01_underground_chamber_v4_b42dd4fa.png" alt="Still 01 — Carved Volcanic Tuff Winery &amp; Storage Cavern (V4 Anti-Mottling Fix)" loading="eager"/></a>
+          <div class="still-meta">
+            <strong>Still 01 — Carved Volcanic Tuff Winery &amp; Storage Cavern (V4 Anti-Mottling Fix)</strong>
+            <div class="asset-hash" title="Full SHA-256: b42dd4fabf24807f355c8fc3e101ff48d9642087c68a132488526e11b6279248">Rev: <strong>stage_2_v4_targeted_fixes</strong> · Generated: 2026-12-05T19:31:57Z · SHA-256: <code>b42dd4fabf24</code></div>
+            <p class="small">Cohesive dusty Cappadocian volcanic tuff (eliminating medium-scale blotchy mottling), crisp directional adze/chisel tool marks &amp; Pointiness edge wear, soot smoke plumes, and warm oil-lamp vs. cool air-shaft contrast.</p>
+            <a class="dl-link" href="assets/still_01_underground_chamber_v4_b42dd4fa.png" download="still_01_underground_chamber_v4_b42dd4fa.png">Download 1080p PNG (v4 · b42dd4fa)</a>
+          </div>
+        </div>
+        
+
+        <div class="still-card proposed-border">
+          <a href="assets/still_02_architectural_cutaway_v4_41d8592f.png" target="_blank"><img src="assets/still_02_architectural_cutaway_v4_41d8592f.png" alt="Still 02 — Animated Subterranean Cutaway, Airflow &amp; Well Network (V4)" loading="eager"/></a>
+          <div class="still-meta">
+            <strong>Still 02 — Animated Subterranean Cutaway, Airflow &amp; Well Network (V4)</strong>
+            <div class="asset-hash" title="Full SHA-256: 41d8592f6b8ff38a1dd57bf61fad38a23984d5cc5ecc2a1b6fefb1de4ef1f6ec">Rev: <strong>stage_2_v4_targeted_fixes</strong> · Generated: 2026-12-05T19:34:19Z · SHA-256: <code>41d8592f6b8f</code></div>
+            <p class="small">Progressive tier-by-tier chamber illumination, animated muted-teal directional airflow chevrons &amp; lateral vent branches (~55 m shaft), surface-isolated interior cistern well vs. ~85 m deep well, and 6 human-scale inhabitants.</p>
+            <a class="dl-link" href="assets/still_02_architectural_cutaway_v4_41d8592f.png" download="still_02_architectural_cutaway_v4_41d8592f.png">Download 1080p PNG (v4 · 41d8592f)</a>
+          </div>
+        </div>
+        
+
+        <div class="still-card proposed-border">
+          <a href="assets/still_03_inhabitant_stone_door_v4_08a7afed.png" target="_blank"><img src="assets/still_03_inhabitant_stone_door_v4_08a7afed.png" alt="Still 03 — Planted-Foot Biomechanics &amp; Rim-Locked Rolling Stone Door (V4)" loading="eager"/></a>
+          <div class="still-meta">
+            <strong>Still 03 — Planted-Foot Biomechanics &amp; Rim-Locked Rolling Stone Door (V4)</strong>
+            <div class="asset-hash" title="Full SHA-256: 08a7afed0126ca40b48ff148526e422a3c1b45aa065ea8457c99abb240ab6ed1">Rev: <strong>stage_2_v4_targeted_fixes</strong> · Generated: 2026-12-05T19:51:32Z · SHA-256: <code>08a7afed0126</code></div>
+            <p class="small">World-space Leg IK locks both boots firmly to the stone floor (0.00 mm foot slip) while knees flex/extend, shoulders protract, and both hands track the exact rotating outer rim of the ~200–500 kg stone wheel.</p>
+            <a class="dl-link" href="assets/still_03_inhabitant_stone_door_v4_08a7afed.png" download="still_03_inhabitant_stone_door_v4_08a7afed.png">Download 1080p PNG (v4 · 08a7afed)</a>
+          </div>
+        </div>
+        </div>
+    
+        <div class="card compare-block">
+          <div class="card-head">
+            <strong>Still 01 — Carved Volcanic Tuff Winery &amp; Storage Cavern (V4 Anti-Mottling Fix)</strong>
+            <div class="dl-row" style="margin-top:0">
+              <a class="dl-link" href="assets/compare_still_01_v3_vs_v4_a9f2566b.jpg" target="_blank">Open V3 vs. V4 Sheet (a9f2566b)</a>
+              <span class="badge teal">V3 (79/100) vs. V4</span>
+            </div>
+          </div>
+          <div class="sbs-composite-wrap">
+            <a href="assets/compare_still_01_v3_vs_v4_a9f2566b.jpg" target="_blank"><img class="sbs-img" src="assets/compare_still_01_v3_vs_v4_a9f2566b.jpg" alt="Side-by-Side V3 vs V4: Still 01 — Carved Volcanic Tuff Winery &amp; Storage Cavern (V4 Anti-Mottling Fix)" loading="lazy"/></a>
+            <div class="asset-hash" title="Full SHA-256: a9f2566bd48dc602e3f3cc7495e43914c412746d188e91c07a511d9fc4a1fe56">Rev: <strong>stage_2_v4_v3_vs_v4</strong> · Generated: 2026-12-05T20:18:26Z · SHA-256: <code>a9f2566bd48d</code></div>
+          </div>
+          <div class="grid-2">
+            <div class="still-card">
+              <a href="assets/still_01_v3_941a3d5b.png" target="_blank"><img src="assets/still_01_v3_941a3d5b.png" alt="Before V3: Still 01 — Carved Volcanic Tuff Winery &amp; Storage Cavern (V4 Anti-Mottling Fix)" loading="lazy"/></a>
+              <div class="still-meta">
+                <span class="badge">BEFORE (V3 (79/100) BASELINE)</span>
+                <div class="asset-hash" title="Full SHA-256: 941a3d5bc4ed76cde874384c1fdef2da3c2f4a48adeefbfbb77c96d8127e135b">Rev: <strong>stage_1_v3_overhaul</strong> · Generated: 2026-12-05T17:38:13Z · SHA-256: <code>941a3d5bc4ed</code></div>
+                <p class="small">v3 (79/100): High-contrast medium-scale noise ramp created noticeable dark/light mottling across stone surfaces</p>
+              </div>
+            </div>
+            <div class="still-card proposed-border">
+              <a href="assets/still_01_underground_chamber_v4_b42dd4fa.png" target="_blank"><img src="assets/still_01_underground_chamber_v4_b42dd4fa.png" alt="After V4: Still 01 — Carved Volcanic Tuff Winery &amp; Storage Cavern (V4 Anti-Mottling Fix)" loading="lazy"/></a>
+              <div class="still-meta">
+                <span class="badge teal">AFTER (V4 — TARGETED CORRECTION)</span>
+                <div class="asset-hash" title="Full SHA-256: b42dd4fabf24807f355c8fc3e101ff48d9642087c68a132488526e11b6279248">Rev: <strong>stage_2_v4_targeted_fixes</strong> · Generated: 2026-12-05T19:31:57Z · SHA-256: <code>b42dd4fabf24</code></div>
+                <p class="small">v4: Cohesive volcanic tuff albedo + localized directional chisel scoring &amp; fine pumice flecks; warm/cool lighting preserved</p>
+              </div>
+            </div>
+          </div>
+        </div>
+        
+
+        <div class="card compare-block">
+          <div class="card-head">
+            <strong>Still 02 — Animated Subterranean Cutaway, Airflow &amp; Well Network (V4)</strong>
+            <div class="dl-row" style="margin-top:0">
+              <a class="dl-link" href="assets/compare_still_02_v3_vs_v4_85284f7e.jpg" target="_blank">Open V3 vs. V4 Sheet (85284f7e)</a>
+              <span class="badge teal">V3 (79/100) vs. V4</span>
+            </div>
+          </div>
+          <div class="sbs-composite-wrap">
+            <a href="assets/compare_still_02_v3_vs_v4_85284f7e.jpg" target="_blank"><img class="sbs-img" src="assets/compare_still_02_v3_vs_v4_85284f7e.jpg" alt="Side-by-Side V3 vs V4: Still 02 — Animated Subterranean Cutaway, Airflow &amp; Well Network (V4)" loading="lazy"/></a>
+            <div class="asset-hash" title="Full SHA-256: 85284f7ec8db3aa21c3ffc9d04f6478b8b9e0a63abb6bd2b8f1458044e14bfed">Rev: <strong>stage_2_v4_v3_vs_v4</strong> · Generated: 2026-12-05T20:18:26Z · SHA-256: <code>85284f7ec8db</code></div>
+          </div>
+          <div class="grid-2">
+            <div class="still-card">
+              <a href="assets/still_02_v3_3f92bbc9.png" target="_blank"><img src="assets/still_02_v3_3f92bbc9.png" alt="Before V3: Still 02 — Animated Subterranean Cutaway, Airflow &amp; Well Network (V4)" loading="lazy"/></a>
+              <div class="still-meta">
+                <span class="badge">BEFORE (V3 (79/100) BASELINE)</span>
+                <div class="asset-hash" title="Full SHA-256: 3f92bbc9a6840efba5f33caa0e901884c2a0f93c118e9467bdcc0f53d4925d88">Rev: <strong>stage_1_v3_overhaul</strong> · Generated: 2026-12-05T17:38:13Z · SHA-256: <code>3f92bbc9a684</code></div>
+                <p class="small">v3 (79/100): Static chamber lighting, single plain vertical teal tube without lateral vents or airflow direction</p>
+              </div>
+            </div>
+            <div class="still-card proposed-border">
+              <a href="assets/still_02_architectural_cutaway_v4_41d8592f.png" target="_blank"><img src="assets/still_02_architectural_cutaway_v4_41d8592f.png" alt="After V4: Still 02 — Animated Subterranean Cutaway, Airflow &amp; Well Network (V4)" loading="lazy"/></a>
+              <div class="still-meta">
+                <span class="badge teal">AFTER (V4 — TARGETED CORRECTION)</span>
+                <div class="asset-hash" title="Full SHA-256: 41d8592f6b8ff38a1dd57bf61fad38a23984d5cc5ecc2a1b6fefb1de4ef1f6ec">Rev: <strong>stage_2_v4_targeted_fixes</strong> · Generated: 2026-12-05T19:34:19Z · SHA-256: <code>41d8592f6b8f</code></div>
+                <p class="small">v4: Progressive chamber lighting, animated directional airflow chevrons &amp; vent branches, surface-isolated cistern &amp; expanded human scale</p>
+              </div>
+            </div>
+          </div>
+        </div>
+        
+
+        <div class="card compare-block">
+          <div class="card-head">
+            <strong>Still 03 — Planted-Foot Biomechanics &amp; Rim-Locked Rolling Stone Door (V4)</strong>
+            <div class="dl-row" style="margin-top:0">
+              <a class="dl-link" href="assets/compare_still_03_v3_vs_v4_2818bc23.jpg" target="_blank">Open V3 vs. V4 Sheet (2818bc23)</a>
+              <span class="badge teal">V3 (79/100) vs. V4</span>
+            </div>
+          </div>
+          <div class="sbs-composite-wrap">
+            <a href="assets/compare_still_03_v3_vs_v4_2818bc23.jpg" target="_blank"><img class="sbs-img" src="assets/compare_still_03_v3_vs_v4_2818bc23.jpg" alt="Side-by-Side V3 vs V4: Still 03 — Planted-Foot Biomechanics &amp; Rim-Locked Rolling Stone Door (V4)" loading="lazy"/></a>
+            <div class="asset-hash" title="Full SHA-256: 2818bc23ab2ef9364375399bef59e049996f8a3dc6a7a413a8aa02af32296b29">Rev: <strong>stage_2_v4_v3_vs_v4</strong> · Generated: 2026-12-05T20:18:27Z · SHA-256: <code>2818bc23ab2e</code></div>
+          </div>
+          <div class="grid-2">
+            <div class="still-card">
+              <a href="assets/still_03_v3_0f270e5e.png" target="_blank"><img src="assets/still_03_v3_0f270e5e.png" alt="Before V3: Still 03 — Planted-Foot Biomechanics &amp; Rim-Locked Rolling Stone Door (V4)" loading="lazy"/></a>
+              <div class="still-meta">
+                <span class="badge">BEFORE (V3 (79/100) BASELINE)</span>
+                <div class="asset-hash" title="Full SHA-256: 0f270e5efa9896828f09965812be203e1f9d96b05f264d2adc85599795c12808">Rev: <strong>stage_1_v3_overhaul</strong> · Generated: 2026-12-05T17:38:13Z · SHA-256: <code>0f270e5efa98</code></div>
+                <p class="small">v3 (79/100): Whole-character translation during roll caused planted boots to slide horizontally; dark mottling on stone door</p>
+              </div>
+            </div>
+            <div class="still-card proposed-border">
+              <a href="assets/still_03_inhabitant_stone_door_v4_08a7afed.png" target="_blank"><img src="assets/still_03_inhabitant_stone_door_v4_08a7afed.png" alt="After V4: Still 03 — Planted-Foot Biomechanics &amp; Rim-Locked Rolling Stone Door (V4)" loading="lazy"/></a>
+              <div class="still-meta">
+                <span class="badge teal">AFTER (V4 — TARGETED CORRECTION)</span>
+                <div class="asset-hash" title="Full SHA-256: 08a7afed0126ca40b48ff148526e422a3c1b45aa065ea8457c99abb240ab6ed1">Rev: <strong>stage_2_v4_targeted_fixes</strong> · Generated: 2026-12-05T19:51:32Z · SHA-256: <code>08a7afed0126</code></div>
+                <p class="small">v4: 0.00 mm foot slip (world-space boot IK + rear heel push-off), heavy S-curve inertia roll (dx = R·dθ), rim-parented hand IK &amp; cleaner basalt stone</p>
+              </div>
+            </div>
+          </div>
+        </div>
+        
+
+    <h2>5. Mandatory Production Performance Report &amp; Windows NVIDIA GPU Benchmark (Section 7)</h2>
+    <div class="card" style="margin-bottom:1rem;">
+      <div class="card-head">
+        <strong>Hardware &amp; Engine Telemetry (Measured vs. Unavailable — Zero Fabricated Metrics)</strong>
+        <a class="dl-link" href="production_benchmark.json" target="_blank">Open production_benchmark.json</a>
+      </div>
+      <p class="small">Antigravity Weekly Quota Consumption: <code>unavailable_not_exposed_inside_vm_environment</code> · ElevenLabs Billed Credits: <code>1,329</code> (3 API requests, 0 overages) · Pending D &amp; E Est.: <code>1352.0</code> · Locked 10-Seg Narration Est.: <code>5,139</code>.</p>
+      <div class="table-wrap" style="margin-top:0.5rem;">
+        <table>
+          <thead><tr><th>Host</th><th>GPU / Hardware</th><th>Scene &amp; Engine</th><th>Scene Init / Compile</th><th>Steady 1080p Frame</th><th>Utilization / VRAM / Action</th></tr></thead>
+          <tbody><tr><td class='mono'>local_windows_nvidia_desktop</td><td><strong>unavailable</strong> (pending local run on Windows desktop)</td><td class='mono'>CYCLES (OPTIX) vs. BLENDER_EEVEE_NEXT @ 1080p</td><td class='mono'>unavailable</td><td class='mono'>unavailable</td><td class='mono'>Run <code>.\scripts\run_windows_gpu.ps1 -Episode ep001_derinkuyu -Action benchmark -Push</code></td></tr><tr><td class='mono'>cloud_dev_vm (Measured)</td><td>2 vCPU Linux VM (7959 MB RAM, No GPU)</td><td class='mono'>scene_01_chamber · CYCLES (CPU)</td><td class='mono'>0.867s / 0.502s</td><td class='mono'>276.74s</td><td class='mono'>Peak RAM: 875.4 MB · GPU: unavailable</td></tr><tr><td class='mono'>cloud_dev_vm (Measured)</td><td>2 vCPU Linux VM (7959 MB RAM, No GPU)</td><td class='mono'>scene_02_cutaway · CYCLES (CPU)</td><td class='mono'>0.867s / 0.502s</td><td class='mono'>140.27s</td><td class='mono'>Peak RAM: 875.4 MB · GPU: unavailable</td></tr><tr><td class='mono'>cloud_dev_vm (Measured)</td><td>2 vCPU Linux VM (7959 MB RAM, No GPU)</td><td class='mono'>scene_03_stone_door · CYCLES (CPU)</td><td class='mono'>0.867s / 0.502s</td><td class='mono'>270.63s</td><td class='mono'>Peak RAM: 875.4 MB · GPU: unavailable</td></tr><tr><td class='mono'>cloud_dev_vm (Measured)</td><td>2 vCPU Linux VM (7959 MB RAM, No GPU)</td><td class='mono'>eevee_next_software_gl_probe · BLENDER_EEVEE_NEXT (CPU_LLVMPIPE_XVFB)</td><td class='mono'>—s / 49.07s</td><td class='mono'>26.34s</td><td class='mono'>Peak RAM: — MB · GPU: unavailable</td></tr></tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="card" style="margin-bottom:1rem;">
+      <div class="card-head">
+        <strong>Projected Documentary Production Times (5, 10, 12 &amp; 15 Minutes) &amp; Weekly Capacity</strong>
+        <span class="badge teal">MEASURED CLOUD VM 2-vCPU REFERENCE (LOCAL WINDOWS NVIDIA GPU BENCHMARK PENDING EXECUTION)</span>
+      </div>
+      <div class="table-wrap" style="margin-top:0.5rem;">
+        <table>
+          <thead><tr><th>Episode Length</th><th>AI Dev</th><th>Unattended 3D Render</th><th>Audio Gen</th><th>Comp &amp; Encode</th><th>Human Review</th><th>Total End-to-End</th><th>Sustainable Weekly Capacity</th></tr></thead>
+          <tbody>
+            <tr>
+              <td class="mono"><strong>5 min</strong> (5,184 3D fr)</td>
+              <td class="mono">2.3 h</td>
+              <td class="mono">Avg: <strong>330.07 h</strong> · Med: 389.71 h · Worst: 398.51 h</td>
+              <td class="mono">0.031 h</td>
+              <td class="mono">0.06 h</td>
+              <td class="mono">0.55 h</td>
+              <td class="mono"><strong>333.01 h</strong></td>
+              <td class="mono">8h/d: 0.17 · 12h/d: 0.25 · 24h/d: 0.51 eps/wk</td>
+            </tr>
+            
+            <tr>
+              <td class="mono"><strong>10 min</strong> (10,368 3D fr)</td>
+              <td class="mono">3.4 h</td>
+              <td class="mono">Avg: <strong>660.13 h</strong> · Med: 779.41 h · Worst: 797.01 h</td>
+              <td class="mono">0.061 h</td>
+              <td class="mono">0.12 h</td>
+              <td class="mono">0.75 h</td>
+              <td class="mono"><strong>664.46 h</strong></td>
+              <td class="mono">8h/d: 0.08 · 12h/d: 0.13 · 24h/d: 0.25 eps/wk</td>
+            </tr>
+            
+            <tr>
+              <td class="mono"><strong>12 min</strong> (12,442 3D fr)</td>
+              <td class="mono">3.84 h</td>
+              <td class="mono">Avg: <strong>792.19 h</strong> · Med: 935.33 h · Worst: 956.44 h</td>
+              <td class="mono">0.073 h</td>
+              <td class="mono">0.14 h</td>
+              <td class="mono">0.83 h</td>
+              <td class="mono"><strong>797.07 h</strong></td>
+              <td class="mono">8h/d: 0.07 · 12h/d: 0.11 · 24h/d: 0.21 eps/wk</td>
+            </tr>
+            
+            <tr>
+              <td class="mono"><strong>15 min</strong> (15,552 3D fr)</td>
+              <td class="mono">4.5 h</td>
+              <td class="mono">Avg: <strong>990.2 h</strong> · Med: 1169.12 h · Worst: 1195.52 h</td>
+              <td class="mono">0.092 h</td>
+              <td class="mono">0.17 h</td>
+              <td class="mono">0.95 h</td>
+              <td class="mono"><strong>995.91 h</strong></td>
+              <td class="mono">8h/d: 0.06 · 12h/d: 0.08 · 24h/d: 0.17 eps/wk</td>
+            </tr>
+            </tbody>
+        </table>
+      </div>
+      <div style="margin-top:0.8rem;">
+        <div class="mono-tag">OPTIMIZATION RECOMMENDATIONS</div>
+        <ul class="small" style="color:var(--sand);"><li>Enable scene.render.use_persistent_data = True across all shot frames so BVH &amp; shader compilation occur once per shot rather than per frame.</li><li>Use Cycles OptiX GPU + OptiX/OIDN RGB_ALBEDO_NORMAL denoising (36–48 adaptive spp, max_bounces=4) for chiaroscuro interior shots, and evaluate BLENDER_EEVEE_NEXT with raytracing for wide orthographic/sectional cutaway pans if local GPU benchmark shows &gt;=2.5x speedup at comparable visual fidelity.</li><li>Render slow architectural camera drifts at 12–15 native 3D fps with optical/temporal frame blending to 24/30 fps where motion vectors are subtle, cutting unattended 3D path-tracing hours by ~40–50%.</li><li>Maintain the fast 2-node Bump shader budget (avoiding 4-octave Voronoi Bump evaluation) which already reduced measured 1080p frame time by 34% in V3/V4.</li><li>Lock approved narrator voice via short single-take auditions before full episode synthesis and enforce content-addressed SHA-256 TTS caching so unchanged segments consume zero ElevenLabs credits.</li></ul>
+      </div>
+    </div>
+
+    <h2>6. Thumbnail Candidates (1280×720 + 160×90 Readability Proof — Candidate A Priority)</h2>
+    <div class="grid-3">
+        <div class="still-card proposed-border">
+          <a href="assets/thumbnail_a_v3_f1d74c9f.jpg" target="_blank"><img src="assets/thumbnail_a_v3_f1d74c9f.jpg" alt="Candidate A (Priority) — AN ENTIRE CITY BELOW" loading="lazy"/></a>
+          <div class="still-meta">
+            <strong>Candidate A (Priority) — AN ENTIRE CITY BELOW</strong>
+            <div class="asset-hash" title="Full SHA-256: f1d74c9f98d3f77009fe5125e974126474637816be9251fcdedeccbc90b64376">Rev: <strong>stage_1_v3_preserved</strong> · Generated: 2026-12-05T17:13:32Z · SHA-256: <code>f1d74c9f98d3</code></div>
+            <div class="dl-row"><a class="dl-link" href="assets/thumbnail_a_v3_f1d74c9f.jpg" download="thumbnail_a_v3_f1d74c9f.jpg">Download 720p (f1d74c9f)</a> <a class="dl-link" href="assets/thumbnail_a_clean_v3_96d93470.jpg" target="_blank">Clean 720p</a></div>
+          </div>
+        </div>
+        
+
+        <div class="still-card">
+          <a href="assets/thumbnail_b_v3_0869c97f.jpg" target="_blank"><img src="assets/thumbnail_b_v3_0869c97f.jpg" alt="Candidate B — WHY GO UNDERGROUND?" loading="lazy"/></a>
+          <div class="still-meta">
+            <strong>Candidate B — WHY GO UNDERGROUND?</strong>
+            <div class="asset-hash" title="Full SHA-256: 0869c97f2c29bff195b5810cf24039af804d26a4d8a2fccaff8b3511ac4e2d0b">Rev: <strong>stage_1_v3_preserved</strong> · Generated: 2026-12-05T17:13:33Z · SHA-256: <code>0869c97f2c29</code></div>
+            <div class="dl-row"><a class="dl-link" href="assets/thumbnail_b_v3_0869c97f.jpg" download="thumbnail_b_v3_0869c97f.jpg">Download 720p (0869c97f)</a> <a class="dl-link" href="assets/thumbnail_b_clean_v3_8cba5763.jpg" target="_blank">Clean 720p</a></div>
+          </div>
+        </div>
+        
+
+        <div class="still-card">
+          <a href="assets/thumbnail_c_v3_1128e948.jpg" target="_blank"><img src="assets/thumbnail_c_v3_1128e948.jpg" alt="Candidate C — BENEATH THE STREETS" loading="lazy"/></a>
+          <div class="still-meta">
+            <strong>Candidate C — BENEATH THE STREETS</strong>
+            <div class="asset-hash" title="Full SHA-256: 1128e9484d2c9e185f6eeeb012968948a05904b205c38ac1cd69181eadeb6042">Rev: <strong>stage_1_v3_preserved</strong> · Generated: 2026-12-05T17:13:33Z · SHA-256: <code>1128e9484d2c</code></div>
+            <div class="dl-row"><a class="dl-link" href="assets/thumbnail_c_v3_1128e948.jpg" download="thumbnail_c_v3_1128e948.jpg">Download 720p (1128e948)</a> <a class="dl-link" href="assets/thumbnail_c_clean_v3_e22275fc.jpg" target="_blank">Clean 720p</a></div>
+          </div>
+        </div>
+        </div>
+    
+        <div class="card" style="margin-top:0.85rem; display:flex; flex-wrap:wrap; align-items:center; gap:1.2rem;">
+          <img src="assets/thumbnail_a_160x90_v3_b56ff8f6.jpg" width="160" height="90" alt="Candidate A 160x90 Readability Test" style="width:160px; height:90px; border:1px solid var(--teal); border-radius:4px; flex-shrink:0;"/>
+          <div style="flex:1; min-width:240px;">
+            <strong>1:1 Mobile Feed Readability Proof (160×90 Pixels — Candidate A)</strong>
+            <div class="asset-hash" title="Full SHA-256: b56ff8f6085bda83287fca056634e758284a04e3c684d439938c4f4db39736c6">Rev: <strong>stage_1_v3_preserved</strong> · Generated: 2026-12-05T17:13:32Z · SHA-256: <code>b56ff8f6085b</code></div>
+            <p class="small">Preserved V3 Candidate A thumbnail verified at 160×90 pixels.</p>
+          </div>
+        </div>
+        
+
+    <h2>7. Validated Historical Sources &amp; Claim Ledger (23 Claims)</h2>
+    <div class="card" style="margin-bottom:1rem;"><ul class="sources-list"><li><strong>Turkish Ministry of Culture and Tourism — Derinkuyu Underground City</strong> — <a class="dl-link" href="https://www.ktb.gov.tr/EN-113738/derinkuyu-underground-city.html" target="_blank" rel="noopener">https://www.ktb.gov.tr/EN-113738/derinkuyu-underground-city.html</a></li>
+<li><strong>Turkish Museums — Nevşehir Derinkuyu Underground City</strong> — <a class="dl-link" href="https://turkishmuseums.com/museum/detail/2203-nevsehir-derinkuyu-underground-city/2203/4" target="_blank" rel="noopener">https://turkishmuseums.com/museum/detail/2203-nevsehir-derinkuyu-underground-city/2203/4</a></li>
+<li><strong>Turkish Ministry of Culture and Tourism — Museum Information</strong> — <a class="dl-link" href="https://muze.gov.tr/muze-detay?DistId=DKY&amp;SectionId=DKY01" target="_blank" rel="noopener">https://muze.gov.tr/muze-detay?DistId=DKY&amp;SectionId=DKY01</a></li>
+<li><strong>Cappadocia Heritage Authority (Kapadokya Alan Başkanlığı)</strong> — <a class="dl-link" href="https://kapadokyaalan-arsiv.ktb.gov.tr/TR-288407/derinkuyu-yeralti-sehri.html" target="_blank" rel="noopener">https://kapadokyaalan-arsiv.ktb.gov.tr/TR-288407/derinkuyu-yeralti-sehri.html</a></li>
+<li><strong>Turkish Museums — Archaeological Information Brochure (PDF; distinguishes ~40m entrance shaft depth from ~85m well depth)</strong> — <a class="dl-link" href="https://turkishmuseums.com/Uploads/M%C3%BCze/Dosya/1e04aa2a-6080-4aaf-9b8d-3d03ffba26e0.pdf" target="_blank" rel="noopener">https://turkishmuseums.com/Uploads/M%C3%BCze/Dosya/1e04aa2a-6080-4aaf-9b8d-3d03ffba26e0.pdf</a></li>
+<li><strong>Turkish Government — Underground Cities of Cappadocia Brochure (PDF)</strong> — <a class="dl-link" href="https://muze.gov.tr/s3/MysFileLibrary/cbd66a65-27a7-4ff1-8a20-fcb3e4a7a650.pdf" target="_blank" rel="noopener">https://muze.gov.tr/s3/MysFileLibrary/cbd66a65-27a7-4ff1-8a20-fcb3e4a7a650.pdf</a></li>
+<li><strong>Derinkuyu District Governor&#x27;s Office — Official Historical Overview</strong> — <a class="dl-link" href="https://derinkuyu.gov.tr/icerik-1" target="_blank" rel="noopener">https://derinkuyu.gov.tr/icerik-1</a></li>
+<li><strong>Ömer Aydan &amp; Reşat Ulusay (2013), &#x27;Geomechanical Evaluation of Derinkuyu Antique Underground City and its Implications in Geoengineering&#x27;, Rock Mechanics and Rock Engineering 46(4): 731–754</strong> — <a class="dl-link" href="https://doi.org/10.1007/s00603-012-0301-7" target="_blank" rel="noopener">https://doi.org/10.1007/s00603-012-0301-7</a></li>
+<li><strong>Architectural Digest — Maya Chawla (2026), quoting archaeologist Prof. Davide Tanasi on excavation, dating uncertainty, and refuge capacity</strong> — <a class="dl-link" href="https://www.architecturaldigest.com/story/inside-derinkuyu-t%C3%BCrkiyes-massive-underground-city-carved-out-of-volcanic-rock" target="_blank" rel="noopener">https://www.architecturaldigest.com/story/inside-derinkuyu-t%C3%BCrkiyes-massive-underground-city-carved-out-of-volcanic-rock</a></li>
+<li><strong>BBC Travel — Geena Truman (11 August 2022), &#x27;Turkey&#x27;s underground city of 20,000 people&#x27; (quotes Prof. Andrea De Giorgi; also records the popular 1963 disappearing-chickens renovation anecdote, which remains unverified in official records)</strong> — <a class="dl-link" href="https://www.bbc.com/travel/article/20220810-derinkuyu-turkeys-underground-city-of-20000-people" target="_blank" rel="noopener">https://www.bbc.com/travel/article/20220810-derinkuyu-turkeys-underground-city-of-20000-people</a></li></ul></div>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>ID</th><th>Classification</th><th>Claim</th><th>Segments</th><th>Sources</th></tr></thead>
+        <tbody>
+        <tr>
+          <td class="mono">CLM_01</td>
+          <td><span class="badge">VERIFIED</span></td>
+          <td>Derinkuyu is located in Nevşehir Province in the Cappadocia region of central Türkiye.</td>
+          <td class="mono">seg_01, seg_02</td>
+          <td class="mono">S01, S02, S04, S05</td>
+        </tr>
+        
+
+        <tr>
+          <td class="mono">CLM_02</td>
+          <td><span class="badge">VERIFIED</span></td>
+          <td>The complex was excavated into relatively soft volcanic rock (tuff) formed by ancient volcanic deposits.</td>
+          <td class="mono">seg_01, seg_02</td>
+          <td class="mono">S01, S03, S05, S09, S10, S11</td>
+        </tr>
+        
+
+        <tr>
+          <td class="mono">CLM_03</td>
+          <td><span class="badge">VERIFIED</span></td>
+          <td>Derinkuyu comprises a multi-level network of underground chambers, staircases, wells, and connecting passages.</td>
+          <td class="mono">seg_01, seg_02</td>
+          <td class="mono">S01, S02, S03, S05, S12</td>
+        </tr>
+        
+
+        <tr>
+          <td class="mono">CLM_04</td>
+          <td><span class="badge">OFFICIAL ESTIMATE</span></td>
+          <td>Turkish heritage authorities describe the complex as extending approximately 85 meters below the surface, a figure that includes deeper well shafts rather than 85 meters of continuous occupied floors.</td>
+          <td class="mono">seg_01</td>
+          <td class="mono">S02, S04, S05, S07</td>
+        </tr>
+        
+
+        <tr>
+          <td class="mono">CLM_05</td>
+          <td><span class="badge">APPROXIMATE ILLUSTRATIVE COMPARISON</span></td>
+          <td>Eighty-five meters is comparable to the height of a twenty-five-story building.</td>
+          <td class="mono">seg_01</td>
+          <td class="mono">S05</td>
+        </tr>
+        
+
+        <tr>
+          <td class="mono">CLM_06</td>
+          <td><span class="badge">UNCERTAIN</span></td>
+          <td>The identity of the original builders who began excavating Derinkuyu remains uncertain.</td>
+          <td class="mono">seg_02, seg_10</td>
+          <td class="mono">S07, S10, S11</td>
+        </tr>
+        
+
+        <tr>
+          <td class="mono">CLM_07</td>
+          <td><span class="badge">DISPUTED OR UNCERTAIN</span></td>
+          <td>Earliest construction dates are disputed or uncertain across popular and official accounts (Hittite/Phrygian hypotheses vs. Christian/Byzantine expansion).</td>
+          <td class="mono">seg_02</td>
+          <td class="mono">S01, S03, S05, S07, S10, S11</td>
+        </tr>
+        
+
+        <tr>
+          <td class="mono">CLM_08</td>
+          <td><span class="badge">SUPPORTED HISTORICAL INTERPRETATION</span></td>
+          <td>The underground spaces functioned historically as defensive refuges where inhabitants retreated with supplies and livestock during periods of human conflict.</td>
+          <td class="mono">seg_03, seg_07</td>
+          <td class="mono">S01, S03, S05, S07, S10, S11</td>
+        </tr>
+        
+
+        <tr>
+          <td class="mono">CLM_09</td>
+          <td><span class="badge">VERIFIED</span></td>
+          <td>Builders excavated vertical ventilation shafts connecting subterranean chambers with the surface.</td>
+          <td class="mono">seg_04</td>
+          <td class="mono">S01, S02, S03, S04, S05</td>
+        </tr>
+        
+
+        <tr>
+          <td class="mono">CLM_10</td>
+          <td><span class="badge">OFFICIAL DESCRIPTION</span></td>
+          <td>One shaft described by Turkish heritage authorities extends approximately 55 meters and also served as a water well.</td>
+          <td class="mono">seg_04</td>
+          <td class="mono">S02, S04, S05</td>
+        </tr>
+        
+
+        <tr>
+          <td class="mono">CLM_11</td>
+          <td><span class="badge">OFFICIAL INTERPRETATION</span></td>
+          <td>Certain interior water wells did not open directly onto the surface, reducing the risk of surface attackers contaminating/poisoning the water supply.</td>
+          <td class="mono">seg_04</td>
+          <td class="mono">S02, S04</td>
+        </tr>
+        
+
+        <tr>
+          <td class="mono">CLM_12</td>
+          <td><span class="badge">VERIFIED</span></td>
+          <td>Large circular stone doors stood vertically and could be rolled across narrow passages (some barely wide enough for a single person) to block access.</td>
+          <td class="mono">seg_05, seg_09</td>
+          <td class="mono">S01, S03, S05, S10, S11</td>
+        </tr>
+        
+
+        <tr>
+          <td class="mono">CLM_13</td>
+          <td><span class="badge">OFFICIAL ARCHAEOLOGICAL DESCRIPTION</span></td>
+          <td>Chambers included spaces for food storage, keeping animals (stables), food preparation, and wine production.</td>
+          <td class="mono">seg_06</td>
+          <td class="mono">S02, S03, S04, S05, S10, S11</td>
+        </tr>
+        
+
+        <tr>
+          <td class="mono">CLM_14</td>
+          <td><span class="badge">VERIFIED</span></td>
+          <td>The lower levels contain religious chambers, including a church with a cruciform (cross-shaped) floor plan.</td>
+          <td class="mono">seg_06</td>
+          <td class="mono">S02, S04, S05</td>
+        </tr>
+        
+
+        <tr>
+          <td class="mono">CLM_15</td>
+          <td><span class="badge">UNVERIFIED ESTIMATE</span></td>
+          <td>Popular accounts frequently claim a capacity of 20,000 people, whereas archaeologist Davide Tanasi notes there is no clear calculation behind that figure and cites a room-counting estimate closer to 2,000, while actual capacity remains uncertain.</td>
+          <td class="mono">seg_07</td>
+          <td class="mono">S10, S11</td>
+        </tr>
+        
+
+        <tr>
+          <td class="mono">CLM_16</td>
+          <td><span class="badge">SUPPORTED HISTORICAL INTERPRETATION</span></td>
+          <td>Evidence suggests Derinkuyu served as a temporary refuge during periods of danger rather than permanent residence, and how long inhabitants could remain underground without resupplying remains unclear.</td>
+          <td class="mono">seg_07</td>
+          <td class="mono">S01, S05, S10, S11</td>
+        </tr>
+        
+
+        <tr>
+          <td class="mono">CLM_17</td>
+          <td><span class="badge">POPULAR ACCOUNT</span></td>
+          <td>Popular accounts associate the 1963 rediscovery with a local resident renovating his home and uncovering a hidden room/passage.</td>
+          <td class="mono">seg_08</td>
+          <td class="mono">S07, S10, S11</td>
+        </tr>
+        
+
+        <tr>
+          <td class="mono">CLM_18</td>
+          <td><span class="badge">UNVERIFIED ANECDOTE</span></td>
+          <td>Versions of the 1963 story involve disappearing chickens slipping into a gap during basement renovations.</td>
+          <td class="mono">seg_08</td>
+          <td class="mono">S11</td>
+        </tr>
+        
+
+        <tr>
+          <td class="mono">CLM_19</td>
+          <td><span class="badge">OFFICIALLY REPORTED</span></td>
+          <td>Official accounts confirm renewed attention/discovery of the complex in 1963.</td>
+          <td class="mono">seg_08</td>
+          <td class="mono">S07</td>
+        </tr>
+        
+
+        <tr>
+          <td class="mono">CLM_20</td>
+          <td><span class="badge">VERIFIED GENERAL PERIOD</span></td>
+          <td>Derinkuyu opened to public visitors during the 1960s.</td>
+          <td class="mono">seg_09</td>
+          <td class="mono">S02, S04, S05, S07</td>
+        </tr>
+        
+
+        <tr>
+          <td class="mono">CLM_21</td>
+          <td><span class="badge">VERIFIED</span></td>
+          <td>Modern visitors can descend into illuminated portions of the complex, inspect passages/chambers, and view the circular stone doors.</td>
+          <td class="mono">seg_09</td>
+          <td class="mono">S02, S03, S04, S05, S10, S11</td>
+        </tr>
+        
+
+        <tr>
+          <td class="mono">CLM_22</td>
+          <td><span class="badge">OFFICIAL DESCRIPTION</span></td>
+          <td>Turkish heritage authorities describe only a fraction (approximately ten percent) of the complex as accessible to visitors.</td>
+          <td class="mono">seg_09</td>
+          <td class="mono">S02, S04, S05, S10</td>
+        </tr>
+        
+
+        <tr>
+          <td class="mono">CLM_23</td>
+          <td><span class="badge">HUMOR</span></td>
+          <td>The Archivist&#x27;s dry commentary (disappointing lower-floor views, missing construction records, oxygen as an inconvenient biological dependency, parcel delivery by stone door, wine priorities, real-estate rounding error, developing strong opinions about neighbors, chicken-crossing-road pun, reluctant compliment).</td>
+          <td class="mono">seg_01, seg_02, seg_03, seg_04, seg_05, seg_06, seg_07, seg_08, seg_09, seg_10</td>
+          <td class="mono">Persona</td>
+        </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2>8. Locked Narration Script (10 Segments — 5,139 Characters)</h2>
+    <div class="seg-grid">
+        <div class="seg-item">
+          <div class="mono-tag">SEG_01 — An Alternative to the Surface</div>
+          <p>Humans generally prefer to live above ground.</p><p>There is sunlight. Fresh air. And relatively little rock between the bedroom and the sky.</p><p>In central Turkey, the inhabitants of Derinkuyu made other arrangements.</p><p>Beneath their town lies an elaborate network of chambers, staircases, wells and passages, carved into volcanic rock.</p><p>Turkey&#x27;s heritage authorities describe the complex as extending approximately eighty-five meters below the surface, although that figure includes deeper well shafts.</p><p>That is comparable to the height of a twenty-five-story building.</p><p>The view from the lower floors is presumably disappointing.</p>
+        </div>
+        
+
+        <div class="seg-item">
+          <div class="mono-tag">SEG_02 — Construction and Uncertainty</div>
+          <p>The surrounding region, Cappadocia, was shaped by ancient volcanic activity.</p><p>Over time, volcanic deposits formed relatively soft rock that humans could excavate using comparatively simple tools.</p><p>They carved rooms into it, connected those rooms with passages and gradually created increasingly elaborate underground settlements.</p><p>Exactly who began excavating Derinkuyu remains uncertain.</p><p>Some popular accounts attribute its earliest construction to ancient civilizations. Other descriptions emphasize construction and expansion during the Christian and Byzantine periods.</p><p>The humans involved neglected to leave adequate construction records.</p><p>I encounter this problem frequently.</p>
+        </div>
+        
+
+        <div class="seg-item">
+          <div class="mono-tag">SEG_03 — Why Live Underground?</div>
+          <p>What is much clearer is why underground refuges became useful.</p><p>When danger approached, people could retreat below the surface, bringing supplies and, in some cases, livestock with them.</p><p>The danger was generally other humans.</p><p>A recurring complication.</p><p>Of course, digging an enormous hole creates several new problems.</p><p>The occupants require food, water, protection and somewhere to sleep.</p><p>They also require oxygen, an inconvenient biological dependency that humans have yet to address.</p>
+        </div>
+        
+
+        <div class="seg-item">
+          <div class="mono-tag">SEG_04 — Air and Water</div>
+          <p>The builders provided ventilation shafts connecting underground spaces with the surface.</p><p>One shaft described by Turkish heritage authorities extends approximately fifty-five meters and also served as a water well.</p><p>Other wells did not open directly onto the surface, reducing the risk of attackers contaminating the water supply.</p><p>A thoughtful feature.</p><p>Apparently, the people above ground could not be trusted with even the water.</p>
+        </div>
+        
+
+        <div class="seg-item">
+          <div class="mono-tag">SEG_05 — Defensive Engineering</div>
+          <p>The inhabitants also constructed enormous circular stone doors.</p><p>These stood vertically and could be rolled into position across passages, blocking access.</p><p>Some of the connecting corridors were barely wide enough for a single person.</p><p>This limited how many unwanted visitors could approach at once.</p><p>A rather unconventional reception area.</p><p>There was also no obvious place to leave a parcel.</p>
+        </div>
+        
+
+        <div class="seg-item">
+          <div class="mono-tag">SEG_06 — Life Underground</div>
+          <p>The chambers served different purposes.</p><p>There were spaces for storing provisions, keeping animals, preparing food and producing wine.</p><p>The complex also contains religious chambers, including a church with a cross-shaped floor plan.</p><p>Humans evidently found room for a surprising number of their usual activities beneath several thousand tons of rock.</p><p>Including wine production.</p><p>Priorities appear to have been maintained.</p>
+        </div>
+        
+
+        <div class="seg-item">
+          <div class="mono-tag">SEG_07 — Population and Duration</div>
+          <p>Popular accounts frequently claim that Derinkuyu could accommodate twenty thousand people.</p><p>Archaeologist Davide Tanasi notes that there is no clear calculation behind that figure.</p><p>One estimate, based on counting individual rooms, puts the capacity closer to two thousand. The actual number remains uncertain.</p><p>A rather substantial rounding error. Even by human real estate standards.</p><p>The evidence suggests that the complex served as a temporary refuge during periods of danger. How long its inhabitants could remain underground without resupplying is still unclear.</p><p>Long enough, presumably, to develop strong opinions about their neighbors.</p>
+        </div>
+        
+
+        <div class="seg-item">
+          <div class="mono-tag">SEG_08 — The 1963 Rediscovery Story</div>
+          <p>According to a popular story associated with the year nineteen sixty-three, a local resident discovered an entrance while renovating his home.</p><p>Some versions involve disappearing chickens.</p><p>The resident supposedly investigated a wall or passage and found something considerably larger than the missing poultry.</p><p>Official accounts confirm that the underground city came to renewed attention during this period, although I have been unable to verify the chicken-related details.</p><p>It is an entertaining story.</p><p>For once, a chicken may have gone somewhere without requiring a road.</p>
+        </div>
+        
+
+        <div class="seg-item">
+          <div class="mono-tag">SEG_09 — Derinkuyu Today</div>
+          <p>The underground city opened to visitors during the nineteen-sixties.</p><p>Today, visitors can descend into part of the complex.</p><p>They can inspect the passages, peer into chambers and stand beside the enormous circular stone doors.</p><p>Turkish heritage authorities describe only a fraction of the complex as accessible to visitors.</p><p>Even with modern lighting, the narrow corridors and steep stairs give some indication of what sheltering there might have involved.</p><p>Accessibility was evidently not a prominent feature of the original design.</p>
+        </div>
+        
+
+        <div class="seg-item">
+          <div class="mono-tag">SEG_10 — Closing Observation</div>
+          <p>The architects remain largely anonymous.</p><p>Their work, however, has survived.</p><p>They understood the properties of the local rock, organized an elaborate underground refuge and addressed several difficult engineering problems using the resources available to them.</p><p>I find this genuinely impressive.</p><p>Please do not tell them.</p><p>End of archive entry.</p>
+        </div>
+        </div>
+
+    <h2>9. Automated Quality Assurance Findings</h2>
+    <div class="card"><ul><li><strong>[INFORMATIONAL]</strong> (stage_1_audio): ElevenLabs API key not yet configured in .env; dry-run budget &amp; acoustic timing previews generated. — <em>Provide ELEVENLABS_API_KEY in .env and run `scripts/generate_audio.py --mode audition` to synthesize live candidates A/B/C.</em></li></ul></div>
+  </main>
+</body>
+</html>

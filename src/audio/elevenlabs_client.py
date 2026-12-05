@@ -151,8 +151,10 @@ class ElevenLabsManager:
             )
         return items
 
-    def select_british_archivist_candidates(self) -> Dict[str, Dict[str, Any]]:
-        """Ensure 3 genuinely distinct original British masculine vocal identities via ElevenLabs Voice Design (cached)."""
+    def select_british_archivist_candidates(
+        self, target_ids: Optional[List[str]] = None
+    ) -> Dict[str, Dict[str, Any]]:
+        """Ensure distinct original British masculine vocal identities via ElevenLabs Voice Design (cached)."""
         registry_path = CACHE_DIR / "voice_design_registry.json"
         from src.config_loader import load_json, save_json
 
@@ -160,13 +162,17 @@ class ElevenLabsManager:
         existing_voices = {v["voice_id"]: v for v in self.list_voices()}
         existing_by_name = {v["name"]: v for v in existing_voices.values()}
         client = self._client()
-        excerpt = normalize_narration_text(self.voice_cfg["audition_excerpt"])
 
+        cids = target_ids if target_ids is not None else list(self.voice_cfg["candidates"].keys())
         chosen: Dict[str, Dict[str, Any]] = {}
-        used_ids: set[str] = set()
+        used_ids: set[str] = {
+            v["voice_id"] for k, v in registry.items() if isinstance(v, dict) and v.get("voice_id") and k not in cids
+        }
 
-        for cid in ("A", "B", "C"):
+        for cid in cids:
             cinfo = self.voice_cfg["candidates"][cid]
+            excerpt_key = cinfo.get("excerpt_key", "audition_excerpt")
+            excerpt = normalize_narration_text(self.voice_cfg[excerpt_key])
             env_key = cinfo["voice_id_env"]
             explicit_id = os.environ.get(env_key, "").strip()
             if explicit_id and explicit_id in existing_voices and explicit_id not in used_ids:
@@ -194,9 +200,9 @@ class ElevenLabsManager:
             design_resp = client.text_to_voice.design(
                 voice_description=desc,
                 model_id="eleven_ttv_v3",
-                text=excerpt,
+                text=excerpt[:950],
                 seed=int(cinfo.get("seed", 10101)),
-                guidance_scale=3.0,
+                guidance_scale=3.2,
             )
             previews = getattr(design_resp, "previews", []) or []
             if not previews:
@@ -219,8 +225,8 @@ class ElevenLabsManager:
             registry[cid] = vmeta
             save_json(registry_path, registry)
 
-        if len({v["voice_id"] for v in chosen.values()}) != 3:
-            raise RuntimeError("Candidates A, B, and C must have 3 distinct voice IDs.")
+        if len({v["voice_id"] for v in chosen.values()}) != len(chosen):
+            raise RuntimeError("Selected voice candidates must have distinct voice IDs.")
         return chosen
 
     def synthesize_segment(

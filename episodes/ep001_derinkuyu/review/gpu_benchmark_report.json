@@ -1,54 +1,90 @@
 {
   "episode_id": "ep001_derinkuyu",
   "environments": {
-    "cloud_vm_cpu_fallback_devbox": {
-      "measured_at": "2026-12-05T17:37:09.685380+00:00",
-      "role": "cloud_vm_cpu_fallback",
+    "cloud_vm_cpu_devbox_devbox": {
+      "measured_at": "2026-12-05T20:17:08.972914+00:00",
+      "role": "cloud_vm_cpu_devbox",
       "hostname": "devbox",
       "os": "Linux-6.18.65-x86_64-with-glibc2.39",
       "cpu_threads": 2,
+      "system_ram": {
+        "total_ram_mb": 7959.0,
+        "used_ram_mb": 614.7
+      },
       "blender_binary": "/home/antigravity/.local/blender-4.2.3/blender",
       "blender_version": "4.2.3 LTS",
       "blender_python_version": "3.11.7",
-      "nvidia_smi_gpus": [],
-      "cycles_gpu_backends": {},
+      "nvidia_smi_gpus": "unavailable_on_cloud_vm",
+      "cycles_gpu_backends": "unavailable_on_cloud_vm",
       "preferred_backend_tested": "CPU",
       "available_denoisers": [
         "OPENIMAGEDENOISE"
       ],
+      "frame_time_summary_1080p_sec": {
+        "average_sec": 229.213,
+        "median_sec": 270.63,
+        "worst_case_sec": 276.74
+      },
       "scene_benchmarks": [
         {
           "scene_id": "scene_01_chamber",
           "passed": true,
           "engine": "CYCLES",
           "backend": "CPU",
+          "denoiser": "OPENIMAGEDENOISE",
           "resolution": "1920x1080",
           "samples": 14,
-          "denoiser": "OPENIMAGEDENOISE",
-          "render_frame_sec": 310.8,
-          "note": "Measured during Stage 1 v3 (still_01 @ 14 spp + OIDN, 2-node fast Bump); preserved without redundant CPU regeneration."
+          "scene_build_sec": 0.867,
+          "shader_bvh_compile_sec": 0.502,
+          "render_frame_sec": 276.74,
+          "telemetry": {
+            "gpu_utilization_avg_pct": "unavailable",
+            "gpu_utilization_peak_pct": "unavailable",
+            "peak_vram_mb": "unavailable",
+            "peak_system_ram_mb": 875.4,
+            "samples_collected": 27
+          },
+          "measurement_type": "measured_cloud_vm_cpu"
         },
         {
           "scene_id": "scene_02_cutaway",
           "passed": true,
           "engine": "CYCLES",
           "backend": "CPU",
+          "denoiser": "OPENIMAGEDENOISE",
           "resolution": "1920x1080",
           "samples": 14,
-          "denoiser": "OPENIMAGEDENOISE",
-          "render_frame_sec": 149.89,
-          "note": "Measured during Stage 1 v3 (still_02 @ 14 spp + OIDN, 2-node fast Bump); preserved without redundant CPU regeneration."
+          "scene_build_sec": 0.867,
+          "shader_bvh_compile_sec": 0.502,
+          "render_frame_sec": 140.27,
+          "telemetry": {
+            "gpu_utilization_avg_pct": "unavailable",
+            "gpu_utilization_peak_pct": "unavailable",
+            "peak_vram_mb": "unavailable",
+            "peak_system_ram_mb": 875.4,
+            "samples_collected": 27
+          },
+          "measurement_type": "measured_cloud_vm_cpu"
         },
         {
           "scene_id": "scene_03_stone_door",
           "passed": true,
           "engine": "CYCLES",
           "backend": "CPU",
+          "denoiser": "OPENIMAGEDENOISE",
           "resolution": "1920x1080",
           "samples": 14,
-          "denoiser": "OPENIMAGEDENOISE",
-          "render_frame_sec": 294.44,
-          "note": "Measured during Stage 1 v3 (still_03 @ 14 spp + OIDN, 2-node fast Bump); preserved without redundant CPU regeneration."
+          "scene_build_sec": 0.867,
+          "shader_bvh_compile_sec": 0.502,
+          "render_frame_sec": 270.63,
+          "telemetry": {
+            "gpu_utilization_avg_pct": "unavailable",
+            "gpu_utilization_peak_pct": "unavailable",
+            "peak_vram_mb": "unavailable",
+            "peak_system_ram_mb": 875.4,
+            "samples_collected": 27
+          },
+          "measurement_type": "measured_cloud_vm_cpu"
         }
       ],
       "engine_comparisons": [
@@ -59,33 +95,64 @@
           "backend": "CPU_LLVMPIPE_XVFB",
           "resolution": "1280x720",
           "samples": 16,
-          "denoiser": "TAA",
-          "render_frame_sec": 75.41,
-          "note": "Measured via xvfb-run Mesa LLVMpipe (49.07s GLSL compile + 26.34s render); Cycles+OIDN selected on headless CPU VM for superior GI/contact-shadow fidelity, while EEVEE_NEXT is configured for hardware GPU animatics."
+          "shader_bvh_compile_sec": 49.07,
+          "render_frame_sec": 26.34,
+          "process_wall_sec": 75.41,
+          "measurement_type": "measured_cloud_vm_cpu",
+          "note": "Measured on headless Linux VM via xvfb-run; hardware Cycles OptiX vs. Eevee Next comparison executes automatically when run_windows_gpu.ps1 runs on local NVIDIA desktop."
         }
       ],
-      "episode_projection": {
-        "assumed_episode_runtime_sec": 320.0,
-        "fps": 30,
-        "total_episode_frames": 9600,
-        "smart_3d_rendered_frames": 6911,
-        "static_hold_reused_frames": 2689,
-        "average_frame_sec": 251.71,
-        "worst_case_frame_sec": 310.8,
-        "projected_hours_average_smart_3d": 483.21,
-        "projected_minutes_average_smart_3d": 28992.8,
-        "projected_hours_worst_case_smart_3d": 596.65,
-        "projected_hours_average_all_frames": 671.23,
-        "projected_hours_worst_case_all_frames": 828.8,
-        "comparable_12min_documentary": {
-          "runtime_sec": 720,
-          "total_frames": 21600,
-          "smart_3d_rendered_frames": 15545,
-          "projected_hours_average_smart_3d": 1086.9,
-          "projected_minutes_average_smart_3d": 65213.9,
-          "projected_hours_worst_case_smart_3d": 1342.05
+      "representative_animation_benchmark": {
+        "cloud_vm_motion_preview_measured": {
+          "episode_id": "ep001_derinkuyu",
+          "visual_revision": "stage_2_v4_targeted_fixes",
+          "file": "episodes/ep001_derinkuyu/previews/preview_v4_motion.mp4",
+          "duration_sec": 10.8,
+          "native_3d_frames": 54,
+          "native_fps": 5,
+          "output_resolution": "1280x720 @ 20 fps (upscaled from 512x288 @ 3 spp Cycles + OIDN)",
+          "audio_track": "Candidate A Archivist excerpt (preserved, -16 LUFS, zero new TTS spend)",
+          "shots": [
+            {
+              "shot_id": "shot_01_chamber",
+              "frames": 18,
+              "cached": false,
+              "elapsed_sec": 120.11,
+              "sec_per_frame": 6.67
+            },
+            {
+              "shot_id": "shot_02_cutaway",
+              "frames": 18,
+              "cached": false,
+              "elapsed_sec": 95.08,
+              "sec_per_frame": 5.28
+            },
+            {
+              "shot_id": "shot_03_stone_door",
+              "frames": 18,
+              "cached": false,
+              "elapsed_sec": 121.48,
+              "sec_per_frame": 6.75
+            }
+          ]
         },
-        "worst_case_scene_id": "scene_01_chamber"
+        "cloud_vm_full_animatic_measured": {
+          "episode_id": "ep001_derinkuyu",
+          "generated_at": "2026-12-05T20:16:54.979817+00:00",
+          "visual_revision": "stage_2_v4_full_animatic",
+          "file": "episodes/ep001_derinkuyu/previews/animatic_ep001_v4.mp4",
+          "storyboard_sheet": "episodes/ep001_derinkuyu/exports/storyboard_full_35shots.jpg",
+          "provisional_srt": "episodes/ep001_derinkuyu/exports/provisional_subtitles.srt",
+          "duration_sec": 281.0,
+          "shot_count": 36,
+          "segment_count": 10,
+          "native_3d_frames_per_shot": 4,
+          "total_native_3d_frames": 144,
+          "output_resolution": "960x540 @ 24 fps (upscaled from 384x216 Cycles + OIDN)",
+          "narration_sync_status": "Provisional 128 WPM timing + burned-in reference captions (awaiting final narrator approval A–E before paid TTS synthesis)",
+          "assembly_elapsed_sec": 179.4
+        },
+        "local_nvidia_gpu_1080p_animation": "unavailable_pending_local_windows_gpu_execution"
       }
     }
   }
