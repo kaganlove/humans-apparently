@@ -239,9 +239,9 @@ def _build_hooded_cowl_and_mantle(
                 t_hd = (v - 0.25) / 0.75
                 dome = math.cos(0.5 * math.pi * (t_hd ** 1.05))
                 z = 1.45 + 0.288 * math.sin(0.5 * math.pi * t_hd)
-                rx = 0.004 + 0.116 * dome
-                ry = 0.005 + 0.136 * dome
-                cy = 0.012 + 0.026 * math.sin(math.pi * t_hd) * (1.0 - 1.45 * back)
+                rx = 0.004 + 0.118 * dome
+                ry = 0.005 + 0.146 * dome
+                cy = 0.018 + 0.042 * math.sin(math.pi * t_hd) * (1.0 - 1.35 * back)
 
             fold = 0.007 * (1.0 - 0.75 * v) * _cloth_fold(th, 7.0, 0.3)
             x = (rx + fold) * math.sin(th)
@@ -272,27 +272,38 @@ def _build_hooded_cowl_and_mantle(
             hood_w[vi, i_sp1] = 0.75
             hood_w[vi, i_neck] = 0.25
 
-    # --- B. Tailored Byzantine/Anatolian Back & Shoulder Mantle Cloak with Deep Sculpted Folds ---
-    nu_c, nv_c = 48, 28
+    # --- B. Asymmetric Shoulder-Clasped Byzantine/Anatolian Mantle Cloak with Gravity-Hung Catenary Folds ---
+    nu_c, nv_c = 56, 32
     c_verts = []
     for iv in range(nv_c):
-        t = iv / (nv_c - 1)  # 0 = rolled collar (z=1.425m), 1 = hem (z=0.61m)
-        front_gap = 0.42 + 0.72 * (t ** 0.72)
-        thetas = np.linspace(front_gap, 2.0 * math.pi - front_gap, nu_c)
+        t = iv / (nv_c - 1)  # 0 = rolled collar (z=1.425m), 1 = hem (z=0.56m)
+        # Asymmetric chlamys opening: swept open on right (+X, theta ~ 0.55..1.45) to free right pushing arm,
+        # draped full over back (theta ~ pi) and left shoulder (theta ~ 4.4..5.9)!
+        th_start = 0.52 + 0.88 * (t ** 0.65)
+        th_end = 2.0 * math.pi - (0.22 + 0.34 * (t ** 0.75))
+        thetas = np.linspace(th_start, th_end, nu_c)
         for th in thetas:
             back = 0.5 * (1.0 - math.cos(th))
-            # Soft rolled collar rim at top (t < 0.08) + curved medieval/Byzantine hem
-            collar_roll = 0.014 * math.exp(-((t - 0.03) / 0.045) ** 2)
-            z = 1.425 - 0.75 * (t ** 1.04) - 0.09 * back * t + 0.5 * collar_roll
-            rx = 0.152 + collar_roll + 0.088 * math.sin(0.5 * math.pi * min(1.0, t * 3.0)) + 0.072 * (t ** 1.08)
-            ry = 0.124 + collar_roll + 0.048 * (t ** 0.75) + 0.042 * back * t
+            left_side = max(0.0, -math.sin(th))
+            collar_roll = 0.015 * math.exp(-((t - 0.035) / 0.045) ** 2)
+            # Natural uneven diagonal Byzantine chlamys hem (longer over back & left side)
+            hem_drop = 0.08 * back * t + 0.05 * left_side * (t ** 1.1)
+            z = 1.425 - 0.78 * (t ** 1.03) - hem_drop + 0.5 * collar_roll
 
+            # Tapered upper shoulder drape, hanging nearly plumb vertically (not flaring out like a stiff cone!)
+            rx = 0.150 + collar_roll + 0.074 * math.sin(0.5 * math.pi * min(1.0, t * 2.8)) + 0.028 * (t ** 1.15) + 0.022 * left_side * t
+            ry = 0.122 + collar_roll + 0.036 * (t ** 0.72) + 0.024 * back * (1.0 - 0.35 * t)
+
+            # Deep irregular vertical catenary drapery folds radiating from right-shoulder clasp & neck
             pleat = (
-                0.026 * (t ** 0.78) * _cloth_fold(th, 7.0, 0.25 + 0.18 * t)
-                + 0.013 * (t ** 1.02) * _cloth_fold(th, 13.0, 1.15 - 0.35 * t)
+                0.030 * (t ** 0.72) * _cloth_fold(th, 6.0, 0.35 + 0.12 * t)
+                + 0.018 * (t ** 0.92) * _cloth_fold(th, 11.0, 1.30 - 0.25 * t)
+                + 0.009 * (t ** 1.10) * _cloth_fold(th, 19.0, 0.65)
             )
+            # Gravity plumb shift: lower cloak hangs down toward ground rather than sticking out behind tilted torso
+            grav_y = 0.045 * (t ** 1.45) * back
             x = (rx + pleat) * math.sin(th)
-            y = (ry + pleat) * math.cos(th) - 0.024 * back
+            y = (ry + pleat) * math.cos(th) - 0.020 * back + grav_y
             c_verts.append([x, y, z])
 
     cloak_v = np.array(c_verts, dtype=np.float32)
@@ -303,22 +314,25 @@ def _build_hooded_cowl_and_mantle(
             c_faces.append([v0, v0 + 1, v0 + nu_c + 1, v0 + nu_c])
     cloak_f = np.array(c_faces, dtype=np.int32)
 
-    # Weight cloak strictly to spine + pelvis + clavicles so arm lifting never balloons the back cape!
+    # Weight upper collar to spine01/02 so it follows shoulders, and blend smoothly to vertical root below mid-back
+    # so gravity keeps the lower cloak hanging plumb downward when the body leans forward!
     cloak_w = np.zeros((len(cloak_v), len(bone_names)), dtype=np.float32)
     i_sp2 = bone_names.index("spine02")
     i_sp4 = bone_names.index("spine04")
     i_root = bone_names.index("root")
     for vi in range(len(cloak_v)):
         z = cloak_v[vi, 2]
-        if z > 1.22:
-            cloak_w[vi, i_sp1] = 0.75
-            cloak_w[vi, i_sp2] = 0.25
-        elif z > 0.96:
-            cloak_w[vi, i_sp2] = 0.55
-            cloak_w[vi, i_sp4] = 0.45
+        if z > 1.24:
+            cloak_w[vi, i_sp1] = 0.78
+            cloak_w[vi, i_sp2] = 0.22
+        elif z > 0.98:
+            t_w = (1.24 - z) / 0.26
+            cloak_w[vi, i_sp2] = 0.60 * (1.0 - t_w)
+            cloak_w[vi, i_sp4] = 0.40 * (1.0 - t_w) + 0.45 * t_w
+            cloak_w[vi, i_root] = 0.55 * t_w
         else:
-            cloak_w[vi, i_sp4] = 0.45
-            cloak_w[vi, i_root] = 0.55
+            cloak_w[vi, i_sp4] = 0.20
+            cloak_w[vi, i_root] = 0.80
 
     return hood_v, hood_f, hood_w, cloak_v, cloak_f, cloak_w
 
@@ -429,7 +443,7 @@ def create_historical_inhabitant(
     tights_n = _compute_vertex_normals(tights_v, tights_f)
 
     upper_face_mask = np.array(
-        [(tights_v[f, 2].mean() >= 0.88) and (np.abs(tights_v[f, 0]).max() <= 0.466) for f in tights_f]
+        [(tights_v[f, 2].mean() >= 0.88) and (np.abs(tights_v[f, 0]).max() <= 0.478) for f in tights_f]
     )
     lower_face_mask = np.array([tights_v[f, 2].mean() <= 0.50 for f in tights_f])
 
@@ -522,12 +536,25 @@ def create_historical_inhabitant(
         bone_names, arm_obj, mats["garment_cloak"], solidify_thickness=0.006, subsurf_levels=1,
     )
 
+    # Small circular bronze chlamys fibula clasp at right shoulder collar
+    if "bronze_clasp" in mats:
+        bpy_mod.ops.mesh.primitive_torus_add(
+            major_radius=0.024, minor_radius=0.0055, major_segments=20, minor_segments=8,
+            location=(0.118, 0.088, 1.375), rotation=(math.radians(68), math.radians(18), math.radians(-28)),
+        )
+        fib = bpy_mod.context.active_object
+        fib.name = f"{name}_BronzeFibula"
+        fib.parent = arm_obj
+        for p in fib.data.polygons:
+            p.use_smooth = True
+        fib.data.materials.append(mats["bronze_clasp"])
+
     # Pose Skeleton cleanly using character-space rotations + exact 3D IK hand targets!
     bpy_mod.context.view_layer.objects.active = arm_obj
     bpy_mod.ops.object.mode_set(mode="POSE")
     pb = arm_obj.pose.bones
 
-    def add_arm_ik(side: str, hand_loc: Tuple[float, float, float], pole_loc: Tuple[float, float, float]) -> None:
+    def add_arm_ik(side: str, hand_loc: Tuple[float, float, float], pole_loc: Tuple[float, float, float]):
         tgt = bpy_mod.data.objects.new(f"{name}_IK_{side}", None)
         bpy_mod.context.collection.objects.link(tgt)
         tgt.parent = arm_obj
@@ -542,33 +569,37 @@ def create_historical_inhabitant(
         cns.target = tgt
         cns.pole_target = pole
         cns.pole_angle = math.radians(-90.0 if side == "R" else 90.0)
-        cns.chain_count = 4  # lowerarm02 -> lowerarm01 -> upperarm02 -> upperarm01
+        cns.chain_count = 4
+        return tgt
 
     if pose == "push_door":
-        # Natural shoulder-width bracing stride leaning forward into the stone wheel (+Y):
-        # Adduct legs slightly inward from wide bind pose & step right foot forward
+        # Athletic low-center-of-gravity rolling drive:
+        # Back leg (left) extended pushing firmly off grounded boot sole; front leg (right) bent driving forward;
+        # pelvis & spine pitched ~22 deg forward into the thick stone wheel rim!
         _rotate_pose_bone_char_space(pb["upperleg01.L"], (0.0, 1.0, 0.0), -6.5)
         _rotate_pose_bone_char_space(pb["upperleg01.R"], (0.0, 1.0, 0.0), 6.5)
-        _rotate_pose_bone_char_space(pb["upperleg01.L"], (1.0, 0.0, 0.0), 9.0)    # left leg back
-        _rotate_pose_bone_char_space(pb["lowerleg01.L"], (1.0, 0.0, 0.0), -8.0)
-        _rotate_pose_bone_char_space(pb["foot.L"], (1.0, 0.0, 0.0), -2.0)
 
-        _rotate_pose_bone_char_space(pb["upperleg01.R"], (1.0, 0.0, 0.0), -12.0)  # right leg stepped forward
-        _rotate_pose_bone_char_space(pb["lowerleg01.R"], (1.0, 0.0, 0.0), 14.0)
-        _rotate_pose_bone_char_space(pb["foot.R"], (1.0, 0.0, 0.0), -2.0)
+        _rotate_pose_bone_char_space(pb["upperleg01.L"], (1.0, 0.0, 0.0), 17.5)   # rear driving leg extended back
+        _rotate_pose_bone_char_space(pb["lowerleg01.L"], (1.0, 0.0, 0.0), -9.5)
+        _rotate_pose_bone_char_space(pb["foot.L"], (1.0, 0.0, 0.0), -8.0)         # boot sole flat on carved floor!
 
-        # Spine leans forward (+Y -> negative X rotation around +X Right axis!) into the wheel effort
-        _rotate_pose_bone_char_space(pb["spine04"], (1.0, 0.0, 0.0), -7.0)
-        _rotate_pose_bone_char_space(pb["spine02"], (1.0, 0.0, 0.0), -8.0)
-        _rotate_pose_bone_char_space(pb["neck01"], (1.0, 0.0, 0.0), 6.0)
-        _rotate_pose_bone_char_space(pb["head"], (0.0, 0.0, 1.0), -14.0)
+        _rotate_pose_bone_char_space(pb["upperleg01.R"], (1.0, 0.0, 0.0), -21.0)  # front bracing leg stepped forward
+        _rotate_pose_bone_char_space(pb["lowerleg01.R"], (1.0, 0.0, 0.0), 26.0)
+        _rotate_pose_bone_char_space(pb["foot.R"], (1.0, 0.0, 0.0), -5.0)         # front boot sole flat on floor!
+
+        # Spine leans deeply forward (~28 deg) & inclines hooded head downward into the heavy stone wheel effort!
+        _rotate_pose_bone_char_space(pb["spine05"], (1.0, 0.0, 0.0), -10.5)
+        _rotate_pose_bone_char_space(pb["spine04"], (1.0, 0.0, 0.0), -10.5)
+        _rotate_pose_bone_char_space(pb["spine02"], (1.0, 0.0, 0.0), -10.0)
+        _rotate_pose_bone_char_space(pb["spine02"], (0.0, 0.0, 1.0), 8.0)
+        _rotate_pose_bone_char_space(pb["neck01"], (1.0, 0.0, 0.0), -5.0)
+        _rotate_pose_bone_char_space(pb["head"], (0.0, 0.0, 1.0), -8.0)
         bpy_mod.context.view_layer.update()
 
-        # IK hands bracing directly forward (+Y) at chest & rib height on the curved stone door rim, elbows down!
-        add_arm_ik("R", hand_loc=(0.16, 0.44, 1.24), pole_loc=(0.32, -0.22, 0.96))
-        add_arm_ik("L", hand_loc=(-0.12, 0.42, 1.04), pole_loc=(-0.32, -0.22, 0.88))
+        # Upper right hand braces chest-height stone rim; left hand levers mid-lower outer rim!
+        add_arm_ik("R", hand_loc=(0.13, 0.58, 1.18), pole_loc=(0.34, -0.10, 0.88))
+        add_arm_ik("L", hand_loc=(-0.11, 0.55, 0.96), pole_loc=(-0.34, -0.12, 0.78))
     else:
-        # Relaxed natural museum scale figure stance (arms resting naturally down near sides/waist!)
         _rotate_pose_bone_char_space(pb["upperleg01.L"], (0.0, 1.0, 0.0), -7.5)
         _rotate_pose_bone_char_space(pb["upperleg01.R"], (0.0, 1.0, 0.0), 7.5)
         _rotate_pose_bone_char_space(pb["upperleg01.R"], (1.0, 0.0, 0.0), -4.0)

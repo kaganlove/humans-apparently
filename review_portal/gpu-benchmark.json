@@ -2,7 +2,7 @@
   "episode_id": "ep001_derinkuyu",
   "environments": {
     "cloud_vm_cpu_fallback_devbox": {
-      "measured_at": "2026-12-05T10:16:15.837587+00:00",
+      "measured_at": "2026-12-05T17:37:09.685380+00:00",
       "role": "cloud_vm_cpu_fallback",
       "hostname": "devbox",
       "os": "Linux-6.18.65-x86_64-with-glibc2.39",
@@ -23,10 +23,10 @@
           "engine": "CYCLES",
           "backend": "CPU",
           "resolution": "1920x1080",
-          "samples": 18,
+          "samples": 14,
           "denoiser": "OPENIMAGEDENOISE",
-          "render_frame_sec": 524.04,
-          "note": "Measured during Stage 1 v2 (still_01 with OIDN); preserved without redundant CPU regeneration."
+          "render_frame_sec": 310.8,
+          "note": "Measured during Stage 1 v3 (still_01 @ 14 spp + OIDN, 2-node fast Bump); preserved without redundant CPU regeneration."
         },
         {
           "scene_id": "scene_02_cutaway",
@@ -34,10 +34,10 @@
           "engine": "CYCLES",
           "backend": "CPU",
           "resolution": "1920x1080",
-          "samples": 18,
+          "samples": 14,
           "denoiser": "OPENIMAGEDENOISE",
-          "render_frame_sec": 152.38,
-          "note": "Measured during Stage 1 v2 (still_02 with OIDN); preserved without redundant CPU regeneration."
+          "render_frame_sec": 149.89,
+          "note": "Measured during Stage 1 v3 (still_02 @ 14 spp + OIDN, 2-node fast Bump); preserved without redundant CPU regeneration."
         },
         {
           "scene_id": "scene_03_stone_door",
@@ -45,10 +45,23 @@
           "engine": "CYCLES",
           "backend": "CPU",
           "resolution": "1920x1080",
-          "samples": 18,
+          "samples": 14,
           "denoiser": "OPENIMAGEDENOISE",
-          "render_frame_sec": 464.28,
-          "note": "Measured during Stage 1 v2 (still_03 with OIDN); preserved without redundant CPU regeneration."
+          "render_frame_sec": 294.44,
+          "note": "Measured during Stage 1 v3 (still_03 @ 14 spp + OIDN, 2-node fast Bump); preserved without redundant CPU regeneration."
+        }
+      ],
+      "engine_comparisons": [
+        {
+          "scene_id": "eevee_next_software_gl_probe",
+          "passed": true,
+          "engine": "BLENDER_EEVEE_NEXT",
+          "backend": "CPU_LLVMPIPE_XVFB",
+          "resolution": "1280x720",
+          "samples": 16,
+          "denoiser": "TAA",
+          "render_frame_sec": 75.41,
+          "note": "Measured via xvfb-run Mesa LLVMpipe (49.07s GLSL compile + 26.34s render); Cycles+OIDN selected on headless CPU VM for superior GI/contact-shadow fidelity, while EEVEE_NEXT is configured for hardware GPU animatics."
         }
       ],
       "episode_projection": {
@@ -57,20 +70,20 @@
         "total_episode_frames": 9600,
         "smart_3d_rendered_frames": 6911,
         "static_hold_reused_frames": 2689,
-        "average_frame_sec": 380.233,
-        "worst_case_frame_sec": 524.04,
-        "projected_hours_average_smart_3d": 729.94,
-        "projected_minutes_average_smart_3d": 43796.5,
-        "projected_hours_worst_case_smart_3d": 1006.01,
-        "projected_hours_average_all_frames": 1013.96,
-        "projected_hours_worst_case_all_frames": 1397.44,
+        "average_frame_sec": 251.71,
+        "worst_case_frame_sec": 310.8,
+        "projected_hours_average_smart_3d": 483.21,
+        "projected_minutes_average_smart_3d": 28992.8,
+        "projected_hours_worst_case_smart_3d": 596.65,
+        "projected_hours_average_all_frames": 671.23,
+        "projected_hours_worst_case_all_frames": 828.8,
         "comparable_12min_documentary": {
           "runtime_sec": 720,
           "total_frames": 21600,
           "smart_3d_rendered_frames": 15545,
-          "projected_hours_average_smart_3d": 1641.87,
-          "projected_minutes_average_smart_3d": 98512.1,
-          "projected_hours_worst_case_smart_3d": 2262.83
+          "projected_hours_average_smart_3d": 1086.9,
+          "projected_minutes_average_smart_3d": 65213.9,
+          "projected_hours_worst_case_smart_3d": 1342.05
         },
         "worst_case_scene_id": "scene_01_chamber"
       }

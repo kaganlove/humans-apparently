@@ -77,7 +77,7 @@ def record_render_metric(episode_id: str, phase: str, details: Dict[str, Any]) -
         data = json.loads(metrics_path.read_text(encoding="utf-8"))
     else:
         data = {"episode_id": episode_id, "events": []}
-    data["events"].append(
+    data.setdefault("events", []).append(
         {
             "timestamp": datetime.now(timezone.utc).isoformat(),
             "phase": phase,

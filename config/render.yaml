@@ -15,17 +15,28 @@ profiles:
     resolution_y: 1080
     fps: 30
     samples: 64
-    cpu_samples: 18
+    cpu_samples: 14
     use_denoising: true
     denoiser: "OPENIMAGEDENOISE"
-    adaptive_threshold: 0.025
+    adaptive_threshold: 0.035
+  motion_preview:
+    engine: "CYCLES"
+    device: "AUTO"
+    resolution_x: 854
+    resolution_y: 480
+    fps: 12
+    samples: 32
+    cpu_samples: 6
+    use_denoising: true
+    denoiser: "OPENIMAGEDENOISE"
+    adaptive_threshold: 0.055
   animatic:
-    engine: "BLENDER_EEVEE"
+    engine: "BLENDER_EEVEE_NEXT"
     use_xvfb_on_headless_linux: true
     resolution_x: 960
     resolution_y: 540
     fps: 30
-    taa_render_samples: 16
+    taa_render_samples: 12
   final:
     engine: "CYCLES"
     device: "AUTO"
@@ -33,11 +44,11 @@ profiles:
     resolution_y: 1080
     fps: 30
     samples: 64
-    cpu_samples: 18
+    cpu_samples: 14
     key_shot_samples: 96
     use_denoising: true
     denoiser: "OPENIMAGEDENOISE"
-    adaptive_threshold: 0.022
+    adaptive_threshold: 0.025
   thumbnail:
     engine: "CYCLES"
     device: "AUTO"
@@ -45,10 +56,10 @@ profiles:
     resolution_y: 720
     fps: 30
     samples: 64
-    cpu_samples: 20
+    cpu_samples: 16
     use_denoising: true
     denoiser: "OPENIMAGEDENOISE"
-    adaptive_threshold: 0.025
+    adaptive_threshold: 0.032
 
 encoding:
   master:
@@ -61,7 +72,7 @@ encoding:
     audio_sample_rate: 48000
   review:
     codec: "libx264"
-    crf: 25
+    crf: 22
     preset: "fast"
     pix_fmt: "yuv420p"
     audio_codec: "aac"

@@ -1,20 +1,21 @@
-"""Scene builders for Derinkuyu Stage 1 hero stills (v2 visual overhaul), thumbnails, and Episode 001 shots."""
+"""V3 Scene builders for Derinkuyu Stage 1 hero stills, Candidate A documentary thumbnail, and representative motion preview."""
 from __future__ import annotations
 
 import math
-from typing import List, Tuple
+from typing import List, Optional, Tuple
 
 
-def reset_blender_scene(bpy_mod, exposure: float = 0.22) -> None:
+def reset_blender_scene(bpy_mod, exposure: float = 0.25) -> None:
     bpy_mod.ops.wm.read_factory_settings(use_empty=True)
     scene = bpy_mod.context.scene
     view_settings = scene.view_settings
     available_transforms = [i.identifier for i in view_settings.bl_rna.properties["view_transform"].enum_items]
     if "AgX" in available_transforms:
         view_settings.view_transform = "AgX"
-        available_looks = [i.identifier for i in view_settings.bl_rna.properties["look"].enum_items]
-        if "AgX - Medium High Contrast" in available_looks:
+        try:
             view_settings.look = "AgX - Medium High Contrast"
+        except Exception:
+            pass
     elif "Filmic" in available_transforms:
         view_settings.view_transform = "Filmic"
     view_settings.exposure = exposure
@@ -22,33 +23,31 @@ def reset_blender_scene(bpy_mod, exposure: float = 0.22) -> None:
 
 def configure_render_engine(bpy_mod, profile_cfg: dict) -> dict:
     scene = bpy_mod.context.scene
-    avail_engines = [i.identifier for i in scene.render.bl_rna.properties["engine"].enum_items]
     engine = profile_cfg.get("engine", "CYCLES")
-    if engine == "BLENDER_EEVEE" and "BLENDER_EEVEE" not in avail_engines and "BLENDER_EEVEE_NEXT" in avail_engines:
+    available_engines = {e.identifier for e in bpy_mod.types.RenderSettings.bl_rna.properties["engine"].enum_items}
+    if engine == "BLENDER_EEVEE" and "BLENDER_EEVEE_NEXT" in available_engines:
         engine = "BLENDER_EEVEE_NEXT"
     scene.render.engine = engine
     scene.render.resolution_x = int(profile_cfg.get("resolution_x", 1920))
     scene.render.resolution_y = int(profile_cfg.get("resolution_y", 1080))
     scene.render.resolution_percentage = 100
     scene.render.fps = int(profile_cfg.get("fps", 30))
+    scene.render.use_persistent_data = True
     scene.render.image_settings.file_format = "PNG"
     scene.render.image_settings.color_mode = "RGB"
 
-    hw_info = {"engine": engine, "device_used": "CPU", "denoiser_used": "NONE", "samples_used": 0}
+    hw_info = {"engine": engine, "device_used": "CPU", "denoiser_used": "NONE"}
 
     if engine == "CYCLES":
         cycles = scene.cycles
         cycles.use_adaptive_sampling = True
-        cycles.adaptive_threshold = float(profile_cfg.get("adaptive_threshold", 0.018))
-        cycles.max_bounces = 3
-        cycles.diffuse_bounces = 2
-        cycles.glossy_bounces = 2
-        cycles.transmission_bounces = 2
+        cycles.adaptive_threshold = float(profile_cfg.get("adaptive_threshold", 0.035))
+        cycles.adaptive_min_samples = min(6, int(profile_cfg.get("cpu_samples", 14)))
         cycles.volume_bounces = 0
         cycles.sample_clamp_direct = 9.0
-        cycles.sample_clamp_indirect = 3.6
+        cycles.sample_clamp_indirect = 3.2
         cycles.pixel_filter_type = "BLACKMAN_HARRIS"
-        cycles.filter_width = 1.30
+        cycles.filter_width = 1.28
 
         gpu_found = False
         compute_used = "CPU"
@@ -73,17 +72,16 @@ def configure_render_engine(bpy_mod, profile_cfg: dict) -> dict:
             cycles.max_bounces = 4
             cycles.diffuse_bounces = 2
             cycles.glossy_bounces = 2
+            cycles.transmission_bounces = 2
         else:
             cycles.device = "CPU"
-            cycles.samples = int(profile_cfg.get("cpu_samples", min(int(profile_cfg.get("samples", 18)), 18)))
+            cycles.samples = int(profile_cfg.get("cpu_samples", min(int(profile_cfg.get("samples", 14)), 14)))
             cycles.max_bounces = 2
-            cycles.diffuse_bounces = 2
+            cycles.diffuse_bounces = 1
             cycles.glossy_bounces = 1
             cycles.transmission_bounces = 1
         hw_info["samples_used"] = cycles.samples
 
-        # Note: cycles.denoiser is a dynamic C enum in Blender 4.x (bl_rna enum_items is empty statically),
-        # so assign directly with try/except to activate native OptiX / Intel OpenImageDenoise 2.x!
         if profile_cfg.get("use_denoising", True):
             cand_denoisers = ("OPTIX", "OPENIMAGEDENOISE") if compute_used == "OPTIX" else ("OPENIMAGEDENOISE",)
             for dn in cand_denoisers:
@@ -103,38 +101,55 @@ def configure_render_engine(bpy_mod, profile_cfg: dict) -> dict:
 
     elif "EEVEE" in engine:
         if hasattr(scene.eevee, "taa_render_samples"):
-            scene.eevee.taa_render_samples = int(profile_cfg.get("taa_render_samples", 16))
+            scene.eevee.taa_render_samples = int(profile_cfg.get("taa_render_samples", 12))
         if hasattr(scene.eevee, "use_bloom"):
             scene.eevee.use_bloom = False
 
     return hw_info
 
 
+def _keyframe_subtle_lamp_flicker(bpy_mod, frame_start: int, frame_end: int) -> None:
+    """Apply restrained, temporally smooth (<5%) warm breath to interior point lamps for motion preview stability."""
+    for idx, lt in enumerate(bpy_mod.data.lights):
+        if lt.type != "POINT":
+            continue
+        base_e = float(lt.energy)
+        for f in range(frame_start, frame_end + 1, 6):
+            phase = 0.35 * f + idx * 1.7
+            lt.energy = base_e * (1.0 + 0.042 * math.sin(phase) + 0.018 * math.cos(phase * 1.9))
+            lt.keyframe_insert(data_path="energy", frame=f)
+
+
 # ---------------------------------------------------------------------------
-# STILL 01 — Atmospheric Carved Volcanic Tuff Winery & Storage Cavern
+# STILL 01 — Multi-Mineral Carved Volcanic Tuff Winery & Storage Cavern (V3)
 # ---------------------------------------------------------------------------
-def build_audition_still_01_chamber(bpy_mod, bmesh_mod) -> None:
-    """Still 1: Authentic rock-cut Derinkuyu storage & winery chamber (modeled after ref_chamber.jpg & ref_large_room.jpg)."""
+def build_audition_still_01_chamber(
+    bpy_mod,
+    bmesh_mod,
+    animate_frames: Optional[Tuple[int, int]] = None,
+) -> None:
+    """Still 1 (V3): Chiaroscuro rock-cut Derinkuyu winery & storage hall with cool shaft bounce, soot plumes & contact shadows."""
     from src.assets.materials import build_palette_materials
     from src.assets.props import (
         create_arched_tunnel_passage,
         create_carved_cavern_shell,
         create_carved_lamp_niche,
+        create_contact_shadow_disc,
         create_in_situ_rock_pier,
         create_pithos_jar,
         create_rock_slab,
+        create_tiny_parcel,
         create_wine_pressing_vat,
         create_woven_basket,
     )
     from src.lighting.presets import apply_lighting_preset, create_camera_rig
 
-    reset_blender_scene(bpy_mod, exposure=0.28)
+    reset_blender_scene(bpy_mod, exposure=0.22)
     mats = build_palette_materials(bpy_mod)
     apply_lighting_preset(bpy_mod, "warm_interior")
 
-    # 1. Unified double-vaulted rock-cut cavern shell with two asymmetric horseshoe-arched rear passages
     end_arches = [
-        (-1.25, 0.88, 2.12),   # Left rear arch -> ascending curved stone staircase
+        (-1.25, 0.88, 2.12),   # Left rear arch -> ascending curved stone staircase + cool ventilation shaft light
         (1.80, 0.84, 1.96),    # Right rear arch -> deeper receding storage gallery
     ]
     create_carved_cavern_shell(
@@ -151,8 +166,6 @@ def build_audition_still_01_chamber(bpy_mod, bmesh_mod) -> None:
         seed=1.4,
     )
 
-    # 2. Receding background passages for deep environmental storytelling
-    # Left rear passage: curving rock-cut staircase ascending toward an upper level in warm glow
     create_arched_tunnel_passage(
         bpy_mod,
         "RearStairTunnel_L",
@@ -167,10 +180,11 @@ def build_audition_still_01_chamber(bpy_mod, bmesh_mod) -> None:
         num_steps=8,
         seed=2.7,
     )
-    # Back stopper wall behind stair bend
-    create_rock_slab(bpy_mod, bmesh_mod, "StairBendBack_L", (3.6, 0.6, 3.8), (-1.85, 11.1, 2.1), mats["tuff_interior"], subdiv=4, perturb=0.12, seed=4.2)
+    create_rock_slab(
+        bpy_mod, bmesh_mod, "StairBendBack_L", (3.6, 0.6, 3.8), (-1.85, 11.1, 2.1),
+        mats["tuff_interior"], subdiv=4, perturb=0.12, seed=4.2,
+    )
 
-    # Right rear passage: deeper vaulted storage tunnel receding into shadow
     create_arched_tunnel_passage(
         bpy_mod,
         "RearGalleryTunnel_R",
@@ -185,47 +199,65 @@ def build_audition_still_01_chamber(bpy_mod, bmesh_mod) -> None:
         num_steps=5,
         seed=5.1,
     )
-    create_rock_slab(bpy_mod, bmesh_mod, "GalleryBack_R", (3.6, 0.6, 3.6), (2.3, 11.4, 1.1), mats["tuff_interior"], subdiv=4, perturb=0.12, seed=6.3)
+    create_rock_slab(
+        bpy_mod, bmesh_mod, "GalleryBack_R", (3.6, 0.6, 3.6), (2.3, 11.4, 1.1),
+        mats["tuff_interior"], subdiv=4, perturb=0.12, seed=6.3,
+    )
 
-    # 3. In-situ trapezoidal rock-cut piers flaring organically into floor & ceiling vaults (ref_chamber.jpg!)
+    # In-situ trapezoidal rock-cut piers + feathered basal contact shadow collars
     create_in_situ_rock_pier(
         bpy_mod, "Pier_FG_Left", (-1.68, 1.15, 0.0), height=2.82, base_rx=0.48, base_ry=0.52,
         material=mats["tuff_interior"], seed=1.9,
     )
+    create_contact_shadow_disc(bpy_mod, "AO_Pier_FG", (-1.68, 1.15, 0.008), 0.72, 0.76, mats["soft_shadow"])
+
     create_in_situ_rock_pier(
         bpy_mod, "Pier_MG_Center", (0.32, 4.45, 0.0), height=2.76, base_rx=0.44, base_ry=0.48,
         material=mats["tuff_interior"], seed=3.3,
     )
+    create_contact_shadow_disc(bpy_mod, "AO_Pier_MG", (0.32, 4.45, 0.008), 0.68, 0.70, mats["soft_shadow"])
 
-    # 4. Carved rock storage bench on left + authentic Derinkuyu grape-pressing vat (sirahane) on right
+    # Left provision storage bench + weathered timber shelf planks; Right active grape-pressing vat (sirahane) + must!
     create_rock_slab(
         bpy_mod, bmesh_mod, "CarvedBench_Left", (1.15, 4.4, 0.48), (-3.25, 2.75, 0.22),
-        mats["tuff_interior"], subdiv=5, perturb=0.045, seed=7.4,
+        mats["tuff_interior"], subdiv=5, perturb=0.052, seed=7.4,
     )
     create_wine_pressing_vat(
-        bpy_mod, "WinePressingVat_Right", (2.42, 3.35, 0.0), mats["tuff_interior"], mats["water_deep"],
+        bpy_mod, "WinePressingVat_Right", (2.42, 3.35, -0.01), mats["tuff_interior"], mats["wine_must"],
     )
+    create_contact_shadow_disc(bpy_mod, "AO_VatCatch", (1.44, 2.93, 0.008), 0.48, 0.48, mats["soft_shadow"])
 
-    # Aged timber beam rack beside wine press
-    for by in (1.75, 2.45):
-        bpy_mod.ops.mesh.primitive_cube_add(size=1.0, location=(2.65, by, 0.16))
+    # Leaning wooden grape-treading / mash paddle resting against pressing vat rim (storytelling!)
+    bpy_mod.ops.mesh.primitive_cylinder_add(vertices=10, radius=0.026, depth=1.52, location=(1.62, 3.72, 0.72))
+    paddle = bpy_mod.context.active_object
+    paddle.name = "WineryMashPaddle"
+    paddle.rotation_euler = (0.14, 0.34, -0.22)
+    paddle.data.materials.append(mats["aged_wood"])
+
+    # Aged timber amphora rack + wooden plank lid on foreground bench
+    for by in (1.68, 2.38):
+        bpy_mod.ops.mesh.primitive_cube_add(size=1.0, location=(2.58, by, 0.14))
         beam = bpy_mod.context.active_object
-        beam.scale = (0.95, 0.11, 0.11)
+        beam.scale = (0.98, 0.11, 0.11)
         beam.rotation_euler = (0.0, 0.0, 0.08)
         beam.data.materials.append(mats["aged_wood"])
 
-    # 5. Varied Anatolian ribbed pithoi & two-handled amphorae + woven reed baskets
+    bpy_mod.ops.mesh.primitive_cube_add(size=1.0, location=(-2.95, 3.85, 0.48))
+    plank = bpy_mod.context.active_object
+    plank.scale = (0.62, 0.85, 0.045)
+    plank.rotation_euler = (0.0, 0.0, -0.11)
+    plank.data.materials.append(mats["aged_wood"])
+
     vessel_specs = [
-        # (x, y, z, scale, tilt, with_lid, with_handles)
         (-2.98, 1.45, 0.46, 0.72, (0.04, 0.02, 0.4), True, True),
         (-3.12, 2.25, 0.46, 0.64, (-0.03, 0.05, 1.2), False, True),
-        (-2.92, 3.15, 0.46, 0.78, (0.02, -0.04, 2.1), True, False),
-        (-0.98, 1.55, 0.00, 0.58, (0.08, 0.06, 0.8), False, True),
-        (-2.15, 5.15, 0.00, 0.92, (0.03, -0.02, 0.5), True, False),
-        (-1.45, 5.45, 0.00, 0.80, (-0.05, 0.04, 1.9), False, True),
-        (2.68, 1.55, 0.00, 0.86, (0.04, -0.06, 2.6), True, True),
-        (2.25, 2.08, 0.20, 0.62, (1.35, 0.12, -0.65), False, True),  # resting horizontally on timber rack!
-        (1.88, 8.20, -0.15, 0.76, (0.0, 0.0, 0.4), False, False),     # deep background vessel
+        (-2.92, 3.05, 0.46, 0.78, (0.02, -0.04, 2.1), True, False),
+        (-0.96, 0.82, -0.02, 0.62, (0.07, 0.05, 0.8), True, True),
+        (-2.12, 5.15, -0.02, 0.92, (0.03, -0.02, 0.5), True, False),
+        (-1.42, 5.48, -0.02, 0.80, (-0.05, 0.04, 1.9), False, True),
+        (2.68, 1.48, -0.02, 0.86, (0.04, -0.06, 2.6), True, True),
+        (2.22, 2.02, 0.19, 0.62, (1.35, 0.12, -0.65), False, True),
+        (1.88, 8.20, -0.15, 0.76, (0.0, 0.0, 0.4), False, False),
     ]
     for idx, (vx, vy, vz, vsc, vtilt, has_lid, has_h) in enumerate(vessel_specs):
         create_pithos_jar(
@@ -238,139 +270,164 @@ def build_audition_still_01_chamber(bpy_mod, bmesh_mod) -> None:
             tilt_rad=vtilt,
             with_handles=has_h,
         )
+        if vz < 0.1 and vy < 7.0:
+            create_contact_shadow_disc(bpy_mod, f"AO_Pithos_{idx:02d}", (vx, vy, 0.006), 0.34 * vsc, 0.34 * vsc, mats["soft_shadow"])
 
-    create_woven_basket(bpy_mod, "GrainBasket_01", (-2.38, 2.05, 0.0), radius=0.30, height=0.38, material=mats["basket_reed"])
-    create_woven_basket(bpy_mod, "GrainBasket_02", (1.58, 2.55, 0.0), radius=0.26, height=0.32, material=mats["basket_reed"])
-    create_woven_basket(bpy_mod, "GrainBasket_03", (-2.55, 4.45, 0.0), radius=0.34, height=0.44, material=mats["basket_reed"])
+    for b_idx, (bx, by, br, bh) in enumerate([
+        (-2.35, 2.02, 0.30, 0.38),
+        (1.52, 2.15, 0.27, 0.33),
+        (-2.52, 4.42, 0.34, 0.44),
+    ]):
+        create_woven_basket(bpy_mod, f"GrainBasket_{b_idx}", (bx, by, -0.015), radius=br, height=bh, material=mats["basket_reed"])
+        create_contact_shadow_disc(bpy_mod, f"AO_Basket_{b_idx}", (bx, by, 0.006), br * 1.32, br * 1.32, mats["soft_shadow"])
 
-    # 6. Recessed soot-stained oil-lamp wall niches (mounted ON rock piers & walls — zero midair floating saucers!)
-    # Facing yaw: 0.0 = shines toward +Y; pi = shines toward -Y (camera); pi/2 = shines toward -X; -pi/2 = shines toward +X
+    create_tiny_parcel(bpy_mod, "ProvisionBundle_01", (-2.90, 3.82, 0.50), mats["garment_linen"], mats["aged_wood"])
+
+    # High-contrast selective warm oil-lamp niches + cool pale ventilation-shaft daylight filtering down the rear stair!
     create_carved_lamp_niche(
         bpy_mod, "Niche_PierFG_Inner", (-1.18, 0.92, 1.72), facing_yaw_rad=-math.pi * 0.72,
-        rock_mat=mats["tuff_interior"], soot_mat=mats["tuff_soot"], clay_mat=mats["terracotta"], flame_mat=mats["lamp_flame"], energy=95.0,
+        rock_mat=mats["tuff_interior"], soot_mat=mats["tuff_soot"], clay_mat=mats["terracotta"], flame_mat=mats["lamp_flame"], energy=108.0,
     )
     create_carved_lamp_niche(
-        bpy_mod, "Niche_WallRight_FG", (3.55, 1.65, 1.78), facing_yaw_rad=math.pi * 0.62,
-        rock_mat=mats["tuff_interior"], soot_mat=mats["tuff_soot"], clay_mat=mats["terracotta"], flame_mat=mats["lamp_flame"], energy=88.0,
+        bpy_mod, "Niche_WallRight_FG", (3.55, 1.75, 1.78), facing_yaw_rad=math.pi * 0.64,
+        rock_mat=mats["tuff_interior"], soot_mat=mats["tuff_soot"], clay_mat=mats["terracotta"], flame_mat=mats["lamp_flame"], energy=84.0,
     )
     create_carved_lamp_niche(
         bpy_mod, "Niche_PierMG_Front", (0.25, 3.92, 1.68), facing_yaw_rad=math.pi * 0.95,
-        rock_mat=mats["tuff_interior"], soot_mat=mats["tuff_soot"], clay_mat=mats["terracotta"], flame_mat=mats["lamp_flame"], energy=92.0,
-    )
-    create_carved_lamp_niche(
-        bpy_mod, "Niche_WallLeft_MG", (-3.52, 4.15, 1.82), facing_yaw_rad=-math.pi * 0.45,
-        rock_mat=mats["tuff_interior"], soot_mat=mats["tuff_soot"], clay_mat=mats["terracotta"], flame_mat=mats["lamp_flame"], energy=75.0,
-    )
-    # Warm distant glow around the ascending rear staircase & deep right gallery
-    create_carved_lamp_niche(
-        bpy_mod, "Niche_DeepStair_L", (-1.45, 9.25, 2.15), facing_yaw_rad=math.pi * 0.85,
-        rock_mat=mats["tuff_interior"], soot_mat=mats["tuff_soot"], clay_mat=mats["terracotta"], flame_mat=mats["lamp_flame"], energy=115.0,
+        rock_mat=mats["tuff_interior"], soot_mat=mats["tuff_soot"], clay_mat=mats["terracotta"], flame_mat=mats["lamp_flame"], energy=88.0,
     )
     create_carved_lamp_niche(
         bpy_mod, "Niche_DeepGallery_R", (2.05, 9.35, 1.25), facing_yaw_rad=math.pi * 0.90,
-        rock_mat=mats["tuff_interior"], soot_mat=mats["tuff_soot"], clay_mat=mats["terracotta"], flame_mat=mats["lamp_flame"], energy=70.0,
+        rock_mat=mats["tuff_interior"], soot_mat=mats["tuff_soot"], clay_mat=mats["terracotta"], flame_mat=mats["lamp_flame"], energy=76.0,
     )
 
+    # Cool slate-blue indirect air-shaft daylight filtering down onto the ascending stone staircase steps!
+    shaft_pt = bpy_mod.data.lights.new("VentShaft_CoolDaylight", type="POINT")
+    shaft_pt.energy = 135.0
+    shaft_pt.color = (0.66, 0.88, 1.0)
+    shaft_pt.shadow_soft_size = 0.42
+    sobj = bpy_mod.data.objects.new("VentShaft_CoolDaylight", shaft_pt)
+    bpy_mod.context.collection.objects.link(sobj)
+    sobj.location = (-1.52, 8.85, 2.35)
+
+    end_loc = (0.14, -1.35, 1.44) if animate_frames else None
+    end_tgt = (-0.24, 4.95, 1.28) if animate_frames else None
+    f0, f1 = animate_frames if animate_frames else (1, 1)
     create_camera_rig(
         bpy_mod,
         "Cam_Still01",
-        start_loc=(0.28, -2.05, 1.48),
-        target_loc=(-0.18, 4.65, 1.30),
-        lens_mm=27.0,
-        fstop=5.6,
+        start_loc=(0.32, -2.08, 1.46),
+        target_loc=(-0.16, 4.65, 1.28),
+        lens_mm=28.0,
+        fstop=5.2,
+        end_loc=end_loc,
+        end_target_loc=end_tgt,
+        frame_start=f0,
+        frame_end=f1,
     )
+    if animate_frames:
+        _keyframe_subtle_lamp_flicker(bpy_mod, f0, f1)
 
 
 # ---------------------------------------------------------------------------
-# STILL 02 — Museum-Grade Subterranean Network & Well Depth Cutaway
+# STILL 02 — Stripe-Free Museum Cutaway of Excavated Rooms & Landscape (V3)
 # ---------------------------------------------------------------------------
 def _carve_cutaway_sdf(x: float, z: float) -> float:
-    """Return > 0 inside excavated subterranean chambers/tunnels/shafts, <= 0 inside solid geological rock."""
-    # Helper for organic vaulted chamber: flat-ish floor at z0, arched dome ceiling of height h and half-width hw
-    def chamber_val(cx: float, z_floor: float, hw: float, h: float, arch_pow: float = 1.6) -> float:
-        if z < z_floor - 0.04 or z > z_floor + h + 0.1:
+    """Return > 0 inside excavated rectilinear-vaulted rooms, tunnels & shafts; <= 0 inside solid volcanic rock."""
+    # Rectilinear-vaulted rock-cut chamber (vertical battered side walls up to 74% height + cambered/barrel ceiling — NOT a bubble!)
+    def chamber_val(cx: float, z_floor: float, hw: float, h: float, barrel: bool = False) -> float:
+        if z < z_floor - 0.03 or z > z_floor + h + 0.08:
             return -1.0
-        dx = max(0.0, abs(x - cx) / hw + 0.04 * math.sin(z * 3.1 + cx))
-        if z <= z_floor + h * 0.35:
-            return 1.0 - dx
-        dz = max(0.0, (z - (z_floor + h * 0.35)) / (h * 0.65))
-        return 1.0 - ((dx ** arch_pow) + (dz ** 1.85))
+        # Slight hand-hewn wall irregularity
+        wall_wobble = 0.028 * math.sin(z * 4.3 + cx * 1.7)
+        dx = max(0.0, abs(x - cx) / hw + wall_wobble)
+        wall_split = 0.56 if barrel else 0.76
+        if z <= z_floor + h * wall_split:
+            # Flat floor + crisp vertical rock-cut walls!
+            floor_clip = (z - z_floor) / 0.10
+            return min(floor_clip, 1.0 - dx)
+        dz = max(0.0, (z - (z_floor + h * wall_split)) / (h * (1.0 - wall_split)))
+        arch_exp = 2.1 if barrel else 4.4
+        ceil_exp = 1.9 if barrel else 2.8
+        return 1.0 - ((dx ** arch_exp) + (dz ** ceil_exp))
 
-    # Helper for angled connecting tunnel / staircase tube from (x1, z1) to (x2, z2) with half-radius r
     def tunnel_val(x1: float, z1: float, x2: float, z2: float, r: float, curve_bulge: float = 0.0) -> float:
         vx, vz = x2 - x1, z2 - z1
         l2 = vx * vx + vz * vz + 1e-6
         t = max(0.0, min(1.0, ((x - x1) * vx + (z - z1) * vz) / l2))
         px = x1 + t * vx + curve_bulge * math.sin(math.pi * t)
         pz = z1 + t * vz
-        dist = math.hypot(x - px, (z - pz) * 0.85)
+        dist = math.hypot((x - px) * 0.95, (z - pz) * 0.82)
         return 1.0 - dist / r
 
     vals = [
-        # --- Staggered Organic Multi-Level Subterranean Network (asymmetric elevations — zero flat floor shelves!) ---
-        chamber_val(-7.8, 4.45, 2.35, 1.38),                 # L1 West Stables (~8m)
-        chamber_val(-2.1, 3.65, 1.90, 1.30),                 # L1 Courtyard Cellar Vestibule (~11m)
-        chamber_val(6.3, 4.25, 2.25, 1.40),                  # L1 East Winery & Grape Press (~9m)
+        # Rectilinear-vaulted excavated rooms at staggered elevations
+        chamber_val(-7.8, 4.45, 2.38, 1.32),                         # L1 West Stables (~8m)
+        chamber_val(-2.1, 3.65, 1.92, 1.26),                         # L1 Courtyard Cellar Vestibule (~11m)
+        chamber_val(6.3, 4.25, 2.28, 1.34),                          # L1 East Winery & Grape Press (~9m)
 
-        chamber_val(-8.5, 1.95, 1.95, 1.48),                 # L2 Conical Smoke Kitchen (~18m)
-        chamber_val(-2.9, 1.15, 2.95, 1.72, arch_pow=2.0),   # Famous Barrel-Vaulted School Hall (~22m)
-        chamber_val(5.9, 1.85, 2.10, 1.38),                  # L2 East Granary (~19m)
+        chamber_val(-8.5, 1.95, 1.98, 1.42),                         # L2 Kitchen & Food Prep (~18m)
+        chamber_val(-2.9, 1.15, 2.98, 1.68, barrel=True),            # Famous Barrel-Vaulted School Hall (~22m)
+        chamber_val(5.9, 1.85, 2.14, 1.34),                          # L2 East Granary (~19m)
 
-        chamber_val(-6.8, -0.55, 2.45, 1.45),                # L3 West Oil & Wine Pithos Cellar (~29m)
-        chamber_val(-0.3, -1.25, 1.95, 1.35),                # L3 Central Guarded Chokepoint (~32m)
-        chamber_val(6.7, -0.45, 2.15, 1.40),                 # L3 East Living Quarters (~28m)
+        chamber_val(-6.8, -0.55, 2.46, 1.38),                        # L3 West Pithos Cellar (~29m)
+        chamber_val(-0.3, -1.25, 1.96, 1.30),                        # L3 Central Rolling-Door Chokepoint (~32m)
+        chamber_val(6.7, -0.45, 2.18, 1.34),                         # L3 East Living Quarters (~28m)
 
-        chamber_val(-8.1, -3.05, 2.10, 1.38),                # L4 Deep West Shelter (~39m)
-        chamber_val(-2.5, -3.45, 2.35, 1.44),                # L4 Central Refuge Hall (~41m)
-        chamber_val(5.5, -2.75, 1.98, 1.35),                 # L4 East Cistern Chamber (~38m)
+        chamber_val(-8.1, -3.05, 2.12, 1.32),                        # L4 Deep West Shelter (~39m)
+        chamber_val(-2.5, -3.45, 2.38, 1.38),                        # L4 Central Refuge Hall (~41m)
+        chamber_val(5.5, -2.75, 2.00, 1.30),                        # L4 East Cistern Chamber (~38m)
 
-        chamber_val(-3.5, -5.75, 3.25, 1.95, arch_pow=2.2),  # L5/7 Cruciform Underground Church (~48m)
-        chamber_val(-3.5, -5.75, 1.35, 2.38, arch_pow=1.8),  # Raised Central Vault of Church
-        chamber_val(1.2, -5.45, 1.35, 1.30),                 # Deep Wellhead Access Chamber (~50m)
+        chamber_val(-3.5, -5.75, 3.28, 1.65),                        # L5/7 Cruciform Underground Church Transept (~48m)
+        chamber_val(-3.5, -5.75, 1.32, 2.32, barrel=True),           # Raised Central Nave Vault of Cruciform Church
+        chamber_val(1.2, -5.45, 1.36, 1.26),                         # Deep Wellhead Access Chamber (~50m)
 
-        # --- Diagonal Stepped Passages, Winding Tunnels & Air Branches ---
-        tunnel_val(-4.2, 6.25, -2.6, 4.05, 0.34, -0.25),     # Secret courtyard entrance stair!
-        tunnel_val(-5.6, 4.65, -3.8, 4.05, 0.32, 0.15),      # Stables -> Vestibule
-        tunnel_val(-0.3, 3.95, 4.2, 4.45, 0.30, -0.22),      # Vestibule -> Shaft -> East Winery
-        tunnel_val(-7.9, 4.50, -8.4, 2.35, 0.32, -0.32),     # Steep stair Stables -> Kitchen
-        tunnel_val(-2.2, 3.70, -2.7, 1.85, 0.35, 0.28),      # Stepped tunnel Vestibule -> Barrel School
-        tunnel_val(6.2, 4.30, 5.9, 2.25, 0.32, 0.25),        # Winery -> Granary
-        tunnel_val(-5.7, 1.55, -7.8, 2.15, 0.30, 0.12),      # Barrel School -> Kitchen
-        tunnel_val(0.0, 1.45, 4.0, 2.05, 0.30, -0.18),       # Barrel School -> Shaft -> Granary
-        tunnel_val(-4.8, 1.20, -6.3, 0.15, 0.35, -0.25),     # Diagonal stair School -> L3 Cellar
-        tunnel_val(-1.5, 1.20, -0.5, -0.55, 0.34, 0.22),     # Defensive corridor School -> L3 Chokepoint
-        tunnel_val(5.9, 1.90, 6.5, 0.25, 0.32, 0.25),        # Granary -> East Quarters
-        tunnel_val(-4.5, -0.25, -2.1, -0.95, 0.31, -0.12),   # L3 Cellar -> Central Chokepoint
-        tunnel_val(1.5, -0.95, 4.7, -0.20, 0.30, -0.15),     # L3 Chokepoint -> Shaft -> East Quarters
-        tunnel_val(-7.0, -0.50, -7.9, -2.45, 0.33, -0.28),   # Diagonal stair L3 -> L4 West Shelter
-        tunnel_val(-0.9, -1.20, -2.3, -2.75, 0.35, -0.20),   # Stepped corridor L3 -> L4 Refuge Hall
-        tunnel_val(6.4, -0.40, 5.6, -2.15, 0.32, 0.24),      # East Quarters -> Cistern Room
-        tunnel_val(-4.8, -3.15, -6.2, -2.85, 0.29),          # Refuge Hall <-> West Shelter
-        tunnel_val(-0.3, -3.15, 3.7, -2.55, 0.29, -0.15),    # Refuge Hall <-> Shaft <-> Cistern Room
-        tunnel_val(-2.9, -3.40, -3.4, -4.65, 0.36, 0.26),    # Deep stair L4 -> Cruciform Church
-        tunnel_val(-0.4, -5.25, 2.7, -5.15, 0.30),           # Church <-> Wellhead & Ventilation Shaft
+        # Diagonal stepped passages & narrow corridors
+        tunnel_val(-4.2, 6.25, -2.6, 4.05, 0.33, -0.22),
+        tunnel_val(-5.5, 4.70, -3.9, 4.05, 0.31, 0.12),
+        tunnel_val(-0.2, 3.95, 4.1, 4.50, 0.29, -0.18),
+        tunnel_val(-7.9, 4.50, -8.4, 2.35, 0.31, -0.28),
+        tunnel_val(-2.2, 3.70, -2.7, 1.85, 0.34, 0.24),
+        tunnel_val(6.2, 4.30, 5.9, 2.25, 0.31, 0.22),
+        tunnel_val(-5.7, 1.55, -7.8, 2.15, 0.29, 0.10),
+        tunnel_val(0.0, 1.45, 4.0, 2.05, 0.29, -0.16),
+        tunnel_val(-4.8, 1.20, -6.3, 0.15, 0.34, -0.22),
+        tunnel_val(-1.5, 1.20, -0.5, -0.55, 0.33, 0.20),
+        tunnel_val(5.9, 1.90, 6.5, 0.25, 0.31, 0.22),
+        tunnel_val(-4.5, -0.25, -2.1, -0.95, 0.30, -0.10),
+        tunnel_val(1.5, -0.95, 4.7, -0.20, 0.29, -0.14),
+        tunnel_val(-7.0, -0.50, -7.9, -2.45, 0.32, -0.25),
+        tunnel_val(-0.9, -1.20, -2.3, -2.75, 0.34, -0.18),
+        tunnel_val(6.4, -0.40, 5.6, -2.15, 0.31, 0.22),
+        tunnel_val(-4.8, -3.15, -6.2, -2.85, 0.28),
+        tunnel_val(-0.3, -3.15, 3.7, -2.55, 0.28, -0.14),
+        tunnel_val(-2.9, -3.40, -3.4, -4.65, 0.35, 0.22),
+        tunnel_val(-0.3, -5.25, 2.7, -5.15, 0.29),
 
-        # --- Primary 55m Vertical Ventilation & Communication Shaft (x = +2.85, surface z=6.65 down to z=-7.4) ---
+        # Primary ~55m Vertical Ventilation Shaft (x = +2.85) & West Air Shaft (x = -10.8)
         1.0 - abs(x - 2.85) / 0.38 if (-7.4 <= z <= 6.75) else -1.0,
-        # Secondary West Ventilation Air-Shaft (x = -10.8, surface z=6.4 down to z=-3.2)
         1.0 - abs(x - (-10.8)) / 0.24 if (-3.2 <= z <= 6.6) else -1.0,
         tunnel_val(-10.8, 2.25, -10.1, 2.25, 0.22),
         tunnel_val(-10.8, -2.75, -9.9, -2.75, 0.22),
 
-        # --- Deepest Water Well Shaft Extending Through Unexcavated Bedrock to ~85m (x = +2.10, z=-5.45 down to z=-14.2) ---
+        # Deepest ~85m Water Well Shaft Extending Through Unexcavated Bedrock (x = +2.10)
         1.0 - abs(x - 2.10) / 0.28 if (-14.2 <= z <= -5.2) else -1.0,
-        chamber_val(2.10, -14.55, 0.85, 0.72),
+        chamber_val(2.10, -14.55, 0.85, 0.70),
     ]
     return max(vals)
 
 
 def _surface_elevation(x: float) -> float:
-    """Natural gently rolling Cappadocian valley topography across top of cutaway."""
-    return 6.25 + 0.32 * math.sin(x * 0.24 + 0.5) + 0.16 * math.cos(x * 0.62 - 0.3)
+    return 6.25 + 0.34 * math.sin(x * 0.22 + 0.5) + 0.16 * math.cos(x * 0.58 - 0.3)
 
 
-def build_audition_still_02_cutaway(bpy_mod, bmesh_mod, thumbnail_framing: bool = False) -> None:
-    """Still 2: Professional museum visualization of Derinkuyu's multi-level subterranean network & well depth."""
+def build_audition_still_02_cutaway(
+    bpy_mod,
+    bmesh_mod,
+    thumbnail_framing: bool = False,
+    animate_frames: Optional[Tuple[int, int]] = None,
+) -> None:
+    """Still 2 (V3): Stripe-free geological cutaway with rectilinear excavated halls, Cappadocian sky/mesas & village."""
     from src.assets.character import create_historical_inhabitant
     from src.assets.materials import build_palette_materials
     from src.assets.props import (
@@ -382,18 +439,48 @@ def build_audition_still_02_cutaway(bpy_mod, bmesh_mod, thumbnail_framing: bool 
     )
     from src.lighting.presets import apply_lighting_preset, create_camera_rig
 
-    reset_blender_scene(bpy_mod, exposure=0.26)
+    reset_blender_scene(bpy_mod, exposure=0.28 if thumbnail_framing else 0.24)
     mats = build_palette_materials(bpy_mod)
-    apply_lighting_preset(bpy_mod, "technical_cutaway")
+    apply_lighting_preset(bpy_mod, "documentary_thumbnail_cutaway" if thumbnail_framing else "technical_cutaway")
+
+    half_span = 19.2 if thumbnail_framing else 15.6
+
+    # 0. Atmospheric Cappadocian Sky Backdrop + Layered Distant Volcanic Mesa Ridge (clipped cleanly to rock block width!)
+    bpy_mod.ops.mesh.primitive_plane_add(size=1.0, location=(0.0, 9.8, 10.6), rotation=(math.pi * 0.5, 0.0, 0.0))
+    sky_plane = bpy_mod.context.active_object
+    sky_plane.name = "CappadociaSkyBackdrop"
+    sky_plane.scale = (half_span * 2.0, 9.4, 1.0)
+    sky_plane.visible_shadow = False
+    sky_plane.data.materials.append(mats["sky_daylight"] if thumbnail_framing else mats["sky_museum"])
+
+    nx_m = 64
+    m_verts = []
+    for ix in range(nx_m):
+        mx = -half_span + (half_span * 2.0) * (ix / (nx_m - 1))
+        mesa_h = (
+            7.45
+            + 0.85 * math.tanh(2.2 * math.sin(mx * 0.19 + 0.8))
+            + 0.35 * math.cos(mx * 0.48)
+            + 0.12 * math.sin(mx * 1.7)
+        )
+        m_verts.append((mx, 8.4, 5.9))
+        m_verts.append((mx, 8.4, mesa_h))
+    m_faces = [(2 * i, 2 * i + 2, 2 * i + 3, 2 * i + 1) for i in range(nx_m - 1)]
+    m_mesh = bpy_mod.data.meshes.new("DistantMesa_Mesh")
+    m_mesh.from_pydata(m_verts, [], m_faces)
+    m_mesh.update()
+    m_obj = bpy_mod.data.objects.new("DistantMesaRidge", m_mesh)
+    bpy_mod.context.collection.objects.link(m_obj)
+    m_obj.data.materials.append(mats["distant_mesa"])
 
     # 1. Sculpted Rolling Cappadocian Surface Terrain Deck
     nx_t, ny_t = 96, 28
     t_verts = []
     for iy in range(ny_t):
-        y = -0.15 + 6.65 * (iy / (ny_t - 1))
+        y = -0.15 + 8.6 * (iy / (ny_t - 1))
         for ix in range(nx_t):
-            x = -15.5 + 31.0 * (ix / (nx_t - 1))
-            z_top = _surface_elevation(x) + 0.22 * (iy / (ny_t - 1)) + 0.08 * math.sin(x * 1.3 + y * 1.1)
+            x = -(half_span + 0.4) + (half_span * 2.0 + 0.8) * (ix / (nx_t - 1))
+            z_top = _surface_elevation(x) + 0.32 * (iy / (ny_t - 1)) + 0.08 * math.sin(x * 1.3 + y * 1.1)
             t_verts.append((x, y, z_top))
     t_faces = []
     for iy in range(ny_t - 1):
@@ -403,7 +490,7 @@ def build_audition_still_02_cutaway(bpy_mod, bmesh_mod, thumbnail_framing: bool 
     base_offset = len(t_verts)
     for ix in range(nx_t):
         x, y, z_top = t_verts[ix]
-        t_verts.append((x, y, z_top - 0.48))
+        t_verts.append((x, y, z_top - 0.44))
     for ix in range(nx_t - 1):
         t_faces.append((ix, base_offset + ix, base_offset + ix + 1, ix + 1))
 
@@ -416,49 +503,73 @@ def build_audition_still_02_cutaway(bpy_mod, bmesh_mod, thumbnail_framing: bool 
         p.use_smooth = True
     t_obj.data.materials.append(mats["tuff_surface"])
 
-    # 2. Authentic Cappadocian Cut-Stone Village Courtyard Houses, Wellhead, Fairy Chimneys & Scrub
+    # 2. Enriched Cappadocian Cut-Stone Terraced Village, Courtyard Walls, Chimneys, Hoodoos & Cypress/Olive Trees
     houses = [
-        (-8.6, 1.35, (2.3, 1.7, 1.35), 0.08),
-        (-4.3, 1.15, (2.8, 1.9, 1.62), -0.05),
-        (-1.2, 1.55, (2.2, 1.6, 1.28), 0.12),
-        (1.1, 1.85, (1.9, 1.5, 1.18), -0.10),
-        (5.2, 1.25, (2.6, 1.8, 1.52), 0.06),
-        (8.4, 1.65, (2.1, 1.6, 1.25), -0.08),
+        (-9.4, 1.55, (2.4, 1.8, 1.42), 0.10),
+        (-6.8, 2.25, (2.1, 1.7, 2.05), -0.06),
+        (-4.2, 1.20, (2.9, 1.9, 1.65), -0.04),
+        (-1.3, 1.65, (2.3, 1.7, 1.38), 0.11),
+        (0.9, 2.15, (2.0, 1.6, 1.88), -0.09),
+        (5.1, 1.30, (2.7, 1.8, 1.58), 0.07),
+        (7.9, 1.75, (2.3, 1.7, 1.34), -0.07),
+        (10.1, 2.35, (1.9, 1.5, 1.22), 0.05),
     ]
     for idx, (hx, hy, hsz, hyaw) in enumerate(houses):
-        hz = _surface_elevation(hx) + 0.02
+        hz = _surface_elevation(hx) + 0.04
         create_cappadocian_village_house(
             bpy_mod, bmesh_mod, f"VillageHouse_{idx}", (hx, hy, hz), hsz,
             mats["village_masonry"], mats["aged_wood"], mats["cutaway_section"], yaw_rad=hyaw,
         )
+        if idx % 2 == 0:
+            bpy_mod.ops.mesh.primitive_cylinder_add(
+                vertices=12, radius=0.11, depth=0.38,
+                location=(hx + hsz[0] * 0.25, hy + 0.1, hz + hsz[2] + 0.22),
+            )
+            chim = bpy_mod.context.active_object
+            chim.data.materials.append(mats["terracotta"])
 
-    bpy_mod.ops.mesh.primitive_cylinder_add(vertices=24, radius=0.58, depth=0.46, location=(2.85, 0.65, _surface_elevation(2.85) + 0.18))
+    for wx, wy, wlen in ((-5.6, 0.75, 2.2), (-2.7, 0.82, 1.8), (3.6, 0.78, 1.9), (6.6, 0.85, 1.7)):
+        bpy_mod.ops.mesh.primitive_cube_add(size=1.0, location=(wx, wy, _surface_elevation(wx) + 0.28))
+        cwall = bpy_mod.context.active_object
+        cwall.scale = (wlen, 0.22, 0.56)
+        cwall.data.materials.append(mats["village_masonry"])
+
+    bpy_mod.ops.mesh.primitive_cylinder_add(
+        vertices=24, radius=0.58, depth=0.52, location=(2.85, 0.65, _surface_elevation(2.85) + 0.20)
+    )
     wh = bpy_mod.context.active_object
     wh.name = "SurfaceWellhead_55m"
     wh.data.materials.append(mats["village_masonry"])
 
     hoodoos = [
-        (-12.4, 2.4, 1.25, 3.45, 1.1),
-        (-10.5, 3.1, 0.92, 2.55, 2.4),
-        (0.2, 3.4, 0.85, 2.25, 3.7),
-        (10.8, 2.2, 1.30, 3.55, 4.9),
-        (12.8, 2.9, 1.02, 2.75, 6.1),
+        (-12.6, 2.5, 1.22, 3.15, 1.1),
+        (-10.8, 3.4, 0.92, 2.45, 2.4),
+        (-2.6, 3.9, 0.85, 2.25, 3.7),
+        (11.2, 2.3, 1.26, 3.25, 4.9),
+        (13.0, 3.2, 0.98, 2.55, 6.1),
     ]
     for idx, (fx, fy, fr, fh, fseed) in enumerate(hoodoos):
         create_fairy_chimney_hoodoo(
-            bpy_mod, f"FairyChimney_{idx}", (fx, fy, _surface_elevation(fx)), fr, fh,
+            bpy_mod, f"FairyChimney_{idx}", (fx, fy, _surface_elevation(fx) + 0.05), fr, fh,
             mats["tuff_surface"], mats["basalt_cap"], seed=fseed,
         )
 
-    for idx, sx in enumerate((-11.2, -6.4, -2.8, 3.6, 7.1, 9.8, 11.8)):
-        bpy_mod.ops.mesh.primitive_ico_sphere_add(subdivisions=2, radius=0.34, location=(sx, 0.85 + (idx % 3) * 0.55, _surface_elevation(sx) + 0.14))
-        bush = bpy_mod.context.active_object
-        bush.scale = (1.35, 1.15, 0.62)
-        bush.data.materials.append(mats["scrub_foliage"])
+    for idx, tx in enumerate((-11.5, -8.0, -5.4, -0.2, 3.8, 6.7, 9.3, 12.1)):
+        ty = 1.05 + (idx % 3) * 0.75
+        tz = _surface_elevation(tx) + 0.05
+        if idx % 3 == 1:
+            bpy_mod.ops.mesh.primitive_cone_add(vertices=14, radius1=0.34, radius2=0.05, depth=1.85, location=(tx, ty, tz + 0.95))
+            cyp = bpy_mod.context.active_object
+            cyp.data.materials.append(mats["scrub_foliage"])
+        else:
+            bpy_mod.ops.mesh.primitive_ico_sphere_add(subdivisions=2, radius=0.42, location=(tx, ty, tz + 0.36))
+            olive = bpy_mod.context.active_object
+            olive.scale = (1.28, 1.12, 0.74)
+            olive.data.materials.append(mats["scrub_foliage"])
 
-    # 3. Front Sliced Geological Rock Mass with Smooth Contour-Snapped Cavern Cutouts (ZERO jagged stair-steps!)
-    nx_g, nz_g = 240, 160
-    x_min, x_max = -15.2, 15.2
+    # 3. Front Sliced Geological Rock Mass — Irregular Craggy Fracture Face (ZERO horizontal sine stripes!)
+    nx_g, nz_g = 248, 168
+    x_min, x_max = -half_span, half_span
     z_min = -15.4
     dx_g = (x_max - x_min) / (nx_g - 1)
 
@@ -468,13 +579,14 @@ def build_audition_still_02_cutaway(bpy_mod, bmesh_mod, thumbnail_framing: bool 
         tz = iz / (nz_g - 1)
         for ix in range(nx_g):
             x = x_min + ix * dx_g
-            z_top = _surface_elevation(x) - 0.35
+            z_top = _surface_elevation(x) - 0.32
             z = z_min + tz * (z_top - z_min)
             s_val = _carve_cutaway_sdf(x, z)
             sdf_grid[iz][ix] = s_val
-            rim_bevel = 0.24 * max(0.0, (s_val + 0.20) / 0.24) if s_val > -0.20 else 0.0
-            strata_rel = 0.04 * math.sin(z * 2.1 + 0.3 * math.sin(x * 0.8))
-            g_verts.append([x, -0.08 + rim_bevel + strata_rel, z])
+            rim_bevel = 0.22 * max(0.0, (s_val + 0.18) / 0.22) if s_val > -0.18 else 0.0
+            # Irregular multi-directional rock fracture relief (NO periodic horizontal sin(z) bands!)
+            crag = 0.045 * math.sin(x * 0.65 + z * 0.58) * math.cos(x * 1.15 - z * 0.82) + 0.022 * math.sin(x * 2.3 - z * 1.9)
+            g_verts.append([x, -0.08 + rim_bevel + crag, z])
 
     quad_kept = [[False] * (nx_g - 1) for _ in range(nz_g - 1)]
     g_faces = []
@@ -488,8 +600,7 @@ def build_audition_still_02_cutaway(bpy_mod, bmesh_mod, thumbnail_framing: bool 
                 v0 = iz * nx_g + ix
                 g_faces.append((v0, v0 + 1, v0 + nx_g + 1, v0 + nx_g))
 
-    # Project all cutout boundary vertices directly onto the smooth iso-contour _carve_cutaway_sdf(x, z) == 0!
-    eps = 0.025
+    eps = 0.024
     for iz in range(1, nz_g - 1):
         for ix in range(1, nx_g - 1):
             adj_kept = (
@@ -514,7 +625,7 @@ def build_audition_still_02_cutaway(bpy_mod, bmesh_mod, thumbnail_framing: bool 
                     vx -= step * gx
                     vz -= step * gz
                 g_verts[vi][0] = vx
-                g_verts[vi][1] = 0.16  # smooth carved lip inward into chamber!
+                g_verts[vi][1] = 0.16
                 g_verts[vi][2] = vz
 
     g_mesh = bpy_mod.data.meshes.new("GeologicalSectionFront_Mesh")
@@ -534,8 +645,8 @@ def build_audition_still_02_cutaway(bpy_mod, bmesh_mod, thumbnail_framing: bool 
         for ix in range(nx_b):
             x = x_min + (x_max - x_min) * (ix / (nx_b - 1))
             s_val = _carve_cutaway_sdf(x, z)
-            depth_y = 0.22 + 1.55 * min(1.0, max(0.0, s_val * 1.6))
-            und = 0.09 * math.sin(x * 1.9 + z * 2.1) + 0.04 * math.cos(x * 4.7 - z * 3.8)
+            depth_y = 0.22 + 1.65 * min(1.0, max(0.0, s_val * 1.7))
+            und = 0.08 * math.sin(x * 1.8 + z * 1.9) + 0.04 * math.cos(x * 4.5 - z * 3.6)
             b_verts.append((x, depth_y + und, z))
     b_faces = []
     for iz in range(nz_b - 1):
@@ -551,35 +662,63 @@ def build_audition_still_02_cutaway(bpy_mod, bmesh_mod, thumbnail_framing: bool 
         p.use_smooth = True
     b_obj.data.materials.append(mats["tuff_interior"])
 
-    # 5. Staggered Chamber Floors, Barrel-Vault Ribs, Cruciform Church Columns, Stepped Tunnels & Warm Illumination
+    # 5. Architectural Excavated Room Interiors: Flat Floors, Square Rock Piers, Rear Arched Doorways & Warm Illumination!
     chamber_interiors = [
-        ("L1_Stables", -7.8, 4.45, 4.5, 1.38, 190.0),
-        ("L1_CellarEntry", -2.1, 3.65, 3.6, 1.30, 155.0),
-        ("L1_Winery", 6.3, 4.25, 4.3, 1.40, 190.0),
-        ("L2_Kitchen", -8.5, 1.95, 3.7, 1.48, 170.0),
-        ("L2_BarrelSchool", -2.9, 1.15, 5.7, 1.72, 245.0),
-        ("L2_Granary", 5.9, 1.85, 4.0, 1.38, 170.0),
-        ("L3_WineCellar", -6.8, -0.55, 4.7, 1.45, 195.0),
-        ("L3_GuardJunction", -0.3, -1.25, 3.7, 1.35, 180.0),
-        ("L3_EastQuarters", 6.7, -0.45, 4.1, 1.40, 180.0),
-        ("L4_WestShelter", -8.1, -3.05, 4.0, 1.38, 170.0),
-        ("L4_RefugeHall", -2.5, -3.45, 4.5, 1.44, 200.0),
-        ("L4_EastCistern", 5.5, -2.75, 3.8, 1.35, 170.0),
-        ("L5_CruciformChurch", -3.5, -5.75, 6.3, 2.18, 275.0),
-        ("L5_WellChamber", 1.2, -5.45, 2.5, 1.30, 135.0),
+        ("L1_Stables", -7.8, 4.45, 4.6, 1.32, 210.0),
+        ("L1_CellarEntry", -2.1, 3.65, 3.7, 1.26, 175.0),
+        ("L1_Winery", 6.3, 4.25, 4.4, 1.34, 215.0),
+        ("L2_Kitchen", -8.5, 1.95, 3.8, 1.42, 185.0),
+        ("L2_BarrelSchool", -2.9, 1.15, 5.8, 1.68, 280.0),
+        ("L2_Granary", 5.9, 1.85, 4.1, 1.34, 190.0),
+        ("L3_WineCellar", -6.8, -0.55, 4.8, 1.38, 215.0),
+        ("L3_GuardJunction", -0.3, -1.25, 3.8, 1.30, 195.0),
+        ("L3_EastQuarters", 6.7, -0.45, 4.2, 1.34, 195.0),
+        ("L4_WestShelter", -8.1, -3.05, 4.1, 1.32, 185.0),
+        ("L4_RefugeHall", -2.5, -3.45, 4.6, 1.38, 220.0),
+        ("L4_EastCistern", 5.5, -2.75, 3.9, 1.30, 185.0),
+        ("L5_CruciformChurch", -3.5, -5.75, 6.4, 2.18, 295.0),
+        ("L5_WellChamber", 1.2, -5.45, 2.6, 1.26, 150.0),
     ]
-    for cname, cx, zf, cw, ch, pwr in chamber_interiors:
+    light_boost = 1.28 if thumbnail_framing else 1.0
+    for idx, (cname, cx, zf, cw, ch, pwr) in enumerate(chamber_interiors):
         create_rock_slab(
-            bpy_mod, bmesh_mod, f"{cname}_Floor", (cw, 1.85, 0.22), (cx, 0.92, zf - 0.08),
-            mats["tuff_floor"], subdiv=3, perturb=0.025, seed=abs(hash(cname)) % 11,
+            bpy_mod, bmesh_mod, f"{cname}_Floor", (cw, 1.90, 0.22), (cx, 0.94, zf - 0.08),
+            mats["tuff_floor"], subdiv=3, perturb=0.022, seed=idx + 1.5,
         )
+        # Dark recessed arched rear doorway + carved square rock-cut wall pilaster inside each room (reads as real architecture!)
+        door_x = cx + ((-0.26 * cw) if idx % 2 == 0 else (0.24 * cw))
+        bpy_mod.ops.mesh.primitive_cube_add(size=1.0, location=(door_x, 1.72, zf + 0.44))
+        rdoor = bpy_mod.context.active_object
+        rdoor.scale = (0.58, 0.22, 0.88)
+        rdoor.data.materials.append(mats["tuff_soot"])
+
+        if cw >= 4.2:
+            pil_x = cx + (0.28 * cw if idx % 2 == 0 else -0.28 * cw)
+            create_rock_slab(
+                bpy_mod, bmesh_mod, f"{cname}_RockPier", (0.34, 0.46, ch * 0.94), (pil_x, 1.15, zf + ch * 0.46),
+                mats["tuff_interior"], subdiv=3, perturb=0.025, seed=idx + 4.1,
+            )
+
         lt = bpy_mod.data.lights.new(f"{cname}_WarmLamp", type="POINT")
-        lt.energy = pwr
-        lt.color = (1.0, 0.67, 0.32)
-        lt.shadow_soft_size = 0.28
+        lt.energy = pwr * light_boost
+        lt.color = (1.0, 0.65, 0.29)
+        lt.shadow_soft_size = 0.24
         lo = bpy_mod.data.objects.new(f"{cname}_WarmLamp", lt)
         bpy_mod.context.collection.objects.link(lo)
-        lo.location = (cx, 0.82, zf + ch * 0.62)
+        lo.location = (cx, 0.84, zf + ch * 0.60)
+
+    # Carved stone livestock mangers in L1 West Stables & stone benches in L2 Barrel School
+    for mx in (-8.8, -7.8, -6.9):
+        bpy_mod.ops.mesh.primitive_cube_add(size=1.0, location=(mx, 1.25, 4.66))
+        manger = bpy_mod.context.active_object
+        manger.scale = (0.56, 0.36, 0.38)
+        manger.data.materials.append(mats["tuff_interior"])
+
+    for sx_b in (-4.6, -1.2):
+        bpy_mod.ops.mesh.primitive_cube_add(size=1.0, location=(sx_b, 1.22, 1.32))
+        sbench = bpy_mod.context.active_object
+        sbench.scale = (1.45, 0.38, 0.32)
+        sbench.data.materials.append(mats["tuff_interior"])
 
     stair_runs = [
         (-3.5, 5.25, -2.5, 4.05),
@@ -593,9 +732,9 @@ def build_audition_still_02_cutaway(bpy_mod, bmesh_mod, thumbnail_framing: bool 
     for idx, (sx1, sz1, sx2, sz2) in enumerate(stair_runs):
         mx, mz = 0.5 * (sx1 + sx2), 0.5 * (sz1 + sz2)
         lt = bpy_mod.data.lights.new(f"StairGlow_{idx}", type="POINT")
-        lt.energy = 72.0
-        lt.color = (1.0, 0.64, 0.28)
-        lt.shadow_soft_size = 0.18
+        lt.energy = 82.0 * light_boost
+        lt.color = (1.0, 0.62, 0.26)
+        lt.shadow_soft_size = 0.16
         lo = bpy_mod.data.objects.new(f"StairGlow_{idx}", lt)
         bpy_mod.context.collection.objects.link(lo)
         lo.location = (mx, 0.55, mz)
@@ -612,85 +751,89 @@ def build_audition_still_02_cutaway(bpy_mod, bmesh_mod, thumbnail_framing: bool 
     for rx in (-4.5, -2.9, -1.3):
         bpy_mod.ops.mesh.primitive_torus_add(
             major_radius=0.95, minor_radius=0.11, major_segments=24, minor_segments=10,
-            location=(rx, 0.88, 1.68), rotation=(0.0, math.pi * 0.5, 0.0),
+            location=(rx, 0.88, 1.66), rotation=(0.0, math.pi * 0.5, 0.0),
         )
         arch = bpy_mod.context.active_object
-        arch.scale = (1.0, 1.25, 0.75)
+        arch.scale = (1.0, 1.25, 0.72)
         arch.data.materials.append(mats["tuff_interior"])
 
-    for px in (-4.9, -2.1):
-        bpy_mod.ops.mesh.primitive_cylinder_add(vertices=16, radius=0.18, depth=1.85, location=(px, 0.78, -4.85))
-        col = bpy_mod.context.active_object
-        col.data.materials.append(mats["tuff_interior"])
+    for px in (-4.5, -2.5):
+        create_rock_slab(
+            bpy_mod, bmesh_mod, f"ChurchPillar_{px}", (0.38, 0.48, 1.85), (px, 0.90, -4.85),
+            mats["tuff_interior"], subdiv=3, perturb=0.03, seed=6.0,
+        )
 
-    for idx, (dx, dz) in enumerate([(-0.95, 4.12), (0.85, 1.62), (-1.45, -0.78), (-0.95, -2.98)]):
+    for idx, (dx, dz) in enumerate([(-0.9, 3.92), (1.3, 1.42), (-1.85, -0.98), (-0.75, -3.18)]):
         create_rolling_stone_door(
             bpy_mod, bmesh_mod, f"CutawayStoneDoor_{idx}", (dx, 0.65, dz),
             radius=0.50, thickness=0.22, hole_radius=0.06, material=mats["stone_door"],
         )
 
-    for idx, (px, pz) in enumerate([(-8.6, 4.48), (-7.0, 4.48), (5.7, 4.28), (6.8, 4.28), (-7.8, -0.52), (-7.0, -0.52), (-6.2, -0.52), (5.4, 1.88)]):
-        create_pithos_jar(bpy_mod, f"CutawayPithos_{idx}", (px, 0.78, pz), scale=0.52, clay_mat=mats["terracotta"], with_handles=False)
+    for idx, (jx, jz) in enumerate([(-8.9, 4.46), (-6.8, 4.46), (5.4, 4.26), (7.0, 4.26), (-7.9, -0.54), (-7.2, -0.54), (-6.4, -0.54), (5.2, 1.86)]):
+        create_pithos_jar(bpy_mod, f"CutawayJar_{idx}", (jx, 0.75, jz), scale=0.54, clay_mat=mats["terracotta"], with_handles=False)
 
-    create_historical_inhabitant(bpy_mod, "CutFig_School", (-3.3, 0.72, 1.18), yaw_rad=1.2, mats=mats, height=1.02, pose="stand")
-    create_historical_inhabitant(bpy_mod, "CutFig_Cellar", (-5.7, 0.72, -0.52), yaw_rad=-1.1, mats=mats, height=1.02, pose="stand")
-    create_historical_inhabitant(bpy_mod, "CutFig_Refuge", (-2.2, 0.72, -3.42), yaw_rad=0.8, mats=mats, height=1.02, pose="stand")
-    create_historical_inhabitant(bpy_mod, "CutFig_Church", (-3.5, 0.72, -5.72), yaw_rad=-0.6, mats=mats, height=1.05, pose="stand")
+    for idx, (hx, hz, hyaw) in enumerate([(-3.2, 1.16, 0.4), (-5.4, -0.54, -0.6), (-1.4, -3.44, 0.8), (-3.8, -5.74, 0.2)]):
+        create_historical_inhabitant(
+            bpy_mod, f"ScaleInhabitant_{idx}", (hx, 0.78, hz), yaw_rad=hyaw, mats=mats, height=0.92, pose="stand_scale",
+        )
 
-    # 6. Muted Archival Teal (#659F9C) Shaft & Deep-Well Extent Highlighting
-    bpy_mod.ops.mesh.primitive_cylinder_add(vertices=14, radius=0.075, depth=13.9, location=(2.85, 0.35, -0.35))
-    shaft_teal = bpy_mod.context.active_object
-    shaft_teal.name = "TealMarker_55mShaft"
-    shaft_teal.data.materials.append(mats["archival_teal"])
+    # Subtle Muted Archival Teal (#659F9C) vertical indicator inside the 55m shaft & 85m deep water well
+    bpy_mod.ops.mesh.primitive_cylinder_add(vertices=16, radius=0.075, depth=13.7, location=(2.85, 0.55, -0.35))
+    air_line = bpy_mod.context.active_object
+    air_line.data.materials.append(mats["archival_teal"])
 
-    bpy_mod.ops.mesh.primitive_cylinder_add(vertices=14, radius=0.065, depth=9.0, location=(2.10, 0.35, -9.90))
-    well_teal = bpy_mod.context.active_object
-    well_teal.name = "TealMarker_85mWell"
-    well_teal.data.materials.append(mats["archival_teal"])
+    bpy_mod.ops.mesh.primitive_cylinder_add(vertices=16, radius=0.065, depth=9.1, location=(2.10, 0.55, -9.85))
+    well_line = bpy_mod.context.active_object
+    well_line.data.materials.append(mats["water_deep"])
 
-    bpy_mod.ops.mesh.primitive_cylinder_add(vertices=24, radius=0.78, depth=0.42, location=(2.10, 0.62, -14.42))
+    bpy_mod.ops.mesh.primitive_cylinder_add(vertices=24, radius=0.78, depth=0.36, location=(2.10, 0.65, -14.38))
     aquifer = bpy_mod.context.active_object
-    aquifer.name = "DeepAquifer_85m"
     aquifer.data.materials.append(mats["water_deep"])
-    wt_lt = bpy_mod.data.lights.new("AquiferTealGlow", type="POINT")
-    wt_lt.energy = 45.0
-    wt_lt.color = (0.40, 0.75, 0.74)
-    wt_lo = bpy_mod.data.objects.new("AquiferTealGlow", wt_lt)
-    bpy_mod.context.collection.objects.link(wt_lo)
-    wt_lo.location = (2.10, 0.45, -14.05)
 
+    f0, f1 = animate_frames if animate_frames else (1, 1)
     if thumbnail_framing:
-        # Edge-to-edge hero composition for Candidate A thumbnail: full sunlit village headroom + luminous underground labyrinth!
+        # Cinematic documentary framing: sunlit village & sky across upper third, glowing amber chambers filling lower two-thirds!
         create_camera_rig(
             bpy_mod,
-            "Cam_ThumbA_Cutaway",
-            start_loc=(-1.35, -26.4, 2.95),
-            target_loc=(-1.05, 0.65, 1.55),
-            lens_mm=33.0,
+            "Cam_ThumbnailA_Cutaway",
+            start_loc=(-0.95, -26.8, 3.65),
+            target_loc=(-0.95, 0.45, 2.05),
+            lens_mm=36.0,
             fstop=8.0,
         )
     else:
+        end_loc = (0.85, -38.8, -2.10) if animate_frames else None
+        end_tgt = (0.85, 0.5, -2.55) if animate_frames else None
         create_camera_rig(
             bpy_mod,
             "Cam_Still02_Cutaway",
-            start_loc=(1.15, -36.8, -2.55),
-            target_loc=(1.05, 0.65, -3.05),
-            lens_mm=31.0,
+            start_loc=(0.85, -40.5, -1.25 if animate_frames else -3.05),
+            target_loc=(0.85, 0.5, -1.45 if animate_frames else -3.05),
+            lens_mm=34.0,
             fstop=8.0,
+            end_loc=end_loc,
+            end_target_loc=end_tgt,
+            frame_start=f0,
+            frame_end=f1,
         )
 
 
 # ---------------------------------------------------------------------------
-# STILL 03 — Believable Historical Inhabitant & Rolling Stone Door
+# STILL 03 — Cinematic Rolling Stone Door & Leaning Inhabitant (V3)
 # ---------------------------------------------------------------------------
-def build_audition_still_03_stone_door(bpy_mod, bmesh_mod) -> None:
-    """Still 3: Rigged CC0 historical inhabitant rolling a 500 kg circular stone door across a horseshoe-arched tunnel."""
+def build_audition_still_03_stone_door(
+    bpy_mod,
+    bmesh_mod,
+    animate_frames: Optional[Tuple[int, int]] = None,
+) -> None:
+    """Still 3 (V3): Low 3/4 cinema framing of rigged inhabitant leaning shoulder & hands into a chiseled rolling stone door."""
     from src.assets.character import create_historical_inhabitant
     from src.assets.materials import build_palette_materials
     from src.assets.props import (
         create_arched_tunnel_passage,
         create_carved_cavern_shell,
         create_carved_lamp_niche,
+        create_contact_shadow_disc,
         create_pithos_jar,
         create_rock_slab,
         create_rolling_stone_door,
@@ -698,115 +841,166 @@ def build_audition_still_03_stone_door(bpy_mod, bmesh_mod) -> None:
     )
     from src.lighting.presets import apply_lighting_preset, create_camera_rig
 
-    reset_blender_scene(bpy_mod, exposure=0.28)
+    reset_blender_scene(bpy_mod, exposure=0.24)
     mats = build_palette_materials(bpy_mod)
     apply_lighting_preset(bpy_mod, "warm_interior")
 
-    # 1. Carved Inner Defensive Threshold Chamber (BackWall at y = 2.48m, narrow single-file arched doorway at x=-0.18!)
+    # 1. Carved Inner Defensive Threshold Chamber (wider 6.4m vault so inhabitant has natural open room on right!)
     create_carved_cavern_shell(
         bpy_mod,
         "ThresholdChamber",
-        width=5.6,
+        width=6.4,
         length=5.40,
-        height=2.68,
+        height=2.72,
         y_start=-2.80,
         wall_mat=mats["tuff_interior"],
         floor_mat=mats["tuff_floor"],
         double_vault=False,
-        end_openings=[(-0.18, 0.47, 1.74)],
+        end_openings=[(-0.42, 0.49, 1.78)],
         seed=2.6,
     )
 
-    # 2. Organic Carved Stone Floor Threshold Ledge beneath stone wheel track (clear of inhabitant's boots!)
+    # 2. Carved Stone Threshold Track & Recessed Dark Wheel Groove + Far-Right Wall Slot Pocket!
     create_rock_slab(
-        bpy_mod, bmesh_mod, "CarvedDoorStep_Inner", (2.05, 0.48, 0.12), (0.68, 1.98, 0.01),
-        mats["tuff_floor"], subdiv=5, perturb=0.042, seed=9.1,
+        bpy_mod, bmesh_mod, "ThresholdSill_Front", (2.35, 0.16, 0.09), (0.38, 1.76, 0.01),
+        mats["tuff_floor"], subdiv=4, perturb=0.025, seed=9.1,
     )
-    # Right-hand recessed stone retaining cheek guiding the wheel on the inner side
     create_rock_slab(
-        bpy_mod, bmesh_mod, "DoorPocket_RightPier", (0.85, 0.45, 2.55), (1.88, 1.98, 1.22),
-        mats["tuff_interior"], subdiv=4, perturb=0.065, seed=8.2,
+        bpy_mod, bmesh_mod, "ThresholdSill_Back", (2.45, 0.16, 0.11), (0.42, 2.26, 0.02),
+        mats["tuff_floor"], subdiv=4, perturb=0.028, seed=9.4,
     )
+    bpy_mod.ops.mesh.primitive_cube_add(size=1.0, location=(0.40, 2.01, -0.012))
+    groove = bpy_mod.context.active_object
+    groove.name = "DoorTrackGroove"
+    groove.scale = (2.40, 0.36, 0.03)
+    groove.data.materials.append(mats["tuff_soot"])
 
-    # 3. Narrow Receding Horseshoe-Arched Stepped Passage Beyond the Stone Door (ref_door2.jpg & ref_04.jpg!)
+    create_rock_slab(
+        bpy_mod, bmesh_mod, "DoorPocket_FrontCheek", (0.78, 0.36, 2.58), (2.32, 1.78, 1.24),
+        mats["tuff_interior"], subdiv=4, perturb=0.055, seed=8.2,
+    )
+    bpy_mod.ops.mesh.primitive_cube_add(size=1.0, location=(2.18, 2.04, 0.96))
+    slot_dark = bpy_mod.context.active_object
+    slot_dark.name = "DoorWallSlotShadow"
+    slot_dark.scale = (0.52, 0.42, 1.96)
+    slot_dark.data.materials.append(mats["tuff_soot"])
+
+    # 3. Narrow Receding Horseshoe-Arched Stepped Passage Beyond the Stone Door (glowing warm amber!)
     create_arched_tunnel_passage(
         bpy_mod,
         "SingleFileSteppedTunnel",
-        start_loc=(-0.18, 2.52, 0.04),
+        start_loc=(-0.42, 2.52, 0.04),
         length=5.2,
-        width=0.98,
-        height=1.78,
+        width=1.00,
+        height=1.80,
         slope_z=0.78,
-        curve_x=-0.38,
+        curve_x=-0.35,
         wall_mat=mats["tuff_interior"],
         floor_mat=mats["tuff_floor"],
         num_steps=8,
         seed=3.8,
     )
     create_rock_slab(
-        bpy_mod, bmesh_mod, "TunnelBend_BackStop", (2.8, 0.6, 3.2), (-0.55, 7.82, 1.65),
+        bpy_mod, bmesh_mod, "TunnelBend_BackStop", (2.8, 0.6, 3.2), (-0.75, 7.82, 1.65),
         mats["tuff_interior"], subdiv=4, perturb=0.10, seed=4.9,
     )
 
-    # 4. Massive 500 kg Hand-Dressed Circular Rolling Stone Door (~1.68m diameter, 0.40m thick)
-    # Positioned cleanly on the defenders' inner threshold track at y = 2.02m (y_span = 1.82..2.22m),
-    # 100% clear in front of BackWall (y >= 2.38m) -> ZERO wall clipping, complete circular silhouette & peephole visible!
-    create_rolling_stone_door(
+    # 4. Hand-Dressed Grey-Basalt Circular Rolling Stone Door (~1.68m diameter, ~200–500 kg illustrative est.)
+    # Center at x=0.02 (right rim at x=+0.86, y=2.01), leaving a glowing crescent of tunnel at x=-0.90..-0.82!
+    door_x_start = 0.14 if animate_frames else 0.02
+    door_obj = create_rolling_stone_door(
         bpy_mod,
         bmesh_mod,
         "CircularStoneDoor_Hero",
-        location=(0.48, 2.02, 0.84),
+        location=(door_x_start, 2.01, 0.82),
         radius=0.84,
         thickness=0.40,
         hole_radius=0.085,
-        rotation_euler=(0.0, 0.34, -0.04),
+        rotation_euler=(0.0, 0.28, -0.02),
         material=mats["stone_door"],
     )
+    ao_door = create_contact_shadow_disc(bpy_mod, "AO_StoneDoor", (door_x_start, 2.01, 0.008), 0.64, 0.34, mats["soft_shadow"])
 
-    # 5. Believable Rigged CC0 Historical Inhabitant (~1.70m) Bracing Both Hands Against the Stone Wheel Rim!
-    create_historical_inhabitant(
+    # 5. Rigged CC0 Historical Inhabitant (~1.70m) Standing Clearly to the Right of the Stone Wheel (x = door_x + 1.34m)
+    # Facing yaw = +1.50 rad -> character +Y (front) points due left (-X) so BOTH hands press squarely against the
+    # 40cm-thick curved outer rim (at x = door_x + 0.82m, y = 1.98m) with zero torso-overlap and full cloak drape visible!
+    char_x_0 = door_x_start + 1.40
+    char_obj = create_historical_inhabitant(
         bpy_mod,
         "Inhabitant_Hero",
-        location=(-0.58, 1.62, -0.048),
-        yaw_rad=-0.92,
+        location=(char_x_0, 1.92, -0.036),
+        yaw_rad=1.48,
         mats=mats,
         height=1.70,
         pose="push_door",
     )
+    ao_char = create_contact_shadow_disc(
+        bpy_mod, "AO_Inhabitant", (char_x_0 + 0.02, 1.92, 0.006), 0.46, 0.36, mats["soft_shadow"]
+    )
 
-    # Foreground left guard-post props (ribbed two-handled water jar + rough-hewn round timber bracing log)
+    if animate_frames:
+        f0, f1 = animate_frames
+        dx_roll = -0.26
+        d_rot = dx_roll / 0.84
+
+        for obj_m, x0 in ((door_obj, door_x_start), (ao_door, door_x_start), (char_obj, char_x_0), (ao_char, char_x_0 + 0.02)):
+            obj_m.location.x = x0
+            obj_m.keyframe_insert(data_path="location", index=0, frame=f0)
+            obj_m.location.x = x0 + dx_roll
+            obj_m.keyframe_insert(data_path="location", index=0, frame=f1)
+            if obj_m.animation_data and obj_m.animation_data.action:
+                for fc in obj_m.animation_data.action.fcurves:
+                    for kp in fc.keyframe_points:
+                        kp.interpolation = "BEZIER"
+
+        door_obj.rotation_euler.y = 0.28
+        door_obj.keyframe_insert(data_path="rotation_euler", index=1, frame=f0)
+        door_obj.rotation_euler.y = 0.28 + d_rot
+        door_obj.keyframe_insert(data_path="rotation_euler", index=1, frame=f1)
+
+    # Foreground left guard-post props framing the 3/4 cinema camera shot
     create_pithos_jar(
-        bpy_mod, "GuardWaterJar_01", (-1.68, 1.15, -0.024), scale=0.66,
+        bpy_mod, "GuardWaterJar_01", (-1.92, 0.58, -0.024), scale=0.68,
         clay_mat=mats["terracotta"], lid_mat=mats["aged_wood"], tilt_rad=(0.04, 0.02, 0.6), with_handles=True,
     )
-    bpy_mod.ops.mesh.primitive_cylinder_add(vertices=14, radius=0.055, depth=1.48, location=(-1.38, 2.12, 0.67))
+    create_contact_shadow_disc(bpy_mod, "AO_GuardJar", (-1.92, 0.58, 0.006), 0.30, 0.30, mats["soft_shadow"])
+
+    bpy_mod.ops.mesh.primitive_cylinder_add(vertices=14, radius=0.055, depth=1.48, location=(-1.62, 1.98, 0.67))
     bar = bpy_mod.context.active_object
     bar.name = "TimberBracingLog"
     bar.rotation_euler = (0.16, 0.24, 0.12)
     bar.data.materials.append(mats["aged_wood"])
 
-    # Subtle Visual Bible gag: soft hemp-tied linen bundle tucked quietly on the side of the threshold step
-    create_tiny_parcel(bpy_mod, "TinyParcel_Gag", (-1.12, 1.48, -0.022), mats["garment_wool"], mats["aged_wood"])
+    create_tiny_parcel(bpy_mod, "TinyParcel_Gag", (-1.36, 1.15, -0.022), mats["garment_wool"], mats["aged_wood"])
 
-    # 6. Naturalistic Raking Oil-Lamp Niches + Warm Backlight Down the Stepped Single-File Tunnel!
+    # 6. Dramatic Chiaroscuro Raking Oil-Lamp Key + Rim Light on Cloak + Strong Golden Tunnel Backlight!
     create_carved_lamp_niche(
-        bpy_mod, "DoorNiche_LeftKey", (-2.42, 0.35, 1.74), facing_yaw_rad=-math.pi * 0.32,
-        rock_mat=mats["tuff_interior"], soot_mat=mats["tuff_soot"], clay_mat=mats["terracotta"], flame_mat=mats["lamp_flame"], energy=115.0,
+        bpy_mod, "DoorNiche_LeftRakingKey", (-2.68, 0.15, 1.72), facing_yaw_rad=-math.pi * 0.34,
+        rock_mat=mats["tuff_interior"], soot_mat=mats["tuff_soot"], clay_mat=mats["terracotta"], flame_mat=mats["lamp_flame"], energy=125.0,
     )
     create_carved_lamp_niche(
-        bpy_mod, "DoorNiche_RightRim", (2.38, 0.55, 1.78), facing_yaw_rad=math.pi * 0.65,
-        rock_mat=mats["tuff_interior"], soot_mat=mats["tuff_soot"], clay_mat=mats["terracotta"], flame_mat=mats["lamp_flame"], energy=85.0,
+        bpy_mod, "DoorNiche_FrontRightRim", (1.95, -0.55, 1.72), facing_yaw_rad=math.pi * 0.82,
+        rock_mat=mats["tuff_interior"], soot_mat=mats["tuff_soot"], clay_mat=mats["terracotta"], flame_mat=mats["lamp_flame"], energy=82.0,
     )
     create_carved_lamp_niche(
-        bpy_mod, "TunnelNiche_Backlight", (-0.32, 5.45, 1.85), facing_yaw_rad=math.pi * 0.92,
-        rock_mat=mats["tuff_interior"], soot_mat=mats["tuff_soot"], clay_mat=mats["terracotta"], flame_mat=mats["lamp_flame"], energy=115.0,
+        bpy_mod, "TunnelNiche_GoldenBacklight", (-0.52, 4.45, 1.58), facing_yaw_rad=math.pi * 0.94,
+        rock_mat=mats["tuff_interior"], soot_mat=mats["tuff_soot"], clay_mat=mats["terracotta"], flame_mat=mats["lamp_flame"], energy=175.0,
     )
 
+    f0, f1 = animate_frames if animate_frames else (1, 1)
+    end_loc = (-1.12, -1.42, 0.98) if animate_frames else None
+    end_tgt = (0.04, 1.98, 0.92) if animate_frames else None
     create_camera_rig(
         bpy_mod,
         "Cam_Still03_StoneDoor",
-        start_loc=(-0.22, -2.15, 1.28),
-        target_loc=(0.04, 2.02, 0.98),
-        lens_mm=32.0,
-        fstop=4.8,
+        start_loc=(-1.34, -1.78, 1.02),
+        target_loc=(0.14, 1.96, 0.94),
+        lens_mm=36.0,
+        fstop=4.2,
+        end_loc=end_loc,
+        end_target_loc=end_tgt,
+        frame_start=f0,
+        frame_end=f1,
     )
+    if animate_frames:
+        _keyframe_subtle_lamp_flicker(bpy_mod, f0, f1)

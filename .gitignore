@@ -13,6 +13,7 @@ __pycache__/
 cache/
 logs/*.log
 episodes/*/renders/
+episodes/*/previews/motion_v3_frames/
 episodes/*/audio/*.wav
 episodes/*/audio/*.mp3
 episodes/*/exports/*.mp4

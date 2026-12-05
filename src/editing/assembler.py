@@ -1,4 +1,4 @@
-"""FFmpeg assembly, contact sheets, storyboards, and museum-grade archival graphic overlays."""
+"""FFmpeg assembly, contact sheets, storyboards, and high-contrast V3 museum archival graphic overlays."""
 from __future__ import annotations
 
 import subprocess
@@ -27,7 +27,7 @@ def apply_archival_overlay(
     secondary_note: Optional[str] = None,
     scale_markers: Optional[List[Tuple[float, str]]] = None,
 ) -> Path:
-    """Composite high-contrast, mobile-readable museum archival graphics (IBM Plex Mono/Sans + #659F9C)."""
+    """Composite high-contrast, mobile-readable V3 museum archival graphics (IBM Plex Mono/Sans + #659F9C)."""
     cfg = load_yaml("config/channel.yaml")
     fonts = cfg["typography"]["font_paths"]
     img = Image.open(image_path).convert("RGBA")
@@ -35,47 +35,45 @@ def apply_archival_overlay(
     overlay = Image.new("RGBA", (w, h), (0, 0, 0, 0))
     draw = ImageDraw.Draw(overlay)
 
-    mono_tag = _load_font(fonts["mono_medium"], max(18, int(h * 0.0185)))
-    sans_title = _load_font(fonts["sans_bold"], max(24, int(h * 0.0255)))
-    mono_sub = _load_font(fonts["mono_medium"], max(16, int(h * 0.0168)))
-    mono_scale = _load_font(fonts["mono_medium"], max(22, int(h * 0.0225)))
+    mono_tag = _load_font(fonts["mono_medium"], max(20, int(h * 0.0205)))
+    sans_title = _load_font(fonts["sans_bold"], max(27, int(h * 0.0280)))
+    mono_sub = _load_font(fonts["mono_medium"], max(18, int(h * 0.0190)))
+    mono_scale = _load_font(fonts.get("sans_bold", fonts["mono_medium"]), max(23, int(h * 0.0235)))
 
-    teal = (101, 159, 156, 255)        # #659F9C
-    teal_bright = (128, 196, 192, 255) # high-contrast leader accent
-    ivory = (246, 238, 225, 255)       # crisp mobile-readable warm ivory
-    amber_soft = (226, 174, 108, 248)  # #D8A05C warm note highlight
-    panel_bg = (20, 24, 28, 228)       # high-contrast #191D21 card
+    teal_bright = (128, 202, 198, 255)
+    ivory = (250, 243, 232, 255)
+    amber_soft = (238, 186, 118, 255)
+    panel_bg = (16, 20, 24, 238)
 
-    margin_x = int(w * 0.032)
-    margin_y = int(h * 0.032)
+    margin_x = int(w * 0.028)
+    margin_y = int(h * 0.028)
 
-    dot_r = max(6, int(h * 0.006))
-    w_tag = draw.textbbox((0, 0), tag_code, font=mono_tag)[2] + dot_r * 2 + 28
+    dot_r = max(6, int(h * 0.0065))
+    w_tag = draw.textbbox((0, 0), tag_code, font=mono_tag)[2] + dot_r * 2 + 32
     w_lbl = draw.textbbox((0, 0), primary_label, font=sans_title)[2]
     w_note = draw.textbbox((0, 0), secondary_note, font=mono_sub)[2] if secondary_note else 0
-    badge_w = max(w_tag, w_lbl, w_note) + 42
-    badge_h = int(h * 0.106) if secondary_note else int(h * 0.078)
+    badge_w = max(w_tag, w_lbl, w_note) + 46
+    badge_h = int(h * 0.118) if secondary_note else int(h * 0.084)
 
     draw.rounded_rectangle(
         [margin_x, margin_y, margin_x + badge_w, margin_y + badge_h],
         radius=8,
         fill=panel_bg,
-        outline=(101, 159, 156, 185),
+        outline=(101, 159, 156, 225),
         width=2,
     )
-    cx = margin_x + 20
-    cy = margin_y + 21
+    cx = margin_x + 22
+    cy = margin_y + 23
     draw.ellipse([cx - dot_r, cy - dot_r, cx + dot_r, cy + dot_r], fill=teal_bright)
-    draw.text((cx + 15, margin_y + 10), tag_code, font=mono_tag, fill=teal_bright)
-    draw.text((margin_x + 18, margin_y + 36), primary_label, font=sans_title, fill=ivory)
+    draw.text((cx + 16, margin_y + 11), tag_code, font=mono_tag, fill=teal_bright)
+    draw.text((margin_x + 20, margin_y + 40), primary_label, font=sans_title, fill=ivory)
     if secondary_note:
-        draw.text((margin_x + 18, margin_y + 72), secondary_note, font=mono_sub, fill=amber_soft)
+        draw.text((margin_x + 20, margin_y + 80), secondary_note, font=mono_sub, fill=amber_soft)
 
-    # Mobile-legible right-side vertical depth scale & callout pills aligned to cutaway surface (0.092*h) and 85m well (0.952*h)
     if scale_markers:
-        ruler_x = int(w * 0.955)
-        y_top = int(h * 0.094)
-        y_bot = int(h * 0.950)
+        ruler_x = int(w * 0.962)
+        y_top = int(h * 0.095)
+        y_bot = int(h * 0.948)
         draw.line([(ruler_x, y_top), (ruler_x, y_bot)], fill=teal_bright, width=3)
 
         for frac, label in scale_markers:
@@ -83,12 +81,13 @@ def apply_archival_overlay(
             bbox = draw.textbbox((0, 0), label, font=mono_scale)
             tw = bbox[2] - bbox[0]
             th = bbox[3] - bbox[1]
-            pad_x, pad_y = 14, 7
+            pad_x, pad_y = 16, 8
             pill_r = ruler_x - 20
             pill_l = pill_r - tw - pad_x * 2
 
-            leader_start_x = int(w * 0.56) if frac < 0.60 else int(w * 0.545)
-            draw.line([(leader_start_x, yy), (pill_l, yy)], fill=(128, 196, 192, 205), width=2)
+            leader_start_x = int(w * 0.562) if frac < 0.60 else int(w * 0.546)
+            draw.line([(leader_start_x, yy), (pill_l, yy)], fill=(20, 25, 29, 180), width=5)
+            draw.line([(leader_start_x, yy), (pill_l, yy)], fill=(128, 202, 198, 230), width=2)
             draw.ellipse([leader_start_x - 5, yy - 5, leader_start_x + 5, yy + 5], fill=teal_bright)
 
             draw.line([(pill_r, yy), (ruler_x + 10, yy)], fill=teal_bright, width=3)
@@ -98,7 +97,7 @@ def apply_archival_overlay(
                 [pill_l, yy - th // 2 - pad_y, pill_r, yy + th // 2 + pad_y],
                 radius=6,
                 fill=panel_bg,
-                outline=(101, 159, 156, 215),
+                outline=(118, 188, 184, 240),
                 width=2,
             )
             draw.text((pill_l + pad_x, yy - th // 2 - 2), label, font=mono_scale, fill=ivory)
@@ -130,7 +129,7 @@ def build_contact_sheet(
 
     sheet = Image.new("RGB", (sheet_w, sheet_h), (25, 29, 33))
     draw = ImageDraw.Draw(sheet)
-    draw.text((pad, 20), "HUMANS, APPARENTLY — EP001 DERINKUYU VISUAL SHEET (V2)", font=sans_b, fill=(216, 160, 92))
+    draw.text((pad, 20), "HUMANS, APPARENTLY — EP001 DERINKUYU VISUAL SHEET (V3)", font=sans_b, fill=(216, 160, 92))
 
     for idx, (img_path, caption) in enumerate(images_with_captions):
         r = idx // cols

@@ -405,14 +405,25 @@ def create_carved_lamp_niche(
     _smooth_shade(sill)
     sill.data.materials.append(soot_mat)
 
-    bpy_mod.ops.mesh.primitive_ico_sphere_add(subdivisions=2, radius=0.105, location=(0, 0, 0))
+    bpy_mod.ops.mesh.primitive_ico_sphere_add(subdivisions=2, radius=0.115, location=(0, 0, 0))
     niche_back = bpy_mod.context.active_object
     niche_back.name = name + "_SootHollow"
     niche_back.parent = root
-    niche_back.location = (0.0, -0.015, 0.085)
-    niche_back.scale = (0.78, 0.22, 1.25)
+    niche_back.location = (0.0, -0.014, 0.092)
+    niche_back.scale = (0.82, 0.20, 1.35)
     _smooth_shade(niche_back)
     niche_back.data.materials.append(soot_mat)
+
+    # Upward charcoal smoke smudge discoloring the tuff above the burning oil wick
+    bpy_mod.ops.mesh.primitive_ico_sphere_add(subdivisions=2, radius=0.090, location=(0, 0, 0))
+    plume = bpy_mod.context.active_object
+    plume.name = name + "_SootPlume"
+    plume.parent = root
+    plume.location = (0.0, -0.022, 0.28)
+    plume.scale = (0.68, 0.14, 2.25)
+    _displace_tuff_mesh(plume, macro_amp=0.012, strata_amp=0.004, scallop_amp=0.004, seed=4.1)
+    _smooth_shade(plume)
+    plume.data.materials.append(soot_mat)
 
     # 2. Small wheel-thrown dark oil-soaked clay lamp (lucerna) resting ON the stone corbel
     bpy_mod.ops.mesh.primitive_uv_sphere_add(segments=16, ring_count=10, radius=0.052, location=(0, 0, 0))
@@ -423,7 +434,7 @@ def create_carved_lamp_niche(
     bowl.scale = (0.88, 1.18, 0.40)
     bowl.visible_shadow = False
     _smooth_shade(bowl)
-    bowl.data.materials.append(soot_mat)
+    bowl.data.materials.append(clay_mat)
 
     # Tiny glowing amber wick flame at front spout of oil lamp
     bpy_mod.ops.mesh.primitive_uv_sphere_add(segments=10, ring_count=8, radius=0.022, location=(0, 0, 0))
@@ -437,15 +448,15 @@ def create_carved_lamp_niche(
     flame.visible_shadow = False
     flame.data.materials.append(flame_mat)
 
-    # Offset soft oil-lamp point light forward so it rakes across chamber stone without hot-spotting the bracket!
+    # Offset soft oil-lamp point light forward so it rakes across chamber stone with crisp shadow contrast!
     light_data = bpy_mod.data.lights.new(name=name + "_Light", type="POINT")
     light_data.energy = energy
-    light_data.color = (1.0, 0.65, 0.30)
-    light_data.shadow_soft_size = 0.24
+    light_data.color = (1.0, 0.63, 0.28)
+    light_data.shadow_soft_size = 0.16
     light_obj = bpy_mod.data.objects.new(name=name + "_Light", object_data=light_data)
     bpy_mod.context.collection.objects.link(light_obj)
     light_obj.parent = root
-    light_obj.location = (0.0, 0.36, 0.09)
+    light_obj.location = (0.0, 0.34, 0.09)
     return root
 
 
@@ -548,24 +559,24 @@ def create_wine_pressing_vat(
     rock_mat,
     liquid_mat,
 ):
-    """Authentic Derinkuyu rock-cut grape-pressing trough (sirahane) & lower fermentation collection basin."""
+    """Authentic Derinkuyu rock-cut grape-pressing trough (sirahane), crushed-must pool & lower fermentation catch basin."""
     root = bpy_mod.data.objects.new(name, None)
     bpy_mod.context.collection.objects.link(root)
     root.location = location
 
-    # Carved hollow stone basin walls (grid with sunken rectangular trough)
     nx, ny = 28, 24
     verts = []
     for iy in range(ny):
         y = -0.75 + 1.50 * (iy / (ny - 1))
         for ix in range(nx):
             x = -0.95 + 1.90 * (ix / (nx - 1))
-            # Outer rock rim (0.62m high) dropping into a sunken interior treading basin (0.18m floor)
             in_x = max(0.0, 1.0 - (abs(x) / 0.68) ** 4)
             in_y = max(0.0, 1.0 - (abs(y) / 0.48) ** 4)
             cavity = in_x * in_y
+            # Carved front-left drainage lip (-x, -y) feeding the lower collection basin
+            spout_notch = 0.22 * math.exp(-(((x + 0.72) / 0.16) ** 2 + ((y + 0.35) / 0.22) ** 2))
             edge_falloff = min(1.0, (0.98 - max(abs(x) / 0.95, abs(y) / 0.75)) * 5.0)
-            z = 0.58 * max(0.0, edge_falloff) - 0.38 * cavity
+            z = 0.58 * max(0.0, edge_falloff) - 0.38 * cavity - spout_notch
             und = 0.018 * math.sin(x * 4.5 + y * 3.8) + 0.008 * math.cos(x * 9.0 - y * 8.0)
             verts.append((x, y, max(-0.02, z + und)))
     faces = []
@@ -581,7 +592,52 @@ def create_wine_pressing_vat(
     vat_obj.parent = root
     _smooth_shade(vat_obj)
     vat_obj.data.materials.append(rock_mat)
+
+    # Dark crushed grape-must pool inside sunken treading basin
+    bpy_mod.ops.mesh.primitive_plane_add(size=1.0, location=(0, 0, 0))
+    must = bpy_mod.context.active_object
+    must.name = name + "_GrapeMust"
+    must.parent = root
+    must.location = (0.0, 0.0, 0.235)
+    must.scale = (1.26, 0.88, 1.0)
+    must.data.materials.append(liquid_mat)
+
+    # Lower carved stone fermentation collection basin receiving juice below the spout
+    bpy_mod.ops.mesh.primitive_cylinder_add(vertices=24, radius=0.34, depth=0.28, location=(0, 0, 0))
+    catch = bpy_mod.context.active_object
+    catch.name = name + "_CatchBasin"
+    catch.parent = root
+    catch.location = (-0.98, -0.42, 0.12)
+    _displace_tuff_mesh(catch, macro_amp=0.016, strata_amp=0.006, scallop_amp=0.005, seed=3.4)
+    _smooth_shade(catch)
+    catch.data.materials.append(rock_mat)
+
+    bpy_mod.ops.mesh.primitive_cylinder_add(vertices=20, radius=0.25, depth=0.02, location=(0, 0, 0))
+    catch_liq = bpy_mod.context.active_object
+    catch_liq.name = name + "_CatchMust"
+    catch_liq.parent = root
+    catch_liq.location = (-0.98, -0.42, 0.255)
+    catch_liq.data.materials.append(liquid_mat)
     return root
+
+
+def create_contact_shadow_disc(
+    bpy_mod,
+    name: str,
+    location: Tuple[float, float, float],
+    rx: float,
+    ry: float,
+    soot_mat,
+):
+    """Lightweight dark soot/dust ground-contact collar grounding vessels, piers, and stone doors."""
+    bpy_mod.ops.mesh.primitive_cylinder_add(vertices=20, radius=1.0, depth=0.012, location=location)
+    disc = bpy_mod.context.active_object
+    disc.name = name
+    disc.scale = (rx, ry, 1.0)
+    disc.visible_shadow = False
+    _smooth_shade(disc)
+    disc.data.materials.append(soot_mat)
+    return disc
 
 
 def create_woven_basket(bpy_mod, name: str, location: Tuple[float, float, float], radius: float, height: float, material):
@@ -630,39 +686,42 @@ def create_rolling_stone_door(
     rotation_euler: Tuple[float, float, float] = (0.0, 0.0, 0.0),
     material=None,
 ):
-    """Authentic Derinkuyu 500 kg circular millstone door (ref_door1.jpg & ref_door2.jpg) with chiseled bevel & peephole."""
+    """Authentic Derinkuyu circular millstone door (~200–500 kg illustrative mass est.) with chipped rim & adze dressing."""
     mesh = bpy_mod.data.meshes.new(name + "_mesh")
     obj = bpy_mod.data.objects.new(name, mesh)
     bpy_mod.context.collection.objects.link(obj)
 
-    segs = 56
+    segs = 64
     half_t = thickness * 0.5
     verts = []
     faces = []
-    # Multi-bevel profile with slightly convex hand-dressed faces and funnel-beveled central axle/spear hole
     rings = [
-        (hole_radius, half_t * 0.78),
-        (hole_radius * 1.38, half_t * 0.96),
-        (radius * 0.48, half_t * 1.02),
-        (radius * 0.78, half_t * 0.98),
-        (radius * 0.94, half_t * 0.84),
-        (radius, half_t * 0.52),
-        (radius * 1.01, 0.0),
-        (radius, -half_t * 0.52),
-        (radius * 0.94, -half_t * 0.84),
-        (radius * 0.78, -half_t * 0.98),
-        (radius * 0.48, -half_t * 1.02),
-        (hole_radius * 1.38, -half_t * 0.96),
-        (hole_radius, -half_t * 0.78),
-        (hole_radius * 0.92, 0.0),
+        (hole_radius, half_t * 0.76),
+        (hole_radius * 1.42, half_t * 0.96),
+        (radius * 0.44, half_t * 1.03),
+        (radius * 0.74, half_t * 0.99),
+        (radius * 0.91, half_t * 0.88),
+        (radius * 0.985, half_t * 0.62),
+        (radius * 1.012, 0.0),
+        (radius * 0.985, -half_t * 0.62),
+        (radius * 0.91, -half_t * 0.88),
+        (radius * 0.74, -half_t * 0.99),
+        (radius * 0.44, -half_t * 1.03),
+        (hole_radius * 1.42, -half_t * 0.96),
+        (hole_radius, -half_t * 0.76),
+        (hole_radius * 0.90, 0.0),
     ]
     for r, y_off in rings:
         for s in range(segs):
             ang = 2.0 * math.pi * s / segs
-            # Subtle irregular hand-quarried stone polygonality (never a machined lathe wheel!)
-            rim_irreg = 1.0 + 0.022 * math.sin(3.0 * ang + 0.7) + 0.014 * math.cos(7.0 * ang - 1.2) + 0.006 * math.sin(17.0 * ang)
-            r_eff = r * (rim_irreg if r > hole_radius * 1.5 else 1.0 + 0.04 * math.sin(5.0 * ang))
-            face_chisel = 0.012 * math.sin(r * 18.0 + ang * 4.0) if abs(y_off) > half_t * 0.6 else 0.0
+            # Chipped hand-quarried stone rim + radial adze dressing facets so raking light catches real geometry!
+            chip = -0.018 * max(0.0, math.sin(11.0 * ang + 1.4) - 0.55) if r > radius * 0.88 else 0.0
+            rim_irreg = 1.0 + 0.024 * math.sin(3.0 * ang + 0.7) + 0.015 * math.cos(7.0 * ang - 1.2) + 0.008 * math.sin(19.0 * ang) + chip
+            r_eff = r * (rim_irreg if r > hole_radius * 1.5 else 1.0 + 0.05 * math.sin(5.0 * ang))
+            face_chisel = (
+                0.015 * math.sin(r * 21.0 + ang * 5.0)
+                + 0.008 * math.cos(ang * 13.0 - r * 14.0)
+            ) if abs(y_off) > half_t * 0.55 else 0.006 * math.sin(ang * 15.0 + y_off * 18.0)
             verts.append((r_eff * math.cos(ang), y_off + face_chisel, r_eff * math.sin(ang)))
 
     n_rings = len(rings)

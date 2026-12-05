@@ -1,4 +1,4 @@
-"""Cinematic lighting and camera presets for Derinkuyu interiors and museum architectural cutaways."""
+"""Cinematic V3 lighting and camera presets for Derinkuyu interiors, museum cutaways, and daylight-contrast thumbnails."""
 from __future__ import annotations
 
 import math
@@ -23,38 +23,57 @@ def apply_lighting_preset(bpy_mod, preset: str) -> None:
     if preset == "surface_daylight":
         setup_world_background(bpy_mod, "#6E7F8C", strength=0.60)
         sun = bpy_mod.data.lights.new("Sun_Cappadocia", type="SUN")
-        sun.energy = 3.6
+        sun.energy = 4.2
         sun.color = (1.0, 0.89, 0.74)
-        sun.angle = math.radians(3.5)
+        sun.angle = math.radians(3.0)
         sobj = bpy_mod.data.objects.new("Sun_Cappadocia", sun)
         bpy_mod.context.collection.objects.link(sobj)
         sobj.rotation_euler = (math.radians(54), math.radians(22), math.radians(-36))
 
     elif preset == "technical_cutaway":
-        # Rich Archive Charcoal void (#191D21) with crisp golden raking Anatolian sunlight on surface village
-        # + gentle museum gallery directional fill so dark geological section strata read clearly without crushing blacks
-        setup_world_background(bpy_mod, "#191D21", strength=0.22)
+        # Museum architectural section: crisp golden raking Anatolian sunlight on surface village
+        # + restrained cool gallery fill so irregular fractured bedrock reads clearly without washing out chambers
+        setup_world_background(bpy_mod, "#191D21", strength=0.14)
         sun = bpy_mod.data.lights.new("Sun_TopDaylight", type="SUN")
-        sun.energy = 4.2
-        sun.color = (1.0, 0.88, 0.70)
-        sun.angle = math.radians(2.8)
+        sun.energy = 4.8
+        sun.color = (1.0, 0.89, 0.72)
+        sun.angle = math.radians(2.2)
         sobj = bpy_mod.data.objects.new("Sun_TopDaylight", sun)
         bpy_mod.context.collection.objects.link(sobj)
-        # Low-angle golden sun raking across surface terrain, village masonry, and fairy chimneys from left-front!
-        sobj.rotation_euler = (math.radians(64), math.radians(-18), math.radians(34))
+        sobj.rotation_euler = (math.radians(60), math.radians(-22), math.radians(36))
 
-        # Restrained museum cross-section front-left fill so bedrock strata stay legible on mobile screens
         fill = bpy_mod.data.lights.new("Area_CutawayMuseumFill", type="AREA")
-        fill.energy = 850.0
+        fill.energy = 580.0
         fill.size = 26.0
-        fill.color = (0.78, 0.85, 0.88)
+        fill.color = (0.76, 0.84, 0.90)
         fobj = bpy_mod.data.objects.new("Area_CutawayMuseumFill", fill)
         bpy_mod.context.collection.objects.link(fobj)
         fobj.location = (-8.0, -32.0, 1.5)
         fobj.rotation_euler = (math.radians(84), 0.0, math.radians(-14))
 
+    elif preset == "documentary_thumbnail_cutaway":
+        # High-contrast National Geographic / BBC documentary key-art lighting for Candidate A:
+        # Brilliant golden afternoon daylight raking across surface settlement vs. deep subterranean rock & warm firelit rooms!
+        setup_world_background(bpy_mod, "#26333D", strength=0.16)
+        sun = bpy_mod.data.lights.new("Sun_DocumentaryDaylight", type="SUN")
+        sun.energy = 6.4
+        sun.color = (1.0, 0.91, 0.76)
+        sun.angle = math.radians(1.9)
+        sobj = bpy_mod.data.objects.new("Sun_DocumentaryDaylight", sun)
+        bpy_mod.context.collection.objects.link(sobj)
+        sobj.rotation_euler = (math.radians(58), math.radians(-26), math.radians(38))
+
+        fill = bpy_mod.data.lights.new("Area_SubterraneanRockFill", type="AREA")
+        fill.energy = 440.0
+        fill.size = 24.0
+        fill.color = (0.68, 0.78, 0.88)
+        fobj = bpy_mod.data.objects.new("Area_SubterraneanRockFill", fill)
+        bpy_mod.context.collection.objects.link(fobj)
+        fobj.location = (-6.0, -28.0, 1.0)
+        fobj.rotation_euler = (math.radians(84), 0.0, math.radians(-10))
+
     elif preset == "modern_visitor":
-        setup_world_background(bpy_mod, "#191D21", strength=0.14)
+        setup_world_background(bpy_mod, "#191D21", strength=0.10)
         for idx, y_pos in enumerate((-2.5, 0.5, 3.5)):
             lt = bpy_mod.data.lights.new(f"ModernWalkway_{idx}", type="SPOT")
             lt.energy = 110.0
@@ -66,17 +85,17 @@ def apply_lighting_preset(bpy_mod, preset: str) -> None:
             lo.location = (0.6, y_pos, 0.35)
             lo.rotation_euler = (math.radians(-65), math.radians(20), 0.0)
 
-    else:  # warm_interior / closing_atmospheric
-        # Very low ambient world + soft warm indirect bounce so shadows stay rich (#191D21..#51463C) without crushed black holes
-        setup_world_background(bpy_mod, "#191D21", strength=0.06)
-        fill = bpy_mod.data.lights.new("InteriorBounceFill", type="AREA")
-        fill.energy = 26.0
-        fill.size = 5.0
-        fill.color = (0.92, 0.74, 0.54)
-        fobj = bpy_mod.data.objects.new("InteriorBounceFill", fill)
+    else:  # warm_interior — high-contrast chiaroscuro subterranean lighting!
+        # Deep Archive Charcoal shadow floor (#191D21) + restrained cool indirect fill so raking amber oil lamps carve real shadows!
+        setup_world_background(bpy_mod, "#15191D", strength=0.025)
+        fill = bpy_mod.data.lights.new("InteriorCoolShadowFill", type="AREA")
+        fill.energy = 9.5
+        fill.size = 4.5
+        fill.color = (0.68, 0.78, 0.86)  # subtle cool subterranean stone shadow fill (eliminates muddy orange-brown wash!)
+        fobj = bpy_mod.data.objects.new("InteriorCoolShadowFill", fill)
         bpy_mod.context.collection.objects.link(fobj)
-        fobj.location = (-0.8, -2.4, 1.65)
-        fobj.rotation_euler = (math.radians(78), 0.0, math.radians(-12))
+        fobj.location = (-1.2, -2.4, 1.85)
+        fobj.rotation_euler = (math.radians(76), 0.0, math.radians(-14))
 
 
 def create_camera_rig(
@@ -87,6 +106,7 @@ def create_camera_rig(
     lens_mm: float = 32.0,
     fstop: float = 5.6,
     end_loc: Tuple[float, float, float] | None = None,
+    end_target_loc: Tuple[float, float, float] | None = None,
     frame_start: int = 1,
     frame_end: int = 90,
 ):
@@ -119,6 +139,16 @@ def create_camera_rig(
         cam_obj.keyframe_insert(data_path="location", frame=frame_end)
         if cam_obj.animation_data and cam_obj.animation_data.action:
             for fc in cam_obj.animation_data.action.fcurves:
+                for kp in fc.keyframe_points:
+                    kp.interpolation = "BEZIER"
+
+    if end_target_loc is not None and frame_end > frame_start:
+        target.location = target_loc
+        target.keyframe_insert(data_path="location", frame=frame_start)
+        target.location = end_target_loc
+        target.keyframe_insert(data_path="location", frame=frame_end)
+        if target.animation_data and target.animation_data.action:
+            for fc in target.animation_data.action.fcurves:
                 for kp in fc.keyframe_points:
                     kp.interpolation = "BEZIER"
 

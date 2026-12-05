@@ -1,0 +1,750 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"/>
+  <meta http-equiv="Pragma" content="no-cache"/>
+  <meta http-equiv="Expires" content="0"/>
+  <title>Humans, Apparently — EP001 Derinkuyu QA Portal (stage_1_v3_overhaul)</title>
+  <style>
+    :root {
+      --bg: #191D21; --panel: #22272C; --stone: #51463C;
+      --sand: #E6DAC8; --muted: #B6A18A; --amber: #D8A05C; --teal: #659F9C;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: 'IBM Plex Sans', -apple-system, BlinkMacSystemFont, system-ui, sans-serif; background: var(--bg); color: var(--sand); line-height: 1.55; }
+    header { padding: 1.25rem 4%; border-bottom: 1px solid #323940; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0.75rem; }
+    .eyebrow { font-family: 'IBM Plex Mono', ui-monospace, monospace; color: var(--teal); font-size: 0.76rem; letter-spacing: 0.08em; text-transform: uppercase; }
+    h1 { margin: 0.2rem 0 0; font-size: clamp(1.15rem, 3.5vw, 1.55rem); font-weight: 600; }
+    h2 { font-size: 1.08rem; color: var(--amber); border-bottom: 1px solid #323940; padding-bottom: 0.45rem; margin-top: 2rem; }
+    main { max-width: 1260px; margin: 0 auto; padding: 0.85rem 4% 3rem; }
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1rem; }
+    .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; margin-top: 0.75rem; }
+    @media (max-width: 680px) { .grid-2 { grid-template-columns: 1fr; } }
+    .metrics-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 0.75rem; margin-top: 0.75rem; }
+    .metric { background: var(--panel); border: 1px solid #313840; border-radius: 6px; padding: 0.8rem 0.95rem; }
+    .metric .val { font-family: 'IBM Plex Mono', ui-monospace, monospace; font-size: 1.15rem; color: var(--amber); font-weight: 600; }
+    .card, .still-card { background: var(--panel); border: 1px solid #313840; border-radius: 8px; overflow: hidden; padding: 1rem; }
+    .compare-block { margin-bottom: 1.25rem; }
+    .sbs-composite-wrap { margin-top: 0.75rem; background: #14171A; border: 1px solid #313840; border-radius: 6px; padding: 0.5rem; }
+    .sbs-img { width: 100%; display: block; border-radius: 4px; }
+    .still-card { padding: 0; }
+    .still-card.proposed-border { border-color: var(--teal); box-shadow: 0 0 0 1px rgba(101,159,156,0.28); }
+    .still-card img { width: 100%; display: block; aspect-ratio: 16/9; object-fit: cover; }
+    .still-meta { padding: 0.85rem 1rem; }
+    .asset-hash { font-family: 'IBM Plex Mono', ui-monospace, monospace; font-size: 0.72rem; color: var(--teal); background: rgba(101,159,156,0.10); border: 1px solid rgba(101,159,156,0.28); border-radius: 4px; padding: 0.3rem 0.5rem; margin: 0.4rem 0; word-break: break-all; }
+    .asset-hash code { color: var(--amber); }
+    .card-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0.5rem; }
+    .badge { display: inline-block; font-family: 'IBM Plex Mono', ui-monospace, monospace; font-size: 0.72rem; padding: 0.15rem 0.45rem; border-radius: 4px; background: #2E363D; color: var(--sand); border: 1px solid var(--stone); }
+    .badge.teal { background: rgba(101,159,156,0.18); color: var(--teal); border-color: var(--teal); }
+    .small { font-size: 0.84rem; color: var(--muted); margin: 0.35rem 0; }
+    .muted-note { font-size: 0.82rem; color: var(--muted); padding: 0.55rem 0.75rem; background: rgba(0,0,0,0.24); border-radius: 4px; }
+    audio { width: 100%; margin-top: 0.45rem; height: 40px; }
+    .dl-row { display: flex; flex-wrap: wrap; gap: 0.65rem; margin-top: 0.5rem; }
+    .dl-link { color: var(--teal); font-family: 'IBM Plex Mono', ui-monospace, monospace; font-size: 0.76rem; text-decoration: none; border-bottom: 1px dotted var(--teal); word-break: break-all; }
+    .seg-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 0.85rem; }
+    .seg-item { background: var(--panel); border: 1px solid #2E353B; border-radius: 6px; padding: 0.85rem 1rem; font-size: 0.89rem; }
+    .mono-tag, .mono { font-family: 'IBM Plex Mono', ui-monospace, monospace; font-size: 0.76rem; color: var(--teal); }
+    .table-wrap { overflow-x: auto; background: var(--panel); border-radius: 8px; border: 1px solid #313840; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.84rem; min-width: 620px; }
+    th, td { text-align: left; padding: 0.6rem 0.75rem; border-bottom: 1px solid #2C333A; vertical-align: top; }
+    th { color: var(--muted); font-family: 'IBM Plex Mono', ui-monospace, monospace; font-size: 0.73rem; text-transform: uppercase; }
+    ul.sources-list li { margin-bottom: 0.5rem; font-size: 0.86rem; }
+  </style>
+</head>
+<body>
+  <header>
+    <div>
+      <div class="eyebrow">Humans, Apparently · Mobile &amp; Desktop QA Portal · Portal Built 2026-12-05T17:37:17Z</div>
+      <h1>Episode 001: The City Humans Built Beneath Their Own City</h1>
+    </div>
+    <div><span class="badge teal">APPROVAL GATE 1 — REVISION: stage_1_v3_overhaul</span></div>
+  </header>
+  <main>
+    <div class="metrics-row">
+      <div class="metric"><div class="small">Narration Script</div><div class="val">730 words</div><div class="small">5,139 chars (~5.6 min @ 130 wpm)</div></div>
+      <div class="metric"><div class="small">Pilot Credit Cap</div><div class="val">6,468 / 15,000</div><div class="small">Auditions (1,329) + Script (5,139)</div></div>
+      <div class="metric"><div class="small">Historical Ledger</div><div class="val">23 Classified Claims</div><div class="small">7 Verified · 6 Official · 10 Qualified/Humor (12 Sources)</div></div>
+      <div class="metric"><div class="small">Automated QA</div><div class="val">0 Critical</div><div class="small"><a class="dl-link" href="qa-report.json">qa-report.json</a> · <a class="dl-link" href="manifest.json">manifest.json</a></div></div>
+    </div>
+
+    <h2>1. Representative 1920×1080 Cycles + OIDN Stills (Revision-Hashed V3 Assets)</h2>
+    <p class="small">All asset URLs embed explicit V3 revision tags and SHA-256 prefixes to guarantee zero browser/CDN cache collisions. V1 and V2 baselines remain preserved.</p>
+    <div class="grid-3">
+        <div class="still-card proposed-border">
+          <a href="assets/still_01_underground_chamber_v3_941a3d5b.png" target="_blank"><img src="assets/still_01_underground_chamber_v3_941a3d5b.png" alt="Still 01 — Carved Volcanic Tuff Winery &amp; Storage Cavern" loading="eager"/></a>
+          <div class="still-meta">
+            <strong>Still 01 — Carved Volcanic Tuff Winery &amp; Storage Cavern</strong>
+            <div class="asset-hash" title="Full SHA-256: 941a3d5bc4ed76cde874384c1fdef2da3c2f4a48adeefbfbb77c96d8127e135b">Rev: <strong>stage_1_v3_overhaul</strong> · Generated: 2026-12-05T17:02:59Z · SHA-256: <code>941a3d5bc4ed</code></div>
+            <p class="small">Multi-mineral buff &amp; pale-ash volcanic tuff, cool air-shaft staircase bounce vs. warm oil-lamp niches with upward soot stains, feathered contact shadows, and grape-must pressing vat + catch basin.</p>
+            <a class="dl-link" href="assets/still_01_underground_chamber_v3_941a3d5b.png" download="still_01_underground_chamber_v3_941a3d5b.png">Download 1080p PNG (v3 · 941a3d5b)</a>
+          </div>
+        </div>
+        
+
+        <div class="still-card proposed-border">
+          <a href="assets/still_02_architectural_cutaway_v3_3f92bbc9.png" target="_blank"><img src="assets/still_02_architectural_cutaway_v3_3f92bbc9.png" alt="Still 02 — Museum Subterranean Cutaway &amp; Well Depth" loading="eager"/></a>
+          <div class="still-meta">
+            <strong>Still 02 — Museum Subterranean Cutaway &amp; Well Depth</strong>
+            <div class="asset-hash" title="Full SHA-256: 3f92bbc9a6840efba5f33caa0e901884c2a0f93c118e9467bdcc0f53d4925d88">Rev: <strong>stage_1_v3_overhaul</strong> · Generated: 2026-12-05T17:22:43Z · SHA-256: <code>3f92bbc9a684</code></div>
+            <p class="small">Irregular fractured volcanic bedrock (zero horizontal stripes), rectilinear excavated halls with pillars &amp; rear doorways, terraced Cappadocian village &amp; distant mesas, high-contrast depth callouts &amp; survey disclaimer.</p>
+            <a class="dl-link" href="assets/still_02_architectural_cutaway_v3_3f92bbc9.png" download="still_02_architectural_cutaway_v3_3f92bbc9.png">Download 1080p PNG (v3 · 3f92bbc9)</a>
+          </div>
+        </div>
+        
+
+        <div class="still-card proposed-border">
+          <a href="assets/still_03_inhabitant_stone_door_v3_0f270e5e.png" target="_blank"><img src="assets/still_03_inhabitant_stone_door_v3_0f270e5e.png" alt="Still 03 — Historical Inhabitant &amp; Rolling Stone Door (~200–500 kg Illustrative Est.)" loading="eager"/></a>
+          <div class="still-meta">
+            <strong>Still 03 — Historical Inhabitant &amp; Rolling Stone Door (~200–500 kg Illustrative Est.)</strong>
+            <div class="asset-hash" title="Full SHA-256: 0f270e5efa9896828f09965812be203e1f9d96b05f264d2adc85599795c12808">Rev: <strong>stage_1_v3_overhaul</strong> · Generated: 2026-12-05T17:11:28Z · SHA-256: <code>0f270e5efa98</code></div>
+            <p class="small">Low three-quarter 36mm cinema framing of rigged CC0 inhabitant leaning ~28° forward in asymmetric fibula-clasped slate-wool cloak, pressing both palms onto the chiseled basalt door rim across a glowing stepped chokepoint.</p>
+            <a class="dl-link" href="assets/still_03_inhabitant_stone_door_v3_0f270e5e.png" download="still_03_inhabitant_stone_door_v3_0f270e5e.png">Download 1080p PNG (v3 · 0f270e5e)</a>
+          </div>
+        </div>
+        </div>
+
+    
+    <h2>2. Representative 11.67s Animation Preview (Camera, Character, Stone Door &amp; Lighting Stability)</h2>
+    <div class="card proposed-border" style="border-color: var(--teal);">
+      <div class="card-head">
+        <strong>3-Shot V3 Motion Evaluation (105 Path-Traced Cycles+OIDN 3D Frames + Preserved Candidate A Audio)</strong>
+        <span class="badge teal">MOTION &amp; TEMPORAL CHECK</span>
+      </div>
+      <p class="small">Evaluates slow architectural camera dolly (Chamber), vertical subterranean descent (Cutaway), and coordinated character forward drive + rolling circular stone door + subtle lamp stability (Threshold Chokepoint).</p>
+      <video controls playsinline preload="metadata" poster="assets/still_03_inhabitant_stone_door_v3_0f270e5e.png" style="width:100%; max-height:540px; border-radius:6px; background:#0E1114; margin-top:0.5rem;">
+        <source src="assets/preview_motion_v3_4942da01.mp4" type="video/mp4"/>
+      </video>
+      <div class="asset-hash" title="Full SHA-256: 4942da0119556799fa56191dca963768375738441ad51cdef08512aec4ff053f">Rev: <strong>stage_1_v3_overhaul</strong> · Generated: 2026-12-05T17:36:29Z · SHA-256: <code>4942da011955</code></div>
+      <div class="dl-row">
+        <a class="dl-link" href="assets/preview_motion_v3_4942da01.mp4" download="preview_motion_v3_4942da01.mp4">Download Representative Preview MP4 (4942da01)</a>
+      </div>
+    </div>
+    
+
+    <h2>3. Side-by-Side V2 vs. V3 Visual Comparisons (Composite Sheets &amp; Full-Resolution Pairs)</h2>
+    <p class="small">Compares the recoverable Stage 1 V2 baseline (71/100 overall) directly against the targeted V3 overhaul.</p>
+    
+        <div class="card compare-block">
+          <div class="card-head">
+            <strong>Still 01 — Carved Volcanic Tuff Winery &amp; Storage Cavern</strong>
+            <div class="dl-row" style="margin-top:0">
+              <a class="dl-link" href="assets/compare_still_01_v2_vs_v3_7729435c.jpg" target="_blank">Open Single-File V2 vs. V3 Sheet (7729435c)</a>
+              <span class="badge teal">V2 (76/100) vs. V3</span>
+            </div>
+          </div>
+          <div class="sbs-composite-wrap">
+            <a href="assets/compare_still_01_v2_vs_v3_7729435c.jpg" target="_blank"><img class="sbs-img" src="assets/compare_still_01_v2_vs_v3_7729435c.jpg" alt="Side-by-Side V2 vs V3: Still 01 — Carved Volcanic Tuff Winery &amp; Storage Cavern" loading="lazy"/></a>
+            <div class="asset-hash" title="Full SHA-256: 7729435c6894b06a9e94a6d04d49c963d9b3e12899fb24a49b068e67b8ddc1cc">Rev: <strong>stage_1_v3_overhaul_v2_vs_v3</strong> · Generated: 2026-12-05T17:37:16Z · SHA-256: <code>7729435c6894</code></div>
+          </div>
+          <div class="grid-2">
+            <div class="still-card">
+              <a href="assets/still_01_v2_bfba665b.png" target="_blank"><img src="assets/still_01_v2_bfba665b.png" alt="Before V2: Still 01 — Carved Volcanic Tuff Winery &amp; Storage Cavern" loading="lazy"/></a>
+              <div class="still-meta">
+                <span class="badge">BEFORE (V2 — 76/100)</span>
+                <div class="asset-hash" title="Full SHA-256: bfba665b10e0b39a8e1ca3c7420204f65225d2fdb3ec4ca5a0012ecfcbac4a5d">Rev: <strong>stage_1_v2_overhaul</strong> · Generated: 2026-12-05T10:18:25Z · SHA-256: <code>bfba665b10e0</code></div>
+                <p class="small">v2 (76/100): Uniformly brown stone, even ambient fill, unstained niches &amp; empty pressing trough</p>
+              </div>
+            </div>
+            <div class="still-card proposed-border">
+              <a href="assets/still_01_underground_chamber_v3_941a3d5b.png" target="_blank"><img src="assets/still_01_underground_chamber_v3_941a3d5b.png" alt="After V3: Still 01 — Carved Volcanic Tuff Winery &amp; Storage Cavern" loading="lazy"/></a>
+              <div class="still-meta">
+                <span class="badge teal">AFTER (V3 — OVERHAULED)</span>
+                <div class="asset-hash" title="Full SHA-256: 941a3d5bc4ed76cde874384c1fdef2da3c2f4a48adeefbfbb77c96d8127e135b">Rev: <strong>stage_1_v3_overhaul</strong> · Generated: 2026-12-05T17:02:59Z · SHA-256: <code>941a3d5bc4ed</code></div>
+                <p class="small">v3: Multi-mineral ash/ochre tuff, soot plumes, cool shaft stair bounce, grape-must sirahane &amp; feathered contact shadows (14-spp OIDN)</p>
+              </div>
+            </div>
+          </div>
+        </div>
+        
+
+        <div class="card compare-block">
+          <div class="card-head">
+            <strong>Still 02 — Museum Subterranean Cutaway &amp; Well Depth</strong>
+            <div class="dl-row" style="margin-top:0">
+              <a class="dl-link" href="assets/compare_still_02_v2_vs_v3_28767c07.jpg" target="_blank">Open Single-File V2 vs. V3 Sheet (28767c07)</a>
+              <span class="badge teal">V2 (72/100) vs. V3</span>
+            </div>
+          </div>
+          <div class="sbs-composite-wrap">
+            <a href="assets/compare_still_02_v2_vs_v3_28767c07.jpg" target="_blank"><img class="sbs-img" src="assets/compare_still_02_v2_vs_v3_28767c07.jpg" alt="Side-by-Side V2 vs V3: Still 02 — Museum Subterranean Cutaway &amp; Well Depth" loading="lazy"/></a>
+            <div class="asset-hash" title="Full SHA-256: 28767c07eabeda02c50b0c36bf13dcfc4f215481c5b832774e7e1fd38afa7a52">Rev: <strong>stage_1_v3_overhaul_v2_vs_v3</strong> · Generated: 2026-12-05T17:37:16Z · SHA-256: <code>28767c07eabe</code></div>
+          </div>
+          <div class="grid-2">
+            <div class="still-card">
+              <a href="assets/still_02_v2_7e76fd99.png" target="_blank"><img src="assets/still_02_v2_7e76fd99.png" alt="Before V2: Still 02 — Museum Subterranean Cutaway &amp; Well Depth" loading="lazy"/></a>
+              <div class="still-meta">
+                <span class="badge">BEFORE (V2 — 72/100)</span>
+                <div class="asset-hash" title="Full SHA-256: 7e76fd99b78c1dd1d8b716296327fd5694f2193d32ea81afb3994c421c90b455">Rev: <strong>stage_1_v2_overhaul</strong> · Generated: 2026-12-05T10:18:25Z · SHA-256: <code>7e76fd99b78c</code></div>
+                <p class="small">v2 (72/100): Repetitive horizontal geological stripes, bubble-like oval chambers &amp; black sky void</p>
+              </div>
+            </div>
+            <div class="still-card proposed-border">
+              <a href="assets/still_02_architectural_cutaway_v3_3f92bbc9.png" target="_blank"><img src="assets/still_02_architectural_cutaway_v3_3f92bbc9.png" alt="After V3: Still 02 — Museum Subterranean Cutaway &amp; Well Depth" loading="lazy"/></a>
+              <div class="still-meta">
+                <span class="badge teal">AFTER (V3 — OVERHAULED)</span>
+                <div class="asset-hash" title="Full SHA-256: 3f92bbc9a6840efba5f33caa0e901884c2a0f93c118e9467bdcc0f53d4925d88">Rev: <strong>stage_1_v3_overhaul</strong> · Generated: 2026-12-05T17:22:43Z · SHA-256: <code>3f92bbc9a684</code></div>
+                <p class="small">v3: Irregular fractured bedrock (zero stripes), rectilinear rock-cut halls with doorways &amp; pillars, mesa horizon &amp; enlarged callouts</p>
+              </div>
+            </div>
+          </div>
+        </div>
+        
+
+        <div class="card compare-block">
+          <div class="card-head">
+            <strong>Still 03 — Historical Inhabitant &amp; Rolling Stone Door (~200–500 kg Illustrative Est.)</strong>
+            <div class="dl-row" style="margin-top:0">
+              <a class="dl-link" href="assets/compare_still_03_v2_vs_v3_17b2a570.jpg" target="_blank">Open Single-File V2 vs. V3 Sheet (17b2a570)</a>
+              <span class="badge teal">V2 (65/100) vs. V3</span>
+            </div>
+          </div>
+          <div class="sbs-composite-wrap">
+            <a href="assets/compare_still_03_v2_vs_v3_17b2a570.jpg" target="_blank"><img class="sbs-img" src="assets/compare_still_03_v2_vs_v3_17b2a570.jpg" alt="Side-by-Side V2 vs V3: Still 03 — Historical Inhabitant &amp; Rolling Stone Door (~200–500 kg Illustrative Est.)" loading="lazy"/></a>
+            <div class="asset-hash" title="Full SHA-256: 17b2a5702ff6d0d70d7a8b6f9f0c15af2b3caa131b24964fa0608bc7a8319fa6">Rev: <strong>stage_1_v3_overhaul_v2_vs_v3</strong> · Generated: 2026-12-05T17:37:17Z · SHA-256: <code>17b2a5702ff6</code></div>
+          </div>
+          <div class="grid-2">
+            <div class="still-card">
+              <a href="assets/still_03_v2_02bc7d1e.png" target="_blank"><img src="assets/still_03_v2_02bc7d1e.png" alt="Before V2: Still 03 — Historical Inhabitant &amp; Rolling Stone Door (~200–500 kg Illustrative Est.)" loading="lazy"/></a>
+              <div class="still-meta">
+                <span class="badge">BEFORE (V2 — 65/100)</span>
+                <div class="asset-hash" title="Full SHA-256: 02bc7d1ed37f20bcd1fe8c218a26a40f7bfec94e873aeb6a037fe74d1a4fd310">Rev: <strong>stage_1_v2_overhaul</strong> · Generated: 2026-12-05T10:18:25Z · SHA-256: <code>02bc7d1ed37f</code></div>
+                <p class="small">v2 (65/100): Upright stance, stiff bell cloak, flat straight-on camera &amp; unqualified 500 kg label</p>
+              </div>
+            </div>
+            <div class="still-card proposed-border">
+              <a href="assets/still_03_inhabitant_stone_door_v3_0f270e5e.png" target="_blank"><img src="assets/still_03_inhabitant_stone_door_v3_0f270e5e.png" alt="After V3: Still 03 — Historical Inhabitant &amp; Rolling Stone Door (~200–500 kg Illustrative Est.)" loading="lazy"/></a>
+              <div class="still-meta">
+                <span class="badge teal">AFTER (V3 — OVERHAULED)</span>
+                <div class="asset-hash" title="Full SHA-256: 0f270e5efa9896828f09965812be203e1f9d96b05f264d2adc85599795c12808">Rev: <strong>stage_1_v3_overhaul</strong> · Generated: 2026-12-05T17:11:28Z · SHA-256: <code>0f270e5efa98</code></div>
+                <p class="small">v3: Deep ~28° forward rolling drive on outer chiseled rim, gravity-draped shoulder-clasped cloak, recessed track groove, 3/4 cinema angle &amp; qualified ~200–500 kg est.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+        
+
+        <div class="card compare-block">
+          <div class="card-head">
+            <strong>Thumbnail Candidate A (Priority) — AN ENTIRE CITY BELOW</strong>
+            <div class="dl-row" style="margin-top:0">
+              <a class="dl-link" href="assets/compare_thumbnail_a_v2_vs_v3_f23ee6f1.jpg" target="_blank">Open Single-File V2 vs. V3 Sheet (f23ee6f1)</a>
+              <span class="badge teal">V2 (70/100) vs. V3</span>
+            </div>
+          </div>
+          <div class="sbs-composite-wrap">
+            <a href="assets/compare_thumbnail_a_v2_vs_v3_f23ee6f1.jpg" target="_blank"><img class="sbs-img" src="assets/compare_thumbnail_a_v2_vs_v3_f23ee6f1.jpg" alt="Side-by-Side V2 vs V3: Thumbnail Candidate A (Priority) — AN ENTIRE CITY BELOW" loading="lazy"/></a>
+            <div class="asset-hash" title="Full SHA-256: f23ee6f10e1a71a8328b1b8b9af22e1f7f0b06c2d4067b2f8f21f9eb4778d37b">Rev: <strong>stage_1_v3_overhaul_v2_vs_v3</strong> · Generated: 2026-12-05T17:37:17Z · SHA-256: <code>f23ee6f10e1a</code></div>
+          </div>
+          <div class="grid-2">
+            <div class="still-card">
+              <a href="assets/thumbnail_a_v2_3d8abe40.jpg" target="_blank"><img src="assets/thumbnail_a_v2_3d8abe40.jpg" alt="Before V2: Thumbnail Candidate A (Priority) — AN ENTIRE CITY BELOW" loading="lazy"/></a>
+              <div class="still-meta">
+                <span class="badge">BEFORE (V2 — 70/100)</span>
+                <div class="asset-hash" title="Full SHA-256: 3d8abe40e1ee127017b8209649b10ad424a6707f4bc9e93f5eeb494888728ced">Rev: <strong>stage_1_v2_overhaul</strong> · Generated: 2026-12-05T10:18:25Z · SHA-256: <code>3d8abe40e1ee</code></div>
+                <p class="small">v2 (70/100): Black sky void above village, striped rock &amp; bubble chambers</p>
+              </div>
+            </div>
+            <div class="still-card proposed-border">
+              <a href="assets/thumbnail_a_v3_f1d74c9f.jpg" target="_blank"><img src="assets/thumbnail_a_v3_f1d74c9f.jpg" alt="After V3: Thumbnail Candidate A (Priority) — AN ENTIRE CITY BELOW" loading="lazy"/></a>
+              <div class="still-meta">
+                <span class="badge teal">AFTER (V3 — OVERHAULED)</span>
+                <div class="asset-hash" title="Full SHA-256: f1d74c9f98d3f77009fe5125e974126474637816be9251fcdedeccbc90b64376">Rev: <strong>stage_1_v3_overhaul</strong> · Generated: 2026-12-05T17:13:32Z · SHA-256: <code>f1d74c9f98d3</code></div>
+                <p class="small">v3: Sunlit Cappadocian sky &amp; terraced stone village above vs. dark fractured rock &amp; glowing excavated halls below (verified @ 160×90)</p>
+              </div>
+            </div>
+          </div>
+        </div>
+        
+
+        <div class="card compare-block">
+          <div class="card-head">
+            <strong>Thumbnail Candidate B — WHY GO UNDERGROUND?</strong>
+            <div class="dl-row" style="margin-top:0">
+              <a class="dl-link" href="assets/compare_thumbnail_b_v2_vs_v3_daae828a.jpg" target="_blank">Open Single-File V2 vs. V3 Sheet (daae828a)</a>
+              <span class="badge teal">V2 (V2 Baseline) vs. V3</span>
+            </div>
+          </div>
+          <div class="sbs-composite-wrap">
+            <a href="assets/compare_thumbnail_b_v2_vs_v3_daae828a.jpg" target="_blank"><img class="sbs-img" src="assets/compare_thumbnail_b_v2_vs_v3_daae828a.jpg" alt="Side-by-Side V2 vs V3: Thumbnail Candidate B — WHY GO UNDERGROUND?" loading="lazy"/></a>
+            <div class="asset-hash" title="Full SHA-256: daae828a5b04fe1dce297881e3919b643bb77e2e9309eefbc9e7decdb5d77a90">Rev: <strong>stage_1_v3_overhaul_v2_vs_v3</strong> · Generated: 2026-12-05T17:37:17Z · SHA-256: <code>daae828a5b04</code></div>
+          </div>
+          <div class="grid-2">
+            <div class="still-card">
+              <a href="assets/thumbnail_b_v2_ed4ff660.jpg" target="_blank"><img src="assets/thumbnail_b_v2_ed4ff660.jpg" alt="Before V2: Thumbnail Candidate B — WHY GO UNDERGROUND?" loading="lazy"/></a>
+              <div class="still-meta">
+                <span class="badge">BEFORE (V2 — V2 Baseline)</span>
+                <div class="asset-hash" title="Full SHA-256: ed4ff66028c3c7de51021876341aa70ab417da2939c71464b6f3c9ea2ead5602">Rev: <strong>stage_1_v2_overhaul</strong> · Generated: 2026-12-05T10:18:25Z · SHA-256: <code>ed4ff66028c3</code></div>
+                <p class="small">v2: Flat frontal angle &amp; upright cloak posture</p>
+              </div>
+            </div>
+            <div class="still-card proposed-border">
+              <a href="assets/thumbnail_b_v3_0869c97f.jpg" target="_blank"><img src="assets/thumbnail_b_v3_0869c97f.jpg" alt="After V3: Thumbnail Candidate B — WHY GO UNDERGROUND?" loading="lazy"/></a>
+              <div class="still-meta">
+                <span class="badge teal">AFTER (V3 — OVERHAULED)</span>
+                <div class="asset-hash" title="Full SHA-256: 0869c97f2c29bff195b5810cf24039af804d26a4d8a2fccaff8b3511ac4e2d0b">Rev: <strong>stage_1_v3_overhaul</strong> · Generated: 2026-12-05T17:13:33Z · SHA-256: <code>0869c97f2c29</code></div>
+                <p class="small">v3: Dynamic 3/4 cinema angle, leaning rolling-door effort &amp; glowing tunnel crescent</p>
+              </div>
+            </div>
+          </div>
+        </div>
+        
+
+        <div class="card compare-block">
+          <div class="card-head">
+            <strong>Thumbnail Candidate C — BENEATH THE STREETS</strong>
+            <div class="dl-row" style="margin-top:0">
+              <a class="dl-link" href="assets/compare_thumbnail_c_v2_vs_v3_1b0bad6e.jpg" target="_blank">Open Single-File V2 vs. V3 Sheet (1b0bad6e)</a>
+              <span class="badge teal">V2 (V2 Baseline) vs. V3</span>
+            </div>
+          </div>
+          <div class="sbs-composite-wrap">
+            <a href="assets/compare_thumbnail_c_v2_vs_v3_1b0bad6e.jpg" target="_blank"><img class="sbs-img" src="assets/compare_thumbnail_c_v2_vs_v3_1b0bad6e.jpg" alt="Side-by-Side V2 vs V3: Thumbnail Candidate C — BENEATH THE STREETS" loading="lazy"/></a>
+            <div class="asset-hash" title="Full SHA-256: 1b0bad6ee94e07fb1f1abd4a0531281ea47e014ff9208d9d76e9cd7e42856922">Rev: <strong>stage_1_v3_overhaul_v2_vs_v3</strong> · Generated: 2026-12-05T17:37:17Z · SHA-256: <code>1b0bad6ee94e</code></div>
+          </div>
+          <div class="grid-2">
+            <div class="still-card">
+              <a href="assets/thumbnail_c_v2_2f23148c.jpg" target="_blank"><img src="assets/thumbnail_c_v2_2f23148c.jpg" alt="Before V2: Thumbnail Candidate C — BENEATH THE STREETS" loading="lazy"/></a>
+              <div class="still-meta">
+                <span class="badge">BEFORE (V2 — V2 Baseline)</span>
+                <div class="asset-hash" title="Full SHA-256: 2f23148c720e8b0579c5c4c523721b839c0963d30a22b7d62136839cd4974607">Rev: <strong>stage_1_v2_overhaul</strong> · Generated: 2026-12-05T10:18:25Z · SHA-256: <code>2f23148c720e</code></div>
+                <p class="small">v2: Monochromatic brown chamber &amp; dark rear staircase</p>
+              </div>
+            </div>
+            <div class="still-card proposed-border">
+              <a href="assets/thumbnail_c_v3_1128e948.jpg" target="_blank"><img src="assets/thumbnail_c_v3_1128e948.jpg" alt="After V3: Thumbnail Candidate C — BENEATH THE STREETS" loading="lazy"/></a>
+              <div class="still-meta">
+                <span class="badge teal">AFTER (V3 — OVERHAULED)</span>
+                <div class="asset-hash" title="Full SHA-256: 1128e9484d2c9e185f6eeeb012968948a05904b205c38ac1cd69181eadeb6042">Rev: <strong>stage_1_v3_overhaul</strong> · Generated: 2026-12-05T17:13:33Z · SHA-256: <code>1128e9484d2c</code></div>
+                <p class="small">v3: Cool air-shaft stair bounce vs. warm amber lamp-lit multi-mineral tuff cavern</p>
+              </div>
+            </div>
+          </div>
+        </div>
+        
+
+    <h2>4. Thumbnail Candidates (1280×720 + 160×90 Readability Proof — Prioritizing Candidate A)</h2>
+    <div class="grid-3">
+        <div class="still-card proposed-border">
+          <a href="assets/thumbnail_a_v3_f1d74c9f.jpg" target="_blank"><img src="assets/thumbnail_a_v3_f1d74c9f.jpg" alt="Candidate A (Priority) — AN ENTIRE CITY BELOW" loading="lazy"/></a>
+          <div class="still-meta">
+            <strong>Candidate A (Priority) — AN ENTIRE CITY BELOW</strong>
+            <div class="asset-hash" title="Full SHA-256: f1d74c9f98d3f77009fe5125e974126474637816be9251fcdedeccbc90b64376">Rev: <strong>stage_1_v3_overhaul</strong> · Generated: 2026-12-05T17:13:32Z · SHA-256: <code>f1d74c9f98d3</code></div>
+            <div class="dl-row"><a class="dl-link" href="assets/thumbnail_a_v3_f1d74c9f.jpg" download="thumbnail_a_v3_f1d74c9f.jpg">Download 720p (v3 · f1d74c9f)</a> <a class="dl-link" href="assets/thumbnail_a_clean_v3_96d93470.jpg" target="_blank">Clean 720p (v3)</a></div>
+          </div>
+        </div>
+        
+
+        <div class="still-card">
+          <a href="assets/thumbnail_b_v3_0869c97f.jpg" target="_blank"><img src="assets/thumbnail_b_v3_0869c97f.jpg" alt="Candidate B — WHY GO UNDERGROUND?" loading="lazy"/></a>
+          <div class="still-meta">
+            <strong>Candidate B — WHY GO UNDERGROUND?</strong>
+            <div class="asset-hash" title="Full SHA-256: 0869c97f2c29bff195b5810cf24039af804d26a4d8a2fccaff8b3511ac4e2d0b">Rev: <strong>stage_1_v3_overhaul</strong> · Generated: 2026-12-05T17:13:33Z · SHA-256: <code>0869c97f2c29</code></div>
+            <div class="dl-row"><a class="dl-link" href="assets/thumbnail_b_v3_0869c97f.jpg" download="thumbnail_b_v3_0869c97f.jpg">Download 720p (v3 · 0869c97f)</a> <a class="dl-link" href="assets/thumbnail_b_clean_v3_8cba5763.jpg" target="_blank">Clean 720p (v3)</a></div>
+          </div>
+        </div>
+        
+
+        <div class="still-card">
+          <a href="assets/thumbnail_c_v3_1128e948.jpg" target="_blank"><img src="assets/thumbnail_c_v3_1128e948.jpg" alt="Candidate C — BENEATH THE STREETS" loading="lazy"/></a>
+          <div class="still-meta">
+            <strong>Candidate C — BENEATH THE STREETS</strong>
+            <div class="asset-hash" title="Full SHA-256: 1128e9484d2c9e185f6eeeb012968948a05904b205c38ac1cd69181eadeb6042">Rev: <strong>stage_1_v3_overhaul</strong> · Generated: 2026-12-05T17:13:33Z · SHA-256: <code>1128e9484d2c</code></div>
+            <div class="dl-row"><a class="dl-link" href="assets/thumbnail_c_v3_1128e948.jpg" download="thumbnail_c_v3_1128e948.jpg">Download 720p (v3 · 1128e948)</a> <a class="dl-link" href="assets/thumbnail_c_clean_v3_e22275fc.jpg" target="_blank">Clean 720p (v3)</a></div>
+          </div>
+        </div>
+        </div>
+    
+        <div class="card" style="margin-top:0.85rem; display:flex; flex-wrap:wrap; align-items:center; gap:1.2rem;">
+          <img src="assets/thumbnail_a_160x90_v3_b56ff8f6.jpg" width="160" height="90" alt="Candidate A 160x90 Readability Test" style="width:160px; height:90px; border:1px solid var(--teal); border-radius:4px; flex-shrink:0;"/>
+          <div style="flex:1; min-width:240px;">
+            <strong>1:1 Mobile Feed Readability Proof (160×90 Pixels — Candidate A)</strong>
+            <div class="asset-hash" title="Full SHA-256: b56ff8f6085bda83287fca056634e758284a04e3c684d439938c4f4db39736c6">Rev: <strong>stage_1_v3_overhaul</strong> · Generated: 2026-12-05T17:13:32Z · SHA-256: <code>b56ff8f6085b</code></div>
+            <p class="small">Actual 160×90 downscaled asset verifying daylight-above vs. warm-chambers-below contrast and title legibility at micro thumbnail scale.</p>
+          </div>
+        </div>
+        
+
+    <h2>5. Voice Audition Candidates — The Archivist (-16 LUFS Matched, Preserved)</h2>
+    <p class="small">Excerpt (443 chars): "Humans generally prefer to live above ground. There is sunlight. Fresh air. And relatively little rock between the bedroom and the sky. In central Turkey, the inhabitants of Derinkuyu made other arrangements. Beneath their town lies an elaborate network of underground chambers. The ventilation system was necessary because the occupants insisted on continuing to breathe. An inconvenient biological dependency that humans have yet to address."</p>
+    <div class="grid-3">
+            <div class="card">
+              <div class="card-head"><strong>Candidate A — Deep, scholarly and markedly dry (Preferred)</strong> <span class="badge teal">PRIORITY CANDIDATE</span></div>
+              <p class="small">stability=0.78 · similarity=0.75 · style=0.05 · speed=0.95</p>
+              
+              <div class="mono small">Voice: Humans Apparently — Archivist Candidate A (Deep Dry Scholar) · Normalized: -16.1 LUFS · -2.6 dBTP · 29.5s</div>
+              <audio controls preload="metadata" src="assets/audition_A.mp3"></audio>
+              <div class="dl-row"><a class="dl-link" href="assets/audition_A.mp3" download="ep001_audition_A.mp3">Download MP3</a> <a class="dl-link" href="assets/audition_A.wav" download="ep001_audition_A.wav">48kHz WAV</a></div>
+            
+            </div>
+            
+            <div class="card">
+              <div class="card-head"><strong>Candidate B — Warmer, conversational and quietly sarcastic</strong> </div>
+              <p class="small">stability=0.7 · similarity=0.75 · style=0.08 · speed=0.96</p>
+              
+              <div class="mono small">Voice: Humans Apparently — Archivist Candidate B (Warm Conversational) · Normalized: -16.1 LUFS · -2.7 dBTP · 31.3s</div>
+              <audio controls preload="metadata" src="assets/audition_B.mp3"></audio>
+              <div class="dl-row"><a class="dl-link" href="assets/audition_B.mp3" download="ep001_audition_B.mp3">Download MP3</a> <a class="dl-link" href="assets/audition_B.wav" download="ep001_audition_B.wav">48kHz WAV</a></div>
+            
+            </div>
+            
+            <div class="card">
+              <div class="card-head"><strong>Candidate C — Slightly more detached, clinical and artificial</strong> </div>
+              <p class="small">stability=0.86 · similarity=0.8 · style=0.0 · speed=0.94</p>
+              
+              <div class="mono small">Voice: Humans Apparently — Archivist Candidate C (Clinical Institutional) · Normalized: -16.0 LUFS · -2.8 dBTP · 31.4s</div>
+              <audio controls preload="metadata" src="assets/audition_C.mp3"></audio>
+              <div class="dl-row"><a class="dl-link" href="assets/audition_C.mp3" download="ep001_audition_C.mp3">Download MP3</a> <a class="dl-link" href="assets/audition_C.wav" download="ep001_audition_C.wav">48kHz WAV</a></div>
+            
+            </div>
+            </div>
+
+    
+
+    <h2>6. Rendering Benchmark &amp; Engine Comparison (6,911 Active 3D Frames / 9,600 Total)</h2>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Environment</th><th>GPU / Hardware</th><th>Engine</th><th>Settings</th><th>Measured Frame</th><th>Projected Ep001</th></tr></thead>
+        <tbody>
+                <tr>
+                  <td class="mono">cloud_vm_cpu_fallback</td>
+                  <td>None (2 vCPU Cloud VM)</td>
+                  <td class="mono">scene_01_chamber · CYCLES (CPU)</td>
+                  <td class="mono">1920x1080 @ 14 spp + OPENIMAGEDENOISE</td>
+                  <td class="mono">310.8 s / frame</td>
+                  <td class="mono">Avg: 483.21h · Worst: 596.65h</td>
+                </tr>
+                
+                <tr>
+                  <td class="mono">cloud_vm_cpu_fallback</td>
+                  <td>None (2 vCPU Cloud VM)</td>
+                  <td class="mono">scene_02_cutaway · CYCLES (CPU)</td>
+                  <td class="mono">1920x1080 @ 14 spp + OPENIMAGEDENOISE</td>
+                  <td class="mono">149.89 s / frame</td>
+                  <td class="mono">Avg: 483.21h · Worst: 596.65h</td>
+                </tr>
+                
+                <tr>
+                  <td class="mono">cloud_vm_cpu_fallback</td>
+                  <td>None (2 vCPU Cloud VM)</td>
+                  <td class="mono">scene_03_stone_door · CYCLES (CPU)</td>
+                  <td class="mono">1920x1080 @ 14 spp + OPENIMAGEDENOISE</td>
+                  <td class="mono">294.44 s / frame</td>
+                  <td class="mono">Avg: 483.21h · Worst: 596.65h</td>
+                </tr>
+                
+                <tr>
+                  <td class="mono">cloud_vm_cpu_fallback (Engine Compare)</td>
+                  <td>None (2 vCPU Cloud VM)</td>
+                  <td class="mono">eevee_next_software_gl_probe · BLENDER_EEVEE_NEXT (CPU_LLVMPIPE_XVFB)</td>
+                  <td class="mono">1280x720 @ 16 samples + TAA</td>
+                  <td class="mono">75.41 s / frame</td>
+                  <td class="mono">See engine selection note</td>
+                </tr>
+                
+            <tr>
+              <td class="mono">local_nvidia_gpu_desktop (Pending)</td>
+              <td>Windows Local NVIDIA GPU (OptiX vs. EEVEE_NEXT)</td>
+              <td class="mono">All 3 Scenes · CYCLES (OPTIX) &amp; EEVEE_NEXT</td>
+              <td class="mono">1920x1080 @ 48 spp OptiX vs. 16 spp EEVEE_NEXT</td>
+              <td class="mono">Run <code>.\scripts\run_windows_gpu.ps1 -Action benchmark -Push</code></td>
+              <td class="mono">Avg &amp; Worst-Case reported automatically</td>
+            </tr>
+            </tbody>
+      </table>
+    </div>
+
+    <h2>7. Validated Historical Sources</h2>
+    <div class="card"><ul class="sources-list"><li><strong>Turkish Ministry of Culture and Tourism — Derinkuyu Underground City</strong> — <a class="dl-link" href="https://www.ktb.gov.tr/EN-113738/derinkuyu-underground-city.html" target="_blank" rel="noopener">https://www.ktb.gov.tr/EN-113738/derinkuyu-underground-city.html</a></li>
+<li><strong>Turkish Museums — Nevşehir Derinkuyu Underground City</strong> — <a class="dl-link" href="https://turkishmuseums.com/museum/detail/2203-nevsehir-derinkuyu-underground-city/2203/4" target="_blank" rel="noopener">https://turkishmuseums.com/museum/detail/2203-nevsehir-derinkuyu-underground-city/2203/4</a></li>
+<li><strong>Turkish Ministry of Culture and Tourism — Museum Information</strong> — <a class="dl-link" href="https://muze.gov.tr/muze-detay?DistId=DKY&amp;SectionId=DKY01" target="_blank" rel="noopener">https://muze.gov.tr/muze-detay?DistId=DKY&amp;SectionId=DKY01</a></li>
+<li><strong>Cappadocia Heritage Authority (Kapadokya Alan Başkanlığı)</strong> — <a class="dl-link" href="https://kapadokyaalan-arsiv.ktb.gov.tr/TR-288407/derinkuyu-yeralti-sehri.html" target="_blank" rel="noopener">https://kapadokyaalan-arsiv.ktb.gov.tr/TR-288407/derinkuyu-yeralti-sehri.html</a></li>
+<li><strong>Turkish Museums — Archaeological Information Brochure (PDF; distinguishes ~40m entrance shaft depth from ~85m well depth)</strong> — <a class="dl-link" href="https://turkishmuseums.com/Uploads/M%C3%BCze/Dosya/1e04aa2a-6080-4aaf-9b8d-3d03ffba26e0.pdf" target="_blank" rel="noopener">https://turkishmuseums.com/Uploads/M%C3%BCze/Dosya/1e04aa2a-6080-4aaf-9b8d-3d03ffba26e0.pdf</a></li>
+<li><strong>Turkish Government — Underground Cities of Cappadocia Brochure (PDF)</strong> — <a class="dl-link" href="https://muze.gov.tr/s3/MysFileLibrary/cbd66a65-27a7-4ff1-8a20-fcb3e4a7a650.pdf" target="_blank" rel="noopener">https://muze.gov.tr/s3/MysFileLibrary/cbd66a65-27a7-4ff1-8a20-fcb3e4a7a650.pdf</a></li>
+<li><strong>Derinkuyu District Governor&#x27;s Office — Official Historical Overview</strong> — <a class="dl-link" href="https://derinkuyu.gov.tr/icerik-1" target="_blank" rel="noopener">https://derinkuyu.gov.tr/icerik-1</a></li>
+<li><strong>Ömer Aydan &amp; Reşat Ulusay (2013), &#x27;Geomechanical Evaluation of Derinkuyu Antique Underground City and its Implications in Geoengineering&#x27;, Rock Mechanics and Rock Engineering 46(4): 731–754</strong> — <a class="dl-link" href="https://doi.org/10.1007/s00603-012-0301-7" target="_blank" rel="noopener">https://doi.org/10.1007/s00603-012-0301-7</a></li>
+<li><strong>Architectural Digest — Maya Chawla (2026), quoting archaeologist Prof. Davide Tanasi on excavation, dating uncertainty, and refuge capacity</strong> — <a class="dl-link" href="https://www.architecturaldigest.com/story/inside-derinkuyu-t%C3%BCrkiyes-massive-underground-city-carved-out-of-volcanic-rock" target="_blank" rel="noopener">https://www.architecturaldigest.com/story/inside-derinkuyu-t%C3%BCrkiyes-massive-underground-city-carved-out-of-volcanic-rock</a></li>
+<li><strong>BBC Travel — Geena Truman (11 August 2022), &#x27;Turkey&#x27;s underground city of 20,000 people&#x27; (quotes Prof. Andrea De Giorgi; also records the popular 1963 disappearing-chickens renovation anecdote, which remains unverified in official records)</strong> — <a class="dl-link" href="https://www.bbc.com/travel/article/20220810-derinkuyu-turkeys-underground-city-of-20000-people" target="_blank" rel="noopener">https://www.bbc.com/travel/article/20220810-derinkuyu-turkeys-underground-city-of-20000-people</a></li></ul></div>
+
+    <h2>8. Claim Classification Ledger (fact_check.json — 23 Classified Claims)</h2>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>ID</th><th>Classification</th><th>Claim</th><th>Segments</th><th>Sources</th></tr></thead>
+        <tbody>
+        <tr>
+          <td class="mono">CLM_01</td>
+          <td><span class="badge">VERIFIED</span></td>
+          <td>Derinkuyu is located in Nevşehir Province in the Cappadocia region of central Türkiye.</td>
+          <td class="mono">seg_01, seg_02</td>
+          <td class="mono">S01, S02, S04, S05</td>
+        </tr>
+        
+
+        <tr>
+          <td class="mono">CLM_02</td>
+          <td><span class="badge">VERIFIED</span></td>
+          <td>The complex was excavated into relatively soft volcanic rock (tuff) formed by ancient volcanic deposits.</td>
+          <td class="mono">seg_01, seg_02</td>
+          <td class="mono">S01, S03, S05, S09, S10, S11</td>
+        </tr>
+        
+
+        <tr>
+          <td class="mono">CLM_03</td>
+          <td><span class="badge">VERIFIED</span></td>
+          <td>Derinkuyu comprises a multi-level network of underground chambers, staircases, wells, and connecting passages.</td>
+          <td class="mono">seg_01, seg_02</td>
+          <td class="mono">S01, S02, S03, S05, S12</td>
+        </tr>
+        
+
+        <tr>
+          <td class="mono">CLM_04</td>
+          <td><span class="badge">OFFICIAL ESTIMATE</span></td>
+          <td>Turkish heritage authorities describe the complex as extending approximately 85 meters below the surface, a figure that includes deeper well shafts rather than 85 meters of continuous occupied floors.</td>
+          <td class="mono">seg_01</td>
+          <td class="mono">S02, S04, S05, S07</td>
+        </tr>
+        
+
+        <tr>
+          <td class="mono">CLM_05</td>
+          <td><span class="badge">APPROXIMATE ILLUSTRATIVE COMPARISON</span></td>
+          <td>Eighty-five meters is comparable to the height of a twenty-five-story building.</td>
+          <td class="mono">seg_01</td>
+          <td class="mono">S05</td>
+        </tr>
+        
+
+        <tr>
+          <td class="mono">CLM_06</td>
+          <td><span class="badge">UNCERTAIN</span></td>
+          <td>The identity of the original builders who began excavating Derinkuyu remains uncertain.</td>
+          <td class="mono">seg_02, seg_10</td>
+          <td class="mono">S07, S10, S11</td>
+        </tr>
+        
+
+        <tr>
+          <td class="mono">CLM_07</td>
+          <td><span class="badge">DISPUTED OR UNCERTAIN</span></td>
+          <td>Earliest construction dates are disputed or uncertain across popular and official accounts (Hittite/Phrygian hypotheses vs. Christian/Byzantine expansion).</td>
+          <td class="mono">seg_02</td>
+          <td class="mono">S01, S03, S05, S07, S10, S11</td>
+        </tr>
+        
+
+        <tr>
+          <td class="mono">CLM_08</td>
+          <td><span class="badge">SUPPORTED HISTORICAL INTERPRETATION</span></td>
+          <td>The underground spaces functioned historically as defensive refuges where inhabitants retreated with supplies and livestock during periods of human conflict.</td>
+          <td class="mono">seg_03, seg_07</td>
+          <td class="mono">S01, S03, S05, S07, S10, S11</td>
+        </tr>
+        
+
+        <tr>
+          <td class="mono">CLM_09</td>
+          <td><span class="badge">VERIFIED</span></td>
+          <td>Builders excavated vertical ventilation shafts connecting subterranean chambers with the surface.</td>
+          <td class="mono">seg_04</td>
+          <td class="mono">S01, S02, S03, S04, S05</td>
+        </tr>
+        
+
+        <tr>
+          <td class="mono">CLM_10</td>
+          <td><span class="badge">OFFICIAL DESCRIPTION</span></td>
+          <td>One shaft described by Turkish heritage authorities extends approximately 55 meters and also served as a water well.</td>
+          <td class="mono">seg_04</td>
+          <td class="mono">S02, S04, S05</td>
+        </tr>
+        
+
+        <tr>
+          <td class="mono">CLM_11</td>
+          <td><span class="badge">OFFICIAL INTERPRETATION</span></td>
+          <td>Certain interior water wells did not open directly onto the surface, reducing the risk of surface attackers contaminating/poisoning the water supply.</td>
+          <td class="mono">seg_04</td>
+          <td class="mono">S02, S04</td>
+        </tr>
+        
+
+        <tr>
+          <td class="mono">CLM_12</td>
+          <td><span class="badge">VERIFIED</span></td>
+          <td>Large circular stone doors stood vertically and could be rolled across narrow passages (some barely wide enough for a single person) to block access.</td>
+          <td class="mono">seg_05, seg_09</td>
+          <td class="mono">S01, S03, S05, S10, S11</td>
+        </tr>
+        
+
+        <tr>
+          <td class="mono">CLM_13</td>
+          <td><span class="badge">OFFICIAL ARCHAEOLOGICAL DESCRIPTION</span></td>
+          <td>Chambers included spaces for food storage, keeping animals (stables), food preparation, and wine production.</td>
+          <td class="mono">seg_06</td>
+          <td class="mono">S02, S03, S04, S05, S10, S11</td>
+        </tr>
+        
+
+        <tr>
+          <td class="mono">CLM_14</td>
+          <td><span class="badge">VERIFIED</span></td>
+          <td>The lower levels contain religious chambers, including a church with a cruciform (cross-shaped) floor plan.</td>
+          <td class="mono">seg_06</td>
+          <td class="mono">S02, S04, S05</td>
+        </tr>
+        
+
+        <tr>
+          <td class="mono">CLM_15</td>
+          <td><span class="badge">UNVERIFIED ESTIMATE</span></td>
+          <td>Popular accounts frequently claim a capacity of 20,000 people, whereas archaeologist Davide Tanasi notes there is no clear calculation behind that figure and cites a room-counting estimate closer to 2,000, while actual capacity remains uncertain.</td>
+          <td class="mono">seg_07</td>
+          <td class="mono">S10, S11</td>
+        </tr>
+        
+
+        <tr>
+          <td class="mono">CLM_16</td>
+          <td><span class="badge">SUPPORTED HISTORICAL INTERPRETATION</span></td>
+          <td>Evidence suggests Derinkuyu served as a temporary refuge during periods of danger rather than permanent residence, and how long inhabitants could remain underground without resupplying remains unclear.</td>
+          <td class="mono">seg_07</td>
+          <td class="mono">S01, S05, S10, S11</td>
+        </tr>
+        
+
+        <tr>
+          <td class="mono">CLM_17</td>
+          <td><span class="badge">POPULAR ACCOUNT</span></td>
+          <td>Popular accounts associate the 1963 rediscovery with a local resident renovating his home and uncovering a hidden room/passage.</td>
+          <td class="mono">seg_08</td>
+          <td class="mono">S07, S10, S11</td>
+        </tr>
+        
+
+        <tr>
+          <td class="mono">CLM_18</td>
+          <td><span class="badge">UNVERIFIED ANECDOTE</span></td>
+          <td>Versions of the 1963 story involve disappearing chickens slipping into a gap during basement renovations.</td>
+          <td class="mono">seg_08</td>
+          <td class="mono">S11</td>
+        </tr>
+        
+
+        <tr>
+          <td class="mono">CLM_19</td>
+          <td><span class="badge">OFFICIALLY REPORTED</span></td>
+          <td>Official accounts confirm renewed attention/discovery of the complex in 1963.</td>
+          <td class="mono">seg_08</td>
+          <td class="mono">S07</td>
+        </tr>
+        
+
+        <tr>
+          <td class="mono">CLM_20</td>
+          <td><span class="badge">VERIFIED GENERAL PERIOD</span></td>
+          <td>Derinkuyu opened to public visitors during the 1960s.</td>
+          <td class="mono">seg_09</td>
+          <td class="mono">S02, S04, S05, S07</td>
+        </tr>
+        
+
+        <tr>
+          <td class="mono">CLM_21</td>
+          <td><span class="badge">VERIFIED</span></td>
+          <td>Modern visitors can descend into illuminated portions of the complex, inspect passages/chambers, and view the circular stone doors.</td>
+          <td class="mono">seg_09</td>
+          <td class="mono">S02, S03, S04, S05, S10, S11</td>
+        </tr>
+        
+
+        <tr>
+          <td class="mono">CLM_22</td>
+          <td><span class="badge">OFFICIAL DESCRIPTION</span></td>
+          <td>Turkish heritage authorities describe only a fraction (approximately ten percent) of the complex as accessible to visitors.</td>
+          <td class="mono">seg_09</td>
+          <td class="mono">S02, S04, S05, S10</td>
+        </tr>
+        
+
+        <tr>
+          <td class="mono">CLM_23</td>
+          <td><span class="badge">HUMOR</span></td>
+          <td>The Archivist&#x27;s dry commentary (disappointing lower-floor views, missing construction records, oxygen as an inconvenient biological dependency, parcel delivery by stone door, wine priorities, real-estate rounding error, developing strong opinions about neighbors, chicken-crossing-road pun, reluctant compliment).</td>
+          <td class="mono">seg_01, seg_02, seg_03, seg_04, seg_05, seg_06, seg_07, seg_08, seg_09, seg_10</td>
+          <td class="mono">Persona</td>
+        </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2>9. Narration Script (10 Segments — 5,139 Characters)</h2>
+    <div class="seg-grid">
+        <div class="seg-item">
+          <div class="mono-tag">SEG_01 — An Alternative to the Surface</div>
+          <p>Humans generally prefer to live above ground.</p><p>There is sunlight. Fresh air. And relatively little rock between the bedroom and the sky.</p><p>In central Turkey, the inhabitants of Derinkuyu made other arrangements.</p><p>Beneath their town lies an elaborate network of chambers, staircases, wells and passages, carved into volcanic rock.</p><p>Turkey&#x27;s heritage authorities describe the complex as extending approximately eighty-five meters below the surface, although that figure includes deeper well shafts.</p><p>That is comparable to the height of a twenty-five-story building.</p><p>The view from the lower floors is presumably disappointing.</p>
+        </div>
+        
+
+        <div class="seg-item">
+          <div class="mono-tag">SEG_02 — Construction and Uncertainty</div>
+          <p>The surrounding region, Cappadocia, was shaped by ancient volcanic activity.</p><p>Over time, volcanic deposits formed relatively soft rock that humans could excavate using comparatively simple tools.</p><p>They carved rooms into it, connected those rooms with passages and gradually created increasingly elaborate underground settlements.</p><p>Exactly who began excavating Derinkuyu remains uncertain.</p><p>Some popular accounts attribute its earliest construction to ancient civilizations. Other descriptions emphasize construction and expansion during the Christian and Byzantine periods.</p><p>The humans involved neglected to leave adequate construction records.</p><p>I encounter this problem frequently.</p>
+        </div>
+        
+
+        <div class="seg-item">
+          <div class="mono-tag">SEG_03 — Why Live Underground?</div>
+          <p>What is much clearer is why underground refuges became useful.</p><p>When danger approached, people could retreat below the surface, bringing supplies and, in some cases, livestock with them.</p><p>The danger was generally other humans.</p><p>A recurring complication.</p><p>Of course, digging an enormous hole creates several new problems.</p><p>The occupants require food, water, protection and somewhere to sleep.</p><p>They also require oxygen, an inconvenient biological dependency that humans have yet to address.</p>
+        </div>
+        
+
+        <div class="seg-item">
+          <div class="mono-tag">SEG_04 — Air and Water</div>
+          <p>The builders provided ventilation shafts connecting underground spaces with the surface.</p><p>One shaft described by Turkish heritage authorities extends approximately fifty-five meters and also served as a water well.</p><p>Other wells did not open directly onto the surface, reducing the risk of attackers contaminating the water supply.</p><p>A thoughtful feature.</p><p>Apparently, the people above ground could not be trusted with even the water.</p>
+        </div>
+        
+
+        <div class="seg-item">
+          <div class="mono-tag">SEG_05 — Defensive Engineering</div>
+          <p>The inhabitants also constructed enormous circular stone doors.</p><p>These stood vertically and could be rolled into position across passages, blocking access.</p><p>Some of the connecting corridors were barely wide enough for a single person.</p><p>This limited how many unwanted visitors could approach at once.</p><p>A rather unconventional reception area.</p><p>There was also no obvious place to leave a parcel.</p>
+        </div>
+        
+
+        <div class="seg-item">
+          <div class="mono-tag">SEG_06 — Life Underground</div>
+          <p>The chambers served different purposes.</p><p>There were spaces for storing provisions, keeping animals, preparing food and producing wine.</p><p>The complex also contains religious chambers, including a church with a cross-shaped floor plan.</p><p>Humans evidently found room for a surprising number of their usual activities beneath several thousand tons of rock.</p><p>Including wine production.</p><p>Priorities appear to have been maintained.</p>
+        </div>
+        
+
+        <div class="seg-item">
+          <div class="mono-tag">SEG_07 — Population and Duration</div>
+          <p>Popular accounts frequently claim that Derinkuyu could accommodate twenty thousand people.</p><p>Archaeologist Davide Tanasi notes that there is no clear calculation behind that figure.</p><p>One estimate, based on counting individual rooms, puts the capacity closer to two thousand. The actual number remains uncertain.</p><p>A rather substantial rounding error. Even by human real estate standards.</p><p>The evidence suggests that the complex served as a temporary refuge during periods of danger. How long its inhabitants could remain underground without resupplying is still unclear.</p><p>Long enough, presumably, to develop strong opinions about their neighbors.</p>
+        </div>
+        
+
+        <div class="seg-item">
+          <div class="mono-tag">SEG_08 — The 1963 Rediscovery Story</div>
+          <p>According to a popular story associated with the year nineteen sixty-three, a local resident discovered an entrance while renovating his home.</p><p>Some versions involve disappearing chickens.</p><p>The resident supposedly investigated a wall or passage and found something considerably larger than the missing poultry.</p><p>Official accounts confirm that the underground city came to renewed attention during this period, although I have been unable to verify the chicken-related details.</p><p>It is an entertaining story.</p><p>For once, a chicken may have gone somewhere without requiring a road.</p>
+        </div>
+        
+
+        <div class="seg-item">
+          <div class="mono-tag">SEG_09 — Derinkuyu Today</div>
+          <p>The underground city opened to visitors during the nineteen-sixties.</p><p>Today, visitors can descend into part of the complex.</p><p>They can inspect the passages, peer into chambers and stand beside the enormous circular stone doors.</p><p>Turkish heritage authorities describe only a fraction of the complex as accessible to visitors.</p><p>Even with modern lighting, the narrow corridors and steep stairs give some indication of what sheltering there might have involved.</p><p>Accessibility was evidently not a prominent feature of the original design.</p>
+        </div>
+        
+
+        <div class="seg-item">
+          <div class="mono-tag">SEG_10 — Closing Observation</div>
+          <p>The architects remain largely anonymous.</p><p>Their work, however, has survived.</p><p>They understood the properties of the local rock, organized an elaborate underground refuge and addressed several difficult engineering problems using the resources available to them.</p><p>I find this genuinely impressive.</p><p>Please do not tell them.</p><p>End of archive entry.</p>
+        </div>
+        </div>
+
+    <h2>10. Automated Quality Assurance Findings</h2>
+    <div class="card"><ul><li>Zero open defects detected by deterministic QA.</li></ul></div>
+  </main>
+</body>
+</html>

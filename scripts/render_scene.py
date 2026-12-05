@@ -39,13 +39,13 @@ def render_audition_stills(episode_id: str, force: bool = False, only_id: str | 
             "final_name": "still_02_architectural_cutaway.png",
             "tag": "ARCHIVE ENTRY 001 // SECTION",
             "label": "Illustrative Subterranean Network & Well Depth",
-            "note": "ILLUSTRATIVE RECONSTRUCTION (NOT AN EXACT ARCHAEOLOGICAL SURVEY)",
+            "note": "ILLUSTRATIVE RECONSTRUCTION — NOT AN EXACT ARCHAEOLOGICAL SURVEY",
             "scale_markers": [
                 (0.00, "0 m — SURFACE VILLAGE"),
                 (0.24, "~18 m — STABLES, WINERY & SCHOOL"),
-                (0.51, "~45 m — OCCUPIED CHAMBERS & CHURCH"),
-                (0.64, "~55 m — VENTILATION / WATER SHAFT"),
-                (0.96, "~85 m — MAX WELL DEPTH (OFFICIAL EST.)"),
+                (0.53, "~45 m — OCCUPIED CHAMBERS & CHURCH"),
+                (0.67, "~55 m — VENTILATION / WATER SHAFT"),
+                (0.99, "~85 m — MAX WELL DEPTH (OFFICIAL EST.)"),
             ],
         },
         {
@@ -54,8 +54,8 @@ def render_audition_stills(episode_id: str, force: bool = False, only_id: str | 
             "raw_name": "still_03_raw.png",
             "final_name": "still_03_inhabitant_stone_door.png",
             "tag": "ARCHIVE ENTRY 001 // DEFENSE",
-            "label": "Circular Rolling Stone Door & Single-File Tunnel",
-            "note": "HUMAN SCALE (~1.70 m) — ILLUSTRATIVE RECONSTRUCTION OF DEFENSIVE CHOKEPOINT",
+            "label": "Circular Rolling Stone Door & Single-File Chokepoint",
+            "note": "ILLUSTRATIVE RECONSTRUCTION — DOOR MASS EST. ~200–500 kg (UNVERIFIED RANGE)",
             "scale_markers": None,
         },
     ]
@@ -126,7 +126,7 @@ def render_audition_stills(episode_id: str, force: bool = False, only_id: str | 
     sheet_items = [
         (previews_dir / "still_01_underground_chamber.png", "01. Carved Volcanic Tuff Winery & Storage Cavern"),
         (previews_dir / "still_02_architectural_cutaway.png", "02. Museum Cutaway (~45m Chambers / ~55m Shaft / ~85m Well)"),
-        (previews_dir / "still_03_inhabitant_stone_door.png", "03. Rigged Inhabitant & 500 kg Rolling Stone Door"),
+        (previews_dir / "still_03_inhabitant_stone_door.png", "03. Rigged Inhabitant & Rolling Stone Door (~200-500kg Est.)"),
     ]
     build_contact_sheet(sheet_items, ep_path / "exports" / "storyboard.jpg", cols=3)
     build_contact_sheet(sheet_items, PROJECT_ROOT / "review_portal" / "storyboard.jpg", cols=3)
@@ -138,7 +138,7 @@ def render_audition_stills(episode_id: str, force: bool = False, only_id: str | 
     )
 
     summary = {"episode_id": episode_id, "mode": "audition-stills", "total_elapsed_sec": total_sec, "stills": results}
-    record_render_metric(episode_id, "stage_1_audition_stills_v2", summary)
+    record_render_metric(episode_id, "stage_1_audition_stills_v3", summary)
     save_json(ep_path / "review" / "stills_manifest.json", summary)
     return summary
 

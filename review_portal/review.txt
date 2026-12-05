@@ -1,6 +1,6 @@
 STATUS: stage_1_auditions_pending_approval
-VISUAL_REVISION: stage_1_v2_overhaul
-GENERATED_AT: 2026-12-05T16:08:02Z
+VISUAL_REVISION: stage_1_v3_overhaul
+GENERATED_AT: 2026-12-05T17:37:17Z
 EPISODE: ep001_derinkuyu
 QA_BLOCKED: False
 VOICE_AUDITIONS_READY: True

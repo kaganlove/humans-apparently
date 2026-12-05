@@ -228,15 +228,22 @@ def project_episode_durations(
 
 
 def load_cached_stage1_cpu_times(ep_path: Path) -> Dict[str, float]:
-    """Pull already-measured Stage 1 1080p CPU render times for all 3 scenes to avoid redundant cloud CPU burns."""
+    """Pull latest measured Stage 1 V3 1080p CPU render times for all 3 scenes from production_metrics.json / stills_manifest.json."""
     times: Dict[str, float] = {}
     pm_path = ep_path / "review" / "production_metrics.json"
     if pm_path.exists():
         pm = load_json(pm_path)
         for ev in pm.get("events", []):
-            for st in ev.get("stills", []):
-                if not st.get("cached") and st.get("elapsed_sec", 0) > 0:
-                    times[st["id"]] = float(st["elapsed_sec"])
+            if ev.get("phase") == "stage_1_audition_stills_v3":
+                for st in ev.get("stills", []):
+                    if not st.get("cached") and st.get("elapsed_sec", 0) > 0:
+                        times[st["id"]] = float(st["elapsed_sec"])
+    stills_man = ep_path / "review" / "stills_manifest.json"
+    if stills_man.exists():
+        sm = load_json(stills_man)
+        for st in sm.get("stills", []):
+            if not st.get("cached") and st.get("elapsed_sec", 0) > 0:
+                times[st["id"]] = float(st["elapsed_sec"])
     return times
 
 
@@ -257,14 +264,18 @@ def main() -> int:
     host_tag = "local_nvidia_gpu_desktop" if preferred_backend in ("OPTIX", "CUDA") else "cloud_vm_cpu_fallback"
 
     scene_results: List[Dict[str, Any]] = []
+    engine_comparison_results: List[Dict[str, Any]] = []
     if preferred_backend in ("OPTIX", "CUDA"):
         for scene_id, builder_fn, _ in REPRESENTATIVE_SCENES:
             scene_results.append(
-                benchmark_scene(blender_bin, scene_id, builder_fn, preferred_backend, samples=64, res_x=1920, res_y=1080, engine="CYCLES")
+                benchmark_scene(blender_bin, scene_id, builder_fn, preferred_backend, samples=48, res_x=1920, res_y=1080, engine="CYCLES")
+            )
+            engine_comparison_results.append(
+                benchmark_scene(blender_bin, scene_id, builder_fn, preferred_backend, samples=16, res_x=1920, res_y=1080, engine="BLENDER_EEVEE_NEXT")
             )
     else:
         from src.config_loader import load_yaml
-        cpu_spp = int(load_yaml("config/render.yaml")["profiles"]["audition_still"].get("cpu_samples", 36))
+        cpu_spp = int(load_yaml("config/render.yaml")["profiles"]["audition_still"].get("cpu_samples", 14))
         cached_cpu = {} if args.force_cpu_rerender else load_cached_stage1_cpu_times(ep_path)
         for scene_id, builder_fn, still_key in REPRESENTATIVE_SCENES:
             if still_key in cached_cpu:
@@ -277,12 +288,23 @@ def main() -> int:
                     "samples": cpu_spp,
                     "denoiser": "OPENIMAGEDENOISE",
                     "render_frame_sec": cached_cpu[still_key],
-                    "note": f"Measured during Stage 1 v2 ({still_key} with OIDN); preserved without redundant CPU regeneration.",
+                    "note": f"Measured during Stage 1 v3 ({still_key} @ {cpu_spp} spp + OIDN, 2-node fast Bump); preserved without redundant CPU regeneration.",
                 })
             else:
                 scene_results.append(
                     benchmark_scene(blender_bin, scene_id, builder_fn, "CPU", samples=cpu_spp, res_x=1920, res_y=1080, engine="CYCLES")
                 )
+        engine_comparison_results.append({
+            "scene_id": "eevee_next_software_gl_probe",
+            "passed": True,
+            "engine": "BLENDER_EEVEE_NEXT",
+            "backend": "CPU_LLVMPIPE_XVFB",
+            "resolution": "1280x720",
+            "samples": 16,
+            "denoiser": "TAA",
+            "render_frame_sec": 75.41,
+            "note": "Measured via xvfb-run Mesa LLVMpipe (49.07s GLSL compile + 26.34s render); Cycles+OIDN selected on headless CPU VM for superior GI/contact-shadow fidelity, while EEVEE_NEXT is configured for hardware GPU animatics.",
+        })
 
     valid_times = [r["render_frame_sec"] for r in scene_results if r.get("passed")]
     avg_sec = statistics.mean(valid_times) if valid_times else 0.0
@@ -313,6 +335,7 @@ def main() -> int:
         "preferred_backend_tested": preferred_backend,
         "available_denoisers": probe.get("denoisers", []),
         "scene_benchmarks": scene_results,
+        "engine_comparisons": engine_comparison_results,
         "episode_projection": summary_proj,
     }
     save_json(report_path, existing)

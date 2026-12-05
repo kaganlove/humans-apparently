@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build permanent mobile-accessible static HTML QA portal with revision-hashed assets, side-by-side V1/V2 composites, and manifest-driven metrics."""
+"""Build permanent mobile-accessible V3 QA portal with revision-hashed V3 assets, V2 vs. V3 comparison sheets, 160x90 proof, motion preview, and manifest-driven metrics."""
 from __future__ import annotations
 
 import argparse
@@ -54,7 +54,7 @@ def _stage_versioned_asset(
     generated_override: Optional[str] = None,
     legacy_names: Tuple[str, ...] = (),
 ) -> Dict[str, object]:
-    """Copy asset to revision+hash-specific filename (eliminating stale HTTP caches) plus stable aliases."""
+    """Copy asset to revision+hash-specific filename plus stable aliases."""
     ext = src_path.suffix.lower()
     digest = _sha256_file(src_path)
     short8 = digest[:8]
@@ -65,7 +65,6 @@ def _stage_versioned_asset(
     dst_versioned = portal_assets / versioned_name
     shutil.copy2(src_path, dst_versioned)
 
-    # Clean revision alias (e.g. still_01_v2.png) + legacy canonical names
     clean_rev_name = f"{stem}_{rev_tag}{ext}"
     if clean_rev_name != versioned_name:
         shutil.copy2(src_path, portal_assets / clean_rev_name)
@@ -86,16 +85,19 @@ def _stage_versioned_asset(
 
 
 def _build_side_by_side_composite(
-    v1_path: Path,
-    v2_path: Path,
-    v1_info: Dict[str, object],
-    v2_info: Dict[str, object],
+    prev_path: Path,
+    curr_path: Path,
+    prev_info: Dict[str, object],
+    curr_info: Dict[str, object],
+    prev_score_label: str,
+    curr_score_label: str,
     title: str,
     portal_assets: Path,
     comp_stem: str,
+    comp_rev_tag: str,
     fonts_cfg: Dict[str, str],
 ) -> Dict[str, object]:
-    """Create a single side-by-side V1 vs. V2 comparison image with revision, timestamp, and SHA-256 footer."""
+    """Create a single side-by-side comparison sheet with revision, UTC timestamp, and SHA-256 footer."""
     panel_w, panel_h = 1220, 686
     pad = 28
     top_h = 74
@@ -103,43 +105,40 @@ def _build_side_by_side_composite(
     canvas_w = pad * 3 + panel_w * 2
     canvas_h = top_h + panel_h + bot_h
 
-    canvas = Image.new("RGB", (canvas_w, canvas_h), (25, 29, 33))  # #191D21
+    canvas = Image.new("RGB", (canvas_w, canvas_h), (25, 29, 33))
     draw = ImageDraw.Draw(canvas)
 
-    f_title = _load_font(fonts_cfg["sans_bold"], 28)
+    f_title = _load_font(fonts_cfg["sans_bold"], 27)
     f_badge = _load_font(fonts_cfg["mono_medium"], 20)
     f_meta = _load_font(fonts_cfg["mono_medium"], 17)
 
-    # Top title bar
-    draw.text((pad, 22), f"{title} — SIDE-BY-SIDE V1 vs. V2", fill=(216, 160, 92), font=f_title)
+    draw.text((pad, 22), f"{title} — SIDE-BY-SIDE {comp_rev_tag.upper().replace('_', ' ')}", fill=(216, 160, 92), font=f_title)
 
-    im1 = Image.open(v1_path).convert("RGB").resize((panel_w, panel_h), Image.Resampling.LANCZOS)
-    im2 = Image.open(v2_path).convert("RGB").resize((panel_w, panel_h), Image.Resampling.LANCZOS)
+    im1 = Image.open(prev_path).convert("RGB").resize((panel_w, panel_h), Image.Resampling.LANCZOS)
+    im2 = Image.open(curr_path).convert("RGB").resize((panel_w, panel_h), Image.Resampling.LANCZOS)
 
     x1, x2 = pad, pad * 2 + panel_w
     y_img = top_h
     canvas.paste(im1, (x1, y_img))
     canvas.paste(im2, (x2, y_img))
 
-    # Subtle borders (#51463C for V1, #659F9C for V2)
     draw.rectangle([x1 - 2, y_img - 2, x1 + panel_w + 1, y_img + panel_h + 1], outline=(81, 70, 60), width=2)
     draw.rectangle([x2 - 2, y_img - 2, x2 + panel_w + 1, y_img + panel_h + 1], outline=(101, 159, 156), width=3)
 
-    # Footer metadata beneath each panel
     yf1 = y_img + panel_h + 12
     yf2 = yf1 + 28
-    draw.text((x1, yf1), f"BEFORE — {v1_info['visual_revision']} (45/100)", fill=(182, 161, 138), font=f_badge)
+    draw.text((x1, yf1), f"BEFORE — {prev_info['visual_revision']} ({prev_score_label})", fill=(182, 161, 138), font=f_badge)
     draw.text(
         (x1, yf2),
-        f"Generated: {v1_info['generated_at']}  |  SHA-256: {v1_info['sha256_short']}",
+        f"Generated: {prev_info['generated_at']}  |  SHA-256: {prev_info['sha256_short']}",
         fill=(230, 218, 200),
         font=f_meta,
     )
 
-    draw.text((x2, yf1), f"AFTER — {v2_info['visual_revision']} (OVERHAULED)", fill=(101, 159, 156), font=f_badge)
+    draw.text((x2, yf1), f"AFTER — {curr_info['visual_revision']} ({curr_score_label})", fill=(101, 159, 156), font=f_badge)
     draw.text(
         (x2, yf2),
-        f"Generated: {v2_info['generated_at']}  |  SHA-256: {v2_info['sha256_short']}",
+        f"Generated: {curr_info['generated_at']}  |  SHA-256: {curr_info['sha256_short']}",
         fill=(230, 218, 200),
         font=f_meta,
     )
@@ -151,8 +150,8 @@ def _build_side_by_side_composite(
         tmp_path,
         portal_assets,
         stem=comp_stem,
-        rev_tag="v1_vs_v2",
-        visual_revision="stage_1_v2_overhaul_comparison",
+        rev_tag=comp_rev_tag,
+        visual_revision=f"stage_1_v3_overhaul_{comp_rev_tag}",
         generated_override=gen_ts,
         legacy_names=(f"{comp_stem}.jpg",),
     )
@@ -186,6 +185,7 @@ def build_dashboard(episode_id: str) -> Path:
     cost = load_json(ep_path / "review" / "cost_estimate_report.json") if (ep_path / "review" / "cost_estimate_report.json").exists() else {}
     qa = load_json(ep_path / "review" / "qa_report.json") if (ep_path / "review" / "qa_report.json").exists() else {}
     stills_man = load_json(ep_path / "review" / "stills_manifest.json") if (ep_path / "review" / "stills_manifest.json").exists() else {}
+    motion_man = load_json(ep_path / "review" / "motion_preview_manifest.json") if (ep_path / "review" / "motion_preview_manifest.json").exists() else {}
     seg07_rev = load_json(ep_path / "review" / "proposed_segment_07_revision.json") if (ep_path / "review" / "proposed_segment_07_revision.json").exists() else {}
     gpu_bench = load_json(ep_path / "review" / "gpu_benchmark_report.json") if (ep_path / "review" / "gpu_benchmark_report.json").exists() else {}
 
@@ -194,12 +194,11 @@ def build_dashboard(episode_id: str) -> Path:
     portal_assets.mkdir(parents=True, exist_ok=True)
     (portal / ".nojekyll").write_text("", encoding="utf-8")
 
-    # Remove old hashed image variants in portal_assets before staging current hashes (keep audio untouched!)
+    # Clean stale image/video variants in portal_assets before staging fresh V3/V2/V1 files (keep audio untouched!)
     for old_f in portal_assets.iterdir():
-        if old_f.is_file() and old_f.suffix.lower() in (".png", ".jpg"):
+        if old_f.is_file() and old_f.suffix.lower() in (".png", ".jpg", ".mp4"):
             old_f.unlink()
 
-    # Authoritative manifest metrics (zero hardcoded stale numbers!)
     ed_metrics = qa.get("editorial_metrics") or {}
     nar_plan = cost.get("full_narration_plan") or {}
     aud_plan = cost.get("auditions_plan") or {}
@@ -232,7 +231,7 @@ def build_dashboard(episode_id: str) -> Path:
     active_3d_frames = int(latest_proj.get("smart_3d_rendered_frames") or 6911)
     total_ep_frames = int(latest_proj.get("total_episode_frames") or 9600)
 
-    measured_spp = 18
+    measured_spp = 14
     for env_val in envs_dict.values():
         sbs = env_val.get("scene_benchmarks") or []
         if sbs and sbs[0].get("samples"):
@@ -240,54 +239,69 @@ def build_dashboard(episode_id: str) -> Path:
             break
 
     v1_commit_ts = _git_commit_iso("d532bef")
-    baseline_dir = ep_path / "previews" / "baseline_v1"
+    v2_commit_ts = _git_commit_iso("e2680dc")
+    baseline_v1_dir = ep_path / "previews" / "baseline_v1"
+    baseline_v2_dir = ep_path / "previews" / "baseline_v2"
     assets_ledger: Dict[str, Dict[str, object]] = {}
 
     still_specs = [
         (
             "still_01",
             "still_01_underground_chamber.png",
-            "before_still_01.png",
+            "still_01_v2.png",
             "still_01_v1.png",
+            "76/100",
             "Still 01 — Carved Volcanic Tuff Winery & Storage Cavern",
-            "Unified double-vaulted cavern shell, organic in-situ rock piers, recessed soot-stained oil-lamp niches, carved pressing vat, ribbed pithoi & arched rear staircase.",
-            "v1: Box room, cylindrical columns, floating pink lamp saucers, raw 9-spp grain",
-            f"v2: Sculpted double-vault cavern, trapezoidal rock piers, recessed soot lamp niches, ribbed pithoi, arched rear stair, {measured_spp}-spp OIDN",
+            "Multi-mineral buff & pale-ash volcanic tuff, cool air-shaft staircase bounce vs. warm oil-lamp niches with upward soot stains, feathered contact shadows, and grape-must pressing vat + catch basin.",
+            "v2 (76/100): Uniformly brown stone, even ambient fill, unstained niches & empty pressing trough",
+            f"v3: Multi-mineral ash/ochre tuff, soot plumes, cool shaft stair bounce, grape-must sirahane & feathered contact shadows ({measured_spp}-spp OIDN)",
         ),
         (
             "still_02",
             "still_02_architectural_cutaway.png",
-            "before_still_02.png",
+            "still_02_v2.png",
             "still_02_v1.png",
+            "72/100",
             "Still 02 — Museum Subterranean Cutaway & Well Depth",
-            "14 staggered vaulted chambers, diagonal stepped passages, Cappadocian masonry village & fairy chimneys, ~55m ventilation shaft vs. ~85m deepest well extent.",
-            "v1: Stacked horizontal parking-garage shelves, primitive boxes/cones, tiny text",
-            "v2: 14 staggered vaulted chambers, diagonal stepped tunnels, stone courtyard village & basalt-capped hoodoos, high-contrast mobile callouts",
+            "Irregular fractured volcanic bedrock (zero horizontal stripes), rectilinear excavated halls with pillars & rear doorways, terraced Cappadocian village & distant mesas, high-contrast depth callouts & survey disclaimer.",
+            "v2 (72/100): Repetitive horizontal geological stripes, bubble-like oval chambers & black sky void",
+            "v3: Irregular fractured bedrock (zero stripes), rectilinear rock-cut halls with doorways & pillars, mesa horizon & enlarged callouts",
         ),
         (
             "still_03",
             "still_03_inhabitant_stone_door.png",
-            "before_still_03.png",
+            "still_03_v2.png",
             "still_03_v1.png",
-            "Still 03 — Historical Inhabitant & 500 kg Rolling Stone Door",
-            "Rigged CC0 anatomical figure in woven hooded cloak & pleated tunic bracing against a chiseled millstone door in its carved wall slot and single-file stepped tunnel.",
-            "v1: Wooden ball-jointed mannequin, rectangular cutout doorway, noisy walls",
-            "v2: Rigged CC0 human in woven hooded cloak & belted pleated tunic bracing 500 kg chiseled stone wheel in horseshoe-arched stepped tunnel",
+            "65/100",
+            "Still 03 — Historical Inhabitant & Rolling Stone Door (~200–500 kg Illustrative Est.)",
+            "Low three-quarter 36mm cinema framing of rigged CC0 inhabitant leaning ~28° forward in asymmetric fibula-clasped slate-wool cloak, pressing both palms onto the chiseled basalt door rim across a glowing stepped chokepoint.",
+            "v2 (65/100): Upright stance, stiff bell cloak, flat straight-on camera & unqualified 500 kg label",
+            "v3: Deep ~28° forward rolling drive on outer chiseled rim, gravity-draped shoulder-clasped cloak, recessed track groove, 3/4 cinema angle & qualified ~200–500 kg est.",
         ),
     ]
 
     staged_stills = []
     compare_blocks = []
-    for short_id, v2_fname, legacy_before_name, v1_src_name, title, desc, v1_note, v2_note in still_specs:
-        v2_src = ep_path / "previews" / v2_fname
-        v1_src = baseline_dir / v1_src_name
+    for short_id, v3_fname, v2_src_name, v1_src_name, v2_score, title, desc, v2_note, v3_note in still_specs:
+        v3_src = ep_path / "previews" / v3_fname
+        v2_src = baseline_v2_dir / v2_src_name
+        v1_src = baseline_v1_dir / v1_src_name
+
+        v3_info = _stage_versioned_asset(
+            v3_src,
+            portal_assets,
+            stem=Path(v3_fname).stem,
+            rev_tag="v3",
+            visual_revision="stage_1_v3_overhaul",
+            legacy_names=(v3_fname, f"{short_id}_v3.png"),
+        )
         v2_info = _stage_versioned_asset(
             v2_src,
             portal_assets,
-            stem=Path(v2_fname).stem,
+            stem=short_id,
             rev_tag="v2",
             visual_revision="stage_1_v2_overhaul",
-            legacy_names=(v2_fname, f"{short_id}_v2.png"),
+            generated_override=v2_commit_ts,
         )
         v1_info = _stage_versioned_asset(
             v1_src,
@@ -296,72 +310,103 @@ def build_dashboard(episode_id: str) -> Path:
             rev_tag="v1",
             visual_revision="stage_1_v1_baseline",
             generated_override=v1_commit_ts,
-            legacy_names=(legacy_before_name,),
         )
-        comp_info = _build_side_by_side_composite(
-            v1_src, v2_src, v1_info, v2_info, title, portal_assets, f"compare_{short_id}", fonts_cfg
+        comp_v2_v3 = _build_side_by_side_composite(
+            v2_src, v3_src, v2_info, v3_info, v2_score, "V3 OVERHAULED", title, portal_assets, f"compare_{short_id}", "v2_vs_v3", fonts_cfg
         )
+        assets_ledger[f"{short_id}_v3"] = v3_info
         assets_ledger[f"{short_id}_v2"] = v2_info
         assets_ledger[f"{short_id}_v1"] = v1_info
-        assets_ledger[f"compare_{short_id}"] = comp_info
-        staged_stills.append((v2_info, title, desc))
-        compare_blocks.append((title, v1_info, v2_info, comp_info, v1_note, v2_note))
+        assets_ledger[f"compare_{short_id}_v2_vs_v3"] = comp_v2_v3
+        staged_stills.append((v3_info, title, desc))
+        compare_blocks.append((title, v2_score, v2_info, v3_info, comp_v2_v3, v2_note, v3_note))
 
-    # Stage revision-hashed thumbnails (V2 + V1 + side-by-side composites)
+    # Stage revision-hashed V3 thumbnails + V2 vs V3 comparison sheets + 160x90 readability proof!
     thumb_specs = [
         (
             "a",
             "Candidate A (Priority) — AN ENTIRE CITY BELOW",
             True,
-            "v1: Dark distant framing with ~50% empty black side margins",
-            "v2: Edge-to-edge sunlit Cappadocian village vs. luminous amber underground network legible at mobile size",
+            "70/100",
+            "v2 (70/100): Black sky void above village, striped rock & bubble chambers",
+            "v3: Sunlit Cappadocian sky & terraced stone village above vs. dark fractured rock & glowing excavated halls below (verified @ 160×90)",
         ),
         (
             "b",
             "Candidate B — WHY GO UNDERGROUND?",
             False,
-            "v1: Primitive wooden mannequin beside rectangular cutout doorway",
-            "v2: Grounded CC0 inhabitant in woven hooded cloak bracing chiseled 500 kg rolling stone door",
+            "V2 Baseline",
+            "v2: Flat frontal angle & upright cloak posture",
+            "v3: Dynamic 3/4 cinema angle, leaning rolling-door effort & glowing tunnel crescent",
         ),
         (
             "c",
             "Candidate C — BENEATH THE STREETS",
             False,
-            "v1: Noisy box room with cylindrical pillars and floating lamp saucers",
-            "v2: Sculpted double-vault volcanic tuff winery cavern, recessed soot lamp niches & ribbed pithoi",
+            "V2 Baseline",
+            "v2: Monochromatic brown chamber & dark rear staircase",
+            "v3: Cool air-shaft stair bounce vs. warm amber lamp-lit multi-mineral tuff cavern",
         ),
     ]
     staged_thumbs = []
-    for code, label, is_priority, t_v1_note, t_v2_note in thumb_specs:
+    micro_thumb_a_info = None
+    for code, label, is_priority, v2_t_score, t_v2_note, t_v3_note in thumb_specs:
         tp = ep_path / "exports" / f"thumbnail_{code}.jpg"
         tc = ep_path / "exports" / f"thumbnail_{code}_clean.jpg"
-        tv1 = baseline_dir / f"thumbnail_{code}_v1.jpg"
+        tmicro = ep_path / "exports" / f"thumbnail_{code}_160x90.jpg"
+        tv2 = baseline_v2_dir / f"thumbnail_{code}_v2.jpg"
+        tv1 = baseline_v1_dir / f"thumbnail_{code}_v1.jpg"
         if tp.exists():
-            t_v2_info = _stage_versioned_asset(
+            t_v3_info = _stage_versioned_asset(
                 tp,
                 portal_assets,
                 stem=f"thumbnail_{code}",
-                rev_tag="v2",
-                visual_revision="stage_1_v2_overhaul",
+                rev_tag="v3",
+                visual_revision="stage_1_v3_overhaul",
                 legacy_names=(f"thumbnail_{code}.jpg",),
             )
-            assets_ledger[f"thumbnail_{code}_v2"] = t_v2_info
+            assets_ledger[f"thumbnail_{code}_v3"] = t_v3_info
             clean_link = ""
             if tc.exists():
                 t_cln_info = _stage_versioned_asset(
                     tc,
                     portal_assets,
                     stem=f"thumbnail_{code}_clean",
-                    rev_tag="v2",
-                    visual_revision="stage_1_v2_overhaul",
+                    rev_tag="v3",
+                    visual_revision="stage_1_v3_overhaul",
                     legacy_names=(f"thumbnail_{code}_clean.jpg",),
                 )
-                assets_ledger[f"thumbnail_{code}_clean_v2"] = t_cln_info
-                clean_link = f'<a class="dl-link" href="{t_cln_info["rel_url"]}" target="_blank">Clean 720p (v2)</a>'
-            staged_thumbs.append((t_v2_info, label, clean_link, is_priority))
+                assets_ledger[f"thumbnail_{code}_clean_v3"] = t_cln_info
+                clean_link = f'<a class="dl-link" href="{t_cln_info["rel_url"]}" target="_blank">Clean 720p (v3)</a>'
 
+            if code == "a" and tmicro.exists():
+                micro_thumb_a_info = _stage_versioned_asset(
+                    tmicro,
+                    portal_assets,
+                    stem="thumbnail_a_160x90",
+                    rev_tag="v3",
+                    visual_revision="stage_1_v3_overhaul",
+                )
+                assets_ledger["thumbnail_a_160x90_v3"] = micro_thumb_a_info
+
+            staged_thumbs.append((t_v3_info, label, clean_link, is_priority))
+
+            if tv2.exists():
+                t_v2_info = _stage_versioned_asset(
+                    tv2,
+                    portal_assets,
+                    stem=f"thumbnail_{code}",
+                    rev_tag="v2",
+                    visual_revision="stage_1_v2_overhaul",
+                    generated_override=v2_commit_ts,
+                )
+                t_comp_info = _build_side_by_side_composite(
+                    tv2, tp, t_v2_info, t_v3_info, v2_t_score, "V3 OVERHAULED", f"Thumbnail {label}", portal_assets, f"compare_thumbnail_{code}", "v2_vs_v3", fonts_cfg
+                )
+                assets_ledger[f"thumbnail_{code}_v2"] = t_v2_info
+                assets_ledger[f"compare_thumbnail_{code}_v2_vs_v3"] = t_comp_info
+                compare_blocks.append((f"Thumbnail {label}", v2_t_score, t_v2_info, t_v3_info, t_comp_info, t_v2_note, t_v3_note))
             if tv1.exists():
-                legacy_b = (f"before_thumbnail_{code}.jpg",)
                 t_v1_info = _stage_versioned_asset(
                     tv1,
                     portal_assets,
@@ -369,14 +414,41 @@ def build_dashboard(episode_id: str) -> Path:
                     rev_tag="v1",
                     visual_revision="stage_1_v1_baseline",
                     generated_override=v1_commit_ts,
-                    legacy_names=legacy_b,
-                )
-                t_comp_info = _build_side_by_side_composite(
-                    tv1, tp, t_v1_info, t_v2_info, f"Thumbnail {label}", portal_assets, f"compare_thumbnail_{code}", fonts_cfg
                 )
                 assets_ledger[f"thumbnail_{code}_v1"] = t_v1_info
-                assets_ledger[f"compare_thumbnail_{code}"] = t_comp_info
-                compare_blocks.append((f"Thumbnail {label}", t_v1_info, t_v2_info, t_comp_info, t_v1_note, t_v2_note))
+
+    # Stage 10.5s Representative V3 Motion Preview MP4 if present
+    motion_html = ""
+    motion_mp4_src = ep_path / "previews" / "preview_v3_motion.mp4"
+    if motion_mp4_src.exists():
+        motion_info = _stage_versioned_asset(
+            motion_mp4_src,
+            portal_assets,
+            stem="preview_motion",
+            rev_tag="v3",
+            visual_revision="stage_1_v3_overhaul",
+            legacy_names=("preview_v3_motion.mp4",),
+        )
+        assets_ledger["motion_preview_v3"] = motion_info
+        dur_s = motion_man.get("duration_sec", 10.5)
+        n_fr = motion_man.get("native_3d_frames", 105)
+        motion_html = f"""
+    <h2>2. Representative {dur_s}s Animation Preview (Camera, Character, Stone Door &amp; Lighting Stability)</h2>
+    <div class="card proposed-border" style="border-color: var(--teal);">
+      <div class="card-head">
+        <strong>3-Shot V3 Motion Evaluation ({n_fr} Path-Traced Cycles+OIDN 3D Frames + Preserved Candidate A Audio)</strong>
+        <span class="badge teal">MOTION &amp; TEMPORAL CHECK</span>
+      </div>
+      <p class="small">Evaluates slow architectural camera dolly (Chamber), vertical subterranean descent (Cutaway), and coordinated character forward drive + rolling circular stone door + subtle lamp stability (Threshold Chokepoint).</p>
+      <video controls playsinline preload="metadata" poster="{assets_ledger['still_03_v3']['rel_url']}" style="width:100%; max-height:540px; border-radius:6px; background:#0E1114; margin-top:0.5rem;">
+        <source src="{motion_info['rel_url']}" type="video/mp4"/>
+      </video>
+      {_meta_caption_html(motion_info)}
+      <div class="dl-row">
+        <a class="dl-link" href="{motion_info['rel_url']}" download="{motion_info['filename']}">Download Representative Preview MP4 ({motion_info['sha256_short'][:8]})</a>
+      </div>
+    </div>
+    """
 
     # Copy playable + downloadable audition audio (preserving existing voice auditions untouched!)
     aud_rows_html = []
@@ -449,14 +521,28 @@ def build_dashboard(episode_id: str) -> Path:
                 </tr>
                 """
             )
+        for ec in env_info.get("engine_comparisons", []):
+            dn_lbl = f" + {ec['denoiser']}" if ec.get("denoiser") else ""
+            bench_rows.append(
+                f"""
+                <tr>
+                  <td class="mono">{html.escape(env_info.get('role', env_id))} (Engine Compare)</td>
+                  <td>{html.escape(gpu_names)}</td>
+                  <td class="mono">{html.escape(ec.get('scene_id', ''))} · {html.escape(ec.get('engine', ''))} ({html.escape(ec.get('backend', ''))})</td>
+                  <td class="mono">{html.escape(ec.get('resolution', ''))} @ {ec.get('samples')} samples{html.escape(dn_lbl)}</td>
+                  <td class="mono">{ec.get('render_frame_sec')} s / frame</td>
+                  <td class="mono">See engine selection note</td>
+                </tr>
+                """
+            )
     if not any("local_nvidia_gpu_desktop" in k for k in envs_dict):
         bench_rows.append(
             """
             <tr>
               <td class="mono">local_nvidia_gpu_desktop (Pending)</td>
-              <td>Windows Local NVIDIA GPU (OptiX)</td>
-              <td class="mono">All 3 Scenes · CYCLES (OPTIX)</td>
-              <td class="mono">1920x1080 @ 64 spp + OptiX Denoise</td>
+              <td>Windows Local NVIDIA GPU (OptiX vs. EEVEE_NEXT)</td>
+              <td class="mono">All 3 Scenes · CYCLES (OPTIX) &amp; EEVEE_NEXT</td>
+              <td class="mono">1920x1080 @ 48 spp OptiX vs. 16 spp EEVEE_NEXT</td>
               <td class="mono">Run <code>.\\scripts\\run_windows_gpu.ps1 -Action benchmark -Push</code></td>
               <td class="mono">Avg &amp; Worst-Case reported automatically</td>
             </tr>
@@ -499,16 +585,16 @@ def build_dashboard(episode_id: str) -> Path:
     stills_html = "\n".join(
         f"""
         <div class="still-card proposed-border">
-          <a href="{v2_info['rel_url']}" target="_blank"><img src="{v2_info['rel_url']}" alt="{html.escape(title)}" loading="eager"/></a>
+          <a href="{v3_info['rel_url']}" target="_blank"><img src="{v3_info['rel_url']}" alt="{html.escape(title)}" loading="eager"/></a>
           <div class="still-meta">
             <strong>{html.escape(title)}</strong>
-            {_meta_caption_html(v2_info)}
+            {_meta_caption_html(v3_info)}
             <p class="small">{html.escape(desc)}</p>
-            <a class="dl-link" href="{v2_info['rel_url']}" download="{v2_info['filename']}">Download 1080p PNG (v2 · {v2_info['sha256_short'][:8]})</a>
+            <a class="dl-link" href="{v3_info['rel_url']}" download="{v3_info['filename']}">Download 1080p PNG (v3 · {v3_info['sha256_short'][:8]})</a>
           </div>
         </div>
         """
-        for v2_info, title, desc in staged_stills
+        for v3_info, title, desc in staged_stills
     )
 
     compare_html = "\n".join(
@@ -517,36 +603,49 @@ def build_dashboard(episode_id: str) -> Path:
           <div class="card-head">
             <strong>{html.escape(ctitle)}</strong>
             <div class="dl-row" style="margin-top:0">
-              <a class="dl-link" href="{comp_info['rel_url']}" target="_blank">Open Single-File Side-by-Side Sheet ({comp_info['sha256_short'][:8]})</a>
-              <span class="badge teal">V1 vs. V2 VERIFIED</span>
+              <a class="dl-link" href="{comp_info['rel_url']}" target="_blank">Open Single-File V2 vs. V3 Sheet ({comp_info['sha256_short'][:8]})</a>
+              <span class="badge teal">V2 ({html.escape(v2_sc)}) vs. V3</span>
             </div>
           </div>
           <div class="sbs-composite-wrap">
-            <a href="{comp_info['rel_url']}" target="_blank"><img class="sbs-img" src="{comp_info['rel_url']}" alt="Side-by-Side V1 vs V2: {html.escape(ctitle)}" loading="lazy"/></a>
+            <a href="{comp_info['rel_url']}" target="_blank"><img class="sbs-img" src="{comp_info['rel_url']}" alt="Side-by-Side V2 vs V3: {html.escape(ctitle)}" loading="lazy"/></a>
             {_meta_caption_html(comp_info)}
           </div>
           <div class="grid-2">
             <div class="still-card">
-              <a href="{v1_info['rel_url']}" target="_blank"><img src="{v1_info['rel_url']}" alt="Before V1: {html.escape(ctitle)}" loading="lazy"/></a>
+              <a href="{v2_info['rel_url']}" target="_blank"><img src="{v2_info['rel_url']}" alt="Before V2: {html.escape(ctitle)}" loading="lazy"/></a>
               <div class="still-meta">
-                <span class="badge">BEFORE (V1 — 45/100)</span>
-                {_meta_caption_html(v1_info)}
+                <span class="badge">BEFORE (V2 — {html.escape(v2_sc)})</span>
+                {_meta_caption_html(v2_info)}
                 <p class="small">{html.escape(b_note)}</p>
               </div>
             </div>
             <div class="still-card proposed-border">
-              <a href="{v2_info['rel_url']}" target="_blank"><img src="{v2_info['rel_url']}" alt="After V2: {html.escape(ctitle)}" loading="lazy"/></a>
+              <a href="{v3_info['rel_url']}" target="_blank"><img src="{v3_info['rel_url']}" alt="After V3: {html.escape(ctitle)}" loading="lazy"/></a>
               <div class="still-meta">
-                <span class="badge teal">AFTER (V2 — OVERHAULED)</span>
-                {_meta_caption_html(v2_info)}
+                <span class="badge teal">AFTER (V3 — OVERHAULED)</span>
+                {_meta_caption_html(v3_info)}
                 <p class="small">{html.escape(a_note)}</p>
               </div>
             </div>
           </div>
         </div>
         """
-        for ctitle, v1_info, v2_info, comp_info, b_note, a_note in compare_blocks
+        for ctitle, v2_sc, v2_info, v3_info, comp_info, b_note, a_note in compare_blocks
     )
+
+    micro_proof_html = ""
+    if micro_thumb_a_info is not None:
+        micro_proof_html = f"""
+        <div class="card" style="margin-top:0.85rem; display:flex; flex-wrap:wrap; align-items:center; gap:1.2rem;">
+          <img src="{micro_thumb_a_info['rel_url']}" width="160" height="90" alt="Candidate A 160x90 Readability Test" style="width:160px; height:90px; border:1px solid var(--teal); border-radius:4px; flex-shrink:0;"/>
+          <div style="flex:1; min-width:240px;">
+            <strong>1:1 Mobile Feed Readability Proof (160×90 Pixels — Candidate A)</strong>
+            {_meta_caption_html(micro_thumb_a_info)}
+            <p class="small">Actual 160×90 downscaled asset verifying daylight-above vs. warm-chambers-below contrast and title legibility at micro thumbnail scale.</p>
+          </div>
+        </div>
+        """
 
     thumbs_html = "\n".join(
         f"""
@@ -555,7 +654,7 @@ def build_dashboard(episode_id: str) -> Path:
           <div class="still-meta">
             <strong>{html.escape(lbl)}</strong>
             {_meta_caption_html(t_info)}
-            <div class="dl-row"><a class="dl-link" href="{t_info['rel_url']}" download="{t_info['filename']}">Download 720p (v2 · {t_info['sha256_short'][:8]})</a> {clean_link}</div>
+            <div class="dl-row"><a class="dl-link" href="{t_info['rel_url']}" download="{t_info['filename']}">Download 720p (v3 · {t_info['sha256_short'][:8]})</a> {clean_link}</div>
           </div>
         </div>
         """
@@ -567,9 +666,10 @@ def build_dashboard(episode_id: str) -> Path:
         "channel": "Humans, Apparently",
         "episode_id": episode_id,
         "phase": ep_cfg["status"],
-        "visual_revision": "stage_1_v2_overhaul",
+        "visual_revision": "stage_1_v3_overhaul",
+        "recoverable_baselines": ["stage_1_v1_baseline", "stage_1_v2_overhaul"],
         "generated_at": portal_gen_ts,
-        "cache_busted_review_url": "https://kaganlove.github.io/humans-apparently-qa/v2.html",
+        "cache_busted_review_url": "https://kaganlove.github.io/humans-apparently-qa/v3.html",
         "auditions_synthesized": bool(audition.get("api_key_configured")),
         "qa_publication_blocked": qa.get("publication_blocked", False),
         "narration_words": total_words,
@@ -581,6 +681,7 @@ def build_dashboard(episode_id: str) -> Path:
         "classified_claims_count": claims_count,
         "smart_3d_active_frames": active_3d_frames,
         "stills_render_elapsed_sec": stills_man.get("total_elapsed_sec"),
+        "motion_preview": motion_man or None,
         "assets_sha256": assets_ledger,
     }
     save_json(portal / "manifest.json", manifest_summary)
@@ -588,14 +689,14 @@ def build_dashboard(episode_id: str) -> Path:
         "# Humans, Apparently — QA Review Portal\n\n"
         "Live endpoints:\n"
         "- Primary: https://kaganlove.github.io/humans-apparently-qa/\n"
-        "- Cache-busted V2 route: https://kaganlove.github.io/humans-apparently-qa/v2.html\n\n"
+        "- Cache-busted V3 route: https://kaganlove.github.io/humans-apparently-qa/v3.html\n\n"
         "Sanitized static QA artifacts for Episode 001 (*Derinkuyu*): preserved voice auditions (`assets/audition_A/B/C.mp3`), "
-        "content-addressed V2 overhauled 1080p stills, side-by-side V1 vs. V2 comparison sheets, 720p thumbnails, `manifest.json`, `qa-report.json`, `timeline.json`, and `gpu-benchmark.json`.\n",
+        "content-addressed V3 overhauled 1080p stills, V2 vs. V3 side-by-side comparison sheets, 10.5s motion preview MP4, 720p + 160x90 thumbnails, `manifest.json`, `qa-report.json`, and `gpu-benchmark.json`.\n",
         encoding="utf-8",
     )
     (portal / "review.txt").write_text(
         f"STATUS: {ep_cfg['status']}\n"
-        f"VISUAL_REVISION: stage_1_v2_overhaul\n"
+        f"VISUAL_REVISION: stage_1_v3_overhaul\n"
         f"GENERATED_AT: {portal_gen_ts}\n"
         f"EPISODE: {episode_id}\n"
         f"QA_BLOCKED: {qa.get('publication_blocked', False)}\n"
@@ -606,18 +707,19 @@ def build_dashboard(episode_id: str) -> Path:
         f"SMART_3D_FRAMES: {active_3d_frames}\n",
         encoding="utf-8",
     )
-    save_json(ep_path / "exports" / "production_metrics.json", {
+    prev_pm_path = ep_path / "review" / "production_metrics.json"
+    prev_events = (load_json(prev_pm_path).get("events", []) if prev_pm_path.exists() else [])
+    pm_payload = {
+        "episode_id": episode_id,
+        "events": prev_events,
         "manifest": manifest_summary,
         "cost_estimate": cost,
         "stills": stills_man,
+        "motion_preview": motion_man,
         "gpu_benchmark": gpu_bench,
-    })
-    save_json(ep_path / "review" / "production_metrics.json", {
-        "manifest": manifest_summary,
-        "cost_estimate": cost,
-        "stills": stills_man,
-        "gpu_benchmark": gpu_bench,
-    })
+    }
+    save_json(ep_path / "exports" / "production_metrics.json", pm_payload)
+    save_json(prev_pm_path, pm_payload)
 
     page = f"""<!DOCTYPE html>
 <html lang="en">
@@ -627,7 +729,7 @@ def build_dashboard(episode_id: str) -> Path:
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"/>
   <meta http-equiv="Pragma" content="no-cache"/>
   <meta http-equiv="Expires" content="0"/>
-  <title>Humans, Apparently — EP001 Derinkuyu QA Portal (stage_1_v2_overhaul)</title>
+  <title>Humans, Apparently — EP001 Derinkuyu QA Portal (stage_1_v3_overhaul)</title>
   <style>
     :root {{
       --bg: #191D21; --panel: #22272C; --stone: #51463C;
@@ -680,7 +782,7 @@ def build_dashboard(episode_id: str) -> Path:
       <div class="eyebrow">Humans, Apparently · Mobile &amp; Desktop QA Portal · Portal Built {portal_gen_ts}</div>
       <h1>Episode 001: The City Humans Built Beneath Their Own City</h1>
     </div>
-    <div><span class="badge teal">APPROVAL GATE 1 — REVISION: stage_1_v2_overhaul</span></div>
+    <div><span class="badge teal">APPROVAL GATE 1 — REVISION: stage_1_v3_overhaul</span></div>
   </header>
   <main>
     <div class="metrics-row">
@@ -690,24 +792,27 @@ def build_dashboard(episode_id: str) -> Path:
       <div class="metric"><div class="small">Automated QA</div><div class="val">{qa.get('summary_counts', {}).get('critical', 0)} Critical</div><div class="small"><a class="dl-link" href="qa-report.json">qa-report.json</a> · <a class="dl-link" href="manifest.json">manifest.json</a></div></div>
     </div>
 
-    <h2>1. Representative 1920×1080 Cycles + OIDN Stills (Revision-Hashed V2 Assets)</h2>
-    <p class="small">All image URLs include explicit revision tags and SHA-256 prefixes to guarantee zero browser/CDN cache collisions.</p>
+    <h2>1. Representative 1920×1080 Cycles + OIDN Stills (Revision-Hashed V3 Assets)</h2>
+    <p class="small">All asset URLs embed explicit V3 revision tags and SHA-256 prefixes to guarantee zero browser/CDN cache collisions. V1 and V2 baselines remain preserved.</p>
     <div class="grid-3">{stills_html}</div>
 
-    <h2>2. Side-by-Side V1 vs. V2 Visual Comparisons (Composite Sheets &amp; Full-Resolution Pairs)</h2>
-    <p class="small">Each block provides both a single-file side-by-side comparison sheet and clickable full-resolution V1 / V2 renders with verified SHA-256 hashes.</p>
+    {motion_html}
+
+    <h2>3. Side-by-Side V2 vs. V3 Visual Comparisons (Composite Sheets &amp; Full-Resolution Pairs)</h2>
+    <p class="small">Compares the recoverable Stage 1 V2 baseline (71/100 overall) directly against the targeted V3 overhaul.</p>
     {compare_html}
 
-    <h2>3. Thumbnail Candidates (1280×720 — Prioritizing Candidate A Cutaway)</h2>
+    <h2>4. Thumbnail Candidates (1280×720 + 160×90 Readability Proof — Prioritizing Candidate A)</h2>
     <div class="grid-3">{thumbs_html}</div>
+    {micro_proof_html}
 
-    <h2>4. Voice Audition Candidates — The Archivist (-16 LUFS Matched, Preserved)</h2>
+    <h2>5. Voice Audition Candidates — The Archivist (-16 LUFS Matched, Preserved)</h2>
     <p class="small">Excerpt ({aud_plan.get('excerpt_characters', 443)} chars): "{html.escape(audition.get('excerpt', ''))}"</p>
     <div class="grid-3">{''.join(aud_rows_html)}</div>
 
     {seg07_html}
 
-    <h2>5. Rendering Benchmark &amp; Full-Episode Duration Projection ({active_3d_frames:,} Active 3D Frames / {total_ep_frames:,} Total)</h2>
+    <h2>6. Rendering Benchmark &amp; Engine Comparison ({active_3d_frames:,} Active 3D Frames / {total_ep_frames:,} Total)</h2>
     <div class="table-wrap">
       <table>
         <thead><tr><th>Environment</th><th>GPU / Hardware</th><th>Engine</th><th>Settings</th><th>Measured Frame</th><th>Projected Ep001</th></tr></thead>
@@ -715,10 +820,10 @@ def build_dashboard(episode_id: str) -> Path:
       </table>
     </div>
 
-    <h2>6. Validated Historical Sources</h2>
+    <h2>7. Validated Historical Sources</h2>
     <div class="card"><ul class="sources-list">{sources_html}</ul></div>
 
-    <h2>7. Claim Classification Ledger (fact_check.json — {claims_count} Classified Claims)</h2>
+    <h2>8. Claim Classification Ledger (fact_check.json — {claims_count} Classified Claims)</h2>
     <div class="table-wrap">
       <table>
         <thead><tr><th>ID</th><th>Classification</th><th>Claim</th><th>Segments</th><th>Sources</th></tr></thead>
@@ -726,10 +831,10 @@ def build_dashboard(episode_id: str) -> Path:
       </table>
     </div>
 
-    <h2>8. Narration Script (10 Segments — {total_chars:,} Characters)</h2>
+    <h2>9. Narration Script (10 Segments — {total_chars:,} Characters)</h2>
     <div class="seg-grid">{seg_html}</div>
 
-    <h2>9. Automated Quality Assurance Findings</h2>
+    <h2>10. Automated Quality Assurance Findings</h2>
     <div class="card"><ul>{qa_findings_html}</ul></div>
   </main>
 </body>
@@ -737,6 +842,7 @@ def build_dashboard(episode_id: str) -> Path:
 """
     idx_path = portal / "index.html"
     idx_path.write_text(page, encoding="utf-8")
+    (portal / "v3.html").write_text(page, encoding="utf-8")
     (portal / "v2.html").write_text(page, encoding="utf-8")
     shutil.copy2(idx_path, ep_path / "exports" / "index.html")
     return idx_path
@@ -747,7 +853,7 @@ def main() -> int:
     parser.add_argument("--episode", default="ep001_derinkuyu")
     args = parser.parse_args()
     out = build_dashboard(args.episode)
-    print(f"[build_review] Wrote {out.relative_to(PROJECT_ROOT)} and review_portal/v2.html")
+    print(f"[build_review] Wrote {out.relative_to(PROJECT_ROOT)} and review_portal/v3.html")
     return 0
 
 
