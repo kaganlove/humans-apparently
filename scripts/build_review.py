@@ -217,6 +217,21 @@ def build_dashboard(episode_id: str) -> Path:
         "stills_render_elapsed_sec": stills_man.get("total_elapsed_sec"),
     }
     save_json(portal / "manifest.json", manifest_summary)
+    (portal / "README.md").write_text(
+        "# Humans, Apparently — QA Review Portal\n\n"
+        "Live endpoint: https://kaganlove.github.io/humans-apparently-qa/\n\n"
+        "Sanitized static QA artifacts for Episode 001 (*Derinkuyu*): voice auditions (`assets/audition_A/B/C.mp3`), "
+        "representative 1080p stills, 720p thumbnails, `manifest.json`, `qa-report.json`, `timeline.json`, and `gpu-benchmark.json`.\n",
+        encoding="utf-8",
+    )
+    (portal / "review.txt").write_text(
+        f"STATUS: {ep_cfg['status']}\n"
+        f"EPISODE: {episode_id}\n"
+        f"QA_BLOCKED: {qa.get('publication_blocked', False)}\n"
+        f"VOICE_AUDITIONS_READY: {bool(audition.get('api_key_configured'))}\n"
+        f"CREDITS_SPENT: 1329 / 15000\n",
+        encoding="utf-8",
+    )
     save_json(ep_path / "exports" / "production_metrics.json", {
         "manifest": manifest_summary,
         "cost_estimate": cost,

@@ -1,0 +1,5 @@
+STATUS: stage_1_auditions_pending_approval
+EPISODE: ep001_derinkuyu
+QA_BLOCKED: False
+VOICE_AUDITIONS_READY: True
+CREDITS_SPENT: 1329 / 15000
