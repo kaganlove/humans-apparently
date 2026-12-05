@@ -1,73 +1,152 @@
 {
   "channel": "Humans, Apparently",
   "episode_id": "ep001_derinkuyu",
-  "phase": "stage_2_animatic_and_expanded_voice_auditions",
-  "visual_revision": "stage_2_v4_animatic_and_targeted_fixes",
+  "phase": "stage_3_v5_narrator_locked_and_cinematic_pacing_animatic",
+  "visual_revision": "stage_3_v5_cinematic_pacing",
   "recoverable_baselines": [
     "stage_1_v1_baseline",
     "stage_1_v2_overhaul",
-    "stage_1_v3_overhaul"
+    "stage_1_v3_overhaul",
+    "stage_2_v4_approved_baseline"
   ],
-  "generated_at": "2026-12-05T20:58:04Z",
-  "cache_busted_review_url": "https://kaganlove.github.io/humans-apparently-qa/v4.html",
-  "auditions_status": "all_5_auditions_ready_for_human_review",
+  "generated_at": "2026-12-05T23:01:55Z",
+  "cache_busted_review_url": "https://kaganlove.github.io/humans-apparently-qa/v5.html",
+  "approved_narrator": {
+    "candidate_id": "E",
+    "persona_name": "The Disappointed Machine",
+    "voice_id": "UBLHUGM5TXUP5zyPBpdS",
+    "voice_name": "Humans Apparently — Candidate E (The Disappointed Machine)",
+    "model_id": "eleven_multilingual_v2",
+    "locked_permanent": true,
+    "settings": {
+      "stability": 0.94,
+      "similarity_boost": 0.84,
+      "style": 0.0,
+      "use_speaker_boost": false,
+      "speed": 0.88
+    }
+  },
+  "auditions_status": "locked_permanent_candidate_E_all_5_auditions_preserved",
   "qa_publication_blocked": false,
   "narration_words": 730,
   "narration_characters": 5139,
-  "elevenlabs_credits_billed_to_date": 2681,
-  "planned_audition_credits_a_through_e": 2681,
-  "script_credits": 5139,
-  "baseline_pilot_credits": 7820,
+  "elevenlabs_credits_billed_to_date": 7820,
+  "audition_credits_a_through_e": 2681,
+  "locked_narration_credits": 5139,
+  "additional_credits_needed": 0,
   "pilot_credits_cap": 15000,
+  "antigravity_quota_consumption": "unavailable_not_exposed_inside_vm_environment",
   "classified_claims_count": 23,
-  "animatic": {
+  "animatic_v5": {
     "episode_id": "ep001_derinkuyu",
-    "generated_at": "2026-12-05T20:16:54.979817+00:00",
-    "visual_revision": "stage_2_v4_full_animatic",
-    "file": "episodes/ep001_derinkuyu/previews/animatic_ep001_v4.mp4",
-    "storyboard_sheet": "episodes/ep001_derinkuyu/exports/storyboard_full_35shots.jpg",
-    "provisional_srt": "episodes/ep001_derinkuyu/exports/provisional_subtitles.srt",
-    "duration_sec": 281.0,
-    "shot_count": 36,
-    "segment_count": 10,
-    "native_3d_frames_per_shot": 4,
-    "total_native_3d_frames": 144,
-    "output_resolution": "960x540 @ 24 fps (upscaled from 384x216 Cycles + OIDN)",
-    "narration_sync_status": "Provisional 128 WPM timing + burned-in reference captions (awaiting final narrator approval A–E before paid TTS synthesis)",
-    "assembly_elapsed_sec": 179.4
-  },
-  "motion_preview": {
-    "episode_id": "ep001_derinkuyu",
-    "visual_revision": "stage_2_v4_targeted_fixes",
-    "file": "episodes/ep001_derinkuyu/previews/preview_v4_motion.mp4",
-    "duration_sec": 10.8,
-    "native_3d_frames": 54,
-    "native_fps": 5,
-    "output_resolution": "1280x720 @ 20 fps (upscaled from 512x288 @ 3 spp Cycles + OIDN)",
-    "audio_track": "Candidate A Archivist excerpt (preserved, -16 LUFS, zero new TTS spend)",
-    "shots": [
-      {
-        "shot_id": "shot_01_chamber",
-        "frames": 18,
-        "cached": false,
-        "elapsed_sec": 120.11,
-        "sec_per_frame": 6.67
-      },
-      {
-        "shot_id": "shot_02_cutaway",
-        "frames": 18,
-        "cached": false,
-        "elapsed_sec": 95.08,
-        "sec_per_frame": 5.28
-      },
-      {
-        "shot_id": "shot_03_stone_door",
-        "frames": 18,
-        "cached": false,
-        "elapsed_sec": 121.48,
-        "sec_per_frame": 6.75
+    "generated_at": "2026-12-05T23:01:40.492098+00:00",
+    "visual_revision": "stage_3_v5_cinematic_pacing",
+    "file": "episodes/ep001_derinkuyu/previews/animatic_ep001_v5.mp4",
+    "preserved_v4_file": "episodes/ep001_derinkuyu/previews/baseline_v4/animatic_ep001_v4.mp4",
+    "storyboard_sheet": "episodes/ep001_derinkuyu/exports/storyboard_v5_24shots.jpg",
+    "subtitles_srt": "episodes/ep001_derinkuyu/exports/subtitles.srt",
+    "master_narration_wav": "episodes/ep001_derinkuyu/exports/narration.wav",
+    "master_narration_mp3": "episodes/ep001_derinkuyu/exports/narration_v5_master.mp3",
+    "approved_narrator": {
+      "candidate_id": "E",
+      "persona_name": "The Disappointed Machine",
+      "voice_id": "UBLHUGM5TXUP5zyPBpdS",
+      "voice_name": "Humans Apparently — Candidate E (The Disappointed Machine)",
+      "model_id": "eleven_multilingual_v2",
+      "locked_permanent": true,
+      "settings": {
+        "stability": 0.94,
+        "similarity_boost": 0.84,
+        "style": 0.0,
+        "use_speaker_boost": false,
+        "speed": 0.88
       }
-    ]
+    },
+    "duration_sec": 435.891,
+    "shot_count": 24,
+    "segment_count": 10,
+    "output_resolution": "960x540 @ 24 fps",
+    "rendering_strategy": "Hybrid V5: 19 oversampled Cycles+OIDN plates (1152x648..1440x810) with 24fps sub-pixel cosine drift, progressive illumination & vector airflow + 5 persistent-data native 3D sequences (20-26 frames)",
+    "narration_sync_status": "Synchronized to locked Candidate E (The Disappointed Machine, UBLHUGM5TXUP5zyPBpdS) master narration (-16.37 LUFS) with deadpan punchline holds",
+    "pacing_comparison_v4_vs_v5": {
+      "v4_baseline": {
+        "total_duration_sec": 281.0,
+        "total_duration_mmss": "4:41.0",
+        "shot_count": 36,
+        "min_shot_sec": 6.0,
+        "median_shot_sec": 7.5,
+        "mean_shot_sec": 7.81,
+        "max_shot_sec": 11.5,
+        "mean_camera_speed_mps": 0.434,
+        "stationary_orientation_holds": "0.0s (continuous motion from frame 1 to end)",
+        "persistent_top_hud_coverage_pct": 100.0,
+        "shots_with_archive_graphics_pct": 100.0,
+        "narration_source": "Provisional 128 WPM synthetic room-tone placeholder (281.0s)"
+      },
+      "v5_revised": {
+        "total_duration_sec": 435.891,
+        "total_duration_mmss": "7:15.9",
+        "shot_count": 24,
+        "min_shot_sec": 10.4,
+        "median_shot_sec": 17.68,
+        "mean_shot_sec": 18.16,
+        "max_shot_sec": 25.55,
+        "mean_camera_speed_mps": 0.135,
+        "stationary_orientation_holds": "2.6s–3.2s stationary lead-in + cosine ease-in/out + 2.6s–6.2s stationary tail/joke hold on every shot",
+        "persistent_top_hud_coverage_pct": 0.0,
+        "shots_with_archive_graphics_pct": 37.5,
+        "full_bleed_ui_free_shots_pct": 62.5,
+        "narration_source": "Locked Candidate E (The Disappointed Machine, UBLHUGM5TXUP5zyPBpdS) + subterranean room tone @ -16.0 LUFS"
+      },
+      "deltas": {
+        "duration_increase_sec": 154.89,
+        "duration_increase_pct": 55.1,
+        "shot_count_reduction_pct": 33.3,
+        "mean_shot_duration_multiplier": "2.33x",
+        "camera_speed_reduction_pct": 68.9,
+        "persistent_archive_ui_reduction_pct": 75.6
+      }
+    },
+    "assembly_elapsed_sec": 31.89
+  },
+  "pacing_comparison_v4_vs_v5": {
+    "v4_baseline": {
+      "total_duration_sec": 281.0,
+      "total_duration_mmss": "4:41.0",
+      "shot_count": 36,
+      "min_shot_sec": 6.0,
+      "median_shot_sec": 7.5,
+      "mean_shot_sec": 7.81,
+      "max_shot_sec": 11.5,
+      "mean_camera_speed_mps": 0.434,
+      "stationary_orientation_holds": "0.0s (continuous motion from frame 1 to end)",
+      "persistent_top_hud_coverage_pct": 100.0,
+      "shots_with_archive_graphics_pct": 100.0,
+      "narration_source": "Provisional 128 WPM synthetic room-tone placeholder (281.0s)"
+    },
+    "v5_revised": {
+      "total_duration_sec": 435.891,
+      "total_duration_mmss": "7:15.9",
+      "shot_count": 24,
+      "min_shot_sec": 10.4,
+      "median_shot_sec": 17.68,
+      "mean_shot_sec": 18.16,
+      "max_shot_sec": 25.55,
+      "mean_camera_speed_mps": 0.135,
+      "stationary_orientation_holds": "2.6s–3.2s stationary lead-in + cosine ease-in/out + 2.6s–6.2s stationary tail/joke hold on every shot",
+      "persistent_top_hud_coverage_pct": 0.0,
+      "shots_with_archive_graphics_pct": 37.5,
+      "full_bleed_ui_free_shots_pct": 62.5,
+      "narration_source": "Locked Candidate E (The Disappointed Machine, UBLHUGM5TXUP5zyPBpdS) + subterranean room tone @ -16.0 LUFS"
+    },
+    "deltas": {
+      "duration_increase_sec": 154.89,
+      "duration_increase_pct": 55.1,
+      "shot_count_reduction_pct": 33.3,
+      "mean_shot_duration_multiplier": "2.33x",
+      "camera_speed_reduction_pct": 68.9,
+      "persistent_archive_ui_reduction_pct": 75.6
+    }
   },
   "production_benchmark_url": "https://kaganlove.github.io/humans-apparently-qa/production_benchmark.json",
   "assets_sha256": {
@@ -75,8 +154,8 @@
       "filename": "still_01_underground_chamber_v4_b42dd4fa.png",
       "rel_url": "assets/still_01_underground_chamber_v4_b42dd4fa.png",
       "revision_alias": "assets/still_01_underground_chamber_v4.png",
-      "visual_revision": "stage_2_v4_targeted_fixes",
-      "generated_at": "2026-12-05T19:31:57Z",
+      "visual_revision": "stage_2_v4_approved_baseline",
+      "generated_at": "2026-12-05T20:59:13Z",
       "sha256": "b42dd4fabf24807f355c8fc3e101ff48d9642087c68a132488526e11b6279248",
       "sha256_short": "b42dd4fabf24",
       "bytes": 1938644
@@ -92,14 +171,14 @@
       "bytes": 2015550
     },
     "compare_still_01_v3_vs_v4": {
-      "filename": "compare_still_01_v3_vs_v4_a9f2566b.jpg",
-      "rel_url": "assets/compare_still_01_v3_vs_v4_a9f2566b.jpg",
+      "filename": "compare_still_01_v3_vs_v4_c40ede1c.jpg",
+      "rel_url": "assets/compare_still_01_v3_vs_v4_c40ede1c.jpg",
       "revision_alias": "assets/compare_still_01_v3_vs_v4.jpg",
       "visual_revision": "stage_2_v4_v3_vs_v4",
-      "generated_at": "2026-12-05T20:58:03Z",
-      "sha256": "a9f2566bd48dc602e3f3cc7495e43914c412746d188e91c07a511d9fc4a1fe56",
-      "sha256_short": "a9f2566bd48d",
-      "bytes": 380696
+      "generated_at": "2026-12-05T23:01:54Z",
+      "sha256": "c40ede1c2f3189fad4e8ec3b2a56379ed78a7f435d991f52630c6a5c89cd7579",
+      "sha256_short": "c40ede1c2f31",
+      "bytes": 384708
     },
     "still_01_v2": {
       "filename": "still_01_v2_bfba665b.png",
@@ -125,8 +204,8 @@
       "filename": "still_02_architectural_cutaway_v4_41d8592f.png",
       "rel_url": "assets/still_02_architectural_cutaway_v4_41d8592f.png",
       "revision_alias": "assets/still_02_architectural_cutaway_v4.png",
-      "visual_revision": "stage_2_v4_targeted_fixes",
-      "generated_at": "2026-12-05T19:34:19Z",
+      "visual_revision": "stage_2_v4_approved_baseline",
+      "generated_at": "2026-12-05T20:59:13Z",
       "sha256": "41d8592f6b8ff38a1dd57bf61fad38a23984d5cc5ecc2a1b6fefb1de4ef1f6ec",
       "sha256_short": "41d8592f6b8f",
       "bytes": 1743631
@@ -142,14 +221,14 @@
       "bytes": 1851557
     },
     "compare_still_02_v3_vs_v4": {
-      "filename": "compare_still_02_v3_vs_v4_85284f7e.jpg",
-      "rel_url": "assets/compare_still_02_v3_vs_v4_85284f7e.jpg",
+      "filename": "compare_still_02_v3_vs_v4_ea395402.jpg",
+      "rel_url": "assets/compare_still_02_v3_vs_v4_ea395402.jpg",
       "revision_alias": "assets/compare_still_02_v3_vs_v4.jpg",
       "visual_revision": "stage_2_v4_v3_vs_v4",
-      "generated_at": "2026-12-05T20:58:03Z",
-      "sha256": "85284f7ec8db3aa21c3ffc9d04f6478b8b9e0a63abb6bd2b8f1458044e14bfed",
-      "sha256_short": "85284f7ec8db",
-      "bytes": 395403
+      "generated_at": "2026-12-05T23:01:55Z",
+      "sha256": "ea395402451a5cca8f514b6e2762f3778ca14ae9e9aaaba99c9340669294aa08",
+      "sha256_short": "ea395402451a",
+      "bytes": 404035
     },
     "still_02_v2": {
       "filename": "still_02_v2_7e76fd99.png",
@@ -175,8 +254,8 @@
       "filename": "still_03_inhabitant_stone_door_v4_08a7afed.png",
       "rel_url": "assets/still_03_inhabitant_stone_door_v4_08a7afed.png",
       "revision_alias": "assets/still_03_inhabitant_stone_door_v4.png",
-      "visual_revision": "stage_2_v4_targeted_fixes",
-      "generated_at": "2026-12-05T19:51:32Z",
+      "visual_revision": "stage_2_v4_approved_baseline",
+      "generated_at": "2026-12-05T20:59:13Z",
       "sha256": "08a7afed0126ca40b48ff148526e422a3c1b45aa065ea8457c99abb240ab6ed1",
       "sha256_short": "08a7afed0126",
       "bytes": 1808927
@@ -192,14 +271,14 @@
       "bytes": 1764420
     },
     "compare_still_03_v3_vs_v4": {
-      "filename": "compare_still_03_v3_vs_v4_2818bc23.jpg",
-      "rel_url": "assets/compare_still_03_v3_vs_v4_2818bc23.jpg",
+      "filename": "compare_still_03_v3_vs_v4_454c501b.jpg",
+      "rel_url": "assets/compare_still_03_v3_vs_v4_454c501b.jpg",
       "revision_alias": "assets/compare_still_03_v3_vs_v4.jpg",
       "visual_revision": "stage_2_v4_v3_vs_v4",
-      "generated_at": "2026-12-05T20:58:04Z",
-      "sha256": "2818bc23ab2ef9364375399bef59e049996f8a3dc6a7a413a8aa02af32296b29",
-      "sha256_short": "2818bc23ab2e",
-      "bytes": 326693
+      "generated_at": "2026-12-05T23:01:55Z",
+      "sha256": "454c501b6ec737e66ffcc81fa768dfe5798f79c7baadfb8ab572bb80cafc5bf9",
+      "sha256_short": "454c501b6ec7",
+      "bytes": 333297
     },
     "still_03_v2": {
       "filename": "still_03_v2_02bc7d1e.png",
@@ -265,38 +344,58 @@
       "filename": "animatic_ep001_v4_51694358.mp4",
       "rel_url": "assets/animatic_ep001_v4_51694358.mp4",
       "revision_alias": "assets/animatic_ep001_v4.mp4",
-      "visual_revision": "stage_2_v4_full_animatic",
-      "generated_at": "2026-12-05T20:16:54Z",
+      "visual_revision": "stage_2_v4_281s_baseline",
+      "generated_at": "2026-12-05T20:59:13Z",
       "sha256": "516943581873cdc20c89b29093746b8f3212ae056706a716f9d5e804e62d0f0e",
       "sha256_short": "516943581873",
       "bytes": 21354230
     },
-    "storyboard_35shots_v4": {
-      "filename": "storyboard_35shots_v4_3b3e73a0.jpg",
-      "rel_url": "assets/storyboard_35shots_v4_3b3e73a0.jpg",
-      "revision_alias": "assets/storyboard_35shots_v4.jpg",
-      "visual_revision": "stage_2_v4_full_animatic",
-      "generated_at": "2026-12-05T20:16:54Z",
-      "sha256": "3b3e73a0bca40890a22313b5c05695abdaea06a911e81c07f990d94a5d4056ee",
-      "sha256_short": "3b3e73a0bca4",
-      "bytes": 1628882
+    "narration_master_v5": {
+      "filename": "narration_master_candidate_e_v5_1c24e69a.mp3",
+      "rel_url": "assets/narration_master_candidate_e_v5_1c24e69a.mp3",
+      "revision_alias": "assets/narration_master_candidate_e_v5.mp3",
+      "visual_revision": "stage_3_v5_cinematic_pacing",
+      "generated_at": "2026-12-05T22:23:32Z",
+      "sha256": "1c24e69a66de1387e1e19dbe8d573ce73078e802131bf9436a04b4b38cfd963b",
+      "sha256_short": "1c24e69a66de",
+      "bytes": 8719245
     },
-    "motion_preview_v3": {
-      "filename": "preview_motion_v3_4942da01.mp4",
-      "rel_url": "assets/preview_motion_v3_4942da01.mp4",
-      "revision_alias": "assets/preview_motion_v3.mp4",
-      "visual_revision": "stage_1_v3_overhaul",
-      "generated_at": "2026-12-05T17:38:13Z",
-      "sha256": "4942da0119556799fa56191dca963768375738441ad51cdef08512aec4ff053f",
-      "sha256_short": "4942da011955",
-      "bytes": 2029055
+    "animatic_ep001_v5": {
+      "filename": "animatic_ep001_v5_dda6b5e0.mp4",
+      "rel_url": "assets/animatic_ep001_v5_dda6b5e0.mp4",
+      "revision_alias": "assets/animatic_ep001_v5.mp4",
+      "visual_revision": "stage_3_v5_cinematic_pacing",
+      "generated_at": "2026-12-05T23:01:39Z",
+      "sha256": "dda6b5e06f5954dd0407bf0126c7cb7c106dc92d6640daf904bf6e8b8e518fb7",
+      "sha256_short": "dda6b5e06f59",
+      "bytes": 26840668
+    },
+    "storyboard_24shots_v5": {
+      "filename": "storyboard_24shots_v5_89184849.jpg",
+      "rel_url": "assets/storyboard_24shots_v5_89184849.jpg",
+      "revision_alias": "assets/storyboard_24shots_v5.jpg",
+      "visual_revision": "stage_3_v5_cinematic_pacing",
+      "generated_at": "2026-12-05T23:01:40Z",
+      "sha256": "891848494d7a678f1bbf7ccc958b1dfea266e46e0987496f0ae7fd958512ce26",
+      "sha256_short": "891848494d7a",
+      "bytes": 1153539
+    },
+    "subtitles_v5": {
+      "filename": "subtitles_ep001_v5_13bd03e8.srt",
+      "rel_url": "assets/subtitles_ep001_v5_13bd03e8.srt",
+      "revision_alias": "assets/subtitles_ep001_v5.srt",
+      "visual_revision": "stage_3_v5_cinematic_pacing",
+      "generated_at": "2026-12-05T22:23:32Z",
+      "sha256": "13bd03e86708b18049692060c93da98bba1b4306f881cd12eae2ae7a20f3805b",
+      "sha256_short": "13bd03e86708",
+      "bytes": 8113
     },
     "motion_preview_v4": {
       "filename": "preview_motion_v4_999af59f.mp4",
       "rel_url": "assets/preview_motion_v4_999af59f.mp4",
       "revision_alias": "assets/preview_motion_v4.mp4",
-      "visual_revision": "stage_2_v4_targeted_fixes",
-      "generated_at": "2026-12-05T19:58:17Z",
+      "visual_revision": "stage_2_v4_approved_baseline",
+      "generated_at": "2026-12-05T20:59:13Z",
       "sha256": "999af59f894acb67c3a8f2f0840c0653ff566e8ed9fcb55e4e38c93f9dfe725d",
       "sha256_short": "999af59f894a",
       "bytes": 1770497

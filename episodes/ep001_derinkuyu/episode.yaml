@@ -3,9 +3,14 @@ archive_number: "001"
 working_title: "The City Humans Built Beneath Their Own City"
 subject: "Derinkuyu Underground City"
 location: "Derinkuyu, Nevşehir Province, Cappadocia, Türkiye"
-target_duration_seconds: [240, 300]
-max_flexible_duration_seconds: 330
-status: "stage_1_auditions_pending_approval"
+target_duration_seconds: [360, 440]
+max_flexible_duration_seconds: 460
+status: "stage_3_v5_animatic_pending_approval"
+
+approved_narrator:
+  candidate_id: "E"
+  persona_name: "The Disappointed Machine"
+  voice_id: "UBLHUGM5TXUP5zyPBpdS"
 
 closing_card:
   line_1: "ARCHIVE ENTRY 001"
@@ -13,6 +18,6 @@ closing_card:
   line_3: "RECORD STATUS: COMPLETE"
 
 approvals:
-  stage_1_voice_and_lookdev: false
+  stage_1_voice_and_lookdev: true
   stage_3_animatic: false
   stage_6_publication: false

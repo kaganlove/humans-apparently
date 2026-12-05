@@ -19,6 +19,8 @@ episodes/*/previews/motion_v3_frames/
 episodes/*/previews/motion_v4_frames/
 episodes/*/previews/animatic_v4_shots/
 episodes/*/previews/animatic_v4_clips/
+episodes/*/previews/animatic_v5_shots/
+episodes/*/previews/animatic_v5_clips/
 episodes/*/audio/*.wav
 episodes/*/audio/*.mp3
 episodes/*/exports/*.mp4

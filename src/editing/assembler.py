@@ -129,7 +129,7 @@ def build_contact_sheet(
 
     sheet = Image.new("RGB", (sheet_w, sheet_h), (25, 29, 33))
     draw = ImageDraw.Draw(sheet)
-    draw.text((pad, 20), "HUMANS, APPARENTLY — EP001 DERINKUYU VISUAL SHEET (V3)", font=sans_b, fill=(216, 160, 92))
+    draw.text((pad, 20), "HUMANS, APPARENTLY — EP001 DERINKUYU STORYBOARD SHEET (V5 · 24 SHOTS · 7m 16s)", font=sans_b, fill=(216, 160, 92))
 
     for idx, (img_path, caption) in enumerate(images_with_captions):
         r = idx // cols

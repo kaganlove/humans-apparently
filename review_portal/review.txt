@@ -1,8 +1,9 @@
-STATUS: stage_2_animatic_and_expanded_voice_auditions
-VISUAL_REVISION: stage_2_v4_animatic_and_targeted_fixes
-GENERATED_AT: 2026-12-05T20:58:04Z
+STATUS: stage_3_v5_narrator_locked_and_cinematic_pacing_animatic
+VISUAL_REVISION: stage_3_v5_cinematic_pacing
+GENERATED_AT: 2026-12-05T23:01:55Z
 EPISODE: ep001_derinkuyu
+LOCKED_NARRATOR: Candidate E — The Disappointed Machine (UBLHUGM5TXUP5zyPBpdS)
 QA_BLOCKED: False
-CREDITS_BILLED_TO_DATE: 2681 / 15000
-PLANNED_TOTAL_CREDITS_WITH_DE: 7820 / 15000
-ANIMATIC_DURATION_SEC: 281.0
+CREDITS_BILLED_TO_DATE: 7820 / 15000 (0 remaining needed)
+ANIMATIC_V5_DURATION_SEC: 435.891
+ANIMATIC_V5_SHOT_COUNT: 24

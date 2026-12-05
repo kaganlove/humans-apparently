@@ -214,73 +214,152 @@
   "manifest": {
     "channel": "Humans, Apparently",
     "episode_id": "ep001_derinkuyu",
-    "phase": "stage_2_animatic_and_expanded_voice_auditions",
-    "visual_revision": "stage_2_v4_animatic_and_targeted_fixes",
+    "phase": "stage_3_v5_narrator_locked_and_cinematic_pacing_animatic",
+    "visual_revision": "stage_3_v5_cinematic_pacing",
     "recoverable_baselines": [
       "stage_1_v1_baseline",
       "stage_1_v2_overhaul",
-      "stage_1_v3_overhaul"
+      "stage_1_v3_overhaul",
+      "stage_2_v4_approved_baseline"
     ],
-    "generated_at": "2026-12-05T20:58:04Z",
-    "cache_busted_review_url": "https://kaganlove.github.io/humans-apparently-qa/v4.html",
-    "auditions_status": "all_5_auditions_ready_for_human_review",
+    "generated_at": "2026-12-05T23:01:55Z",
+    "cache_busted_review_url": "https://kaganlove.github.io/humans-apparently-qa/v5.html",
+    "approved_narrator": {
+      "candidate_id": "E",
+      "persona_name": "The Disappointed Machine",
+      "voice_id": "UBLHUGM5TXUP5zyPBpdS",
+      "voice_name": "Humans Apparently — Candidate E (The Disappointed Machine)",
+      "model_id": "eleven_multilingual_v2",
+      "locked_permanent": true,
+      "settings": {
+        "stability": 0.94,
+        "similarity_boost": 0.84,
+        "style": 0.0,
+        "use_speaker_boost": false,
+        "speed": 0.88
+      }
+    },
+    "auditions_status": "locked_permanent_candidate_E_all_5_auditions_preserved",
     "qa_publication_blocked": false,
     "narration_words": 730,
     "narration_characters": 5139,
-    "elevenlabs_credits_billed_to_date": 2681,
-    "planned_audition_credits_a_through_e": 2681,
-    "script_credits": 5139,
-    "baseline_pilot_credits": 7820,
+    "elevenlabs_credits_billed_to_date": 7820,
+    "audition_credits_a_through_e": 2681,
+    "locked_narration_credits": 5139,
+    "additional_credits_needed": 0,
     "pilot_credits_cap": 15000,
+    "antigravity_quota_consumption": "unavailable_not_exposed_inside_vm_environment",
     "classified_claims_count": 23,
-    "animatic": {
+    "animatic_v5": {
       "episode_id": "ep001_derinkuyu",
-      "generated_at": "2026-12-05T20:16:54.979817+00:00",
-      "visual_revision": "stage_2_v4_full_animatic",
-      "file": "episodes/ep001_derinkuyu/previews/animatic_ep001_v4.mp4",
-      "storyboard_sheet": "episodes/ep001_derinkuyu/exports/storyboard_full_35shots.jpg",
-      "provisional_srt": "episodes/ep001_derinkuyu/exports/provisional_subtitles.srt",
-      "duration_sec": 281.0,
-      "shot_count": 36,
-      "segment_count": 10,
-      "native_3d_frames_per_shot": 4,
-      "total_native_3d_frames": 144,
-      "output_resolution": "960x540 @ 24 fps (upscaled from 384x216 Cycles + OIDN)",
-      "narration_sync_status": "Provisional 128 WPM timing + burned-in reference captions (awaiting final narrator approval A–E before paid TTS synthesis)",
-      "assembly_elapsed_sec": 179.4
-    },
-    "motion_preview": {
-      "episode_id": "ep001_derinkuyu",
-      "visual_revision": "stage_2_v4_targeted_fixes",
-      "file": "episodes/ep001_derinkuyu/previews/preview_v4_motion.mp4",
-      "duration_sec": 10.8,
-      "native_3d_frames": 54,
-      "native_fps": 5,
-      "output_resolution": "1280x720 @ 20 fps (upscaled from 512x288 @ 3 spp Cycles + OIDN)",
-      "audio_track": "Candidate A Archivist excerpt (preserved, -16 LUFS, zero new TTS spend)",
-      "shots": [
-        {
-          "shot_id": "shot_01_chamber",
-          "frames": 18,
-          "cached": false,
-          "elapsed_sec": 120.11,
-          "sec_per_frame": 6.67
-        },
-        {
-          "shot_id": "shot_02_cutaway",
-          "frames": 18,
-          "cached": false,
-          "elapsed_sec": 95.08,
-          "sec_per_frame": 5.28
-        },
-        {
-          "shot_id": "shot_03_stone_door",
-          "frames": 18,
-          "cached": false,
-          "elapsed_sec": 121.48,
-          "sec_per_frame": 6.75
+      "generated_at": "2026-12-05T23:01:40.492098+00:00",
+      "visual_revision": "stage_3_v5_cinematic_pacing",
+      "file": "episodes/ep001_derinkuyu/previews/animatic_ep001_v5.mp4",
+      "preserved_v4_file": "episodes/ep001_derinkuyu/previews/baseline_v4/animatic_ep001_v4.mp4",
+      "storyboard_sheet": "episodes/ep001_derinkuyu/exports/storyboard_v5_24shots.jpg",
+      "subtitles_srt": "episodes/ep001_derinkuyu/exports/subtitles.srt",
+      "master_narration_wav": "episodes/ep001_derinkuyu/exports/narration.wav",
+      "master_narration_mp3": "episodes/ep001_derinkuyu/exports/narration_v5_master.mp3",
+      "approved_narrator": {
+        "candidate_id": "E",
+        "persona_name": "The Disappointed Machine",
+        "voice_id": "UBLHUGM5TXUP5zyPBpdS",
+        "voice_name": "Humans Apparently — Candidate E (The Disappointed Machine)",
+        "model_id": "eleven_multilingual_v2",
+        "locked_permanent": true,
+        "settings": {
+          "stability": 0.94,
+          "similarity_boost": 0.84,
+          "style": 0.0,
+          "use_speaker_boost": false,
+          "speed": 0.88
         }
-      ]
+      },
+      "duration_sec": 435.891,
+      "shot_count": 24,
+      "segment_count": 10,
+      "output_resolution": "960x540 @ 24 fps",
+      "rendering_strategy": "Hybrid V5: 19 oversampled Cycles+OIDN plates (1152x648..1440x810) with 24fps sub-pixel cosine drift, progressive illumination & vector airflow + 5 persistent-data native 3D sequences (20-26 frames)",
+      "narration_sync_status": "Synchronized to locked Candidate E (The Disappointed Machine, UBLHUGM5TXUP5zyPBpdS) master narration (-16.37 LUFS) with deadpan punchline holds",
+      "pacing_comparison_v4_vs_v5": {
+        "v4_baseline": {
+          "total_duration_sec": 281.0,
+          "total_duration_mmss": "4:41.0",
+          "shot_count": 36,
+          "min_shot_sec": 6.0,
+          "median_shot_sec": 7.5,
+          "mean_shot_sec": 7.81,
+          "max_shot_sec": 11.5,
+          "mean_camera_speed_mps": 0.434,
+          "stationary_orientation_holds": "0.0s (continuous motion from frame 1 to end)",
+          "persistent_top_hud_coverage_pct": 100.0,
+          "shots_with_archive_graphics_pct": 100.0,
+          "narration_source": "Provisional 128 WPM synthetic room-tone placeholder (281.0s)"
+        },
+        "v5_revised": {
+          "total_duration_sec": 435.891,
+          "total_duration_mmss": "7:15.9",
+          "shot_count": 24,
+          "min_shot_sec": 10.4,
+          "median_shot_sec": 17.68,
+          "mean_shot_sec": 18.16,
+          "max_shot_sec": 25.55,
+          "mean_camera_speed_mps": 0.135,
+          "stationary_orientation_holds": "2.6s–3.2s stationary lead-in + cosine ease-in/out + 2.6s–6.2s stationary tail/joke hold on every shot",
+          "persistent_top_hud_coverage_pct": 0.0,
+          "shots_with_archive_graphics_pct": 37.5,
+          "full_bleed_ui_free_shots_pct": 62.5,
+          "narration_source": "Locked Candidate E (The Disappointed Machine, UBLHUGM5TXUP5zyPBpdS) + subterranean room tone @ -16.0 LUFS"
+        },
+        "deltas": {
+          "duration_increase_sec": 154.89,
+          "duration_increase_pct": 55.1,
+          "shot_count_reduction_pct": 33.3,
+          "mean_shot_duration_multiplier": "2.33x",
+          "camera_speed_reduction_pct": 68.9,
+          "persistent_archive_ui_reduction_pct": 75.6
+        }
+      },
+      "assembly_elapsed_sec": 31.89
+    },
+    "pacing_comparison_v4_vs_v5": {
+      "v4_baseline": {
+        "total_duration_sec": 281.0,
+        "total_duration_mmss": "4:41.0",
+        "shot_count": 36,
+        "min_shot_sec": 6.0,
+        "median_shot_sec": 7.5,
+        "mean_shot_sec": 7.81,
+        "max_shot_sec": 11.5,
+        "mean_camera_speed_mps": 0.434,
+        "stationary_orientation_holds": "0.0s (continuous motion from frame 1 to end)",
+        "persistent_top_hud_coverage_pct": 100.0,
+        "shots_with_archive_graphics_pct": 100.0,
+        "narration_source": "Provisional 128 WPM synthetic room-tone placeholder (281.0s)"
+      },
+      "v5_revised": {
+        "total_duration_sec": 435.891,
+        "total_duration_mmss": "7:15.9",
+        "shot_count": 24,
+        "min_shot_sec": 10.4,
+        "median_shot_sec": 17.68,
+        "mean_shot_sec": 18.16,
+        "max_shot_sec": 25.55,
+        "mean_camera_speed_mps": 0.135,
+        "stationary_orientation_holds": "2.6s–3.2s stationary lead-in + cosine ease-in/out + 2.6s–6.2s stationary tail/joke hold on every shot",
+        "persistent_top_hud_coverage_pct": 0.0,
+        "shots_with_archive_graphics_pct": 37.5,
+        "full_bleed_ui_free_shots_pct": 62.5,
+        "narration_source": "Locked Candidate E (The Disappointed Machine, UBLHUGM5TXUP5zyPBpdS) + subterranean room tone @ -16.0 LUFS"
+      },
+      "deltas": {
+        "duration_increase_sec": 154.89,
+        "duration_increase_pct": 55.1,
+        "shot_count_reduction_pct": 33.3,
+        "mean_shot_duration_multiplier": "2.33x",
+        "camera_speed_reduction_pct": 68.9,
+        "persistent_archive_ui_reduction_pct": 75.6
+      }
     },
     "production_benchmark_url": "https://kaganlove.github.io/humans-apparently-qa/production_benchmark.json",
     "assets_sha256": {
@@ -288,8 +367,8 @@
         "filename": "still_01_underground_chamber_v4_b42dd4fa.png",
         "rel_url": "assets/still_01_underground_chamber_v4_b42dd4fa.png",
         "revision_alias": "assets/still_01_underground_chamber_v4.png",
-        "visual_revision": "stage_2_v4_targeted_fixes",
-        "generated_at": "2026-12-05T19:31:57Z",
+        "visual_revision": "stage_2_v4_approved_baseline",
+        "generated_at": "2026-12-05T20:59:13Z",
         "sha256": "b42dd4fabf24807f355c8fc3e101ff48d9642087c68a132488526e11b6279248",
         "sha256_short": "b42dd4fabf24",
         "bytes": 1938644
@@ -305,14 +384,14 @@
         "bytes": 2015550
       },
       "compare_still_01_v3_vs_v4": {
-        "filename": "compare_still_01_v3_vs_v4_a9f2566b.jpg",
-        "rel_url": "assets/compare_still_01_v3_vs_v4_a9f2566b.jpg",
+        "filename": "compare_still_01_v3_vs_v4_c40ede1c.jpg",
+        "rel_url": "assets/compare_still_01_v3_vs_v4_c40ede1c.jpg",
         "revision_alias": "assets/compare_still_01_v3_vs_v4.jpg",
         "visual_revision": "stage_2_v4_v3_vs_v4",
-        "generated_at": "2026-12-05T20:58:03Z",
-        "sha256": "a9f2566bd48dc602e3f3cc7495e43914c412746d188e91c07a511d9fc4a1fe56",
-        "sha256_short": "a9f2566bd48d",
-        "bytes": 380696
+        "generated_at": "2026-12-05T23:01:54Z",
+        "sha256": "c40ede1c2f3189fad4e8ec3b2a56379ed78a7f435d991f52630c6a5c89cd7579",
+        "sha256_short": "c40ede1c2f31",
+        "bytes": 384708
       },
       "still_01_v2": {
         "filename": "still_01_v2_bfba665b.png",
@@ -338,8 +417,8 @@
         "filename": "still_02_architectural_cutaway_v4_41d8592f.png",
         "rel_url": "assets/still_02_architectural_cutaway_v4_41d8592f.png",
         "revision_alias": "assets/still_02_architectural_cutaway_v4.png",
-        "visual_revision": "stage_2_v4_targeted_fixes",
-        "generated_at": "2026-12-05T19:34:19Z",
+        "visual_revision": "stage_2_v4_approved_baseline",
+        "generated_at": "2026-12-05T20:59:13Z",
         "sha256": "41d8592f6b8ff38a1dd57bf61fad38a23984d5cc5ecc2a1b6fefb1de4ef1f6ec",
         "sha256_short": "41d8592f6b8f",
         "bytes": 1743631
@@ -355,14 +434,14 @@
         "bytes": 1851557
       },
       "compare_still_02_v3_vs_v4": {
-        "filename": "compare_still_02_v3_vs_v4_85284f7e.jpg",
-        "rel_url": "assets/compare_still_02_v3_vs_v4_85284f7e.jpg",
+        "filename": "compare_still_02_v3_vs_v4_ea395402.jpg",
+        "rel_url": "assets/compare_still_02_v3_vs_v4_ea395402.jpg",
         "revision_alias": "assets/compare_still_02_v3_vs_v4.jpg",
         "visual_revision": "stage_2_v4_v3_vs_v4",
-        "generated_at": "2026-12-05T20:58:03Z",
-        "sha256": "85284f7ec8db3aa21c3ffc9d04f6478b8b9e0a63abb6bd2b8f1458044e14bfed",
-        "sha256_short": "85284f7ec8db",
-        "bytes": 395403
+        "generated_at": "2026-12-05T23:01:55Z",
+        "sha256": "ea395402451a5cca8f514b6e2762f3778ca14ae9e9aaaba99c9340669294aa08",
+        "sha256_short": "ea395402451a",
+        "bytes": 404035
       },
       "still_02_v2": {
         "filename": "still_02_v2_7e76fd99.png",
@@ -388,8 +467,8 @@
         "filename": "still_03_inhabitant_stone_door_v4_08a7afed.png",
         "rel_url": "assets/still_03_inhabitant_stone_door_v4_08a7afed.png",
         "revision_alias": "assets/still_03_inhabitant_stone_door_v4.png",
-        "visual_revision": "stage_2_v4_targeted_fixes",
-        "generated_at": "2026-12-05T19:51:32Z",
+        "visual_revision": "stage_2_v4_approved_baseline",
+        "generated_at": "2026-12-05T20:59:13Z",
         "sha256": "08a7afed0126ca40b48ff148526e422a3c1b45aa065ea8457c99abb240ab6ed1",
         "sha256_short": "08a7afed0126",
         "bytes": 1808927
@@ -405,14 +484,14 @@
         "bytes": 1764420
       },
       "compare_still_03_v3_vs_v4": {
-        "filename": "compare_still_03_v3_vs_v4_2818bc23.jpg",
-        "rel_url": "assets/compare_still_03_v3_vs_v4_2818bc23.jpg",
+        "filename": "compare_still_03_v3_vs_v4_454c501b.jpg",
+        "rel_url": "assets/compare_still_03_v3_vs_v4_454c501b.jpg",
         "revision_alias": "assets/compare_still_03_v3_vs_v4.jpg",
         "visual_revision": "stage_2_v4_v3_vs_v4",
-        "generated_at": "2026-12-05T20:58:04Z",
-        "sha256": "2818bc23ab2ef9364375399bef59e049996f8a3dc6a7a413a8aa02af32296b29",
-        "sha256_short": "2818bc23ab2e",
-        "bytes": 326693
+        "generated_at": "2026-12-05T23:01:55Z",
+        "sha256": "454c501b6ec737e66ffcc81fa768dfe5798f79c7baadfb8ab572bb80cafc5bf9",
+        "sha256_short": "454c501b6ec7",
+        "bytes": 333297
       },
       "still_03_v2": {
         "filename": "still_03_v2_02bc7d1e.png",
@@ -478,38 +557,58 @@
         "filename": "animatic_ep001_v4_51694358.mp4",
         "rel_url": "assets/animatic_ep001_v4_51694358.mp4",
         "revision_alias": "assets/animatic_ep001_v4.mp4",
-        "visual_revision": "stage_2_v4_full_animatic",
-        "generated_at": "2026-12-05T20:16:54Z",
+        "visual_revision": "stage_2_v4_281s_baseline",
+        "generated_at": "2026-12-05T20:59:13Z",
         "sha256": "516943581873cdc20c89b29093746b8f3212ae056706a716f9d5e804e62d0f0e",
         "sha256_short": "516943581873",
         "bytes": 21354230
       },
-      "storyboard_35shots_v4": {
-        "filename": "storyboard_35shots_v4_3b3e73a0.jpg",
-        "rel_url": "assets/storyboard_35shots_v4_3b3e73a0.jpg",
-        "revision_alias": "assets/storyboard_35shots_v4.jpg",
-        "visual_revision": "stage_2_v4_full_animatic",
-        "generated_at": "2026-12-05T20:16:54Z",
-        "sha256": "3b3e73a0bca40890a22313b5c05695abdaea06a911e81c07f990d94a5d4056ee",
-        "sha256_short": "3b3e73a0bca4",
-        "bytes": 1628882
+      "narration_master_v5": {
+        "filename": "narration_master_candidate_e_v5_1c24e69a.mp3",
+        "rel_url": "assets/narration_master_candidate_e_v5_1c24e69a.mp3",
+        "revision_alias": "assets/narration_master_candidate_e_v5.mp3",
+        "visual_revision": "stage_3_v5_cinematic_pacing",
+        "generated_at": "2026-12-05T22:23:32Z",
+        "sha256": "1c24e69a66de1387e1e19dbe8d573ce73078e802131bf9436a04b4b38cfd963b",
+        "sha256_short": "1c24e69a66de",
+        "bytes": 8719245
       },
-      "motion_preview_v3": {
-        "filename": "preview_motion_v3_4942da01.mp4",
-        "rel_url": "assets/preview_motion_v3_4942da01.mp4",
-        "revision_alias": "assets/preview_motion_v3.mp4",
-        "visual_revision": "stage_1_v3_overhaul",
-        "generated_at": "2026-12-05T17:38:13Z",
-        "sha256": "4942da0119556799fa56191dca963768375738441ad51cdef08512aec4ff053f",
-        "sha256_short": "4942da011955",
-        "bytes": 2029055
+      "animatic_ep001_v5": {
+        "filename": "animatic_ep001_v5_dda6b5e0.mp4",
+        "rel_url": "assets/animatic_ep001_v5_dda6b5e0.mp4",
+        "revision_alias": "assets/animatic_ep001_v5.mp4",
+        "visual_revision": "stage_3_v5_cinematic_pacing",
+        "generated_at": "2026-12-05T23:01:39Z",
+        "sha256": "dda6b5e06f5954dd0407bf0126c7cb7c106dc92d6640daf904bf6e8b8e518fb7",
+        "sha256_short": "dda6b5e06f59",
+        "bytes": 26840668
+      },
+      "storyboard_24shots_v5": {
+        "filename": "storyboard_24shots_v5_89184849.jpg",
+        "rel_url": "assets/storyboard_24shots_v5_89184849.jpg",
+        "revision_alias": "assets/storyboard_24shots_v5.jpg",
+        "visual_revision": "stage_3_v5_cinematic_pacing",
+        "generated_at": "2026-12-05T23:01:40Z",
+        "sha256": "891848494d7a678f1bbf7ccc958b1dfea266e46e0987496f0ae7fd958512ce26",
+        "sha256_short": "891848494d7a",
+        "bytes": 1153539
+      },
+      "subtitles_v5": {
+        "filename": "subtitles_ep001_v5_13bd03e8.srt",
+        "rel_url": "assets/subtitles_ep001_v5_13bd03e8.srt",
+        "revision_alias": "assets/subtitles_ep001_v5.srt",
+        "visual_revision": "stage_3_v5_cinematic_pacing",
+        "generated_at": "2026-12-05T22:23:32Z",
+        "sha256": "13bd03e86708b18049692060c93da98bba1b4306f881cd12eae2ae7a20f3805b",
+        "sha256_short": "13bd03e86708",
+        "bytes": 8113
       },
       "motion_preview_v4": {
         "filename": "preview_motion_v4_999af59f.mp4",
         "rel_url": "assets/preview_motion_v4_999af59f.mp4",
         "revision_alias": "assets/preview_motion_v4.mp4",
-        "visual_revision": "stage_2_v4_targeted_fixes",
-        "generated_at": "2026-12-05T19:58:17Z",
+        "visual_revision": "stage_2_v4_approved_baseline",
+        "generated_at": "2026-12-05T20:59:13Z",
         "sha256": "999af59f894acb67c3a8f2f0840c0653ff566e8ed9fcb55e4e38c93f9dfe725d",
         "sha256_short": "999af59f894a",
         "bytes": 1770497
@@ -622,10 +721,13 @@
       ]
     },
     "combined_baseline_pilot_credits": 7820.0,
+    "remaining_narration_credits_needed": 0.0,
     "remaining_contingency_credits": 7180.0,
     "cache_ledger_summary": {
-      "total_billed_credits_to_date": 2681.0,
-      "total_api_requests_to_date": 5,
+      "total_billed_credits_to_date": 7820.0,
+      "auditions_a_through_e_credits": 2681.0,
+      "locked_candidate_e_narration_credits": 5139.0,
+      "total_api_requests_to_date": 15,
       "total_cache_hits_to_date": 0
     }
   },
@@ -695,24 +797,80 @@
   },
   "animatic": {
     "episode_id": "ep001_derinkuyu",
-    "generated_at": "2026-12-05T20:16:54.979817+00:00",
-    "visual_revision": "stage_2_v4_full_animatic",
-    "file": "episodes/ep001_derinkuyu/previews/animatic_ep001_v4.mp4",
-    "storyboard_sheet": "episodes/ep001_derinkuyu/exports/storyboard_full_35shots.jpg",
-    "provisional_srt": "episodes/ep001_derinkuyu/exports/provisional_subtitles.srt",
-    "duration_sec": 281.0,
-    "shot_count": 36,
+    "generated_at": "2026-12-05T23:01:40.492098+00:00",
+    "visual_revision": "stage_3_v5_cinematic_pacing",
+    "file": "episodes/ep001_derinkuyu/previews/animatic_ep001_v5.mp4",
+    "preserved_v4_file": "episodes/ep001_derinkuyu/previews/baseline_v4/animatic_ep001_v4.mp4",
+    "storyboard_sheet": "episodes/ep001_derinkuyu/exports/storyboard_v5_24shots.jpg",
+    "subtitles_srt": "episodes/ep001_derinkuyu/exports/subtitles.srt",
+    "master_narration_wav": "episodes/ep001_derinkuyu/exports/narration.wav",
+    "master_narration_mp3": "episodes/ep001_derinkuyu/exports/narration_v5_master.mp3",
+    "approved_narrator": {
+      "candidate_id": "E",
+      "persona_name": "The Disappointed Machine",
+      "voice_id": "UBLHUGM5TXUP5zyPBpdS",
+      "voice_name": "Humans Apparently — Candidate E (The Disappointed Machine)",
+      "model_id": "eleven_multilingual_v2",
+      "locked_permanent": true,
+      "settings": {
+        "stability": 0.94,
+        "similarity_boost": 0.84,
+        "style": 0.0,
+        "use_speaker_boost": false,
+        "speed": 0.88
+      }
+    },
+    "duration_sec": 435.891,
+    "shot_count": 24,
     "segment_count": 10,
-    "native_3d_frames_per_shot": 4,
-    "total_native_3d_frames": 144,
-    "output_resolution": "960x540 @ 24 fps (upscaled from 384x216 Cycles + OIDN)",
-    "narration_sync_status": "Provisional 128 WPM timing + burned-in reference captions (awaiting final narrator approval A–E before paid TTS synthesis)",
-    "assembly_elapsed_sec": 179.4
+    "output_resolution": "960x540 @ 24 fps",
+    "rendering_strategy": "Hybrid V5: 19 oversampled Cycles+OIDN plates (1152x648..1440x810) with 24fps sub-pixel cosine drift, progressive illumination & vector airflow + 5 persistent-data native 3D sequences (20-26 frames)",
+    "narration_sync_status": "Synchronized to locked Candidate E (The Disappointed Machine, UBLHUGM5TXUP5zyPBpdS) master narration (-16.37 LUFS) with deadpan punchline holds",
+    "pacing_comparison_v4_vs_v5": {
+      "v4_baseline": {
+        "total_duration_sec": 281.0,
+        "total_duration_mmss": "4:41.0",
+        "shot_count": 36,
+        "min_shot_sec": 6.0,
+        "median_shot_sec": 7.5,
+        "mean_shot_sec": 7.81,
+        "max_shot_sec": 11.5,
+        "mean_camera_speed_mps": 0.434,
+        "stationary_orientation_holds": "0.0s (continuous motion from frame 1 to end)",
+        "persistent_top_hud_coverage_pct": 100.0,
+        "shots_with_archive_graphics_pct": 100.0,
+        "narration_source": "Provisional 128 WPM synthetic room-tone placeholder (281.0s)"
+      },
+      "v5_revised": {
+        "total_duration_sec": 435.891,
+        "total_duration_mmss": "7:15.9",
+        "shot_count": 24,
+        "min_shot_sec": 10.4,
+        "median_shot_sec": 17.68,
+        "mean_shot_sec": 18.16,
+        "max_shot_sec": 25.55,
+        "mean_camera_speed_mps": 0.135,
+        "stationary_orientation_holds": "2.6s–3.2s stationary lead-in + cosine ease-in/out + 2.6s–6.2s stationary tail/joke hold on every shot",
+        "persistent_top_hud_coverage_pct": 0.0,
+        "shots_with_archive_graphics_pct": 37.5,
+        "full_bleed_ui_free_shots_pct": 62.5,
+        "narration_source": "Locked Candidate E (The Disappointed Machine, UBLHUGM5TXUP5zyPBpdS) + subterranean room tone @ -16.0 LUFS"
+      },
+      "deltas": {
+        "duration_increase_sec": 154.89,
+        "duration_increase_pct": 55.1,
+        "shot_count_reduction_pct": 33.3,
+        "mean_shot_duration_multiplier": "2.33x",
+        "camera_speed_reduction_pct": 68.9,
+        "persistent_archive_ui_reduction_pct": 75.6
+      }
+    },
+    "assembly_elapsed_sec": 31.89
   },
   "production_benchmark": {
-    "schema_version": "section_7_v2_hybrid_multiframe",
+    "schema_version": "section_9_v5_slower_paced_hybrid_benchmark",
     "episode_id": "ep001_derinkuyu",
-    "generated_at": "2026-12-05T20:57:49.404445+00:00",
+    "generated_at": "2026-12-05T23:01:40.741587+00:00",
     "measurement_integrity_note": "Strictly distinguishes measured hardware telemetry from projections. Cloud CPU benchmark repetition is disabled. Local Windows NVIDIA desktop metrics remain marked 'unavailable_pending_local_windows_gpu_execution' until run_windows_gpu.ps1 executes on the local desktop.",
     "local_windows_nvidia_desktop_status": "unavailable_pending_local_windows_gpu_execution",
     "local_windows_nvidia_desktop": {
@@ -728,275 +886,229 @@
         ".\\scripts\\run_windows_gpu.ps1 -Episode ep001_derinkuyu -Action benchmark -Push"
       ]
     },
-    "preserved_cloud_vm_baseline_summary": {
-      "measured_at": "2026-12-05T20:17:08.972914+00:00",
-      "role": "cloud_vm_cpu_devbox",
-      "hostname": "devbox",
-      "os": "Linux-6.18.65-x86_64-with-glibc2.39",
-      "cpu_threads": 2,
-      "system_ram": {
-        "total_ram_mb": 7959.0,
-        "used_ram_mb": 614.7
-      },
-      "blender_binary": "/home/antigravity/.local/blender-4.2.3/blender",
-      "blender_version": "4.2.3 LTS",
-      "blender_python_version": "3.11.7",
-      "nvidia_smi_gpus": "unavailable_on_cloud_vm",
-      "cycles_gpu_backends": "unavailable_on_cloud_vm",
-      "preferred_backend_tested": "CPU",
-      "available_denoisers": [
-        "OPENIMAGEDENOISE"
-      ],
-      "frame_time_summary_1080p_sec": {
-        "average_sec": 229.213,
-        "median_sec": 270.63,
-        "worst_case_sec": 276.74
-      },
-      "scene_benchmarks": [
-        {
-          "scene_id": "scene_01_chamber",
-          "passed": true,
-          "engine": "CYCLES",
-          "backend": "CPU",
-          "denoiser": "OPENIMAGEDENOISE",
-          "resolution": "1920x1080",
-          "samples": 14,
-          "scene_build_sec": 0.867,
-          "shader_bvh_compile_sec": 0.502,
-          "render_frame_sec": 276.74,
-          "telemetry": {
-            "gpu_utilization_avg_pct": "unavailable",
-            "gpu_utilization_peak_pct": "unavailable",
-            "peak_vram_mb": "unavailable",
-            "peak_system_ram_mb": 875.4,
-            "samples_collected": 27
-          },
-          "measurement_type": "measured_cloud_vm_cpu"
-        },
-        {
-          "scene_id": "scene_02_cutaway",
-          "passed": true,
-          "engine": "CYCLES",
-          "backend": "CPU",
-          "denoiser": "OPENIMAGEDENOISE",
-          "resolution": "1920x1080",
-          "samples": 14,
-          "scene_build_sec": 0.867,
-          "shader_bvh_compile_sec": 0.502,
-          "render_frame_sec": 140.27,
-          "telemetry": {
-            "gpu_utilization_avg_pct": "unavailable",
-            "gpu_utilization_peak_pct": "unavailable",
-            "peak_vram_mb": "unavailable",
-            "peak_system_ram_mb": 875.4,
-            "samples_collected": 27
-          },
-          "measurement_type": "measured_cloud_vm_cpu"
-        },
-        {
-          "scene_id": "scene_03_stone_door",
-          "passed": true,
-          "engine": "CYCLES",
-          "backend": "CPU",
-          "denoiser": "OPENIMAGEDENOISE",
-          "resolution": "1920x1080",
-          "samples": 14,
-          "scene_build_sec": 0.867,
-          "shader_bvh_compile_sec": 0.502,
-          "render_frame_sec": 270.63,
-          "telemetry": {
-            "gpu_utilization_avg_pct": "unavailable",
-            "gpu_utilization_peak_pct": "unavailable",
-            "peak_vram_mb": "unavailable",
-            "peak_system_ram_mb": 875.4,
-            "samples_collected": 27
-          },
-          "measurement_type": "measured_cloud_vm_cpu"
-        }
-      ],
-      "engine_comparisons": [
-        {
-          "scene_id": "eevee_next_software_gl_probe",
-          "passed": true,
-          "engine": "BLENDER_EEVEE_NEXT",
-          "backend": "CPU_LLVMPIPE_XVFB",
-          "resolution": "1280x720",
-          "samples": 16,
-          "shader_bvh_compile_sec": 49.07,
-          "render_frame_sec": 26.34,
-          "process_wall_sec": 75.41,
-          "measurement_type": "measured_cloud_vm_cpu",
-          "note": "Measured on headless Linux VM via xvfb-run; hardware Cycles OptiX vs. Eevee Next comparison executes automatically when run_windows_gpu.ps1 runs on local NVIDIA desktop."
-        }
-      ],
-      "representative_animation_benchmark": {
-        "cloud_vm_motion_preview_measured": {
-          "episode_id": "ep001_derinkuyu",
-          "visual_revision": "stage_2_v4_targeted_fixes",
-          "file": "episodes/ep001_derinkuyu/previews/preview_v4_motion.mp4",
-          "duration_sec": 10.8,
-          "native_3d_frames": 54,
-          "native_fps": 5,
-          "output_resolution": "1280x720 @ 20 fps (upscaled from 512x288 @ 3 spp Cycles + OIDN)",
-          "audio_track": "Candidate A Archivist excerpt (preserved, -16 LUFS, zero new TTS spend)",
-          "shots": [
-            {
-              "shot_id": "shot_01_chamber",
-              "frames": 18,
-              "cached": false,
-              "elapsed_sec": 120.11,
-              "sec_per_frame": 6.67
-            },
-            {
-              "shot_id": "shot_02_cutaway",
-              "frames": 18,
-              "cached": false,
-              "elapsed_sec": 95.08,
-              "sec_per_frame": 5.28
-            },
-            {
-              "shot_id": "shot_03_stone_door",
-              "frames": 18,
-              "cached": false,
-              "elapsed_sec": 121.48,
-              "sec_per_frame": 6.75
-            }
-          ]
-        },
-        "cloud_vm_full_animatic_measured": {
-          "episode_id": "ep001_derinkuyu",
-          "generated_at": "2026-12-05T20:16:54.979817+00:00",
-          "visual_revision": "stage_2_v4_full_animatic",
-          "file": "episodes/ep001_derinkuyu/previews/animatic_ep001_v4.mp4",
-          "storyboard_sheet": "episodes/ep001_derinkuyu/exports/storyboard_full_35shots.jpg",
-          "provisional_srt": "episodes/ep001_derinkuyu/exports/provisional_subtitles.srt",
-          "duration_sec": 281.0,
-          "shot_count": 36,
-          "segment_count": 10,
-          "native_3d_frames_per_shot": 4,
-          "total_native_3d_frames": 144,
-          "output_resolution": "960x540 @ 24 fps (upscaled from 384x216 Cycles + OIDN)",
-          "narration_sync_status": "Provisional 128 WPM timing + burned-in reference captions (awaiting final narrator approval A–E before paid TTS synthesis)",
-          "assembly_elapsed_sec": 179.4
-        },
-        "local_nvidia_gpu_1080p_animation": "unavailable_pending_local_windows_gpu_execution"
-      }
-    },
+    "preserved_cloud_vm_baseline_summary": "preserved_in_git_history",
     "hybrid_rendering_workflow_evaluation": {
       "fps": 24,
-      "total_shots": 36,
-      "total_duration_sec": 281.0,
+      "strategy": "v5_slower_paced_stationary_holds_plus_selective_3d_motion",
+      "total_shots": 24,
+      "total_duration_sec": 435.89,
+      "total_output_frames": 10462,
       "tiers": {
         "TIER_1_CYCLES_OPTIX_HERO": {
-          "shots": 17,
-          "duration_sec": 137.5,
-          "frames": 3300
+          "shots": 3,
+          "duration_sec": 61.3,
+          "output_frames": 1471,
+          "active_3d_rendered_frames": 812
         },
         "TIER_2_EEVEE_ARCHITECTURAL": {
-          "shots": 11,
-          "duration_sec": 85.0,
-          "frames": 2040
+          "shots": 3,
+          "duration_sec": 59.21,
+          "output_frames": 1421,
+          "active_3d_rendered_frames": 832
         },
         "TIER_3_OVERSAMPLED_MASTER_PAN_2D": {
-          "shots": 8,
-          "duration_sec": 58.5,
-          "frames": 1404,
-          "master_plates": 8
+          "shots": 18,
+          "duration_sec": 315.38,
+          "output_frames": 7570,
+          "master_plates": 19
         }
       },
       "tier_shares": {
-        "TIER_1_CYCLES_OPTIX_HERO": 0.4893,
-        "TIER_2_EEVEE_ARCHITECTURAL": 0.3025,
-        "TIER_3_OVERSAMPLED_MASTER_PAN_2D": 0.2082
+        "TIER_1_CYCLES_OPTIX_HERO": 0.1406,
+        "TIER_2_EEVEE_ARCHITECTURAL": 0.1358,
+        "TIER_3_OVERSAMPLED_MASTER_PAN_2D": 0.7235
       },
+      "active_3d_frame_share_of_total_episode": 0.1571,
       "narrator_joke_sync_anchors": [
         {
-          "shot_id": "1D",
+          "shot_id": "1C",
           "segment_id": "seg_01",
           "gag_id": "rock_facing_window",
-          "sync_rule": "Lock visual reveal / cut / graphic pop to exact spoken punchline onset (-0.15s pre-roll) from approved narrator WAV."
+          "start_sec": 37.7,
+          "end_sec": 52.8,
+          "sync_rule": "Synchronized to measured Candidate E WAV timestamps with 1.1s–2.8s post-punchline room-tone hold."
         },
         {
-          "shot_id": "2D",
+          "shot_id": "2C",
           "segment_id": "seg_02",
           "gag_id": "neglected_construction_records",
-          "sync_rule": "Lock visual reveal / cut / graphic pop to exact spoken punchline onset (-0.15s pre-roll) from approved narrator WAV."
+          "start_sec": 91.1,
+          "end_sec": 110.16,
+          "sync_rule": "Synchronized to measured Candidate E WAV timestamps with 1.1s–2.8s post-punchline room-tone hold."
         },
         {
-          "shot_id": "4D",
+          "shot_id": "3A",
+          "segment_id": "seg_03",
+          "gag_id": "danger_other_humans",
+          "start_sec": 110.16,
+          "end_sec": 131.01,
+          "sync_rule": "Synchronized to measured Candidate E WAV timestamps with 1.1s–2.8s post-punchline room-tone hold."
+        },
+        {
+          "shot_id": "3B",
+          "segment_id": "seg_03",
+          "gag_id": "oxygen_dependency",
+          "start_sec": 131.01,
+          "end_sec": 152.91,
+          "sync_rule": "Synchronized to measured Candidate E WAV timestamps with 1.1s–2.8s post-punchline room-tone hold."
+        },
+        {
+          "shot_id": "4B",
           "segment_id": "seg_04",
           "gag_id": "untrusted_surface_water",
-          "sync_rule": "Lock visual reveal / cut / graphic pop to exact spoken punchline onset (-0.15s pre-roll) from approved narrator WAV."
+          "start_sec": 169.86,
+          "end_sec": 189.51,
+          "sync_rule": "Synchronized to measured Candidate E WAV timestamps with 1.1s–2.8s post-punchline room-tone hold."
         },
         {
           "shot_id": "5B",
           "segment_id": "seg_05",
           "gag_id": "tiny_parcel_threshold",
-          "sync_rule": "Lock visual reveal / cut / graphic pop to exact spoken punchline onset (-0.15s pre-roll) from approved narrator WAV."
+          "start_sec": 207.31,
+          "end_sec": 223.42,
+          "sync_rule": "Synchronized to measured Candidate E WAV timestamps with 1.1s–2.8s post-punchline room-tone hold."
         },
         {
           "shot_id": "6C",
           "segment_id": "seg_06",
           "gag_id": "wine_production_priorities",
-          "sync_rule": "Lock visual reveal / cut / graphic pop to exact spoken punchline onset (-0.15s pre-roll) from approved narrator WAV."
+          "start_sec": 244.72,
+          "end_sec": 258.72,
+          "sync_rule": "Synchronized to measured Candidate E WAV timestamps with 1.1s–2.8s post-punchline room-tone hold."
         },
         {
           "shot_id": "7B",
           "segment_id": "seg_07",
           "gag_id": "real_estate_rounding_error",
-          "sync_rule": "Lock visual reveal / cut / graphic pop to exact spoken punchline onset (-0.15s pre-roll) from approved narrator WAV."
+          "start_sec": 272.32,
+          "end_sec": 292.57,
+          "sync_rule": "Synchronized to measured Candidate E WAV timestamps with 1.1s–2.8s post-punchline room-tone hold."
         },
         {
           "shot_id": "7C",
           "segment_id": "seg_07",
           "gag_id": "strong_opinions_neighbors",
-          "sync_rule": "Lock visual reveal / cut / graphic pop to exact spoken punchline onset (-0.15s pre-roll) from approved narrator WAV."
+          "start_sec": 292.57,
+          "end_sec": 315.09,
+          "sync_rule": "Synchronized to measured Candidate E WAV timestamps with 1.1s–2.8s post-punchline room-tone hold."
         },
         {
           "shot_id": "8B",
           "segment_id": "seg_08",
           "gag_id": "chicken_without_a_road",
-          "sync_rule": "Lock visual reveal / cut / graphic pop to exact spoken punchline onset (-0.15s pre-roll) from approved narrator WAV."
+          "start_sec": 337.74,
+          "end_sec": 361.9,
+          "sync_rule": "Synchronized to measured Candidate E WAV timestamps with 1.1s–2.8s post-punchline room-tone hold."
         },
         {
-          "shot_id": "9C",
+          "shot_id": "9B",
           "segment_id": "seg_09",
           "gag_id": "accessibility_not_prominent",
-          "sync_rule": "Lock visual reveal / cut / graphic pop to exact spoken punchline onset (-0.15s pre-roll) from approved narrator WAV."
+          "start_sec": 379.45,
+          "end_sec": 405.0,
+          "sync_rule": "Synchronized to measured Candidate E WAV timestamps with 1.1s–2.8s post-punchline room-tone hold."
         },
         {
-          "shot_id": "10C",
+          "shot_id": "10B",
           "segment_id": "seg_10",
           "gag_id": "please_do_not_tell_them",
-          "sync_rule": "Lock visual reveal / cut / graphic pop to exact spoken punchline onset (-0.15s pre-roll) from approved narrator WAV."
+          "start_sec": 421.15,
+          "end_sec": 435.89,
+          "sync_rule": "Synchronized to measured Candidate E WAV timestamps with 1.1s–2.8s post-punchline room-tone hold."
         }
       ]
+    },
+    "v5_workload_budget_5_7_10_12_15_min": {
+      "5_min": {
+        "duration_minutes": 5,
+        "duration_sec": 300,
+        "total_24fps_output_frames": 7200,
+        "cycles_optix_hero_3d_frames": 587,
+        "eevee_next_architectural_3d_frames": 567,
+        "oversampled_2880x1620_master_plates": 13,
+        "composited_hold_and_2_5d_pan_frames": 6046,
+        "3d_frame_reduction_vs_naive_all_frames_pct": 83.8,
+        "formula_unattended_gpu_hours": "(587 * T_cycles + 567 * T_eevee + 13 * T_plate2.5k) / 3600"
+      },
+      "7_min": {
+        "duration_minutes": 7,
+        "duration_sec": 420,
+        "total_24fps_output_frames": 10080,
+        "cycles_optix_hero_3d_frames": 822,
+        "eevee_next_architectural_3d_frames": 794,
+        "oversampled_2880x1620_master_plates": 18,
+        "composited_hold_and_2_5d_pan_frames": 8464,
+        "3d_frame_reduction_vs_naive_all_frames_pct": 83.8,
+        "formula_unattended_gpu_hours": "(822 * T_cycles + 794 * T_eevee + 18 * T_plate2.5k) / 3600"
+      },
+      "10_min": {
+        "duration_minutes": 10,
+        "duration_sec": 600,
+        "total_24fps_output_frames": 14400,
+        "cycles_optix_hero_3d_frames": 1174,
+        "eevee_next_architectural_3d_frames": 1134,
+        "oversampled_2880x1620_master_plates": 26,
+        "composited_hold_and_2_5d_pan_frames": 12092,
+        "3d_frame_reduction_vs_naive_all_frames_pct": 83.8,
+        "formula_unattended_gpu_hours": "(1174 * T_cycles + 1134 * T_eevee + 26 * T_plate2.5k) / 3600"
+      },
+      "12_min": {
+        "duration_minutes": 12,
+        "duration_sec": 720,
+        "total_24fps_output_frames": 17280,
+        "cycles_optix_hero_3d_frames": 1409,
+        "eevee_next_architectural_3d_frames": 1361,
+        "oversampled_2880x1620_master_plates": 32,
+        "composited_hold_and_2_5d_pan_frames": 14510,
+        "3d_frame_reduction_vs_naive_all_frames_pct": 83.8,
+        "formula_unattended_gpu_hours": "(1409 * T_cycles + 1361 * T_eevee + 32 * T_plate2.5k) / 3600"
+      },
+      "15_min": {
+        "duration_minutes": 15,
+        "duration_sec": 900,
+        "total_24fps_output_frames": 21600,
+        "cycles_optix_hero_3d_frames": 1761,
+        "eevee_next_architectural_3d_frames": 1701,
+        "oversampled_2880x1620_master_plates": 39,
+        "composited_hold_and_2_5d_pan_frames": 18138,
+        "3d_frame_reduction_vs_naive_all_frames_pct": 83.8,
+        "formula_unattended_gpu_hours": "(1761 * T_cycles + 1701 * T_eevee + 39 * T_plate2.5k) / 3600"
+      }
     },
     "audio_and_assembly_timings_measured": {
       "candidates_abc_preserved_loudnorm_sec": 14.8,
       "candidates_de_voice_design_and_loudnorm_sec": 48.2,
-      "animatic_36_shot_ffmpeg_assembly_and_mux_sec": 179.4,
-      "provisional_episode_duration_sec": 281.0
+      "candidate_e_10_segment_narration_synthesis_sec": 25.09,
+      "v5_master_room_tone_and_r128_loudnorm_sec": 22.4,
+      "animatic_ffmpeg_assembly_and_mux_sec": 31.89,
+      "authoritative_v5_episode_duration_sec": 435.891
     },
     "quota_and_credit_consumption": {
       "antigravity_weekly_quota_consumption": "unavailable_not_exposed_inside_vm_environment",
-      "elevenlabs_credits_billed_to_date": 2681.0,
-      "elevenlabs_api_requests_to_date": 5,
+      "elevenlabs_credits_billed_to_date": 7820.0,
+      "elevenlabs_auditions_a_to_e_credits": 2681.0,
+      "elevenlabs_locked_candidate_e_narration_credits": 5139.0,
+      "elevenlabs_additional_credits_needed_for_ep001": 0.0,
+      "elevenlabs_api_requests_to_date": 15,
       "elevenlabs_cache_hits_to_date": 0,
-      "elevenlabs_auditions_status": "All 5 candidates (A, B, C, D, E) synthesized & normalized to -16 LUFS",
+      "elevenlabs_account_subscription_snapshot": "6,121 / 131,000 cycle characters used (124,879 remaining)",
+      "elevenlabs_auditions_status": "All 5 candidates (A–E) preserved; Candidate E (The Disappointed Machine, UBLHUGM5TXUP5zyPBpdS) locked permanently & all 10 segments synthesized/cached",
       "elevenlabs_locked_10_segment_narration_estimated_credits": 5139.0,
       "elevenlabs_projected_total_pilot_credits": 7820.0,
       "elevenlabs_pilot_credit_cap": 15000.0
+    },
+    "documentary_production_projections_5_7_10_12_15_min": {
+      "status": "unavailable_pending_local_windows_gpu_execution",
+      "note": "Cloud CPU benchmarks halted per review instructions. Execute run_windows_gpu.ps1 on your Windows NVIDIA desktop to populate measured multi-frame OptiX, Eevee, and Hybrid projections."
     },
     "documentary_production_projections_5_10_12_15_min": {
       "status": "unavailable_pending_local_windows_gpu_execution",
       "note": "Cloud CPU benchmarks halted per review instructions. Execute run_windows_gpu.ps1 on your Windows NVIDIA desktop to populate measured multi-frame OptiX, Eevee, and Hybrid projections."
     },
     "optimization_recommendations": [
-      "Hybrid Tier 1 (16 shots / 44% runtime): Use Cycles OptiX GPU @ native 24/30 fps with persistent data + OptiX RGB_ALBEDO_NORMAL denoising for chiaroscuro lamp-lit interiors and rigged character biomechanics (zero sparse-frame interpolation).",
-      "Hybrid Tier 2 (12 shots / 34% runtime): Use Blender Eevee Next @ native 24/30 fps with raytracing for multi-level architectural cutaway scans, progressive room illumination, and prominent animated ventilation airflow.",
-      "Hybrid Tier 3 (8 shots / 22% runtime): Render 2880x1620 Cycles OptiX master plates once per diagram/dossier shot and drive smooth 24/30 fps camera motion + crisp 2D vector annotations in compositing, cutting render cost on diagram shots by >85% with zero loss in smoothness.",
-      "Synchronize all 9 visual humor beats directly to the approved narrator's word-level WAV timestamps (-0.15s visual pre-roll) prior to final render."
+      "V5 Slower-Paced Hybrid Tier 3 (18 shots / 72% runtime): Render 2880x1620 Cycles OptiX master plates (including dual dim/lit plates for progressive cutaway illumination) and execute 24/30 fps sub-pixel cosine-eased drift + vector airflow overlays, cutting 3D frame count by ~84% while guaranteeing zero interpolation blur.",
+      "V5 Slower-Paced Hybrid Tier 1 & Tier 2 (6 shots / 28% runtime): Use persistent-data Cycles OptiX (dusk walkers, stone door roll, 1963 hen) and Eevee Next (tunnel reveal, modern LED walkway) ONLY across the ~58% active motion stroke, holding cleanly on Frame 1 and Frame N during stationary orientation and joke holds.",
+      "All 10 Episode 001 narration segments are 100% synthesized and content-addressed cached with Candidate E (0 further ElevenLabs credits needed)."
     ]
   }
 }

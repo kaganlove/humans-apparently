@@ -1,16 +1,72 @@
 {
   "episode_id": "ep001_derinkuyu",
-  "generated_at": "2026-12-05T20:16:54.979817+00:00",
-  "visual_revision": "stage_2_v4_full_animatic",
-  "file": "episodes/ep001_derinkuyu/previews/animatic_ep001_v4.mp4",
-  "storyboard_sheet": "episodes/ep001_derinkuyu/exports/storyboard_full_35shots.jpg",
-  "provisional_srt": "episodes/ep001_derinkuyu/exports/provisional_subtitles.srt",
-  "duration_sec": 281.0,
-  "shot_count": 36,
+  "generated_at": "2026-12-05T23:01:40.492098+00:00",
+  "visual_revision": "stage_3_v5_cinematic_pacing",
+  "file": "episodes/ep001_derinkuyu/previews/animatic_ep001_v5.mp4",
+  "preserved_v4_file": "episodes/ep001_derinkuyu/previews/baseline_v4/animatic_ep001_v4.mp4",
+  "storyboard_sheet": "episodes/ep001_derinkuyu/exports/storyboard_v5_24shots.jpg",
+  "subtitles_srt": "episodes/ep001_derinkuyu/exports/subtitles.srt",
+  "master_narration_wav": "episodes/ep001_derinkuyu/exports/narration.wav",
+  "master_narration_mp3": "episodes/ep001_derinkuyu/exports/narration_v5_master.mp3",
+  "approved_narrator": {
+    "candidate_id": "E",
+    "persona_name": "The Disappointed Machine",
+    "voice_id": "UBLHUGM5TXUP5zyPBpdS",
+    "voice_name": "Humans Apparently — Candidate E (The Disappointed Machine)",
+    "model_id": "eleven_multilingual_v2",
+    "locked_permanent": true,
+    "settings": {
+      "stability": 0.94,
+      "similarity_boost": 0.84,
+      "style": 0.0,
+      "use_speaker_boost": false,
+      "speed": 0.88
+    }
+  },
+  "duration_sec": 435.891,
+  "shot_count": 24,
   "segment_count": 10,
-  "native_3d_frames_per_shot": 4,
-  "total_native_3d_frames": 144,
-  "output_resolution": "960x540 @ 24 fps (upscaled from 384x216 Cycles + OIDN)",
-  "narration_sync_status": "Provisional 128 WPM timing + burned-in reference captions (awaiting final narrator approval A–E before paid TTS synthesis)",
-  "assembly_elapsed_sec": 179.4
+  "output_resolution": "960x540 @ 24 fps",
+  "rendering_strategy": "Hybrid V5: 19 oversampled Cycles+OIDN plates (1152x648..1440x810) with 24fps sub-pixel cosine drift, progressive illumination & vector airflow + 5 persistent-data native 3D sequences (20-26 frames)",
+  "narration_sync_status": "Synchronized to locked Candidate E (The Disappointed Machine, UBLHUGM5TXUP5zyPBpdS) master narration (-16.37 LUFS) with deadpan punchline holds",
+  "pacing_comparison_v4_vs_v5": {
+    "v4_baseline": {
+      "total_duration_sec": 281.0,
+      "total_duration_mmss": "4:41.0",
+      "shot_count": 36,
+      "min_shot_sec": 6.0,
+      "median_shot_sec": 7.5,
+      "mean_shot_sec": 7.81,
+      "max_shot_sec": 11.5,
+      "mean_camera_speed_mps": 0.434,
+      "stationary_orientation_holds": "0.0s (continuous motion from frame 1 to end)",
+      "persistent_top_hud_coverage_pct": 100.0,
+      "shots_with_archive_graphics_pct": 100.0,
+      "narration_source": "Provisional 128 WPM synthetic room-tone placeholder (281.0s)"
+    },
+    "v5_revised": {
+      "total_duration_sec": 435.891,
+      "total_duration_mmss": "7:15.9",
+      "shot_count": 24,
+      "min_shot_sec": 10.4,
+      "median_shot_sec": 17.68,
+      "mean_shot_sec": 18.16,
+      "max_shot_sec": 25.55,
+      "mean_camera_speed_mps": 0.135,
+      "stationary_orientation_holds": "2.6s–3.2s stationary lead-in + cosine ease-in/out + 2.6s–6.2s stationary tail/joke hold on every shot",
+      "persistent_top_hud_coverage_pct": 0.0,
+      "shots_with_archive_graphics_pct": 37.5,
+      "full_bleed_ui_free_shots_pct": 62.5,
+      "narration_source": "Locked Candidate E (The Disappointed Machine, UBLHUGM5TXUP5zyPBpdS) + subterranean room tone @ -16.0 LUFS"
+    },
+    "deltas": {
+      "duration_increase_sec": 154.89,
+      "duration_increase_pct": 55.1,
+      "shot_count_reduction_pct": 33.3,
+      "mean_shot_duration_multiplier": "2.33x",
+      "camera_speed_reduction_pct": 68.9,
+      "persistent_archive_ui_reduction_pct": 75.6
+    }
+  },
+  "assembly_elapsed_sec": 31.89
 }

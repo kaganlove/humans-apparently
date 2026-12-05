@@ -243,20 +243,38 @@ def cmd_audition(mgr: ElevenLabsManager, episode_id: str) -> dict:
 
 
 def cmd_generate_narration(mgr: ElevenLabsManager, episode_id: str, only_segment: str | None = None) -> dict:
+    import time
+
     ep_path = episode_dir(episode_id)
     ep_cfg = load_yaml(ep_path / "episode.yaml")
     if not ep_cfg.get("approvals", {}).get("stage_1_voice_and_lookdev", False) and not only_segment:
         raise RuntimeError("Stage 1 approval gate is false in episode.yaml. Approve voice candidate before full synthesis.")
 
-    voice_id = os.environ.get("ELEVENLABS_VOICE_ID", "").strip()
-    if not voice_id:
-        raise RuntimeError("Set ELEVENLABS_VOICE_ID in .env to the approved narrator voice ID.")
-
     voice_cfg = load_yaml("config/voice.yaml")
-    settings = voice_cfg["candidates"]["A"]["settings"]
+    approved = voice_cfg.get("approved_narrator") or {}
+    voice_id = (os.environ.get("ELEVENLABS_VOICE_ID", "").strip() or approved.get("voice_id", "").strip())
+    if not voice_id:
+        raise RuntimeError("Approved narrator voice_id missing in config/voice.yaml and ELEVENLABS_VOICE_ID.")
+
+    settings = dict(approved.get("settings") or voice_cfg["candidates"]["E"]["settings"])
     seg_data = load_json(ep_path / "narration_segments.json")
     segments = seg_data["segments"]
 
+    # Verify account & voice existence before any paid API calls (never silently substitute another voice!)
+    rem_sub_credits = None
+    if mgr.has_api_key():
+        acct = mgr.validate_account()
+        if not acct.get("authenticated"):
+            raise RuntimeError(f"ElevenLabs authentication failed: {acct.get('error', 'unknown')}")
+        rem_sub_credits = (acct.get("subscription") or {}).get("remaining_account_credits")
+        avail_ids = {v["voice_id"] for v in mgr.list_voices()}
+        if voice_id not in avail_ids:
+            raise RuntimeError(
+                f"Approved narrator voice_id '{voice_id}' ({approved.get('persona_name')}) not found in ElevenLabs account! "
+                "Refusing to substitute another voice."
+            )
+
+    t_synth0 = time.monotonic()
     entries = []
     wav_paths = []
     for i, seg in enumerate(segments):
@@ -275,17 +293,27 @@ def cmd_generate_narration(mgr: ElevenLabsManager, episode_id: str, only_segment
             previous_text=prev_txt,
             next_text=next_txt,
             normalize_loudness=False,
+            account_remaining_credits=rem_sub_credits,
         )
+        if rem_sub_credits is not None and not entry.get("cache_hit"):
+            rem_sub_credits = max(0.0, rem_sub_credits - float(entry.get("estimated_credits", 0.0)))
         entries.append(entry)
         wav_paths.append(dst_wav)
 
-    result: dict = {"segments_generated": entries}
+    synth_elapsed_sec = round(time.monotonic() - t_synth0, 2)
+    result: dict = {
+        "approved_narrator": approved,
+        "synthesis_elapsed_sec": synth_elapsed_sec,
+        "segments_generated": entries,
+    }
     if not only_segment:
         master_wav = ep_path / "exports" / "narration.wav"
-        assembly = concat_segments_with_pauses(wav_paths, master_wav)
+        assembly = concat_segments_with_pauses(wav_paths, master_wav, inter_segment_pause_sec=2.1)
         narration_manifest = {
             "episode_id": episode_id,
             "generated_at": datetime.now(timezone.utc).isoformat(),
+            "approved_narrator": approved,
+            "synthesis_elapsed_sec": synth_elapsed_sec,
             "master_wav": str(master_wav.relative_to(PROJECT_ROOT)),
             "total_duration_sec": assembly["total_duration_sec"],
             "loudness": assembly["loudness"],

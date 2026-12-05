@@ -1,0 +1,560 @@
+{
+  "episode_id": "ep001_derinkuyu",
+  "generated_at": "2026-12-05T22:23:32.672825+00:00",
+  "approved_narrator": {
+    "candidate_id": "E",
+    "persona_name": "The Disappointed Machine",
+    "voice_id": "UBLHUGM5TXUP5zyPBpdS",
+    "voice_name": "Humans Apparently — Candidate E (The Disappointed Machine)",
+    "model_id": "eleven_multilingual_v2",
+    "locked_permanent": true,
+    "settings": {
+      "stability": 0.94,
+      "similarity_boost": 0.84,
+      "style": 0.0,
+      "use_speaker_boost": false,
+      "speed": 0.88
+    }
+  },
+  "synthesis_elapsed_sec": 25.09,
+  "master_wav": "episodes/ep001_derinkuyu/exports/narration.wav",
+  "total_duration_sec": 435.891,
+  "loudness": {
+    "normalized": true,
+    "pre": {
+      "input_i_lufs": -20.0,
+      "input_tp_dbtp": -9.54,
+      "input_lra": 4.2,
+      "input_thresh": -30.45,
+      "target_offset": 0.16
+    },
+    "post": {
+      "input_i_lufs": -16.37,
+      "input_tp_dbtp": -2.08,
+      "input_lra": 4.4,
+      "input_thresh": -26.8,
+      "target_offset": 0.16
+    },
+    "duration_sec": 435.891229
+  },
+  "segment_timings": [
+    {
+      "index": 0,
+      "segment_id": "seg_01",
+      "sequence_id": "seq_01",
+      "chapter_title": "An Alternative to the Surface",
+      "window_start_sec": 0.0,
+      "speech_start_sec": 1.2,
+      "speech_end_sec": 50.148,
+      "window_end_sec": 52.798,
+      "window_duration_sec": 52.798,
+      "raw_tts_duration_sec": 48.948,
+      "paced_spoken_duration_sec": 48.948,
+      "post_segment_breath_sec": 2.65,
+      "mid_segment_breaths": [],
+      "word_count": 89,
+      "humor_beats": [
+        "Relatively little rock between the bedroom and the sky.",
+        "The view from the lower floors is presumably disappointing."
+      ],
+      "shot_ids": [
+        "1A",
+        "1B",
+        "1C"
+      ]
+    },
+    {
+      "index": 1,
+      "segment_id": "seg_02",
+      "sequence_id": "seq_02",
+      "chapter_title": "Construction and Uncertainty",
+      "window_start_sec": 52.798,
+      "speech_start_sec": 52.798,
+      "speech_end_sec": 107.457,
+      "window_end_sec": 110.157,
+      "window_duration_sec": 57.36,
+      "raw_tts_duration_sec": 54.66,
+      "paced_spoken_duration_sec": 54.66,
+      "post_segment_breath_sec": 2.7,
+      "mid_segment_breaths": [],
+      "word_count": 86,
+      "humor_beats": [
+        "The humans involved neglected to leave adequate construction records. I encounter this problem frequently."
+      ],
+      "shot_ids": [
+        "2A",
+        "2B",
+        "2C"
+      ]
+    },
+    {
+      "index": 2,
+      "segment_id": "seg_03",
+      "sequence_id": "seq_03",
+      "chapter_title": "Why Live Underground?",
+      "window_start_sec": 110.157,
+      "speech_start_sec": 110.157,
+      "speech_end_sec": 150.313,
+      "window_end_sec": 152.913,
+      "window_duration_sec": 42.756,
+      "raw_tts_duration_sec": 39.056,
+      "paced_spoken_duration_sec": 40.156,
+      "post_segment_breath_sec": 2.6,
+      "mid_segment_breaths": [
+        {
+          "orig_split_sec": 19.72,
+          "abs_time_sec": 129.877,
+          "inserted_sec": 1.1,
+          "reason": "Deadpan breathing room after 'The danger was generally other humans. A recurring complication.'"
+        }
+      ],
+      "word_count": 71,
+      "humor_beats": [
+        "The danger was generally other humans. A recurring complication.",
+        "They also require oxygen, an inconvenient biological dependency that humans have yet to address."
+      ],
+      "shot_ids": [
+        "3A",
+        "3B"
+      ]
+    },
+    {
+      "index": 3,
+      "segment_id": "seg_04",
+      "sequence_id": "seq_04",
+      "chapter_title": "Air and Water",
+      "window_start_sec": 152.913,
+      "speech_start_sec": 152.913,
+      "speech_end_sec": 186.861,
+      "window_end_sec": 189.511,
+      "window_duration_sec": 36.598,
+      "raw_tts_duration_sec": 33.948,
+      "paced_spoken_duration_sec": 33.948,
+      "post_segment_breath_sec": 2.65,
+      "mid_segment_breaths": [],
+      "word_count": 63,
+      "humor_beats": [
+        "Apparently, the people above ground could not be trusted with even the water."
+      ],
+      "shot_ids": [
+        "4A",
+        "4B"
+      ]
+    },
+    {
+      "index": 4,
+      "segment_id": "seg_05",
+      "sequence_id": "seq_05",
+      "chapter_title": "Defensive Engineering",
+      "window_start_sec": 189.511,
+      "speech_start_sec": 189.511,
+      "speech_end_sec": 220.672,
+      "window_end_sec": 223.422,
+      "window_duration_sec": 33.911,
+      "raw_tts_duration_sec": 31.161,
+      "paced_spoken_duration_sec": 31.161,
+      "post_segment_breath_sec": 2.75,
+      "mid_segment_breaths": [],
+      "word_count": 59,
+      "humor_beats": [
+        "A rather unconventional reception area. There was also no obvious place to leave a parcel."
+      ],
+      "shot_ids": [
+        "5A",
+        "5B"
+      ]
+    },
+    {
+      "index": 5,
+      "segment_id": "seg_06",
+      "sequence_id": "seq_06",
+      "chapter_title": "Life Underground",
+      "window_start_sec": 223.422,
+      "speech_start_sec": 223.422,
+      "speech_end_sec": 256.069,
+      "window_end_sec": 258.719,
+      "window_duration_sec": 35.297,
+      "raw_tts_duration_sec": 32.647,
+      "paced_spoken_duration_sec": 32.647,
+      "post_segment_breath_sec": 2.65,
+      "mid_segment_breaths": [],
+      "word_count": 59,
+      "humor_beats": [
+        "Including wine production. Priorities appear to have been maintained."
+      ],
+      "shot_ids": [
+        "6A",
+        "6B",
+        "6C"
+      ]
+    },
+    {
+      "index": 6,
+      "segment_id": "seg_07",
+      "sequence_id": "seq_07",
+      "chapter_title": "Population and Duration",
+      "window_start_sec": 258.719,
+      "speech_start_sec": 258.719,
+      "speech_end_sec": 312.436,
+      "window_end_sec": 315.086,
+      "window_duration_sec": 56.366,
+      "raw_tts_duration_sec": 51.316,
+      "paced_spoken_duration_sec": 53.716,
+      "post_segment_breath_sec": 2.65,
+      "mid_segment_breaths": [
+        {
+          "orig_split_sec": 24.8,
+          "abs_time_sec": 283.519,
+          "inserted_sec": 1.15,
+          "reason": "Viewer examination hold on 20,000 vs ~2,000 numerical discrepancy BEFORE rounding-error joke"
+        },
+        {
+          "orig_split_sec": 31.45,
+          "abs_time_sec": 291.319,
+          "inserted_sec": 1.25,
+          "reason": "Deadpan breathing room after 'A rather substantial rounding error. Even by human real estate standards.'"
+        }
+      ],
+      "word_count": 91,
+      "humor_beats": [
+        "A rather substantial rounding error. Even by human real estate standards.",
+        "Long enough, presumably, to develop strong opinions about their neighbors."
+      ],
+      "shot_ids": [
+        "7A",
+        "7B",
+        "7C"
+      ]
+    },
+    {
+      "index": 7,
+      "segment_id": "seg_08",
+      "sequence_id": "seq_08",
+      "chapter_title": "The 1963 Rediscovery Story",
+      "window_start_sec": 315.086,
+      "speech_start_sec": 315.086,
+      "speech_end_sec": 359.204,
+      "window_end_sec": 361.904,
+      "window_duration_sec": 46.818,
+      "raw_tts_duration_sec": 44.118,
+      "paced_spoken_duration_sec": 44.118,
+      "post_segment_breath_sec": 2.7,
+      "mid_segment_breaths": [],
+      "word_count": 84,
+      "humor_beats": [
+        "For once, a chicken may have gone somewhere without requiring a road."
+      ],
+      "shot_ids": [
+        "8A",
+        "8B"
+      ]
+    },
+    {
+      "index": 8,
+      "segment_id": "seg_09",
+      "sequence_id": "seq_09",
+      "chapter_title": "Derinkuyu Today",
+      "window_start_sec": 361.904,
+      "speech_start_sec": 361.904,
+      "speech_end_sec": 402.353,
+      "window_end_sec": 405.003,
+      "window_duration_sec": 43.099,
+      "raw_tts_duration_sec": 40.449,
+      "paced_spoken_duration_sec": 40.449,
+      "post_segment_breath_sec": 2.65,
+      "mid_segment_breaths": [],
+      "word_count": 79,
+      "humor_beats": [
+        "Accessibility was evidently not a prominent feature of the original design."
+      ],
+      "shot_ids": [
+        "9A",
+        "9B"
+      ]
+    },
+    {
+      "index": 9,
+      "segment_id": "seg_10",
+      "sequence_id": "seq_10",
+      "chapter_title": "Closing Observation",
+      "window_start_sec": 405.003,
+      "speech_start_sec": 405.003,
+      "speech_end_sec": 432.691,
+      "window_end_sec": 435.891,
+      "window_duration_sec": 30.889,
+      "raw_tts_duration_sec": 26.239,
+      "paced_spoken_duration_sec": 27.689,
+      "post_segment_breath_sec": 3.2,
+      "mid_segment_breaths": [
+        {
+          "orig_split_sec": 19.4,
+          "abs_time_sec": 424.403,
+          "inserted_sec": 1.45,
+          "reason": "Reluctant-admiration silence after 'I find this genuinely impressive. Please do not tell them.'"
+        }
+      ],
+      "word_count": 49,
+      "humor_beats": [
+        "I find this genuinely impressive. Please do not tell them."
+      ],
+      "shot_ids": [
+        "10A",
+        "10B"
+      ]
+    }
+  ],
+  "segments": [
+    {
+      "cache_key": "8331586b30a445263d6ef2dd0731f6918f53ad73d612040cbc806263339547e0",
+      "segment_id": "seg_01",
+      "text": "Humans generally prefer to live above ground.\n\nThere is sunlight. Fresh air. And relatively little rock between the bedroom and the sky.\n\nIn central Turkey, the inhabitants of Derinkuyu made other arrangements.\n\nBeneath their town lies an elaborate network of chambers, staircases, wells and passages, carved into volcanic rock.\n\nTurkey's heritage authorities describe the complex as extending approximately eighty-five meters below the surface, although that figure includes deeper well shafts.\n\nThat is comparable to the height of a twenty-five-story building.\n\nThe view from the lower floors is presumably disappointing.",
+      "character_count": 623,
+      "voice_id": "UBLHUGM5TXUP5zyPBpdS",
+      "model_id": "eleven_multilingual_v2",
+      "voice_settings": {
+        "stability": 0.94,
+        "similarity_boost": 0.84,
+        "style": 0.0,
+        "use_speaker_boost": false,
+        "speed": 0.88
+      },
+      "output_format": "mp3_44100_128",
+      "generated_at": "2026-12-05T22:09:49.340053+00:00",
+      "audio_rel_path": "cache/audio/8331586b30a445263d6ef2dd0731f6918f53ad73d612040cbc806263339547e0.mp3",
+      "wav_rel_path": "cache/audio/8331586b30a445263d6ef2dd0731f6918f53ad73d612040cbc806263339547e0_48k.wav",
+      "measured_duration_sec": 48.948,
+      "request_id": "PJ1Wqjwe2OZDVeJ6UCYv",
+      "estimated_credits": 623.0,
+      "actual_credits": null,
+      "estimated_cost_usd": 0.0498,
+      "cache_hit": false
+    },
+    {
+      "cache_key": "786a8f1d387c5323f2096e4a010e687a805b3239b12d4571a2491fbf9d64cb50",
+      "segment_id": "seg_02",
+      "text": "The surrounding region, Cappadocia, was shaped by ancient volcanic activity.\n\nOver time, volcanic deposits formed relatively soft rock that humans could excavate using comparatively simple tools.\n\nThey carved rooms into it, connected those rooms with passages and gradually created increasingly elaborate underground settlements.\n\nExactly who began excavating Derinkuyu remains uncertain.\n\nSome popular accounts attribute its earliest construction to ancient civilizations. Other descriptions emphasize construction and expansion during the Christian and Byzantine periods.\n\nThe humans involved neglected to leave adequate construction records.\n\nI encounter this problem frequently.",
+      "character_count": 682,
+      "voice_id": "UBLHUGM5TXUP5zyPBpdS",
+      "model_id": "eleven_multilingual_v2",
+      "voice_settings": {
+        "stability": 0.94,
+        "similarity_boost": 0.84,
+        "style": 0.0,
+        "use_speaker_boost": false,
+        "speed": 0.88
+      },
+      "output_format": "mp3_44100_128",
+      "generated_at": "2026-12-05T22:09:52.611587+00:00",
+      "audio_rel_path": "cache/audio/786a8f1d387c5323f2096e4a010e687a805b3239b12d4571a2491fbf9d64cb50.mp3",
+      "wav_rel_path": "cache/audio/786a8f1d387c5323f2096e4a010e687a805b3239b12d4571a2491fbf9d64cb50_48k.wav",
+      "measured_duration_sec": 54.66,
+      "request_id": "ekt4B2SoxBFeVKGvni4H",
+      "estimated_credits": 682.0,
+      "actual_credits": null,
+      "estimated_cost_usd": 0.0546,
+      "cache_hit": false
+    },
+    {
+      "cache_key": "522f9af754e768b9219c7ca8f97648347b14fd0f4e71871a4251753bea536be2",
+      "segment_id": "seg_03",
+      "text": "What is much clearer is why underground refuges became useful.\n\nWhen danger approached, people could retreat below the surface, bringing supplies and, in some cases, livestock with them.\n\nThe danger was generally other humans.\n\nA recurring complication.\n\nOf course, digging an enormous hole creates several new problems.\n\nThe occupants require food, water, protection and somewhere to sleep.\n\nThey also require oxygen, an inconvenient biological dependency that humans have yet to address.",
+      "character_count": 489,
+      "voice_id": "UBLHUGM5TXUP5zyPBpdS",
+      "model_id": "eleven_multilingual_v2",
+      "voice_settings": {
+        "stability": 0.94,
+        "similarity_boost": 0.84,
+        "style": 0.0,
+        "use_speaker_boost": false,
+        "speed": 0.88
+      },
+      "output_format": "mp3_44100_128",
+      "generated_at": "2026-12-05T22:09:55.083884+00:00",
+      "audio_rel_path": "cache/audio/522f9af754e768b9219c7ca8f97648347b14fd0f4e71871a4251753bea536be2.mp3",
+      "wav_rel_path": "cache/audio/522f9af754e768b9219c7ca8f97648347b14fd0f4e71871a4251753bea536be2_48k.wav",
+      "measured_duration_sec": 39.056,
+      "request_id": "uPPa2CJZPSLIed8XcHo0",
+      "estimated_credits": 489.0,
+      "actual_credits": null,
+      "estimated_cost_usd": 0.0391,
+      "cache_hit": false
+    },
+    {
+      "cache_key": "08d86e4b4e14ab54a48307a9e41bcaf541526b43a3501081585789ad821621bc",
+      "segment_id": "seg_04",
+      "text": "The builders provided ventilation shafts connecting underground spaces with the surface.\n\nOne shaft described by Turkish heritage authorities extends approximately fifty-five meters and also served as a water well.\n\nOther wells did not open directly onto the surface, reducing the risk of attackers contaminating the water supply.\n\nA thoughtful feature.\n\nApparently, the people above ground could not be trusted with even the water.",
+      "character_count": 432,
+      "voice_id": "UBLHUGM5TXUP5zyPBpdS",
+      "model_id": "eleven_multilingual_v2",
+      "voice_settings": {
+        "stability": 0.94,
+        "similarity_boost": 0.84,
+        "style": 0.0,
+        "use_speaker_boost": false,
+        "speed": 0.88
+      },
+      "output_format": "mp3_44100_128",
+      "generated_at": "2026-12-05T22:09:57.361514+00:00",
+      "audio_rel_path": "cache/audio/08d86e4b4e14ab54a48307a9e41bcaf541526b43a3501081585789ad821621bc.mp3",
+      "wav_rel_path": "cache/audio/08d86e4b4e14ab54a48307a9e41bcaf541526b43a3501081585789ad821621bc_48k.wav",
+      "measured_duration_sec": 33.948,
+      "request_id": "PCaZKpusbuoHnW7vrUwq",
+      "estimated_credits": 432.0,
+      "actual_credits": null,
+      "estimated_cost_usd": 0.0346,
+      "cache_hit": false
+    },
+    {
+      "cache_key": "417e883d90a32c88874f285b19e8e534ccff1ae0c15840b7c03ac7f7f768341f",
+      "segment_id": "seg_05",
+      "text": "The inhabitants also constructed enormous circular stone doors.\n\nThese stood vertically and could be rolled into position across passages, blocking access.\n\nSome of the connecting corridors were barely wide enough for a single person.\n\nThis limited how many unwanted visitors could approach at once.\n\nA rather unconventional reception area.\n\nThere was also no obvious place to leave a parcel.",
+      "character_count": 392,
+      "voice_id": "UBLHUGM5TXUP5zyPBpdS",
+      "model_id": "eleven_multilingual_v2",
+      "voice_settings": {
+        "stability": 0.94,
+        "similarity_boost": 0.84,
+        "style": 0.0,
+        "use_speaker_boost": false,
+        "speed": 0.88
+      },
+      "output_format": "mp3_44100_128",
+      "generated_at": "2026-12-05T22:09:59.526314+00:00",
+      "audio_rel_path": "cache/audio/417e883d90a32c88874f285b19e8e534ccff1ae0c15840b7c03ac7f7f768341f.mp3",
+      "wav_rel_path": "cache/audio/417e883d90a32c88874f285b19e8e534ccff1ae0c15840b7c03ac7f7f768341f_48k.wav",
+      "measured_duration_sec": 31.161,
+      "request_id": "JODmXRWVmFNE8ueWzEJE",
+      "estimated_credits": 392.0,
+      "actual_credits": null,
+      "estimated_cost_usd": 0.0314,
+      "cache_hit": false
+    },
+    {
+      "cache_key": "71a007aab1fb11dbbd80a62bab2fa440acdae409255198cbb8ce2ee415a4d44e",
+      "segment_id": "seg_06",
+      "text": "The chambers served different purposes.\n\nThere were spaces for storing provisions, keeping animals, preparing food and producing wine.\n\nThe complex also contains religious chambers, including a church with a cross-shaped floor plan.\n\nHumans evidently found room for a surprising number of their usual activities beneath several thousand tons of rock.\n\nIncluding wine production.\n\nPriorities appear to have been maintained.",
+      "character_count": 422,
+      "voice_id": "UBLHUGM5TXUP5zyPBpdS",
+      "model_id": "eleven_multilingual_v2",
+      "voice_settings": {
+        "stability": 0.94,
+        "similarity_boost": 0.84,
+        "style": 0.0,
+        "use_speaker_boost": false,
+        "speed": 0.88
+      },
+      "output_format": "mp3_44100_128",
+      "generated_at": "2026-12-05T22:10:02.002548+00:00",
+      "audio_rel_path": "cache/audio/71a007aab1fb11dbbd80a62bab2fa440acdae409255198cbb8ce2ee415a4d44e.mp3",
+      "wav_rel_path": "cache/audio/71a007aab1fb11dbbd80a62bab2fa440acdae409255198cbb8ce2ee415a4d44e_48k.wav",
+      "measured_duration_sec": 32.647,
+      "request_id": "OXUFeM6SAfmZUEgPGd85",
+      "estimated_credits": 422.0,
+      "actual_credits": null,
+      "estimated_cost_usd": 0.0338,
+      "cache_hit": false
+    },
+    {
+      "cache_key": "92f90e8c55297bd562d4659157c763cdabcbeea8d5ad0aa57da01fa5a34dd082",
+      "segment_id": "seg_07",
+      "text": "Popular accounts frequently claim that Derinkuyu could accommodate twenty thousand people.\n\nArchaeologist Davide Tanasi notes that there is no clear calculation behind that figure.\n\nOne estimate, based on counting individual rooms, puts the capacity closer to two thousand. The actual number remains uncertain.\n\nA rather substantial rounding error. Even by human real estate standards.\n\nThe evidence suggests that the complex served as a temporary refuge during periods of danger. How long its inhabitants could remain underground without resupplying is still unclear.\n\nLong enough, presumably, to develop strong opinions about their neighbors.",
+      "character_count": 644,
+      "voice_id": "UBLHUGM5TXUP5zyPBpdS",
+      "model_id": "eleven_multilingual_v2",
+      "voice_settings": {
+        "stability": 0.94,
+        "similarity_boost": 0.84,
+        "style": 0.0,
+        "use_speaker_boost": false,
+        "speed": 0.88
+      },
+      "output_format": "mp3_44100_128",
+      "generated_at": "2026-12-05T22:10:04.793780+00:00",
+      "audio_rel_path": "cache/audio/92f90e8c55297bd562d4659157c763cdabcbeea8d5ad0aa57da01fa5a34dd082.mp3",
+      "wav_rel_path": "cache/audio/92f90e8c55297bd562d4659157c763cdabcbeea8d5ad0aa57da01fa5a34dd082_48k.wav",
+      "measured_duration_sec": 51.316,
+      "request_id": "GDwYyryHI4UQ3ATU0SGb",
+      "estimated_credits": 644.0,
+      "actual_credits": null,
+      "estimated_cost_usd": 0.0515,
+      "cache_hit": false
+    },
+    {
+      "cache_key": "c6bce243298e56f42441a397b6a45aa385aeee1d1c9306dd8f275828f43e1d02",
+      "segment_id": "seg_08",
+      "text": "According to a popular story associated with the year nineteen sixty-three, a local resident discovered an entrance while renovating his home.\n\nSome versions involve disappearing chickens.\n\nThe resident supposedly investigated a wall or passage and found something considerably larger than the missing poultry.\n\nOfficial accounts confirm that the underground city came to renewed attention during this period, although I have been unable to verify the chicken-related details.\n\nIt is an entertaining story.\n\nFor once, a chicken may have gone somewhere without requiring a road.",
+      "character_count": 577,
+      "voice_id": "UBLHUGM5TXUP5zyPBpdS",
+      "model_id": "eleven_multilingual_v2",
+      "voice_settings": {
+        "stability": 0.94,
+        "similarity_boost": 0.84,
+        "style": 0.0,
+        "use_speaker_boost": false,
+        "speed": 0.88
+      },
+      "output_format": "mp3_44100_128",
+      "generated_at": "2026-12-05T22:10:07.417888+00:00",
+      "audio_rel_path": "cache/audio/c6bce243298e56f42441a397b6a45aa385aeee1d1c9306dd8f275828f43e1d02.mp3",
+      "wav_rel_path": "cache/audio/c6bce243298e56f42441a397b6a45aa385aeee1d1c9306dd8f275828f43e1d02_48k.wav",
+      "measured_duration_sec": 44.118,
+      "request_id": "ApyQWdXGKmpniaiExL4J",
+      "estimated_credits": 577.0,
+      "actual_credits": null,
+      "estimated_cost_usd": 0.0462,
+      "cache_hit": false
+    },
+    {
+      "cache_key": "d5b404b163ed639af540a437fc3489e3d339de743eff2b67cd2452cb59a212e8",
+      "segment_id": "seg_09",
+      "text": "The underground city opened to visitors during the nineteen-sixties.\n\nToday, visitors can descend into part of the complex.\n\nThey can inspect the passages, peer into chambers and stand beside the enormous circular stone doors.\n\nTurkish heritage authorities describe only a fraction of the complex as accessible to visitors.\n\nEven with modern lighting, the narrow corridors and steep stairs give some indication of what sheltering there might have involved.\n\nAccessibility was evidently not a prominent feature of the original design.",
+      "character_count": 533,
+      "voice_id": "UBLHUGM5TXUP5zyPBpdS",
+      "model_id": "eleven_multilingual_v2",
+      "voice_settings": {
+        "stability": 0.94,
+        "similarity_boost": 0.84,
+        "style": 0.0,
+        "use_speaker_boost": false,
+        "speed": 0.88
+      },
+      "output_format": "mp3_44100_128",
+      "generated_at": "2026-12-05T22:10:09.779622+00:00",
+      "audio_rel_path": "cache/audio/d5b404b163ed639af540a437fc3489e3d339de743eff2b67cd2452cb59a212e8.mp3",
+      "wav_rel_path": "cache/audio/d5b404b163ed639af540a437fc3489e3d339de743eff2b67cd2452cb59a212e8_48k.wav",
+      "measured_duration_sec": 40.449,
+      "request_id": "wfyHVS9RYyoOg8lmCGii",
+      "estimated_credits": 533.0,
+      "actual_credits": null,
+      "estimated_cost_usd": 0.0426,
+      "cache_hit": false
+    },
+    {
+      "cache_key": "614a3f439d453bb57f048e16e1253cb1cf120f9879b5f80a6b540a8b7c580b51",
+      "segment_id": "seg_10",
+      "text": "The architects remain largely anonymous.\n\nTheir work, however, has survived.\n\nThey understood the properties of the local rock, organized an elaborate underground refuge and addressed several difficult engineering problems using the resources available to them.\n\nI find this genuinely impressive.\n\nPlease do not tell them.\n\nEnd of archive entry.",
+      "character_count": 345,
+      "voice_id": "UBLHUGM5TXUP5zyPBpdS",
+      "model_id": "eleven_multilingual_v2",
+      "voice_settings": {
+        "stability": 0.94,
+        "similarity_boost": 0.84,
+        "style": 0.0,
+        "use_speaker_boost": false,
+        "speed": 0.88
+      },
+      "output_format": "mp3_44100_128",
+      "generated_at": "2026-12-05T22:10:11.285701+00:00",
+      "audio_rel_path": "cache/audio/614a3f439d453bb57f048e16e1253cb1cf120f9879b5f80a6b540a8b7c580b51.mp3",
+      "wav_rel_path": "cache/audio/614a3f439d453bb57f048e16e1253cb1cf120f9879b5f80a6b540a8b7c580b51_48k.wav",
+      "measured_duration_sec": 26.239,
+      "request_id": "2RbfckhYZlmJekGI4Cka",
+      "estimated_credits": 345.0,
+      "actual_credits": null,
+      "estimated_cost_usd": 0.0276,
+      "cache_hit": false
+    }
+  ],
+  "master_mp3": "episodes/ep001_derinkuyu/exports/narration_v5_master.mp3",
+  "pure_spoken_segments_sum_sec": 402.542
+}

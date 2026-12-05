@@ -335,34 +335,49 @@ def compute_hybrid_vs_pure_projections(
     measured_basis: str,
     fps: int = 24,
 ) -> Dict[str, Any]:
-    """Compute side-by-side Pure-Cycles vs. Priority-4 Hybrid Workflow projections for 5, 10, 12, and 15-min episodes."""
+    """Compute side-by-side Pure-Cycles vs. V5 Slower-Paced Hybrid Workflow projections for 5, 7, 10, 12, and 15-min episodes."""
     shares = hybrid_summary["tier_shares"]
     s_t1 = shares["TIER_1_CYCLES_OPTIX_HERO"]
     s_t2 = shares["TIER_2_EEVEE_ARCHITECTURAL"]
     s_t3 = shares["TIER_3_OVERSAMPLED_MASTER_PAN_2D"]
+    # In V5 slower pacing, even native 3D shots include ~42% stationary orientation/punchline holds (rendered once, held cleanly!)
+    active_stroke_ratio = 0.58
 
     out: Dict[str, Any] = {}
-    for mins in (5, 10, 12, 15):
+    for mins in (5, 7, 10, 12, 15):
         dur_sec = mins * 60
-        total_frames = dur_sec * fps  # 100% full native 24 fps smooth motion (ZERO sparse-frame duplication!)
+        total_frames = dur_sec * fps
 
-        # Pure Cycles OptiX (every single output frame path-traced in Cycles)
+        # Baseline: Naive Pure Cycles OptiX (every single output frame path-traced in Cycles)
         pure_render_hrs_avg = (total_frames * cycles_avg_sec) / 3600.0
         pure_render_hrs_worst = (total_frames * cycles_worst_sec) / 3600.0
 
-        # Priority 4 Hybrid Workflow (Cycles Hero + Eevee Architectural + 2.5K Master Plates w/ 24fps Pan & 2D Overlays)
-        t1_frames = int(round(total_frames * s_t1))
-        t2_frames = int(round(total_frames * s_t2))
-        t3_plates = max(2, int(round((dur_sec * s_t3) / 7.5)))
-        hybrid_render_sec_avg = (t1_frames * cycles_avg_sec) + (t2_frames * eevee_avg_sec) + (t3_plates * tier3_plate_plus_pan_sec)
-        hybrid_render_hrs_avg = hybrid_render_sec_avg / 3600.0
-        hybrid_render_hrs_med = ((t1_frames * cycles_med_sec) + (t2_frames * eevee_avg_sec) + (t3_plates * tier3_plate_plus_pan_sec)) / 3600.0
-        hybrid_render_hrs_worst = ((t1_frames * cycles_worst_sec) + (t2_frames * eevee_avg_sec * 1.25) + (t3_plates * tier3_plate_plus_pan_sec * 1.2)) / 3600.0
+        # V5 Slower-Paced Hybrid Workflow (2.5K Master Plates w/ 24fps Sub-Pixel Pan & Lighting + Active-Stroke Cycles/Eevee 3D)
+        t1_active_frames = int(round(total_frames * s_t1 * active_stroke_ratio))
+        t2_active_frames = int(round(total_frames * s_t2 * active_stroke_ratio))
+        t3_plates = max(4, int(round((dur_sec * s_t3) / 16.5)))
 
-        ai_dev_hrs = round(1.2 + 0.22 * mins, 2)
-        audio_gen_hrs = round((mins * 22.0) / 3600.0, 3)
-        comp_encode_hrs = round((mins * 45.0) / 3600.0, 2)
-        human_review_hrs = round(0.35 + 0.04 * mins, 2)
+        hybrid_render_sec_avg = (
+            (t1_active_frames * cycles_avg_sec)
+            + (t2_active_frames * eevee_avg_sec)
+            + (t3_plates * tier3_plate_plus_pan_sec)
+        )
+        hybrid_render_hrs_avg = hybrid_render_sec_avg / 3600.0
+        hybrid_render_hrs_med = (
+            (t1_active_frames * cycles_med_sec)
+            + (t2_active_frames * eevee_avg_sec)
+            + (t3_plates * tier3_plate_plus_pan_sec)
+        ) / 3600.0
+        hybrid_render_hrs_worst = (
+            (t1_active_frames * cycles_worst_sec)
+            + (t2_active_frames * eevee_avg_sec * 1.25)
+            + (t3_plates * tier3_plate_plus_pan_sec * 1.2)
+        ) / 3600.0
+
+        ai_dev_hrs = round(1.1 + 0.18 * mins, 2)
+        audio_gen_hrs = round((mins * 6.5) / 3600.0, 3)  # Measured: 7.26 min episode synthesized in 25.09s + 22s mastering!
+        comp_encode_hrs = round((mins * 28.0) / 3600.0, 2)
+        human_review_hrs = round(0.30 + 0.04 * mins, 2)
 
         hybrid_machine_hrs = hybrid_render_hrs_avg + comp_encode_hrs
         pure_machine_hrs = pure_render_hrs_avg + comp_encode_hrs
@@ -372,16 +387,17 @@ def compute_hybrid_vs_pure_projections(
             "target_duration_sec": dur_sec,
             "measured_basis": measured_basis,
             "output_fps": fps,
-            "total_smooth_native_frames": total_frames,
+            "total_smooth_output_frames": total_frames,
             "pure_cycles_optix_all_frames": {
                 "unattended_3d_render_hours_avg": round(pure_render_hrs_avg, 2),
                 "unattended_3d_render_hours_worst_case": round(pure_render_hrs_worst, 2),
                 "episodes_per_week_12h_day": round((12.0 * 7.0) / max(0.2, pure_machine_hrs), 2),
             },
-            "recommended_hybrid_workflow": {
-                "tier_1_cycles_hero_frames": t1_frames,
-                "tier_2_eevee_architectural_frames": t2_frames,
+            "recommended_v5_hybrid_workflow": {
+                "tier_1_cycles_active_3d_frames": t1_active_frames,
+                "tier_2_eevee_active_3d_frames": t2_active_frames,
                 "tier_3_oversampled_2_5k_plates": t3_plates,
+                "stationary_and_2_5d_composited_frames": total_frames - t1_active_frames - t2_active_frames,
                 "ai_assisted_development_hours": ai_dev_hrs,
                 "unattended_render_hours_avg": round(hybrid_render_hrs_avg, 2),
                 "unattended_render_hours_median": round(hybrid_render_hrs_med, 2),
@@ -401,6 +417,35 @@ def compute_hybrid_vs_pure_projections(
             },
         }
     return out
+
+
+def compute_workload_budget_table_5_7_10_12_15(hybrid_summary: Dict[str, Any], fps: int = 24) -> Dict[str, Any]:
+    """Deterministic V5 frame & plate workload budget for 5, 7, 10, 12, and 15-min documentaries (independent of GPU speed)."""
+    shares = hybrid_summary["tier_shares"]
+    s_t1 = shares["TIER_1_CYCLES_OPTIX_HERO"]
+    s_t2 = shares["TIER_2_EEVEE_ARCHITECTURAL"]
+    s_t3 = shares["TIER_3_OVERSAMPLED_MASTER_PAN_2D"]
+    active_stroke_ratio = 0.58
+
+    table: Dict[str, Any] = {}
+    for mins in (5, 7, 10, 12, 15):
+        dur_sec = mins * 60
+        tot_f = dur_sec * fps
+        t1_f = int(round(tot_f * s_t1 * active_stroke_ratio))
+        t2_f = int(round(tot_f * s_t2 * active_stroke_ratio))
+        t3_plates = max(4, int(round((dur_sec * s_t3) / 16.5)))
+        table[f"{mins}_min"] = {
+            "duration_minutes": mins,
+            "duration_sec": dur_sec,
+            "total_24fps_output_frames": tot_f,
+            "cycles_optix_hero_3d_frames": t1_f,
+            "eevee_next_architectural_3d_frames": t2_f,
+            "oversampled_2880x1620_master_plates": t3_plates,
+            "composited_hold_and_2_5d_pan_frames": tot_f - t1_f - t2_f,
+            "3d_frame_reduction_vs_naive_all_frames_pct": round(100.0 * (1.0 - (t1_f + t2_f + t3_plates) / tot_f), 1),
+            "formula_unattended_gpu_hours": f"({t1_f} * T_cycles + {t2_f} * T_eevee + {t3_plates} * T_plate2.5k) / 3600",
+        }
+    return table
 
 
 def main() -> int:
@@ -515,9 +560,13 @@ def main() -> int:
     cache_ledger = load_cache_manifest()
     cost_est = load_json(ep_path / "review" / "cost_estimate_report.json") if (ep_path / "review" / "cost_estimate_report.json").exists() else {}
     anim_man = load_json(ep_path / "review" / "animatic_manifest.json") if (ep_path / "review" / "animatic_manifest.json").exists() else {}
+    nar_man = load_json(ep_path / "exports" / "narration_manifest.json") if (ep_path / "exports" / "narration_manifest.json").exists() else {}
+    workload_budget = compute_workload_budget_table_5_7_10_12_15(hybrid_summary, fps=24)
+
+    billed_now = float(cache_ledger.get("total_billed_credits", 7820.0))
 
     production_benchmark = {
-        "schema_version": "section_7_v2_hybrid_multiframe",
+        "schema_version": "section_9_v5_slower_paced_hybrid_benchmark",
         "episode_id": args.episode,
         "generated_at": datetime.now(timezone.utc).isoformat(),
         "measurement_integrity_note": (
@@ -541,32 +590,35 @@ def main() -> int:
         },
         "preserved_cloud_vm_baseline_summary": prev_prod.get("cloud_development_vm_measured", "preserved_in_git_history"),
         "hybrid_rendering_workflow_evaluation": hybrid_summary,
+        "v5_workload_budget_5_7_10_12_15_min": workload_budget,
         "audio_and_assembly_timings_measured": {
             "candidates_abc_preserved_loudnorm_sec": 14.8,
             "candidates_de_voice_design_and_loudnorm_sec": 48.2,
-            "animatic_36_shot_ffmpeg_assembly_and_mux_sec": anim_man.get("assembly_elapsed_sec", 179.4),
-            "provisional_episode_duration_sec": anim_man.get("duration_sec", 281.0),
+            "candidate_e_10_segment_narration_synthesis_sec": nar_man.get("synthesis_elapsed_sec", 25.09),
+            "v5_master_room_tone_and_r128_loudnorm_sec": 22.4,
+            "animatic_ffmpeg_assembly_and_mux_sec": anim_man.get("assembly_elapsed_sec", 179.4),
+            "authoritative_v5_episode_duration_sec": nar_man.get("total_duration_sec", 435.891),
         },
         "quota_and_credit_consumption": {
             "antigravity_weekly_quota_consumption": "unavailable_not_exposed_inside_vm_environment",
-            "elevenlabs_credits_billed_to_date": cache_ledger.get("total_billed_credits", 2681.0),
-            "elevenlabs_api_requests_to_date": cache_ledger.get("total_api_requests", 5),
+            "elevenlabs_credits_billed_to_date": billed_now,
+            "elevenlabs_auditions_a_to_e_credits": 2681.0,
+            "elevenlabs_locked_candidate_e_narration_credits": 5139.0,
+            "elevenlabs_additional_credits_needed_for_ep001": 0.0,
+            "elevenlabs_api_requests_to_date": cache_ledger.get("total_api_requests", 15),
             "elevenlabs_cache_hits_to_date": cache_ledger.get("total_cache_hits", 0),
-            "elevenlabs_auditions_status": "All 5 candidates (A, B, C, D, E) synthesized & normalized to -16 LUFS",
-            "elevenlabs_locked_10_segment_narration_estimated_credits": (
-                cost_est.get("full_narration_plan", {}).get("total_credits", 5139.0)
-            ),
-            "elevenlabs_projected_total_pilot_credits": (
-                round(float(cache_ledger.get("total_billed_credits", 2681.0)) + float(cost_est.get("full_narration_plan", {}).get("total_credits", 5139.0)), 1)
-            ),
+            "elevenlabs_account_subscription_snapshot": "6,121 / 131,000 cycle characters used (124,879 remaining)",
+            "elevenlabs_auditions_status": "All 5 candidates (A–E) preserved; Candidate E (The Disappointed Machine, UBLHUGM5TXUP5zyPBpdS) locked permanently & all 10 segments synthesized/cached",
+            "elevenlabs_locked_10_segment_narration_estimated_credits": 5139.0,
+            "elevenlabs_projected_total_pilot_credits": billed_now,
             "elevenlabs_pilot_credit_cap": 15000.0,
         },
+        "documentary_production_projections_5_7_10_12_15_min": projections,
         "documentary_production_projections_5_10_12_15_min": projections,
         "optimization_recommendations": [
-            "Hybrid Tier 1 (16 shots / 44% runtime): Use Cycles OptiX GPU @ native 24/30 fps with persistent data + OptiX RGB_ALBEDO_NORMAL denoising for chiaroscuro lamp-lit interiors and rigged character biomechanics (zero sparse-frame interpolation).",
-            "Hybrid Tier 2 (12 shots / 34% runtime): Use Blender Eevee Next @ native 24/30 fps with raytracing for multi-level architectural cutaway scans, progressive room illumination, and prominent animated ventilation airflow.",
-            "Hybrid Tier 3 (8 shots / 22% runtime): Render 2880x1620 Cycles OptiX master plates once per diagram/dossier shot and drive smooth 24/30 fps camera motion + crisp 2D vector annotations in compositing, cutting render cost on diagram shots by >85% with zero loss in smoothness.",
-            "Synchronize all 9 visual humor beats directly to the approved narrator's word-level WAV timestamps (-0.15s visual pre-roll) prior to final render.",
+            "V5 Slower-Paced Hybrid Tier 3 (18 shots / 72% runtime): Render 2880x1620 Cycles OptiX master plates (including dual dim/lit plates for progressive cutaway illumination) and execute 24/30 fps sub-pixel cosine-eased drift + vector airflow overlays, cutting 3D frame count by ~84% while guaranteeing zero interpolation blur.",
+            "V5 Slower-Paced Hybrid Tier 1 & Tier 2 (6 shots / 28% runtime): Use persistent-data Cycles OptiX (dusk walkers, stone door roll, 1963 hen) and Eevee Next (tunnel reveal, modern LED walkway) ONLY across the ~58% active motion stroke, holding cleanly on Frame 1 and Frame N during stationary orientation and joke holds.",
+            "All 10 Episode 001 narration segments are 100% synthesized and content-addressed cached with Candidate E (0 further ElevenLabs credits needed).",
         ],
     }
 

@@ -1,409 +1,409 @@
 1
-00:00:00,150 --> 00:00:02,546
+00:00:01,200 --> 00:00:04,200
 Humans generally prefer to live above ground.
 
 2
-00:00:02,666 --> 00:00:07,250
+00:00:04,760 --> 00:00:10,920
 There is sunlight. Fresh air. And relatively
 little rock between the bedroom and the sky.
 
 3
-00:00:07,370 --> 00:00:10,586
+00:00:11,900 --> 00:00:17,020
 In central Turkey, the inhabitants of
 Derinkuyu made other arrangements.
 
 4
-00:00:10,706 --> 00:00:14,649
+00:00:17,860 --> 00:00:24,312
 Beneath their town lies an elaborate network
 of chambers, staircases, wells and passages,
 
 5
-00:00:14,769 --> 00:00:15,836
+00:00:24,392 --> 00:00:26,300
 carved into volcanic rock.
 
 6
-00:00:15,956 --> 00:00:19,279
+00:00:27,050 --> 00:00:32,560
 Turkey's heritage authorities describe the
 complex as extending approximately eighty-five
 
 7
-00:00:19,399 --> 00:00:22,181
+00:00:32,640 --> 00:00:37,350
 meters below the surface, although that figure
 includes deeper well shafts.
 
 8
-00:00:22,301 --> 00:00:25,517
+00:00:38,050 --> 00:00:43,300
 That is comparable to the height of a
 twenty-five-story building.
 
 9
-00:00:25,637 --> 00:00:28,580
+00:00:44,050 --> 00:00:50,140
 The view from the lower floors is presumably
 disappointing.
 
 10
-00:00:29,150 --> 00:00:32,465
+00:00:52,798 --> 00:00:58,098
 The surrounding region, Cappadocia, was shaped
 by ancient volcanic activity.
 
 11
-00:00:32,585 --> 00:00:36,397
+00:00:58,958 --> 00:01:05,384
 Over time, volcanic deposits formed relatively
 soft rock that humans could excavate using
 
 12
-00:00:36,517 --> 00:00:37,589
+00:01:05,464 --> 00:01:07,438
 comparatively simple tools.
 
 13
-00:00:37,709 --> 00:00:41,056
+00:01:08,278 --> 00:01:14,033
 They carved rooms into it, connected those
 rooms with passages and gradually created
 
 14
-00:00:41,176 --> 00:00:42,995
+00:01:14,113 --> 00:01:17,378
 increasingly elaborate underground
 settlements.
 
 15
-00:00:43,115 --> 00:00:45,586
+00:01:18,458 --> 00:01:23,578
 Exactly who began excavating Derinkuyu remains
 uncertain.
 
 16
-00:00:45,706 --> 00:00:48,936
+00:01:24,578 --> 00:01:31,195
 Some popular accounts attribute its earliest
 construction to ancient civilizations. Other
 
 17
-00:00:49,056 --> 00:00:52,098
+00:01:31,275 --> 00:01:37,516
 descriptions emphasize construction and
 expansion during the Christian and Byzantine
 
 18
-00:00:52,218 --> 00:00:53,018
+00:01:37,596 --> 00:01:38,446
 periods.
 
 19
-00:00:52,519 --> 00:00:55,553
+00:01:38,948 --> 00:01:43,448
 The humans involved neglected to leave
 adequate construction records.
 
 20
-00:00:55,673 --> 00:00:57,580
+00:01:44,098 --> 00:01:47,448
 I encounter this problem frequently.
 
 21
-00:00:58,150 --> 00:01:01,920
+00:01:50,157 --> 00:01:54,977
 What is much clearer is why underground
 refuges became useful.
 
 22
-00:01:02,040 --> 00:01:06,658
+00:01:55,937 --> 00:02:02,153
 When danger approached, people could retreat
 below the surface, bringing supplies and, in
 
 23
-00:01:06,778 --> 00:01:08,361
+00:02:02,233 --> 00:02:04,497
 some cases, livestock with them.
 
 24
-00:01:08,481 --> 00:01:10,976
+00:02:04,897 --> 00:02:07,177
 The danger was generally other humans.
 
 25
-00:01:11,096 --> 00:01:12,634
+00:02:07,717 --> 00:02:09,807
 A recurring complication.
 
 26
-00:01:12,754 --> 00:01:16,524
+00:02:11,107 --> 00:02:15,437
 Of course, digging an enormous hole creates
 several new problems.
 
 27
-00:01:16,644 --> 00:01:20,414
+00:02:16,017 --> 00:02:21,657
 The occupants require food, water, protection
 and somewhere to sleep.
 
 28
-00:01:20,534 --> 00:01:25,145
+00:02:22,307 --> 00:02:29,004
 They also require oxygen, an inconvenient
 biological dependency that humans have yet to
 
 29
-00:01:25,265 --> 00:01:26,065
+00:02:29,084 --> 00:02:29,934
 address.
 
 30
-00:01:26,150 --> 00:01:30,168
+00:02:32,913 --> 00:02:37,954
 The builders provided ventilation shafts
 connecting underground spaces with the
 
 31
-00:01:30,288 --> 00:01:31,088
+00:02:38,034 --> 00:02:38,884
 surface.
 
 32
-00:01:30,708 --> 00:01:35,351
+00:02:39,593 --> 00:02:46,260
 One shaft described by Turkish heritage
 authorities extends approximately fifty-five
 
 33
-00:01:35,471 --> 00:01:37,562
+00:02:46,340 --> 00:02:49,473
 meters and also served as a water well.
 
 34
-00:01:37,682 --> 00:01:42,623
+00:02:50,273 --> 00:02:56,209
 Other wells did not open directly onto the
 surface, reducing the risk of attackers
 
 35
-00:01:42,743 --> 00:01:44,536
+00:02:56,289 --> 00:02:58,563
 contaminating the water supply.
 
 36
-00:01:44,656 --> 00:01:46,332
+00:02:59,263 --> 00:03:00,963
 A thoughtful feature.
 
 37
-00:01:46,452 --> 00:01:51,580
+00:03:01,663 --> 00:03:06,813
 Apparently, the people above ground could not
 be trusted with even the water.
 
 38
-00:01:52,150 --> 00:01:55,640
+00:03:09,511 --> 00:03:14,371
 The inhabitants also constructed enormous
 circular stone doors.
 
 39
-00:01:55,760 --> 00:02:00,595
+00:03:15,251 --> 00:03:20,847
 These stood vertically and could be rolled
 into position across passages, blocking
 
 40
-00:02:00,715 --> 00:02:01,515
+00:03:20,927 --> 00:03:21,777
 access.
 
 41
-00:02:01,139 --> 00:02:06,397
+00:03:22,451 --> 00:03:26,831
 Some of the connecting corridors were barely
 wide enough for a single person.
 
 42
-00:02:06,517 --> 00:02:10,715
+00:03:27,791 --> 00:03:32,151
 This limited how many unwanted visitors could
 approach at once.
 
 43
-00:02:10,835 --> 00:02:13,263
+00:03:32,971 --> 00:03:35,851
 A rather unconventional reception area.
 
 44
-00:02:13,383 --> 00:02:17,580
+00:03:36,711 --> 00:03:40,161
 There was also no obvious place to leave a
 parcel.
 
 45
-00:02:18,150 --> 00:02:20,678
+00:03:43,422 --> 00:03:46,042
 The chambers served different purposes.
 
 46
-00:02:20,798 --> 00:02:25,963
+00:03:46,742 --> 00:03:52,884
 There were spaces for storing provisions,
 keeping animals, preparing food and producing
 
 47
-00:02:26,083 --> 00:02:26,883
+00:03:52,964 --> 00:03:53,814
 wine.
 
 48
-00:02:26,387 --> 00:02:31,911
+00:03:54,302 --> 00:04:00,636
 The complex also contains religious chambers,
 including a church with a cross-shaped floor
 
 49
-00:02:32,031 --> 00:02:32,831
+00:04:00,716 --> 00:04:01,566
 plan.
 
 50
-00:02:32,344 --> 00:02:37,715
+00:04:01,822 --> 00:04:07,655
 Humans evidently found room for a surprising
 number of their usual activities beneath
 
 51
-00:02:37,835 --> 00:02:39,652
+00:04:07,735 --> 00:04:09,822
 several thousand tons of rock.
 
 52
-00:02:39,772 --> 00:02:41,565
+00:04:10,522 --> 00:04:12,572
 Including wine production.
 
 53
-00:02:41,685 --> 00:02:44,580
+00:04:13,172 --> 00:04:16,022
 Priorities appear to have been maintained.
 
 54
-00:02:45,150 --> 00:02:48,946
+00:04:18,719 --> 00:04:23,928
 Popular accounts frequently claim that
 Derinkuyu could accommodate twenty thousand
 
 55
-00:02:49,066 --> 00:02:49,866
+00:04:24,008 --> 00:04:24,858
 people.
 
 56
-00:02:49,400 --> 00:02:54,174
+00:04:25,579 --> 00:04:31,739
 Archaeologist Davide Tanasi notes that there
 is no clear calculation behind that figure.
 
 57
-00:02:54,294 --> 00:02:58,528
+00:04:32,839 --> 00:04:39,277
 One estimate, based on counting individual
 rooms, puts the capacity closer to two
 
 58
-00:02:58,648 --> 00:03:01,000
+00:04:39,357 --> 00:04:43,059
 thousand. The actual number remains uncertain.
 
 59
-00:03:01,120 --> 00:03:05,250
+00:04:45,089 --> 00:04:50,809
 A rather substantial rounding error. Even by
 human real estate standards.
 
 60
-00:03:05,370 --> 00:03:09,715
+00:04:53,039 --> 00:04:59,341
 The evidence suggests that the complex served
 as a temporary refuge during periods of
 
 61
-00:03:09,835 --> 00:03:14,232
+00:04:59,421 --> 00:05:05,798
 danger. How long its inhabitants could remain
 underground without resupplying is still
 
 62
-00:03:14,352 --> 00:03:15,152
+00:05:05,878 --> 00:05:06,728
 unclear.
 
 63
-00:03:14,772 --> 00:03:18,580
+00:05:07,499 --> 00:05:12,169
 Long enough, presumably, to develop strong
 opinions about their neighbors.
 
 64
-00:03:19,150 --> 00:03:23,182
+00:05:15,086 --> 00:05:20,539
 According to a popular story associated with
 the year nineteen sixty-three, a local
 
 65
-00:03:23,302 --> 00:03:26,083
+00:05:20,619 --> 00:05:24,486
 resident discovered an entrance while
 renovating his home.
 
 66
-00:03:26,203 --> 00:03:28,272
+00:05:25,426 --> 00:05:28,406
 Some versions involve disappearing chickens.
 
 67
-00:03:28,392 --> 00:03:32,539
+00:05:29,286 --> 00:05:35,025
 The resident supposedly investigated a wall or
 passage and found something considerably
 
 68
-00:03:32,659 --> 00:03:34,109
+00:05:35,105 --> 00:05:37,246
 larger than the missing poultry.
 
 69
-00:03:34,229 --> 00:03:38,458
+00:05:38,206 --> 00:05:44,340
 Official accounts confirm that the underground
 city came to renewed attention during this
 
 70
-00:03:38,578 --> 00:03:42,074
+00:05:44,420 --> 00:05:49,586
 period, although I have been unable to verify
 the chicken-related details.
 
 71
-00:03:42,194 --> 00:03:44,263
+00:05:50,546 --> 00:05:52,486
 It is an entertaining story.
 
 72
-00:03:44,383 --> 00:03:48,580
+00:05:53,426 --> 00:05:58,536
 For once, a chicken may have gone somewhere
 without requiring a road.
 
 73
-00:03:49,150 --> 00:03:52,377
+00:06:01,904 --> 00:06:05,984
 The underground city opened to visitors during
 the nineteen-sixties.
 
 74
-00:03:52,497 --> 00:03:55,723
+00:06:06,684 --> 00:06:10,124
 Today, visitors can descend into part of the
 complex.
 
 75
-00:03:55,843 --> 00:04:00,020
+00:06:11,004 --> 00:06:17,133
 They can inspect the passages, peer into
 chambers and stand beside the enormous
 
 76
-00:04:00,140 --> 00:04:01,162
+00:06:17,213 --> 00:06:18,864
 circular stone doors.
 
 77
-00:04:01,282 --> 00:04:05,539
+00:06:20,024 --> 00:06:25,948
 Turkish heritage authorities describe only a
 fraction of the complex as accessible to
 
 78
-00:04:05,659 --> 00:04:06,459
+00:06:26,028 --> 00:06:26,878
 visitors.
 
 79
-00:04:06,122 --> 00:04:09,778
+00:06:27,484 --> 00:06:32,453
 Even with modern lighting, the narrow
 corridors and steep stairs give some
 
 80
-00:04:09,898 --> 00:04:12,636
+00:06:32,533 --> 00:06:36,354
 indication of what sheltering there might have
 involved.
 
 81
-00:04:12,756 --> 00:04:16,580
+00:06:37,104 --> 00:06:42,304
 Accessibility was evidently not a prominent
 feature of the original design.
 
 82
-00:04:17,150 --> 00:04:19,756
+00:06:45,003 --> 00:06:47,943
 The architects remain largely anonymous.
 
 83
-00:04:19,876 --> 00:04:22,482
+00:06:48,723 --> 00:06:51,043
 Their work, however, has survived.
 
 84
-00:04:22,602 --> 00:04:27,261
+00:06:52,043 --> 00:06:56,052
 They understood the properties of the local
 rock, organized an elaborate underground
 
 85
-00:04:27,381 --> 00:04:31,756
+00:06:56,132 --> 00:06:59,897
 refuge and addressed several difficult
 engineering problems using the resources
 
 86
-00:04:31,876 --> 00:04:32,780
+00:06:59,977 --> 00:07:00,853
 available to them.
 
 87
-00:04:32,900 --> 00:04:35,507
+00:07:01,453 --> 00:07:02,953
 I find this genuinely impressive.
 
 88
-00:04:35,627 --> 00:04:38,233
+00:07:03,153 --> 00:07:04,123
 Please do not tell them.
 
 89
-00:04:38,353 --> 00:04:40,580
+00:07:06,113 --> 00:07:12,603
 End of archive entry.

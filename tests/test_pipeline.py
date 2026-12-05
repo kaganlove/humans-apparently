@@ -71,3 +71,25 @@ def test_proposed_segment_07_revision_passes_anti_slop_lint() -> None:
     assert "two thousand" in rev["proposed_revised_text"].lower()
     assert "real estate" in rev["proposed_revised_text"].lower()
 
+
+
+def test_v5_locked_narrator_and_cinematic_pacing_timeline() -> None:
+    from src.config_loader import load_yaml
+    from scripts.benchmark_gpu import compute_workload_budget_table_5_7_10_12_15
+    from src.editing.hybrid_pipeline import summarize_hybrid_shot_allocation
+
+    voice_cfg = load_yaml("config/voice.yaml")
+    locked = voice_cfg["approved_narrator"]
+    assert locked["candidate_id"] == "E"
+    assert locked["voice_id"] == "UBLHUGM5TXUP5zyPBpdS"
+    assert locked["locked_permanent"] is True
+
+    tl = load_json(ROOT / "episodes" / "ep001_derinkuyu" / "review" / "animatic_v5_timeline.json")
+    assert tl["total_shots"] == 24
+    assert tl["total_duration_sec"] >= 420.0
+    assert all(float(s["duration_sec"]) >= 10.0 for s in tl["shots"])
+    assert tl["pacing_comparison_v4_vs_v5"]["v5_revised"]["persistent_top_hud_coverage_pct"] == 0.0
+
+    hyb = summarize_hybrid_shot_allocation(tl["shots"], fps=24)
+    wb = compute_workload_budget_table_5_7_10_12_15(hyb, fps=24)
+    assert set(wb.keys()) == {"5_min", "7_min", "10_min", "12_min", "15_min"}

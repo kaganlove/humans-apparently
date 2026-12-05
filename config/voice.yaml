@@ -1,8 +1,22 @@
+approved_narrator:
+  candidate_id: "E"
+  persona_name: "The Disappointed Machine"
+  voice_id: "UBLHUGM5TXUP5zyPBpdS"
+  voice_name: "Humans Apparently — Candidate E (The Disappointed Machine)"
+  model_id: "eleven_multilingual_v2"
+  locked_permanent: true
+  settings:
+    stability: 0.94
+    similarity_boost: 0.84
+    style: 0.00
+    use_speaker_boost: false
+    speed: 0.88
+
 narrator:
   character_id: "the_archivist"
   accent: "British English"
   register: "mature_masculine_lower"
-  target_wpm_range: [125, 140]
+  target_wpm_range: [115, 130]
   model_id_default: "eleven_multilingual_v2"
   output_format_preferred: "mp3_44100_128"
   working_wav_sample_rate: 48000
@@ -123,10 +137,10 @@ candidates:
       through extraordinary stillness, measured pacing, and analytical neutrality, with zero metallic or
       electronic voice filters.
   D:
-    label: "Candidate D — The Reluctant Archivist (Expanded Cynicism & World-Weariness)"
+    label: "Candidate D — The Reluctant Archivist (Audition Reference)"
     voice_name: "Humans Apparently — Candidate D (The Reluctant Archivist)"
-    recommended: true
-    preserve_existing: false
+    recommended: false
+    preserve_existing: true
     excerpt_key: "audition_excerpt_expanded"
     voice_id_env: "ELEVENLABS_VOICE_CANDIDATE_D_ID"
     seed: 40404
@@ -150,10 +164,10 @@ candidates:
       Slightly weary downward inflections. Effortlessly sarcastic without explicitly signaling sarcasm.
       Maintains excellent clarity and a comfortable, intimate recording presence.
   E:
-    label: "Candidate E — The Disappointed Machine (Clinical Ancient AI Observer)"
+    label: "Candidate E — The Disappointed Machine (OFFICIALLY SELECTED PERMANENT NARRATOR)"
     voice_name: "Humans Apparently — Candidate E (The Disappointed Machine)"
-    recommended: false
-    preserve_existing: false
+    recommended: true
+    preserve_existing: true
     excerpt_key: "audition_excerpt_expanded"
     voice_id_env: "ELEVENLABS_VOICE_CANDIDATE_E_ID"
     seed: 50505

@@ -104,10 +104,13 @@
     ]
   },
   "combined_baseline_pilot_credits": 7820.0,
+  "remaining_narration_credits_needed": 0.0,
   "remaining_contingency_credits": 7180.0,
   "cache_ledger_summary": {
-    "total_billed_credits_to_date": 2681.0,
-    "total_api_requests_to_date": 5,
+    "total_billed_credits_to_date": 7820.0,
+    "auditions_a_through_e_credits": 2681.0,
+    "locked_candidate_e_narration_credits": 5139.0,
+    "total_api_requests_to_date": 15,
     "total_cache_hits_to_date": 0
   }
 }
