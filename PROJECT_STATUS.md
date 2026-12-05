@@ -1,8 +1,8 @@
 # PROJECT_STATUS.md — Humans, Apparently
 
-**Last Updated**: `2026-12-05T10:16:30Z`  
+**Last Updated**: `2026-12-05T16:08:30Z`  
 **Active Episode**: `ep001_derinkuyu` (*The City Humans Built Beneath Their Own City*)  
-**Current Pipeline State**: **APPROVAL GATE 1 — STAGE 1 VISUAL OVERHAUL (V2) PUBLISHED TO LIVE QA PORTAL**
+**Current Pipeline State**: **APPROVAL GATE 1 — STAGE 1 VISUAL OVERHAUL (V2) PUBLISHED WITH CONTENT-HASHED ASSETS (`v2.html`)**
 
 ---
 

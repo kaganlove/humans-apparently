@@ -4,7 +4,8 @@
     "episode_id": "ep001_derinkuyu",
     "phase": "stage_1_auditions_pending_approval",
     "visual_revision": "stage_1_v2_overhaul",
-    "generated_at": "2026-12-05T10:16:21.858582+00:00",
+    "generated_at": "2026-12-05T16:08:02Z",
+    "cache_busted_review_url": "https://kaganlove.github.io/humans-apparently-qa/v2.html",
     "auditions_synthesized": true,
     "qa_publication_blocked": false,
     "narration_words": 730,
@@ -15,7 +16,219 @@
     "pilot_credits_cap": 15000,
     "classified_claims_count": 23,
     "smart_3d_active_frames": 6911,
-    "stills_render_elapsed_sec": 465.51
+    "stills_render_elapsed_sec": 465.51,
+    "assets_sha256": {
+      "still_01_v2": {
+        "filename": "still_01_underground_chamber_v2_bfba665b.png",
+        "rel_url": "assets/still_01_underground_chamber_v2_bfba665b.png",
+        "revision_alias": "assets/still_01_underground_chamber_v2.png",
+        "visual_revision": "stage_1_v2_overhaul",
+        "generated_at": "2026-12-05T09:47:30Z",
+        "sha256": "bfba665b10e0b39a8e1ca3c7420204f65225d2fdb3ec4ca5a0012ecfcbac4a5d",
+        "sha256_short": "bfba665b10e0",
+        "bytes": 2057811
+      },
+      "still_01_v1": {
+        "filename": "still_01_v1_b1236d18.png",
+        "rel_url": "assets/still_01_v1_b1236d18.png",
+        "revision_alias": "assets/still_01_v1.png",
+        "visual_revision": "stage_1_v1_baseline",
+        "generated_at": "2026-12-05T07:57:56Z",
+        "sha256": "b1236d18808909f6ca9f80cb1a1e229db0882b0545b725f8231d4202521815b7",
+        "sha256_short": "b1236d188089",
+        "bytes": 3892028
+      },
+      "compare_still_01": {
+        "filename": "compare_still_01_v1_vs_v2_e4d1af1d.jpg",
+        "rel_url": "assets/compare_still_01_v1_vs_v2_e4d1af1d.jpg",
+        "revision_alias": "assets/compare_still_01_v1_vs_v2.jpg",
+        "visual_revision": "stage_1_v2_overhaul_comparison",
+        "generated_at": "2026-12-05T16:08:00Z",
+        "sha256": "e4d1af1d54c10e34a67ecdfff793a94681662f3ea19d647e114e189e931652f8",
+        "sha256_short": "e4d1af1d54c1",
+        "bytes": 465706
+      },
+      "still_02_v2": {
+        "filename": "still_02_architectural_cutaway_v2_7e76fd99.png",
+        "rel_url": "assets/still_02_architectural_cutaway_v2_7e76fd99.png",
+        "revision_alias": "assets/still_02_architectural_cutaway_v2.png",
+        "visual_revision": "stage_1_v2_overhaul",
+        "generated_at": "2026-12-05T10:00:50Z",
+        "sha256": "7e76fd99b78c1dd1d8b716296327fd5694f2193d32ea81afb3994c421c90b455",
+        "sha256_short": "7e76fd99b78c",
+        "bytes": 1743625
+      },
+      "still_02_v1": {
+        "filename": "still_02_v1_effdbe35.png",
+        "rel_url": "assets/still_02_v1_effdbe35.png",
+        "revision_alias": "assets/still_02_v1.png",
+        "visual_revision": "stage_1_v1_baseline",
+        "generated_at": "2026-12-05T07:57:56Z",
+        "sha256": "effdbe356f8bf6ad689676647f5227ce9f153bd57ab2ccf504d8fcc4e08aa67b",
+        "sha256_short": "effdbe356f8b",
+        "bytes": 852159
+      },
+      "compare_still_02": {
+        "filename": "compare_still_02_v1_vs_v2_ec0fa9eb.jpg",
+        "rel_url": "assets/compare_still_02_v1_vs_v2_ec0fa9eb.jpg",
+        "revision_alias": "assets/compare_still_02_v1_vs_v2.jpg",
+        "visual_revision": "stage_1_v2_overhaul_comparison",
+        "generated_at": "2026-12-05T16:08:01Z",
+        "sha256": "ec0fa9eb3cab3f3410a8abcd2b993978340a39786ae9c00c84651170a39e75b9",
+        "sha256_short": "ec0fa9eb3cab",
+        "bytes": 317511
+      },
+      "still_03_v2": {
+        "filename": "still_03_inhabitant_stone_door_v2_02bc7d1e.png",
+        "rel_url": "assets/still_03_inhabitant_stone_door_v2_02bc7d1e.png",
+        "revision_alias": "assets/still_03_inhabitant_stone_door_v2.png",
+        "visual_revision": "stage_1_v2_overhaul",
+        "generated_at": "2026-12-05T10:15:57Z",
+        "sha256": "02bc7d1ed37f20bcd1fe8c218a26a40f7bfec94e873aeb6a037fe74d1a4fd310",
+        "sha256_short": "02bc7d1ed37f",
+        "bytes": 1911207
+      },
+      "still_03_v1": {
+        "filename": "still_03_v1_7f349bd4.png",
+        "rel_url": "assets/still_03_v1_7f349bd4.png",
+        "revision_alias": "assets/still_03_v1.png",
+        "visual_revision": "stage_1_v1_baseline",
+        "generated_at": "2026-12-05T07:57:56Z",
+        "sha256": "7f349bd4cbbeb2078aea672383ac41ab21eddbbca5301647e6fb679df1a72f12",
+        "sha256_short": "7f349bd4cbbe",
+        "bytes": 4127433
+      },
+      "compare_still_03": {
+        "filename": "compare_still_03_v1_vs_v2_8b051a87.jpg",
+        "rel_url": "assets/compare_still_03_v1_vs_v2_8b051a87.jpg",
+        "revision_alias": "assets/compare_still_03_v1_vs_v2.jpg",
+        "visual_revision": "stage_1_v2_overhaul_comparison",
+        "generated_at": "2026-12-05T16:08:01Z",
+        "sha256": "8b051a87f0e03293682abf03a19add5741f8b0c25a7df5e37eb77308f97dd661",
+        "sha256_short": "8b051a87f0e0",
+        "bytes": 466530
+      },
+      "thumbnail_a_v2": {
+        "filename": "thumbnail_a_v2_3d8abe40.jpg",
+        "rel_url": "assets/thumbnail_a_v2_3d8abe40.jpg",
+        "revision_alias": "assets/thumbnail_a_v2.jpg",
+        "visual_revision": "stage_1_v2_overhaul",
+        "generated_at": "2026-12-05T10:15:59Z",
+        "sha256": "3d8abe40e1ee127017b8209649b10ad424a6707f4bc9e93f5eeb494888728ced",
+        "sha256_short": "3d8abe40e1ee",
+        "bytes": 216951
+      },
+      "thumbnail_a_clean_v2": {
+        "filename": "thumbnail_a_clean_v2_7f1fb701.jpg",
+        "rel_url": "assets/thumbnail_a_clean_v2_7f1fb701.jpg",
+        "revision_alias": "assets/thumbnail_a_clean_v2.jpg",
+        "visual_revision": "stage_1_v2_overhaul",
+        "generated_at": "2026-12-05T10:15:59Z",
+        "sha256": "7f1fb7010cd8e0702070801748e82419f876015321e6122251c2c1d03079d980",
+        "sha256_short": "7f1fb7010cd8",
+        "bytes": 207564
+      },
+      "thumbnail_a_v1": {
+        "filename": "thumbnail_a_v1_ad9dc2f2.jpg",
+        "rel_url": "assets/thumbnail_a_v1_ad9dc2f2.jpg",
+        "revision_alias": "assets/thumbnail_a_v1.jpg",
+        "visual_revision": "stage_1_v1_baseline",
+        "generated_at": "2026-12-05T07:57:56Z",
+        "sha256": "ad9dc2f2b96fbca65262290759106b3c83fa9f061a284f6c7b7e765ffe4b6487",
+        "sha256_short": "ad9dc2f2b96f",
+        "bytes": 106664
+      },
+      "compare_thumbnail_a": {
+        "filename": "compare_thumbnail_a_v1_vs_v2_534bfa93.jpg",
+        "rel_url": "assets/compare_thumbnail_a_v1_vs_v2_534bfa93.jpg",
+        "revision_alias": "assets/compare_thumbnail_a_v1_vs_v2.jpg",
+        "visual_revision": "stage_1_v2_overhaul_comparison",
+        "generated_at": "2026-12-05T16:08:01Z",
+        "sha256": "534bfa93d3a3f21097983899b444b78363a6161bbcb6ff58fce682dd7c9b453d",
+        "sha256_short": "534bfa93d3a3",
+        "bytes": 333137
+      },
+      "thumbnail_b_v2": {
+        "filename": "thumbnail_b_v2_ed4ff660.jpg",
+        "rel_url": "assets/thumbnail_b_v2_ed4ff660.jpg",
+        "revision_alias": "assets/thumbnail_b_v2.jpg",
+        "visual_revision": "stage_1_v2_overhaul",
+        "generated_at": "2026-12-05T10:15:59Z",
+        "sha256": "ed4ff66028c3c7de51021876341aa70ab417da2939c71464b6f3c9ea2ead5602",
+        "sha256_short": "ed4ff66028c3",
+        "bytes": 185210
+      },
+      "thumbnail_b_clean_v2": {
+        "filename": "thumbnail_b_clean_v2_2de472ab.jpg",
+        "rel_url": "assets/thumbnail_b_clean_v2_2de472ab.jpg",
+        "revision_alias": "assets/thumbnail_b_clean_v2.jpg",
+        "visual_revision": "stage_1_v2_overhaul",
+        "generated_at": "2026-12-05T10:15:59Z",
+        "sha256": "2de472abac629eb83d5f6f2f8944899ac7a4be3eb74d465b9560d7797a5701d8",
+        "sha256_short": "2de472abac62",
+        "bytes": 172114
+      },
+      "thumbnail_b_v1": {
+        "filename": "thumbnail_b_v1_7f9d7be1.jpg",
+        "rel_url": "assets/thumbnail_b_v1_7f9d7be1.jpg",
+        "revision_alias": "assets/thumbnail_b_v1.jpg",
+        "visual_revision": "stage_1_v1_baseline",
+        "generated_at": "2026-12-05T07:57:56Z",
+        "sha256": "7f9d7be1d7ca156b260c0f2b18871738eeb883d4bc799791c2e6d2ac76fc3899",
+        "sha256_short": "7f9d7be1d7ca",
+        "bytes": 325260
+      },
+      "compare_thumbnail_b": {
+        "filename": "compare_thumbnail_b_v1_vs_v2_b339b63e.jpg",
+        "rel_url": "assets/compare_thumbnail_b_v1_vs_v2_b339b63e.jpg",
+        "revision_alias": "assets/compare_thumbnail_b_v1_vs_v2.jpg",
+        "visual_revision": "stage_1_v2_overhaul_comparison",
+        "generated_at": "2026-12-05T16:08:02Z",
+        "sha256": "b339b63e4a42d0e64db9cc6afe8aa5d2a89208ebe20fa0fd6a0ecec43876e5de",
+        "sha256_short": "b339b63e4a42",
+        "bytes": 453242
+      },
+      "thumbnail_c_v2": {
+        "filename": "thumbnail_c_v2_2f23148c.jpg",
+        "rel_url": "assets/thumbnail_c_v2_2f23148c.jpg",
+        "revision_alias": "assets/thumbnail_c_v2.jpg",
+        "visual_revision": "stage_1_v2_overhaul",
+        "generated_at": "2026-12-05T10:15:59Z",
+        "sha256": "2f23148c720e8b0579c5c4c523721b839c0963d30a22b7d62136839cd4974607",
+        "sha256_short": "2f23148c720e",
+        "bytes": 210392
+      },
+      "thumbnail_c_clean_v2": {
+        "filename": "thumbnail_c_clean_v2_da4b20ca.jpg",
+        "rel_url": "assets/thumbnail_c_clean_v2_da4b20ca.jpg",
+        "revision_alias": "assets/thumbnail_c_clean_v2.jpg",
+        "visual_revision": "stage_1_v2_overhaul",
+        "generated_at": "2026-12-05T10:15:59Z",
+        "sha256": "da4b20ca215b1db52d50f1edd12be086b1a70135ad7a3b5046f592016f0f9b73",
+        "sha256_short": "da4b20ca215b",
+        "bytes": 201674
+      },
+      "thumbnail_c_v1": {
+        "filename": "thumbnail_c_v1_39d67209.jpg",
+        "rel_url": "assets/thumbnail_c_v1_39d67209.jpg",
+        "revision_alias": "assets/thumbnail_c_v1.jpg",
+        "visual_revision": "stage_1_v1_baseline",
+        "generated_at": "2026-12-05T07:57:56Z",
+        "sha256": "39d672090b6f60f255859524ff379c7f430837c46d205567d7efe24c7c77bf70",
+        "sha256_short": "39d672090b6f",
+        "bytes": 307565
+      },
+      "compare_thumbnail_c": {
+        "filename": "compare_thumbnail_c_v1_vs_v2_a03f30c8.jpg",
+        "rel_url": "assets/compare_thumbnail_c_v1_vs_v2_a03f30c8.jpg",
+        "revision_alias": "assets/compare_thumbnail_c_v1_vs_v2.jpg",
+        "visual_revision": "stage_1_v2_overhaul_comparison",
+        "generated_at": "2026-12-05T16:08:02Z",
+        "sha256": "a03f30c86bac05fbf2edd67d5df827363d6d20c8de2c91032e04bd6d1fea8fac",
+        "sha256_short": "a03f30c86bac",
+        "bytes": 460031
+      }
+    }
   },
   "cost_estimate": {
     "generated_at": "2026-12-05T07:40:50.631144+00:00",

@@ -3,7 +3,10 @@
 <head>
   <meta charset="utf-8"/>
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
-  <title>Humans, Apparently — EP001 Derinkuyu QA Portal</title>
+  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"/>
+  <meta http-equiv="Pragma" content="no-cache"/>
+  <meta http-equiv="Expires" content="0"/>
+  <title>Humans, Apparently — EP001 Derinkuyu QA Portal (stage_1_v2_overhaul)</title>
   <style>
     :root {
       --bg: #191D21; --panel: #22272C; --stone: #51463C;
@@ -17,16 +20,21 @@
     h2 { font-size: 1.08rem; color: var(--amber); border-bottom: 1px solid #323940; padding-bottom: 0.45rem; margin-top: 2rem; }
     main { max-width: 1260px; margin: 0 auto; padding: 0.85rem 4% 3rem; }
     .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1rem; }
-    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1rem; margin-top: 0.75rem; }
+    .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; margin-top: 0.75rem; }
+    @media (max-width: 680px) { .grid-2 { grid-template-columns: 1fr; } }
     .metrics-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 0.75rem; margin-top: 0.75rem; }
     .metric { background: var(--panel); border: 1px solid #313840; border-radius: 6px; padding: 0.8rem 0.95rem; }
     .metric .val { font-family: 'IBM Plex Mono', ui-monospace, monospace; font-size: 1.15rem; color: var(--amber); font-weight: 600; }
     .card, .still-card { background: var(--panel); border: 1px solid #313840; border-radius: 8px; overflow: hidden; padding: 1rem; }
-    .compare-block { margin-bottom: 1rem; }
+    .compare-block { margin-bottom: 1.25rem; }
+    .sbs-composite-wrap { margin-top: 0.75rem; background: #14171A; border: 1px solid #313840; border-radius: 6px; padding: 0.5rem; }
+    .sbs-img { width: 100%; display: block; border-radius: 4px; }
     .still-card { padding: 0; }
     .still-card.proposed-border { border-color: var(--teal); box-shadow: 0 0 0 1px rgba(101,159,156,0.28); }
     .still-card img { width: 100%; display: block; aspect-ratio: 16/9; object-fit: cover; }
     .still-meta { padding: 0.85rem 1rem; }
+    .asset-hash { font-family: 'IBM Plex Mono', ui-monospace, monospace; font-size: 0.72rem; color: var(--teal); background: rgba(101,159,156,0.10); border: 1px solid rgba(101,159,156,0.28); border-radius: 4px; padding: 0.3rem 0.5rem; margin: 0.4rem 0; word-break: break-all; }
+    .asset-hash code { color: var(--amber); }
     .card-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0.5rem; }
     .badge { display: inline-block; font-family: 'IBM Plex Mono', ui-monospace, monospace; font-size: 0.72rem; padding: 0.15rem 0.45rem; border-radius: 4px; background: #2E363D; color: var(--sand); border: 1px solid var(--stone); }
     .badge.teal { background: rgba(101,159,156,0.18); color: var(--teal); border-color: var(--teal); }
@@ -48,10 +56,10 @@
 <body>
   <header>
     <div>
-      <div class="eyebrow">Humans, Apparently · Mobile &amp; Desktop QA Portal</div>
+      <div class="eyebrow">Humans, Apparently · Mobile &amp; Desktop QA Portal · Portal Built 2026-12-05T16:08:02Z</div>
       <h1>Episode 001: The City Humans Built Beneath Their Own City</h1>
     </div>
-    <div><span class="badge teal">APPROVAL GATE 1 — STAGE 1 VISUAL OVERHAUL (V2)</span></div>
+    <div><span class="badge teal">APPROVAL GATE 1 — REVISION: stage_1_v2_overhaul</span></div>
   </header>
   <main>
     <div class="metrics-row">
@@ -61,96 +69,238 @@
       <div class="metric"><div class="small">Automated QA</div><div class="val">0 Critical</div><div class="small"><a class="dl-link" href="qa-report.json">qa-report.json</a> · <a class="dl-link" href="manifest.json">manifest.json</a></div></div>
     </div>
 
-    <h2>1. Representative 1920×1080 Cycles + OIDN Stills (v2 Visual Overhaul)</h2>
+    <h2>1. Representative 1920×1080 Cycles + OIDN Stills (Revision-Hashed V2 Assets)</h2>
+    <p class="small">All image URLs include explicit revision tags and SHA-256 prefixes to guarantee zero browser/CDN cache collisions.</p>
     <div class="grid-3">
-        <div class="still-card">
-          <a href="assets/still_01_underground_chamber.png" target="_blank"><img src="assets/still_01_underground_chamber.png" alt="Still 01 — Carved Volcanic Tuff Winery &amp; Storage Cavern" loading="lazy"/></a>
+        <div class="still-card proposed-border">
+          <a href="assets/still_01_underground_chamber_v2_bfba665b.png" target="_blank"><img src="assets/still_01_underground_chamber_v2_bfba665b.png" alt="Still 01 — Carved Volcanic Tuff Winery &amp; Storage Cavern" loading="eager"/></a>
           <div class="still-meta">
             <strong>Still 01 — Carved Volcanic Tuff Winery &amp; Storage Cavern</strong>
+            <div class="asset-hash" title="Full SHA-256: bfba665b10e0b39a8e1ca3c7420204f65225d2fdb3ec4ca5a0012ecfcbac4a5d">Rev: <strong>stage_1_v2_overhaul</strong> · Generated: 2026-12-05T09:47:30Z · SHA-256: <code>bfba665b10e0</code></div>
             <p class="small">Unified double-vaulted cavern shell, organic in-situ rock piers, recessed soot-stained oil-lamp niches, carved pressing vat, ribbed pithoi &amp; arched rear staircase.</p>
-            <a class="dl-link" href="assets/still_01_underground_chamber.png" download="still_01_underground_chamber.png">Download 1080p PNG (v2)</a>
+            <a class="dl-link" href="assets/still_01_underground_chamber_v2_bfba665b.png" download="still_01_underground_chamber_v2_bfba665b.png">Download 1080p PNG (v2 · bfba665b)</a>
           </div>
         </div>
         
 
-        <div class="still-card">
-          <a href="assets/still_02_architectural_cutaway.png" target="_blank"><img src="assets/still_02_architectural_cutaway.png" alt="Still 02 — Museum Subterranean Cutaway &amp; Well Depth" loading="lazy"/></a>
+        <div class="still-card proposed-border">
+          <a href="assets/still_02_architectural_cutaway_v2_7e76fd99.png" target="_blank"><img src="assets/still_02_architectural_cutaway_v2_7e76fd99.png" alt="Still 02 — Museum Subterranean Cutaway &amp; Well Depth" loading="eager"/></a>
           <div class="still-meta">
             <strong>Still 02 — Museum Subterranean Cutaway &amp; Well Depth</strong>
+            <div class="asset-hash" title="Full SHA-256: 7e76fd99b78c1dd1d8b716296327fd5694f2193d32ea81afb3994c421c90b455">Rev: <strong>stage_1_v2_overhaul</strong> · Generated: 2026-12-05T10:00:50Z · SHA-256: <code>7e76fd99b78c</code></div>
             <p class="small">14 staggered vaulted chambers, diagonal stepped passages, Cappadocian masonry village &amp; fairy chimneys, ~55m ventilation shaft vs. ~85m deepest well extent.</p>
-            <a class="dl-link" href="assets/still_02_architectural_cutaway.png" download="still_02_architectural_cutaway.png">Download 1080p PNG (v2)</a>
+            <a class="dl-link" href="assets/still_02_architectural_cutaway_v2_7e76fd99.png" download="still_02_architectural_cutaway_v2_7e76fd99.png">Download 1080p PNG (v2 · 7e76fd99)</a>
           </div>
         </div>
         
 
-        <div class="still-card">
-          <a href="assets/still_03_inhabitant_stone_door.png" target="_blank"><img src="assets/still_03_inhabitant_stone_door.png" alt="Still 03 — Historical Inhabitant &amp; 500 kg Rolling Stone Door" loading="lazy"/></a>
+        <div class="still-card proposed-border">
+          <a href="assets/still_03_inhabitant_stone_door_v2_02bc7d1e.png" target="_blank"><img src="assets/still_03_inhabitant_stone_door_v2_02bc7d1e.png" alt="Still 03 — Historical Inhabitant &amp; 500 kg Rolling Stone Door" loading="eager"/></a>
           <div class="still-meta">
             <strong>Still 03 — Historical Inhabitant &amp; 500 kg Rolling Stone Door</strong>
+            <div class="asset-hash" title="Full SHA-256: 02bc7d1ed37f20bcd1fe8c218a26a40f7bfec94e873aeb6a037fe74d1a4fd310">Rev: <strong>stage_1_v2_overhaul</strong> · Generated: 2026-12-05T10:15:57Z · SHA-256: <code>02bc7d1ed37f</code></div>
             <p class="small">Rigged CC0 anatomical figure in woven hooded cloak &amp; pleated tunic bracing against a chiseled millstone door in its carved wall slot and single-file stepped tunnel.</p>
-            <a class="dl-link" href="assets/still_03_inhabitant_stone_door.png" download="still_03_inhabitant_stone_door.png">Download 1080p PNG (v2)</a>
+            <a class="dl-link" href="assets/still_03_inhabitant_stone_door_v2_02bc7d1e.png" download="still_03_inhabitant_stone_door_v2_02bc7d1e.png">Download 1080p PNG (v2 · 02bc7d1e)</a>
           </div>
         </div>
         </div>
 
-    <h2>2. Before &amp; After Visual Comparison (Stage 1 v1 Baseline vs. v2 Overhaul)</h2>
-    <p class="small">Click any image to inspect full-resolution render fidelity, geometry detail, denoising, and typography legibility.</p>
+    <h2>2. Side-by-Side V1 vs. V2 Visual Comparisons (Composite Sheets &amp; Full-Resolution Pairs)</h2>
+    <p class="small">Each block provides both a single-file side-by-side comparison sheet and clickable full-resolution V1 / V2 renders with verified SHA-256 hashes.</p>
     
         <div class="card compare-block">
-          <div class="card-head"><strong>Still 01 — Underground Winery &amp; Storage Chamber</strong> <span class="badge teal">BEFORE vs. AFTER</span></div>
+          <div class="card-head">
+            <strong>Still 01 — Carved Volcanic Tuff Winery &amp; Storage Cavern</strong>
+            <div class="dl-row" style="margin-top:0">
+              <a class="dl-link" href="assets/compare_still_01_v1_vs_v2_e4d1af1d.jpg" target="_blank">Open Single-File Side-by-Side Sheet (e4d1af1d)</a>
+              <span class="badge teal">V1 vs. V2 VERIFIED</span>
+            </div>
+          </div>
+          <div class="sbs-composite-wrap">
+            <a href="assets/compare_still_01_v1_vs_v2_e4d1af1d.jpg" target="_blank"><img class="sbs-img" src="assets/compare_still_01_v1_vs_v2_e4d1af1d.jpg" alt="Side-by-Side V1 vs V2: Still 01 — Carved Volcanic Tuff Winery &amp; Storage Cavern" loading="lazy"/></a>
+            <div class="asset-hash" title="Full SHA-256: e4d1af1d54c10e34a67ecdfff793a94681662f3ea19d647e114e189e931652f8">Rev: <strong>stage_1_v2_overhaul_comparison</strong> · Generated: 2026-12-05T16:08:00Z · SHA-256: <code>e4d1af1d54c1</code></div>
+          </div>
           <div class="grid-2">
             <div class="still-card">
-              <a href="assets/before_still_01.png" target="_blank"><img src="assets/before_still_01.png" alt="Before: Still 01 — Underground Winery &amp; Storage Chamber" loading="lazy"/></a>
-              <div class="still-meta"><span class="badge">BEFORE (v1 — 45/100)</span><p class="small">v1: Box room, cylindrical columns, floating pink lamp saucers, raw 9-spp grain</p></div>
+              <a href="assets/still_01_v1_b1236d18.png" target="_blank"><img src="assets/still_01_v1_b1236d18.png" alt="Before V1: Still 01 — Carved Volcanic Tuff Winery &amp; Storage Cavern" loading="lazy"/></a>
+              <div class="still-meta">
+                <span class="badge">BEFORE (V1 — 45/100)</span>
+                <div class="asset-hash" title="Full SHA-256: b1236d18808909f6ca9f80cb1a1e229db0882b0545b725f8231d4202521815b7">Rev: <strong>stage_1_v1_baseline</strong> · Generated: 2026-12-05T07:57:56Z · SHA-256: <code>b1236d188089</code></div>
+                <p class="small">v1: Box room, cylindrical columns, floating pink lamp saucers, raw 9-spp grain</p>
+              </div>
             </div>
             <div class="still-card proposed-border">
-              <a href="assets/still_01_underground_chamber.png" target="_blank"><img src="assets/still_01_underground_chamber.png" alt="After: Still 01 — Underground Winery &amp; Storage Chamber" loading="lazy"/></a>
-              <div class="still-meta"><span class="badge teal">AFTER (v2 — OVERHAULED)</span><p class="small">v2: Sculpted double-vault cavern, trapezoidal rock piers, recessed soot lamp niches, ribbed pithoi, arched rear stair, 18-spp OIDN</p></div>
+              <a href="assets/still_01_underground_chamber_v2_bfba665b.png" target="_blank"><img src="assets/still_01_underground_chamber_v2_bfba665b.png" alt="After V2: Still 01 — Carved Volcanic Tuff Winery &amp; Storage Cavern" loading="lazy"/></a>
+              <div class="still-meta">
+                <span class="badge teal">AFTER (V2 — OVERHAULED)</span>
+                <div class="asset-hash" title="Full SHA-256: bfba665b10e0b39a8e1ca3c7420204f65225d2fdb3ec4ca5a0012ecfcbac4a5d">Rev: <strong>stage_1_v2_overhaul</strong> · Generated: 2026-12-05T09:47:30Z · SHA-256: <code>bfba665b10e0</code></div>
+                <p class="small">v2: Sculpted double-vault cavern, trapezoidal rock piers, recessed soot lamp niches, ribbed pithoi, arched rear stair, 18-spp OIDN</p>
+              </div>
             </div>
           </div>
         </div>
         
 
         <div class="card compare-block">
-          <div class="card-head"><strong>Still 02 — Subterranean Architectural Cutaway</strong> <span class="badge teal">BEFORE vs. AFTER</span></div>
+          <div class="card-head">
+            <strong>Still 02 — Museum Subterranean Cutaway &amp; Well Depth</strong>
+            <div class="dl-row" style="margin-top:0">
+              <a class="dl-link" href="assets/compare_still_02_v1_vs_v2_ec0fa9eb.jpg" target="_blank">Open Single-File Side-by-Side Sheet (ec0fa9eb)</a>
+              <span class="badge teal">V1 vs. V2 VERIFIED</span>
+            </div>
+          </div>
+          <div class="sbs-composite-wrap">
+            <a href="assets/compare_still_02_v1_vs_v2_ec0fa9eb.jpg" target="_blank"><img class="sbs-img" src="assets/compare_still_02_v1_vs_v2_ec0fa9eb.jpg" alt="Side-by-Side V1 vs V2: Still 02 — Museum Subterranean Cutaway &amp; Well Depth" loading="lazy"/></a>
+            <div class="asset-hash" title="Full SHA-256: ec0fa9eb3cab3f3410a8abcd2b993978340a39786ae9c00c84651170a39e75b9">Rev: <strong>stage_1_v2_overhaul_comparison</strong> · Generated: 2026-12-05T16:08:01Z · SHA-256: <code>ec0fa9eb3cab</code></div>
+          </div>
           <div class="grid-2">
             <div class="still-card">
-              <a href="assets/before_still_02.png" target="_blank"><img src="assets/before_still_02.png" alt="Before: Still 02 — Subterranean Architectural Cutaway" loading="lazy"/></a>
-              <div class="still-meta"><span class="badge">BEFORE (v1 — 45/100)</span><p class="small">v1: Stacked horizontal parking-garage shelves, primitive boxes/cones, tiny text</p></div>
+              <a href="assets/still_02_v1_effdbe35.png" target="_blank"><img src="assets/still_02_v1_effdbe35.png" alt="Before V1: Still 02 — Museum Subterranean Cutaway &amp; Well Depth" loading="lazy"/></a>
+              <div class="still-meta">
+                <span class="badge">BEFORE (V1 — 45/100)</span>
+                <div class="asset-hash" title="Full SHA-256: effdbe356f8bf6ad689676647f5227ce9f153bd57ab2ccf504d8fcc4e08aa67b">Rev: <strong>stage_1_v1_baseline</strong> · Generated: 2026-12-05T07:57:56Z · SHA-256: <code>effdbe356f8b</code></div>
+                <p class="small">v1: Stacked horizontal parking-garage shelves, primitive boxes/cones, tiny text</p>
+              </div>
             </div>
             <div class="still-card proposed-border">
-              <a href="assets/still_02_architectural_cutaway.png" target="_blank"><img src="assets/still_02_architectural_cutaway.png" alt="After: Still 02 — Subterranean Architectural Cutaway" loading="lazy"/></a>
-              <div class="still-meta"><span class="badge teal">AFTER (v2 — OVERHAULED)</span><p class="small">v2: 14 staggered vaulted chambers, diagonal stepped tunnels, stone courtyard village &amp; basalt-capped hoodoos, high-contrast mobile callouts</p></div>
+              <a href="assets/still_02_architectural_cutaway_v2_7e76fd99.png" target="_blank"><img src="assets/still_02_architectural_cutaway_v2_7e76fd99.png" alt="After V2: Still 02 — Museum Subterranean Cutaway &amp; Well Depth" loading="lazy"/></a>
+              <div class="still-meta">
+                <span class="badge teal">AFTER (V2 — OVERHAULED)</span>
+                <div class="asset-hash" title="Full SHA-256: 7e76fd99b78c1dd1d8b716296327fd5694f2193d32ea81afb3994c421c90b455">Rev: <strong>stage_1_v2_overhaul</strong> · Generated: 2026-12-05T10:00:50Z · SHA-256: <code>7e76fd99b78c</code></div>
+                <p class="small">v2: 14 staggered vaulted chambers, diagonal stepped tunnels, stone courtyard village &amp; basalt-capped hoodoos, high-contrast mobile callouts</p>
+              </div>
             </div>
           </div>
         </div>
         
 
         <div class="card compare-block">
-          <div class="card-head"><strong>Still 03 — Historical Inhabitant &amp; Rolling Stone Door</strong> <span class="badge teal">BEFORE vs. AFTER</span></div>
+          <div class="card-head">
+            <strong>Still 03 — Historical Inhabitant &amp; 500 kg Rolling Stone Door</strong>
+            <div class="dl-row" style="margin-top:0">
+              <a class="dl-link" href="assets/compare_still_03_v1_vs_v2_8b051a87.jpg" target="_blank">Open Single-File Side-by-Side Sheet (8b051a87)</a>
+              <span class="badge teal">V1 vs. V2 VERIFIED</span>
+            </div>
+          </div>
+          <div class="sbs-composite-wrap">
+            <a href="assets/compare_still_03_v1_vs_v2_8b051a87.jpg" target="_blank"><img class="sbs-img" src="assets/compare_still_03_v1_vs_v2_8b051a87.jpg" alt="Side-by-Side V1 vs V2: Still 03 — Historical Inhabitant &amp; 500 kg Rolling Stone Door" loading="lazy"/></a>
+            <div class="asset-hash" title="Full SHA-256: 8b051a87f0e03293682abf03a19add5741f8b0c25a7df5e37eb77308f97dd661">Rev: <strong>stage_1_v2_overhaul_comparison</strong> · Generated: 2026-12-05T16:08:01Z · SHA-256: <code>8b051a87f0e0</code></div>
+          </div>
           <div class="grid-2">
             <div class="still-card">
-              <a href="assets/before_still_03.png" target="_blank"><img src="assets/before_still_03.png" alt="Before: Still 03 — Historical Inhabitant &amp; Rolling Stone Door" loading="lazy"/></a>
-              <div class="still-meta"><span class="badge">BEFORE (v1 — 45/100)</span><p class="small">v1: Wooden ball-jointed mannequin, rectangular cutout doorway, noisy walls</p></div>
+              <a href="assets/still_03_v1_7f349bd4.png" target="_blank"><img src="assets/still_03_v1_7f349bd4.png" alt="Before V1: Still 03 — Historical Inhabitant &amp; 500 kg Rolling Stone Door" loading="lazy"/></a>
+              <div class="still-meta">
+                <span class="badge">BEFORE (V1 — 45/100)</span>
+                <div class="asset-hash" title="Full SHA-256: 7f349bd4cbbeb2078aea672383ac41ab21eddbbca5301647e6fb679df1a72f12">Rev: <strong>stage_1_v1_baseline</strong> · Generated: 2026-12-05T07:57:56Z · SHA-256: <code>7f349bd4cbbe</code></div>
+                <p class="small">v1: Wooden ball-jointed mannequin, rectangular cutout doorway, noisy walls</p>
+              </div>
             </div>
             <div class="still-card proposed-border">
-              <a href="assets/still_03_inhabitant_stone_door.png" target="_blank"><img src="assets/still_03_inhabitant_stone_door.png" alt="After: Still 03 — Historical Inhabitant &amp; Rolling Stone Door" loading="lazy"/></a>
-              <div class="still-meta"><span class="badge teal">AFTER (v2 — OVERHAULED)</span><p class="small">v2: Rigged CC0 human in woven hooded cloak &amp; belted pleated tunic bracing 500 kg chiseled stone wheel in horseshoe-arched stepped tunnel</p></div>
+              <a href="assets/still_03_inhabitant_stone_door_v2_02bc7d1e.png" target="_blank"><img src="assets/still_03_inhabitant_stone_door_v2_02bc7d1e.png" alt="After V2: Still 03 — Historical Inhabitant &amp; 500 kg Rolling Stone Door" loading="lazy"/></a>
+              <div class="still-meta">
+                <span class="badge teal">AFTER (V2 — OVERHAULED)</span>
+                <div class="asset-hash" title="Full SHA-256: 02bc7d1ed37f20bcd1fe8c218a26a40f7bfec94e873aeb6a037fe74d1a4fd310">Rev: <strong>stage_1_v2_overhaul</strong> · Generated: 2026-12-05T10:15:57Z · SHA-256: <code>02bc7d1ed37f</code></div>
+                <p class="small">v2: Rigged CC0 human in woven hooded cloak &amp; belted pleated tunic bracing 500 kg chiseled stone wheel in horseshoe-arched stepped tunnel</p>
+              </div>
             </div>
           </div>
         </div>
         
 
         <div class="card compare-block">
-          <div class="card-head"><strong>Thumbnail Candidate A (Priority) — Architectural Cutaway</strong> <span class="badge teal">BEFORE vs. AFTER</span></div>
+          <div class="card-head">
+            <strong>Thumbnail Candidate A (Priority) — AN ENTIRE CITY BELOW</strong>
+            <div class="dl-row" style="margin-top:0">
+              <a class="dl-link" href="assets/compare_thumbnail_a_v1_vs_v2_534bfa93.jpg" target="_blank">Open Single-File Side-by-Side Sheet (534bfa93)</a>
+              <span class="badge teal">V1 vs. V2 VERIFIED</span>
+            </div>
+          </div>
+          <div class="sbs-composite-wrap">
+            <a href="assets/compare_thumbnail_a_v1_vs_v2_534bfa93.jpg" target="_blank"><img class="sbs-img" src="assets/compare_thumbnail_a_v1_vs_v2_534bfa93.jpg" alt="Side-by-Side V1 vs V2: Thumbnail Candidate A (Priority) — AN ENTIRE CITY BELOW" loading="lazy"/></a>
+            <div class="asset-hash" title="Full SHA-256: 534bfa93d3a3f21097983899b444b78363a6161bbcb6ff58fce682dd7c9b453d">Rev: <strong>stage_1_v2_overhaul_comparison</strong> · Generated: 2026-12-05T16:08:01Z · SHA-256: <code>534bfa93d3a3</code></div>
+          </div>
           <div class="grid-2">
             <div class="still-card">
-              <a href="assets/before_thumbnail_a.jpg" target="_blank"><img src="assets/before_thumbnail_a.jpg" alt="Before: Thumbnail Candidate A (Priority) — Architectural Cutaway" loading="lazy"/></a>
-              <div class="still-meta"><span class="badge">BEFORE (v1 — 45/100)</span><p class="small">v1: Dark distant framing with ~50% empty black side margins</p></div>
+              <a href="assets/thumbnail_a_v1_ad9dc2f2.jpg" target="_blank"><img src="assets/thumbnail_a_v1_ad9dc2f2.jpg" alt="Before V1: Thumbnail Candidate A (Priority) — AN ENTIRE CITY BELOW" loading="lazy"/></a>
+              <div class="still-meta">
+                <span class="badge">BEFORE (V1 — 45/100)</span>
+                <div class="asset-hash" title="Full SHA-256: ad9dc2f2b96fbca65262290759106b3c83fa9f061a284f6c7b7e765ffe4b6487">Rev: <strong>stage_1_v1_baseline</strong> · Generated: 2026-12-05T07:57:56Z · SHA-256: <code>ad9dc2f2b96f</code></div>
+                <p class="small">v1: Dark distant framing with ~50% empty black side margins</p>
+              </div>
             </div>
             <div class="still-card proposed-border">
-              <a href="assets/thumbnail_a.jpg" target="_blank"><img src="assets/thumbnail_a.jpg" alt="After: Thumbnail Candidate A (Priority) — Architectural Cutaway" loading="lazy"/></a>
-              <div class="still-meta"><span class="badge teal">AFTER (v2 — OVERHAULED)</span><p class="small">v2: Edge-to-edge sunlit Cappadocian village vs. luminous amber underground network legible at mobile size</p></div>
+              <a href="assets/thumbnail_a_v2_3d8abe40.jpg" target="_blank"><img src="assets/thumbnail_a_v2_3d8abe40.jpg" alt="After V2: Thumbnail Candidate A (Priority) — AN ENTIRE CITY BELOW" loading="lazy"/></a>
+              <div class="still-meta">
+                <span class="badge teal">AFTER (V2 — OVERHAULED)</span>
+                <div class="asset-hash" title="Full SHA-256: 3d8abe40e1ee127017b8209649b10ad424a6707f4bc9e93f5eeb494888728ced">Rev: <strong>stage_1_v2_overhaul</strong> · Generated: 2026-12-05T10:15:59Z · SHA-256: <code>3d8abe40e1ee</code></div>
+                <p class="small">v2: Edge-to-edge sunlit Cappadocian village vs. luminous amber underground network legible at mobile size</p>
+              </div>
+            </div>
+          </div>
+        </div>
+        
+
+        <div class="card compare-block">
+          <div class="card-head">
+            <strong>Thumbnail Candidate B — WHY GO UNDERGROUND?</strong>
+            <div class="dl-row" style="margin-top:0">
+              <a class="dl-link" href="assets/compare_thumbnail_b_v1_vs_v2_b339b63e.jpg" target="_blank">Open Single-File Side-by-Side Sheet (b339b63e)</a>
+              <span class="badge teal">V1 vs. V2 VERIFIED</span>
+            </div>
+          </div>
+          <div class="sbs-composite-wrap">
+            <a href="assets/compare_thumbnail_b_v1_vs_v2_b339b63e.jpg" target="_blank"><img class="sbs-img" src="assets/compare_thumbnail_b_v1_vs_v2_b339b63e.jpg" alt="Side-by-Side V1 vs V2: Thumbnail Candidate B — WHY GO UNDERGROUND?" loading="lazy"/></a>
+            <div class="asset-hash" title="Full SHA-256: b339b63e4a42d0e64db9cc6afe8aa5d2a89208ebe20fa0fd6a0ecec43876e5de">Rev: <strong>stage_1_v2_overhaul_comparison</strong> · Generated: 2026-12-05T16:08:02Z · SHA-256: <code>b339b63e4a42</code></div>
+          </div>
+          <div class="grid-2">
+            <div class="still-card">
+              <a href="assets/thumbnail_b_v1_7f9d7be1.jpg" target="_blank"><img src="assets/thumbnail_b_v1_7f9d7be1.jpg" alt="Before V1: Thumbnail Candidate B — WHY GO UNDERGROUND?" loading="lazy"/></a>
+              <div class="still-meta">
+                <span class="badge">BEFORE (V1 — 45/100)</span>
+                <div class="asset-hash" title="Full SHA-256: 7f9d7be1d7ca156b260c0f2b18871738eeb883d4bc799791c2e6d2ac76fc3899">Rev: <strong>stage_1_v1_baseline</strong> · Generated: 2026-12-05T07:57:56Z · SHA-256: <code>7f9d7be1d7ca</code></div>
+                <p class="small">v1: Primitive wooden mannequin beside rectangular cutout doorway</p>
+              </div>
+            </div>
+            <div class="still-card proposed-border">
+              <a href="assets/thumbnail_b_v2_ed4ff660.jpg" target="_blank"><img src="assets/thumbnail_b_v2_ed4ff660.jpg" alt="After V2: Thumbnail Candidate B — WHY GO UNDERGROUND?" loading="lazy"/></a>
+              <div class="still-meta">
+                <span class="badge teal">AFTER (V2 — OVERHAULED)</span>
+                <div class="asset-hash" title="Full SHA-256: ed4ff66028c3c7de51021876341aa70ab417da2939c71464b6f3c9ea2ead5602">Rev: <strong>stage_1_v2_overhaul</strong> · Generated: 2026-12-05T10:15:59Z · SHA-256: <code>ed4ff66028c3</code></div>
+                <p class="small">v2: Grounded CC0 inhabitant in woven hooded cloak bracing chiseled 500 kg rolling stone door</p>
+              </div>
+            </div>
+          </div>
+        </div>
+        
+
+        <div class="card compare-block">
+          <div class="card-head">
+            <strong>Thumbnail Candidate C — BENEATH THE STREETS</strong>
+            <div class="dl-row" style="margin-top:0">
+              <a class="dl-link" href="assets/compare_thumbnail_c_v1_vs_v2_a03f30c8.jpg" target="_blank">Open Single-File Side-by-Side Sheet (a03f30c8)</a>
+              <span class="badge teal">V1 vs. V2 VERIFIED</span>
+            </div>
+          </div>
+          <div class="sbs-composite-wrap">
+            <a href="assets/compare_thumbnail_c_v1_vs_v2_a03f30c8.jpg" target="_blank"><img class="sbs-img" src="assets/compare_thumbnail_c_v1_vs_v2_a03f30c8.jpg" alt="Side-by-Side V1 vs V2: Thumbnail Candidate C — BENEATH THE STREETS" loading="lazy"/></a>
+            <div class="asset-hash" title="Full SHA-256: a03f30c86bac05fbf2edd67d5df827363d6d20c8de2c91032e04bd6d1fea8fac">Rev: <strong>stage_1_v2_overhaul_comparison</strong> · Generated: 2026-12-05T16:08:02Z · SHA-256: <code>a03f30c86bac</code></div>
+          </div>
+          <div class="grid-2">
+            <div class="still-card">
+              <a href="assets/thumbnail_c_v1_39d67209.jpg" target="_blank"><img src="assets/thumbnail_c_v1_39d67209.jpg" alt="Before V1: Thumbnail Candidate C — BENEATH THE STREETS" loading="lazy"/></a>
+              <div class="still-meta">
+                <span class="badge">BEFORE (V1 — 45/100)</span>
+                <div class="asset-hash" title="Full SHA-256: 39d672090b6f60f255859524ff379c7f430837c46d205567d7efe24c7c77bf70">Rev: <strong>stage_1_v1_baseline</strong> · Generated: 2026-12-05T07:57:56Z · SHA-256: <code>39d672090b6f</code></div>
+                <p class="small">v1: Noisy box room with cylindrical pillars and floating lamp saucers</p>
+              </div>
+            </div>
+            <div class="still-card proposed-border">
+              <a href="assets/thumbnail_c_v2_2f23148c.jpg" target="_blank"><img src="assets/thumbnail_c_v2_2f23148c.jpg" alt="After V2: Thumbnail Candidate C — BENEATH THE STREETS" loading="lazy"/></a>
+              <div class="still-meta">
+                <span class="badge teal">AFTER (V2 — OVERHAULED)</span>
+                <div class="asset-hash" title="Full SHA-256: 2f23148c720e8b0579c5c4c523721b839c0963d30a22b7d62136839cd4974607">Rev: <strong>stage_1_v2_overhaul</strong> · Generated: 2026-12-05T10:15:59Z · SHA-256: <code>2f23148c720e</code></div>
+                <p class="small">v2: Sculpted double-vault volcanic tuff winery cavern, recessed soot lamp niches &amp; ribbed pithoi</p>
+              </div>
             </div>
           </div>
         </div>
@@ -159,28 +309,31 @@
     <h2>3. Thumbnail Candidates (1280×720 — Prioritizing Candidate A Cutaway)</h2>
     <div class="grid-3">
         <div class="still-card proposed-border">
-          <a href="assets/thumbnail_a.jpg" target="_blank"><img src="assets/thumbnail_a.jpg" alt="Candidate A (Priority) — AN ENTIRE CITY BELOW" loading="lazy"/></a>
+          <a href="assets/thumbnail_a_v2_3d8abe40.jpg" target="_blank"><img src="assets/thumbnail_a_v2_3d8abe40.jpg" alt="Candidate A (Priority) — AN ENTIRE CITY BELOW" loading="lazy"/></a>
           <div class="still-meta">
             <strong>Candidate A (Priority) — AN ENTIRE CITY BELOW</strong>
-            <div class="dl-row"><a class="dl-link" href="assets/thumbnail_a.jpg" download>Download 720p</a> <a class="dl-link" href="assets/thumbnail_a_clean.jpg" target="_blank">Clean 720p</a></div>
+            <div class="asset-hash" title="Full SHA-256: 3d8abe40e1ee127017b8209649b10ad424a6707f4bc9e93f5eeb494888728ced">Rev: <strong>stage_1_v2_overhaul</strong> · Generated: 2026-12-05T10:15:59Z · SHA-256: <code>3d8abe40e1ee</code></div>
+            <div class="dl-row"><a class="dl-link" href="assets/thumbnail_a_v2_3d8abe40.jpg" download="thumbnail_a_v2_3d8abe40.jpg">Download 720p (v2 · 3d8abe40)</a> <a class="dl-link" href="assets/thumbnail_a_clean_v2_7f1fb701.jpg" target="_blank">Clean 720p (v2)</a></div>
           </div>
         </div>
         
 
         <div class="still-card">
-          <a href="assets/thumbnail_b.jpg" target="_blank"><img src="assets/thumbnail_b.jpg" alt="Candidate B — WHY GO UNDERGROUND?" loading="lazy"/></a>
+          <a href="assets/thumbnail_b_v2_ed4ff660.jpg" target="_blank"><img src="assets/thumbnail_b_v2_ed4ff660.jpg" alt="Candidate B — WHY GO UNDERGROUND?" loading="lazy"/></a>
           <div class="still-meta">
             <strong>Candidate B — WHY GO UNDERGROUND?</strong>
-            <div class="dl-row"><a class="dl-link" href="assets/thumbnail_b.jpg" download>Download 720p</a> <a class="dl-link" href="assets/thumbnail_b_clean.jpg" target="_blank">Clean 720p</a></div>
+            <div class="asset-hash" title="Full SHA-256: ed4ff66028c3c7de51021876341aa70ab417da2939c71464b6f3c9ea2ead5602">Rev: <strong>stage_1_v2_overhaul</strong> · Generated: 2026-12-05T10:15:59Z · SHA-256: <code>ed4ff66028c3</code></div>
+            <div class="dl-row"><a class="dl-link" href="assets/thumbnail_b_v2_ed4ff660.jpg" download="thumbnail_b_v2_ed4ff660.jpg">Download 720p (v2 · ed4ff660)</a> <a class="dl-link" href="assets/thumbnail_b_clean_v2_2de472ab.jpg" target="_blank">Clean 720p (v2)</a></div>
           </div>
         </div>
         
 
         <div class="still-card">
-          <a href="assets/thumbnail_c.jpg" target="_blank"><img src="assets/thumbnail_c.jpg" alt="Candidate C — BENEATH THE STREETS" loading="lazy"/></a>
+          <a href="assets/thumbnail_c_v2_2f23148c.jpg" target="_blank"><img src="assets/thumbnail_c_v2_2f23148c.jpg" alt="Candidate C — BENEATH THE STREETS" loading="lazy"/></a>
           <div class="still-meta">
             <strong>Candidate C — BENEATH THE STREETS</strong>
-            <div class="dl-row"><a class="dl-link" href="assets/thumbnail_c.jpg" download>Download 720p</a> <a class="dl-link" href="assets/thumbnail_c_clean.jpg" target="_blank">Clean 720p</a></div>
+            <div class="asset-hash" title="Full SHA-256: 2f23148c720e8b0579c5c4c523721b839c0963d30a22b7d62136839cd4974607">Rev: <strong>stage_1_v2_overhaul</strong> · Generated: 2026-12-05T10:15:59Z · SHA-256: <code>2f23148c720e</code></div>
+            <div class="dl-row"><a class="dl-link" href="assets/thumbnail_c_v2_2f23148c.jpg" download="thumbnail_c_v2_2f23148c.jpg">Download 720p (v2 · 2f23148c)</a> <a class="dl-link" href="assets/thumbnail_c_clean_v2_da4b20ca.jpg" target="_blank">Clean 720p (v2)</a></div>
           </div>
         </div>
         </div>
