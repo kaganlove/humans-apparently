@@ -1,0 +1,33 @@
+{
+  "direction_id": "C",
+  "slug": "c_hybrid_diorama",
+  "title": "Preview C — Hybrid Paper Diorama & Retro Editorial Illustration",
+  "style_mode": "diorama",
+  "measurement_type": "measured_cloud_vm_2vcpu",
+  "video_file": "episodes/ep001_derinkuyu/previews/v6_paper_archive/preview_v6_c_hybrid_diorama.mp4",
+  "video_bytes": 10065235,
+  "resolution": "1920x1080",
+  "fps": 24,
+  "duration_sec": 29.0,
+  "native_frames_rendered": 696,
+  "optical_flow_interpolation": false,
+  "stills": {
+    "shot1_door_roll": "episodes/ep001_derinkuyu/previews/v6_paper_archive/v6_still_c_hybrid_diorama_shot1_door_roll.png",
+    "shot2_cutaway": "episodes/ep001_derinkuyu/previews/v6_paper_archive/v6_still_c_hybrid_diorama_shot2_cutaway.png",
+    "shot3_parcel_joke": "episodes/ep001_derinkuyu/previews/v6_paper_archive/v6_still_c_hybrid_diorama_shot3_parcel_joke.png"
+  },
+  "timings_measured_sec": {
+    "asset_creation_sec": 7.37,
+    "frame_render_and_compositing_sec": 244.81,
+    "ffmpeg_encode_and_mux_sec": 8.253,
+    "total_preview_wall_sec": 260.433,
+    "ms_per_frame_compositing": 351.74,
+    "effective_fps_overall": 2.75
+  },
+  "hardware_utilization_measured": {
+    "cpu_threads_available": 2,
+    "cpu_utilization_avg_pct": 70.6,
+    "gpu_used": false,
+    "peak_process_rss_mb": 430.4
+  }
+}

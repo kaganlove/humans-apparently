@@ -1,0 +1,33 @@
+{
+  "direction_id": "A",
+  "slug": "a_paper_cutout",
+  "title": "Preview A \u2014 Textured Paper-Cutout Historical Animation",
+  "style_mode": "cutout",
+  "measurement_type": "measured_cloud_vm_2vcpu",
+  "video_file": "episodes/ep001_derinkuyu/previews/v6_paper_archive/preview_v6_a_paper_cutout.mp4",
+  "video_bytes": 13706529,
+  "resolution": "1920x1080",
+  "fps": 24,
+  "duration_sec": 29.0,
+  "native_frames_rendered": 696,
+  "optical_flow_interpolation": false,
+  "stills": {
+    "shot1_door_roll": "episodes/ep001_derinkuyu/previews/v6_paper_archive/v6_still_a_paper_cutout_shot1_door_roll.png",
+    "shot2_cutaway": "episodes/ep001_derinkuyu/previews/v6_paper_archive/v6_still_a_paper_cutout_shot2_cutaway.png",
+    "shot3_parcel_joke": "episodes/ep001_derinkuyu/previews/v6_paper_archive/v6_still_a_paper_cutout_shot3_parcel_joke.png"
+  },
+  "timings_measured_sec": {
+    "asset_creation_sec": 7.513,
+    "frame_render_and_compositing_sec": 249.158,
+    "ffmpeg_encode_and_mux_sec": 8.875,
+    "total_preview_wall_sec": 265.545,
+    "ms_per_frame_compositing": 357.99,
+    "effective_fps_overall": 2.7
+  },
+  "hardware_utilization_measured": {
+    "cpu_threads_available": 2,
+    "cpu_utilization_avg_pct": 94.6,
+    "gpu_used": false,
+    "peak_process_rss_mb": 318.4
+  }
+}

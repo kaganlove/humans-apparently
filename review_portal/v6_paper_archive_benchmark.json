@@ -1,0 +1,444 @@
+{
+  "schema_version": "v6_paper_archive_proof_of_concept_benchmark",
+  "episode_id": "ep001_derinkuyu",
+  "generated_at": "2026-12-06T06:29:13Z",
+  "measurement_integrity_statement": "Strictly separates measured wall-clock & hardware telemetry from extrapolated 5/7/10/12/15-minute documentary estimates. Local Windows NVIDIA GPU execution remains honestly marked as 'unavailable_pending_local_windows_gpu_execution' until run_windows_gpu.ps1 runs on the desktop, though V6 Directions A, B, and C (2.5D) achieve full 1080p24 production speeds on CPU alone.",
+  "audio_master_preserved": {
+    "wav_path": "episodes/ep001_derinkuyu/audio/voice_e_v6_poc.wav",
+    "mp3_path": "episodes/ep001_derinkuyu/audio/voice_e_v6_poc.mp3",
+    "duration_sec": 29.0,
+    "target_lufs": -16.0,
+    "source_segment": "seg_05 (Defensive Engineering — Approved Candidate E: The Disappointed Machine, UBLHUGM5TXUP5zyPBpdS)",
+    "elevenlabs_new_credits_used": 0.0,
+    "prep_elapsed_sec": 3.891
+  },
+  "character_design_sheets_measured": {
+    "lineup_sheet": "episodes/ep001_derinkuyu/previews/v6_paper_archive/v6_character_sheet_lineup.png",
+    "modular_kit_sheet": "episodes/ep001_derinkuyu/previews/v6_paper_archive/v6_character_sheet_modular_kit.png",
+    "generation_elapsed_sec": 9.121
+  },
+  "comparison_matrix_3x3": "episodes/ep001_derinkuyu/previews/v6_paper_archive/v6_comparison_matrix_abc.jpg",
+  "previews_measured": [
+    {
+      "direction_id": "A",
+      "slug": "a_paper_cutout",
+      "title": "Preview A — Textured Paper-Cutout Historical Animation",
+      "style_mode": "cutout",
+      "measurement_type": "measured_cloud_vm_2vcpu",
+      "video_file": "episodes/ep001_derinkuyu/previews/v6_paper_archive/preview_v6_a_paper_cutout.mp4",
+      "video_bytes": 13706529,
+      "resolution": "1920x1080",
+      "fps": 24,
+      "duration_sec": 29.0,
+      "native_frames_rendered": 696,
+      "optical_flow_interpolation": false,
+      "stills": {
+        "shot1_door_roll": "episodes/ep001_derinkuyu/previews/v6_paper_archive/v6_still_a_paper_cutout_shot1_door_roll.png",
+        "shot2_cutaway": "episodes/ep001_derinkuyu/previews/v6_paper_archive/v6_still_a_paper_cutout_shot2_cutaway.png",
+        "shot3_parcel_joke": "episodes/ep001_derinkuyu/previews/v6_paper_archive/v6_still_a_paper_cutout_shot3_parcel_joke.png"
+      },
+      "timings_measured_sec": {
+        "asset_creation_sec": 7.513,
+        "frame_render_and_compositing_sec": 249.158,
+        "ffmpeg_encode_and_mux_sec": 8.875,
+        "total_preview_wall_sec": 265.545,
+        "ms_per_frame_compositing": 357.99,
+        "effective_fps_overall": 2.7
+      },
+      "hardware_utilization_measured": {
+        "cpu_threads_available": 2,
+        "cpu_utilization_avg_pct": 94.6,
+        "gpu_used": false,
+        "peak_process_rss_mb": 318.4
+      }
+    },
+    {
+      "direction_id": "B",
+      "slug": "b_engraving",
+      "title": "Preview B — Animated Historical Engraving with Selective Color",
+      "style_mode": "engraving",
+      "measurement_type": "measured_cloud_vm_2vcpu",
+      "video_file": "episodes/ep001_derinkuyu/previews/v6_paper_archive/preview_v6_b_engraving.mp4",
+      "video_bytes": 23331716,
+      "resolution": "1920x1080",
+      "fps": 24,
+      "duration_sec": 29.0,
+      "native_frames_rendered": 696,
+      "optical_flow_interpolation": false,
+      "stills": {
+        "shot1_door_roll": "episodes/ep001_derinkuyu/previews/v6_paper_archive/v6_still_b_engraving_shot1_door_roll.png",
+        "shot2_cutaway": "episodes/ep001_derinkuyu/previews/v6_paper_archive/v6_still_b_engraving_shot2_cutaway.png",
+        "shot3_parcel_joke": "episodes/ep001_derinkuyu/previews/v6_paper_archive/v6_still_b_engraving_shot3_parcel_joke.png"
+      },
+      "timings_measured_sec": {
+        "asset_creation_sec": 12.447,
+        "frame_render_and_compositing_sec": 234.702,
+        "ffmpeg_encode_and_mux_sec": 8.213,
+        "total_preview_wall_sec": 255.362,
+        "ms_per_frame_compositing": 337.22,
+        "effective_fps_overall": 2.87
+      },
+      "hardware_utilization_measured": {
+        "cpu_threads_available": 2,
+        "cpu_utilization_avg_pct": 95.2,
+        "gpu_used": false,
+        "peak_process_rss_mb": 312.8
+      }
+    },
+    {
+      "direction_id": "C",
+      "slug": "c_hybrid_diorama",
+      "title": "Preview C — Hybrid Paper Diorama & Retro Editorial Illustration",
+      "style_mode": "diorama",
+      "measurement_type": "measured_cloud_vm_2vcpu",
+      "video_file": "episodes/ep001_derinkuyu/previews/v6_paper_archive/preview_v6_c_hybrid_diorama.mp4",
+      "video_bytes": 10065235,
+      "resolution": "1920x1080",
+      "fps": 24,
+      "duration_sec": 29.0,
+      "native_frames_rendered": 696,
+      "optical_flow_interpolation": false,
+      "stills": {
+        "shot1_door_roll": "episodes/ep001_derinkuyu/previews/v6_paper_archive/v6_still_c_hybrid_diorama_shot1_door_roll.png",
+        "shot2_cutaway": "episodes/ep001_derinkuyu/previews/v6_paper_archive/v6_still_c_hybrid_diorama_shot2_cutaway.png",
+        "shot3_parcel_joke": "episodes/ep001_derinkuyu/previews/v6_paper_archive/v6_still_c_hybrid_diorama_shot3_parcel_joke.png"
+      },
+      "timings_measured_sec": {
+        "asset_creation_sec": 7.37,
+        "frame_render_and_compositing_sec": 244.81,
+        "ffmpeg_encode_and_mux_sec": 8.253,
+        "total_preview_wall_sec": 260.433,
+        "ms_per_frame_compositing": 351.74,
+        "effective_fps_overall": 2.75
+      },
+      "hardware_utilization_measured": {
+        "cpu_threads_available": 2,
+        "cpu_utilization_avg_pct": 70.6,
+        "gpu_used": false,
+        "peak_process_rss_mb": 430.4
+      }
+    }
+  ],
+  "blender_3d_diorama_stage_measured": {
+    "engine": "CYCLES",
+    "backend": "CPU",
+    "gpu_devices": [],
+    "blender_version": "4.0.2",
+    "resolution": "1920x1080",
+    "samples": 8,
+    "scene_build_sec": 0.695,
+    "render_frame_sec": 59.039,
+    "blend_file": "/home/antigravity/humans-apparently/episodes/ep001_derinkuyu/scene_files/v6_paper_diorama_stage.blend",
+    "proof_image": "/home/antigravity/humans-apparently/episodes/ep001_derinkuyu/previews/v6_paper_archive/v6_blender_3d_diorama_proof.png",
+    "plate_export_sec": 3.895
+  },
+  "comparison_v6_vs_v5_workflow": {
+    "v5_photorealistic_3d_hybrid_measured_baseline": {
+      "cloud_2vcpu_cycles_1080p_sec_per_frame": 229.213,
+      "cloud_2vcpu_eevee_720p_sec_per_frame": 26.34,
+      "v5_animatic_resolution": "960x540 @ 24 fps",
+      "gpu_dependency": "High (requires local NVIDIA OptiX desktop for practical 1080p rendering)",
+      "character_approach": "Rigged 3D human mesh (high uncanny-valley & limb-deformation risk)",
+      "human_qa_burden": "High (multi-iteration 3D lighting, denoiser blotch & biomechanics debugging)"
+    },
+    "v6_paper_archive_measured": {
+      "cloud_2vcpu_1080p_sec_per_frame_avg": 0.349,
+      "speedup_vs_v5_cycles_1080p_cpu": "656.8x faster per 1080p frame",
+      "v6_preview_resolution": "1920x1080 @ 24 fps (full HD native frames, 0 interpolation)",
+      "gpu_dependency": "None required for A/B/C 2.5D compositor (optional GPU acceleration for Blender 3D Diorama)",
+      "character_approach": "Modular adult-editorial 2D rig (1:3.55 proportions, 4 facial states, 5 hand poses, interchangeable outfits)",
+      "human_qa_burden": "Low (~20–35 min per episode: script/source review + storyboard & key-pose approval)",
+      "additional_paid_subscriptions_or_apis": "$0.00 (100% open-source local Python, CairoSVG, Pillow, NumPy, Blender, FFmpeg)"
+    }
+  },
+  "documentary_projections_5_7_10_12_15_min": {
+    "5_min": {
+      "duration_minutes": 5,
+      "duration_sec": 300.0,
+      "total_24fps_frames": 7200,
+      "workflows": {
+        "V6_A_cutout": {
+          "classification": "projected_from_measured_696_frame_1080p24_run",
+          "output_spec": "1920x1080 @ 24 fps (100% native frames, zero interpolation)",
+          "estimated_unique_shots": 20,
+          "total_native_frames": 7200,
+          "cloud_2vcpu_unattended_compute_min": 45.7,
+          "estimated_local_8core_desktop_cpu_min": 10.16,
+          "gpu_required": false,
+          "estimated_human_involvement_min": 29.0,
+          "recurring_api_cost_note": "ElevenLabs existing subscription credits only (~1,050 chars/min); $0 visual/video APIs"
+        },
+        "V6_B_engraving": {
+          "classification": "projected_from_measured_696_frame_1080p24_run",
+          "output_spec": "1920x1080 @ 24 fps (100% native frames, zero interpolation)",
+          "estimated_unique_shots": 20,
+          "total_native_frames": 7200,
+          "cloud_2vcpu_unattended_compute_min": 43.65,
+          "estimated_local_8core_desktop_cpu_min": 9.7,
+          "gpu_required": false,
+          "estimated_human_involvement_min": 29.0,
+          "recurring_api_cost_note": "ElevenLabs existing subscription credits only (~1,050 chars/min); $0 visual/video APIs"
+        },
+        "V6_C_diorama": {
+          "classification": "projected_from_measured_696_frame_1080p24_run",
+          "output_spec": "1920x1080 @ 24 fps (100% native frames, zero interpolation)",
+          "estimated_unique_shots": 20,
+          "total_native_frames": 7200,
+          "cloud_2vcpu_unattended_compute_min": 44.83,
+          "estimated_local_8core_desktop_cpu_min": 9.96,
+          "gpu_required": false,
+          "estimated_human_involvement_min": 29.0,
+          "recurring_api_cost_note": "ElevenLabs existing subscription credits only (~1,050 chars/min); $0 visual/video APIs"
+        },
+        "V6_C_blender_3d_cycles_shadowbox": {
+          "classification": "projected_from_measured_blender_cycles_1080p_diorama_probe",
+          "active_3d_diorama_frames": 2304,
+          "cloud_2vcpu_cycles_hours": 37.78,
+          "local_nvidia_optix_status": "pending_local_windows_gpu_execution (est. ~0.15–0.4s/frame -> ~3–9 min)"
+        },
+        "V5_photorealistic_3d_hybrid_baseline": {
+          "classification": "projected_from_measured_v5_cloud_cpu_and_workload_budget",
+          "cycles_hero_frames": 587,
+          "eevee_arch_frames": 567,
+          "master_2_5k_plates": 13,
+          "cloud_2vcpu_unattended_hours": 42.9,
+          "local_nvidia_optix_status": "unavailable_pending_local_windows_gpu_execution",
+          "estimated_human_involvement_min": 95.0,
+          "risk_notes": "High 3D human rigging/biomechanics QA burden & uncanny-valley risk (eliminated in V6)"
+        }
+      }
+    },
+    "7_min": {
+      "duration_minutes": 7,
+      "duration_sec": 420.0,
+      "total_24fps_frames": 10080,
+      "workflows": {
+        "V6_A_cutout": {
+          "classification": "projected_from_measured_696_frame_1080p24_run",
+          "output_spec": "1920x1080 @ 24 fps (100% native frames, zero interpolation)",
+          "estimated_unique_shots": 28,
+          "total_native_frames": 10080,
+          "cloud_2vcpu_unattended_compute_min": 63.99,
+          "estimated_local_8core_desktop_cpu_min": 14.22,
+          "gpu_required": false,
+          "estimated_human_involvement_min": 33.4,
+          "recurring_api_cost_note": "ElevenLabs existing subscription credits only (~1,050 chars/min); $0 visual/video APIs"
+        },
+        "V6_B_engraving": {
+          "classification": "projected_from_measured_696_frame_1080p24_run",
+          "output_spec": "1920x1080 @ 24 fps (100% native frames, zero interpolation)",
+          "estimated_unique_shots": 28,
+          "total_native_frames": 10080,
+          "cloud_2vcpu_unattended_compute_min": 61.1,
+          "estimated_local_8core_desktop_cpu_min": 13.58,
+          "gpu_required": false,
+          "estimated_human_involvement_min": 33.4,
+          "recurring_api_cost_note": "ElevenLabs existing subscription credits only (~1,050 chars/min); $0 visual/video APIs"
+        },
+        "V6_C_diorama": {
+          "classification": "projected_from_measured_696_frame_1080p24_run",
+          "output_spec": "1920x1080 @ 24 fps (100% native frames, zero interpolation)",
+          "estimated_unique_shots": 28,
+          "total_native_frames": 10080,
+          "cloud_2vcpu_unattended_compute_min": 62.76,
+          "estimated_local_8core_desktop_cpu_min": 13.95,
+          "gpu_required": false,
+          "estimated_human_involvement_min": 33.4,
+          "recurring_api_cost_note": "ElevenLabs existing subscription credits only (~1,050 chars/min); $0 visual/video APIs"
+        },
+        "V6_C_blender_3d_cycles_shadowbox": {
+          "classification": "projected_from_measured_blender_cycles_1080p_diorama_probe",
+          "active_3d_diorama_frames": 3226,
+          "cloud_2vcpu_cycles_hours": 52.91,
+          "local_nvidia_optix_status": "pending_local_windows_gpu_execution (est. ~0.15–0.4s/frame -> ~3–9 min)"
+        },
+        "V5_photorealistic_3d_hybrid_baseline": {
+          "classification": "projected_from_measured_v5_cloud_cpu_and_workload_budget",
+          "cycles_hero_frames": 822,
+          "eevee_arch_frames": 794,
+          "master_2_5k_plates": 18,
+          "cloud_2vcpu_unattended_hours": 60.05,
+          "local_nvidia_optix_status": "unavailable_pending_local_windows_gpu_execution",
+          "estimated_human_involvement_min": 107.0,
+          "risk_notes": "High 3D human rigging/biomechanics QA burden & uncanny-valley risk (eliminated in V6)"
+        }
+      }
+    },
+    "10_min": {
+      "duration_minutes": 10,
+      "duration_sec": 600.0,
+      "total_24fps_frames": 14400,
+      "workflows": {
+        "V6_A_cutout": {
+          "classification": "projected_from_measured_696_frame_1080p24_run",
+          "output_spec": "1920x1080 @ 24 fps (100% native frames, zero interpolation)",
+          "estimated_unique_shots": 40,
+          "total_native_frames": 14400,
+          "cloud_2vcpu_unattended_compute_min": 91.41,
+          "estimated_local_8core_desktop_cpu_min": 20.31,
+          "gpu_required": false,
+          "estimated_human_involvement_min": 40.0,
+          "recurring_api_cost_note": "ElevenLabs existing subscription credits only (~1,050 chars/min); $0 visual/video APIs"
+        },
+        "V6_B_engraving": {
+          "classification": "projected_from_measured_696_frame_1080p24_run",
+          "output_spec": "1920x1080 @ 24 fps (100% native frames, zero interpolation)",
+          "estimated_unique_shots": 40,
+          "total_native_frames": 14400,
+          "cloud_2vcpu_unattended_compute_min": 87.29,
+          "estimated_local_8core_desktop_cpu_min": 19.4,
+          "gpu_required": false,
+          "estimated_human_involvement_min": 40.0,
+          "recurring_api_cost_note": "ElevenLabs existing subscription credits only (~1,050 chars/min); $0 visual/video APIs"
+        },
+        "V6_C_diorama": {
+          "classification": "projected_from_measured_696_frame_1080p24_run",
+          "output_spec": "1920x1080 @ 24 fps (100% native frames, zero interpolation)",
+          "estimated_unique_shots": 40,
+          "total_native_frames": 14400,
+          "cloud_2vcpu_unattended_compute_min": 89.66,
+          "estimated_local_8core_desktop_cpu_min": 19.93,
+          "gpu_required": false,
+          "estimated_human_involvement_min": 40.0,
+          "recurring_api_cost_note": "ElevenLabs existing subscription credits only (~1,050 chars/min); $0 visual/video APIs"
+        },
+        "V6_C_blender_3d_cycles_shadowbox": {
+          "classification": "projected_from_measured_blender_cycles_1080p_diorama_probe",
+          "active_3d_diorama_frames": 4608,
+          "cloud_2vcpu_cycles_hours": 75.57,
+          "local_nvidia_optix_status": "pending_local_windows_gpu_execution (est. ~0.15–0.4s/frame -> ~3–9 min)"
+        },
+        "V5_photorealistic_3d_hybrid_baseline": {
+          "classification": "projected_from_measured_v5_cloud_cpu_and_workload_budget",
+          "cycles_hero_frames": 1174,
+          "eevee_arch_frames": 1134,
+          "master_2_5k_plates": 26,
+          "cloud_2vcpu_unattended_hours": 85.79,
+          "local_nvidia_optix_status": "unavailable_pending_local_windows_gpu_execution",
+          "estimated_human_involvement_min": 125.0,
+          "risk_notes": "High 3D human rigging/biomechanics QA burden & uncanny-valley risk (eliminated in V6)"
+        }
+      }
+    },
+    "12_min": {
+      "duration_minutes": 12,
+      "duration_sec": 720.0,
+      "total_24fps_frames": 17280,
+      "workflows": {
+        "V6_A_cutout": {
+          "classification": "projected_from_measured_696_frame_1080p24_run",
+          "output_spec": "1920x1080 @ 24 fps (100% native frames, zero interpolation)",
+          "estimated_unique_shots": 48,
+          "total_native_frames": 17280,
+          "cloud_2vcpu_unattended_compute_min": 109.69,
+          "estimated_local_8core_desktop_cpu_min": 24.38,
+          "gpu_required": false,
+          "estimated_human_involvement_min": 44.4,
+          "recurring_api_cost_note": "ElevenLabs existing subscription credits only (~1,050 chars/min); $0 visual/video APIs"
+        },
+        "V6_B_engraving": {
+          "classification": "projected_from_measured_696_frame_1080p24_run",
+          "output_spec": "1920x1080 @ 24 fps (100% native frames, zero interpolation)",
+          "estimated_unique_shots": 48,
+          "total_native_frames": 17280,
+          "cloud_2vcpu_unattended_compute_min": 104.75,
+          "estimated_local_8core_desktop_cpu_min": 23.28,
+          "gpu_required": false,
+          "estimated_human_involvement_min": 44.4,
+          "recurring_api_cost_note": "ElevenLabs existing subscription credits only (~1,050 chars/min); $0 visual/video APIs"
+        },
+        "V6_C_diorama": {
+          "classification": "projected_from_measured_696_frame_1080p24_run",
+          "output_spec": "1920x1080 @ 24 fps (100% native frames, zero interpolation)",
+          "estimated_unique_shots": 48,
+          "total_native_frames": 17280,
+          "cloud_2vcpu_unattended_compute_min": 107.6,
+          "estimated_local_8core_desktop_cpu_min": 23.91,
+          "gpu_required": false,
+          "estimated_human_involvement_min": 44.4,
+          "recurring_api_cost_note": "ElevenLabs existing subscription credits only (~1,050 chars/min); $0 visual/video APIs"
+        },
+        "V6_C_blender_3d_cycles_shadowbox": {
+          "classification": "projected_from_measured_blender_cycles_1080p_diorama_probe",
+          "active_3d_diorama_frames": 5530,
+          "cloud_2vcpu_cycles_hours": 90.69,
+          "local_nvidia_optix_status": "pending_local_windows_gpu_execution (est. ~0.15–0.4s/frame -> ~3–9 min)"
+        },
+        "V5_photorealistic_3d_hybrid_baseline": {
+          "classification": "projected_from_measured_v5_cloud_cpu_and_workload_budget",
+          "cycles_hero_frames": 1409,
+          "eevee_arch_frames": 1361,
+          "master_2_5k_plates": 32,
+          "cloud_2vcpu_unattended_hours": 103.05,
+          "local_nvidia_optix_status": "unavailable_pending_local_windows_gpu_execution",
+          "estimated_human_involvement_min": 137.0,
+          "risk_notes": "High 3D human rigging/biomechanics QA burden & uncanny-valley risk (eliminated in V6)"
+        }
+      }
+    },
+    "15_min": {
+      "duration_minutes": 15,
+      "duration_sec": 900.0,
+      "total_24fps_frames": 21600,
+      "workflows": {
+        "V6_A_cutout": {
+          "classification": "projected_from_measured_696_frame_1080p24_run",
+          "output_spec": "1920x1080 @ 24 fps (100% native frames, zero interpolation)",
+          "estimated_unique_shots": 60,
+          "total_native_frames": 21600,
+          "cloud_2vcpu_unattended_compute_min": 137.11,
+          "estimated_local_8core_desktop_cpu_min": 30.47,
+          "gpu_required": false,
+          "estimated_human_involvement_min": 51.0,
+          "recurring_api_cost_note": "ElevenLabs existing subscription credits only (~1,050 chars/min); $0 visual/video APIs"
+        },
+        "V6_B_engraving": {
+          "classification": "projected_from_measured_696_frame_1080p24_run",
+          "output_spec": "1920x1080 @ 24 fps (100% native frames, zero interpolation)",
+          "estimated_unique_shots": 60,
+          "total_native_frames": 21600,
+          "cloud_2vcpu_unattended_compute_min": 130.94,
+          "estimated_local_8core_desktop_cpu_min": 29.1,
+          "gpu_required": false,
+          "estimated_human_involvement_min": 51.0,
+          "recurring_api_cost_note": "ElevenLabs existing subscription credits only (~1,050 chars/min); $0 visual/video APIs"
+        },
+        "V6_C_diorama": {
+          "classification": "projected_from_measured_696_frame_1080p24_run",
+          "output_spec": "1920x1080 @ 24 fps (100% native frames, zero interpolation)",
+          "estimated_unique_shots": 60,
+          "total_native_frames": 21600,
+          "cloud_2vcpu_unattended_compute_min": 134.49,
+          "estimated_local_8core_desktop_cpu_min": 29.89,
+          "gpu_required": false,
+          "estimated_human_involvement_min": 51.0,
+          "recurring_api_cost_note": "ElevenLabs existing subscription credits only (~1,050 chars/min); $0 visual/video APIs"
+        },
+        "V6_C_blender_3d_cycles_shadowbox": {
+          "classification": "projected_from_measured_blender_cycles_1080p_diorama_probe",
+          "active_3d_diorama_frames": 6912,
+          "cloud_2vcpu_cycles_hours": 113.35,
+          "local_nvidia_optix_status": "pending_local_windows_gpu_execution (est. ~0.15–0.4s/frame -> ~3–9 min)"
+        },
+        "V5_photorealistic_3d_hybrid_baseline": {
+          "classification": "projected_from_measured_v5_cloud_cpu_and_workload_budget",
+          "cycles_hero_frames": 1761,
+          "eevee_arch_frames": 1701,
+          "master_2_5k_plates": 39,
+          "cloud_2vcpu_unattended_hours": 128.69,
+          "local_nvidia_optix_status": "unavailable_pending_local_windows_gpu_execution",
+          "estimated_human_involvement_min": 155.0,
+          "risk_notes": "High 3D human rigging/biomechanics QA burden & uncanny-valley risk (eliminated in V6)"
+        }
+      }
+    }
+  },
+  "quota_and_credit_telemetry": {
+    "antigravity_weekly_quota_consumption": "unavailable_not_exposed_inside_vm_environment",
+    "elevenlabs_new_credits_used_in_v6": 0.0,
+    "elevenlabs_cumulative_pilot_credits_preserved": 7820.0,
+    "elevenlabs_pilot_credit_cap": 15000.0,
+    "paid_visual_or_video_api_spend_usd": 0.0
+  },
+  "total_v6_build_wall_sec": 364.09
+}

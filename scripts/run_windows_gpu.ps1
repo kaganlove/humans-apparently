@@ -58,9 +58,14 @@ if (-not (Test-Path $VenvPython)) {
     & $VenvPython -m pip install -r requirements.txt -q
 }
 
-# 4. Run requested action across all 3 representative scenes
+# 4. Run requested action across all 3 representative scenes + V6 Paper Diorama 3D stage
 if ($Action -eq "benchmark") {
     & $VenvPython scripts\benchmark_gpu.py --episode $Episode
+    $V6Blend = Join-Path $RepoRoot "episodes\$Episode\scene_files\v6_paper_diorama_stage.blend"
+    if (Test-Path $V6Blend) {
+        Write-Host "[v6] Benchmarking V6 Paper Diorama 3D Stage on local GPU..." -ForegroundColor Cyan
+        & $env:BLENDER_BIN -b $V6Blend -E CYCLES -f 38 -- --cycles-device OPTIX
+    }
     & $VenvPython scripts\build_review.py --episode $Episode
 } else {
     & $VenvPython scripts\render_scene.py --episode $Episode --mode $Action
