@@ -40,6 +40,13 @@ class CharacterPose:
     hip_back: float = -10.0
     knee_back: float = 8.0
     cloak_flare: float = 0.0
+    # V6.1 Micro-expression & posture refinement channels (continuous overrides when non-None)
+    pupil_dx: Optional[float] = None
+    pupil_dy: float = 0.5
+    lid_drop: Optional[float] = None
+    brow_tilt: Optional[float] = None
+    brow_raise: float = 0.0
+    shoulder_shrug: float = 0.0
 
 
 # Canonical reusable key poses (convincing silhouettes & restrained comedy)
@@ -273,6 +280,15 @@ def lerp_pose(p0: CharacterPose, p1: CharacterPose, t: float) -> CharacterPose:
     # Smoothstep with subtle hold bias for paper-cutout feel
     s = u * u * (3.0 - 2.0 * u)
     mid = u >= 0.5
+    def _opt_lerp(a: Optional[float], b: Optional[float]) -> Optional[float]:
+        if a is None and b is None:
+            return None
+        va = 0.0 if a is None else a
+        vb = va if b is None else b
+        if a is None and b is not None:
+            va = b
+        return va + (vb - va) * s
+
     return CharacterPose(
         outfit=p1.outfit if mid else p0.outfit,
         expression=p1.expression if mid else p0.expression,
@@ -294,6 +310,12 @@ def lerp_pose(p0: CharacterPose, p1: CharacterPose, t: float) -> CharacterPose:
         hip_back=p0.hip_back + (p1.hip_back - p0.hip_back) * s,
         knee_back=p0.knee_back + (p1.knee_back - p0.knee_back) * s,
         cloak_flare=p0.cloak_flare + (p1.cloak_flare - p0.cloak_flare) * s,
+        pupil_dx=_opt_lerp(p0.pupil_dx, p1.pupil_dx),
+        pupil_dy=p0.pupil_dy + (p1.pupil_dy - p0.pupil_dy) * s,
+        lid_drop=_opt_lerp(p0.lid_drop, p1.lid_drop),
+        brow_tilt=_opt_lerp(p0.brow_tilt, p1.brow_tilt),
+        brow_raise=p0.brow_raise + (p1.brow_raise - p0.brow_raise) * s,
+        shoulder_shrug=p0.shoulder_shrug + (p1.shoulder_shrug - p0.shoulder_shrug) * s,
     )
 
 
@@ -488,14 +510,16 @@ def _svg_hand_and_prop(hand_pose: str, prop: str, c: Dict[str, str], style_mode:
     return hand_svg + prop_svg
 
 
-def _svg_head(outfit: str, expression: str, c: Dict[str, str], style_mode: str) -> str:
-    """Render oversized expressive adult-editorial head (~145px tall) with sculpted nose, beard/hair & expression."""
+def _svg_head(pose: CharacterPose, c: Dict[str, str], style_mode: str) -> str:
+    """Render oversized expressive adult-editorial head (~145px tall) with continuous micro-expressions."""
+    outfit = pose.outfit
+    expression = pose.expression
     ink = c["stroke"]
     sw = c["stroke_w"]
     skin = c["skin"]
     skin_sh = c["skin_shadow"]
 
-    # Expression parameters (restrained deadpan historical comedy)
+    # Base expression defaults (restrained deadpan historical comedy)
     pupil_dx = 4.0
     lid_drop = 0.0
     brow_tilt = 0.0
@@ -504,7 +528,7 @@ def _svg_head(outfit: str, expression: str, c: Dict[str, str], style_mode: str) 
     crease_svg = ""
 
     if expression == "weary_side_eye":
-        pupil_dx = -3.5  # Glancing sideways toward audience!
+        pupil_dx = -3.5
         lid_drop = 3.5
         brow_tilt = -5.0
         mouth_svg = f'<path d="M 20 -23 Q 31 -25, 40 -21" fill="none" stroke="{ink}" stroke-width="2.6" stroke-linecap="round"/>'
@@ -521,6 +545,16 @@ def _svg_head(outfit: str, expression: str, c: Dict[str, str], style_mode: str) 
         brow_tilt = -9.0
         brow_y = -72.0
         mouth_svg = f'<ellipse cx="32" cy="-22" rx="5.5" ry="3.2" fill="{ink}"/>'
+
+    # Apply continuous V6.1 micro-expression overrides
+    if pose.pupil_dx is not None:
+        pupil_dx = pose.pupil_dx
+    pupil_dy = pose.pupil_dy
+    if pose.lid_drop is not None:
+        lid_drop = pose.lid_drop
+    if pose.brow_tilt is not None:
+        brow_tilt = pose.brow_tilt
+    brow_y -= pose.brow_raise
 
     # Neck column
     neck_svg = f"""
@@ -590,8 +624,8 @@ def _svg_head(outfit: str, expression: str, c: Dict[str, str], style_mode: str) 
     eye_svg = f"""
     <g transform="translate(22, -62)">
       <ellipse cx="0" cy="0" rx="10.5" ry="8.5" fill="{PALETTE['parchment_ivory']}" stroke="{ink}" stroke-width="2.2"/>
-      <circle cx="{pupil_dx:.1f}" cy="0.5" r="4.2" fill="{ink}"/>
-      <circle cx="{pupil_dx - 1.2:.1f}" cy="-1.2" r="1.2" fill="{PALETTE['parchment_ivory']}"/>
+      <circle cx="{pupil_dx:.1f}" cy="{pupil_dy:.1f}" r="4.2" fill="{ink}"/>
+      <circle cx="{pupil_dx - 1.2:.1f}" cy="{pupil_dy - 1.7:.1f}" r="1.2" fill="{PALETTE['parchment_ivory']}"/>
       <!-- Restrained heavy upper eyelid -->
       <path d="M -11 {-3.5 + lid_drop:.1f} Q 0 {-5.5 + lid_drop:.1f}, 11 {-2.5 + lid_drop:.1f}
                L 11 -10 L -11 -10 Z"
@@ -661,11 +695,12 @@ def build_character_svg(
         </g>
         """
 
+    sh_y = -132.0 - pose.shoulder_shrug
     def render_arm(sh_ang: float, el_ang: float, wr_ang: float, hand_pose: str, prop: str, is_front: bool) -> str:
         sleeve = c["cloak"] if (is_front and pose.outfit == "keeper_terracotta") else c["tunic"]
         cuff = c["trim"]
         return f"""
-        <g transform="translate({-8 if is_front else 14}, -132) rotate({sh_ang:.2f})" {limb_filter if is_front else ""}>
+        <g transform="translate({-8 if is_front else 14}, {sh_y:.1f}) rotate({sh_ang:.2f})" {limb_filter if is_front else ""}>
           <!-- Tapered historical sleeve upper arm -->
           <path d="M -18 -10 C -22 24, -19 64, -14 86 L 16 86 C 20 62, 20 22, 16 -10 Z"
                 fill="{sleeve}" stroke="{ink}" stroke-width="{sw}" stroke-linejoin="round"/>
@@ -706,19 +741,19 @@ def build_character_svg(
     <path d="M 22 -14 L 24 8 L 30 8 M 24 2 L 29 2" fill="none" stroke="{ink}" stroke-width="2.2"/>
 
     <!-- Draped asymmetrical Byzantine chlamys / shoulder cloak -->
-    <path d="M -38 -150 C -8 -142, 26 -144, 42 -148
+    <path d="M -38 {-150 - pose.shoulder_shrug * 0.6:.1f} C -8 -142, 26 -144, 42 {-148 - pose.shoulder_shrug * 0.5:.1f}
              C 48 -102, 42 -58, 22 -38
              C -8 -24, -44 -38, {-62 - flare * 0.8:.1f} 44
-             C {-72 - flare:.1f} -18, -56 -104, -38 -150 Z"
+             C {-72 - flare:.1f} -18, -56 -104, -38 {-150 - pose.shoulder_shrug * 0.6:.1f} Z"
           fill="{c['cloak']}" stroke="{ink}" stroke-width="{sw}" stroke-linejoin="round" {limb_filter}/>
-    <path d="M -38 -150 C -8 -142, 26 -144, 42 -148
+    <path d="M -38 {-150 - pose.shoulder_shrug * 0.6:.1f} C -8 -142, 26 -144, 42 {-148 - pose.shoulder_shrug * 0.5:.1f}
              C 48 -102, 42 -58, 22 -38
              C -8 -24, -44 -38, {-62 - flare * 0.8:.1f} 44
-             C {-72 - flare:.1f} -18, -56 -104, -38 -150 Z"
+             C {-72 - flare:.1f} -18, -56 -104, -38 {-150 - pose.shoulder_shrug * 0.6:.1f} Z"
           fill="{c['cloak_pat']}" opacity="0.65"/>
     <!-- Engraved circular fibula cloak clasp -->
-    <circle cx="18" cy="-136" r="10.5" fill="{c['trim']}" stroke="{ink}" stroke-width="2.5"/>
-    <circle cx="18" cy="-136" r="4.0" fill="{ink}"/>
+    <circle cx="18" cy="{-136 - pose.shoulder_shrug * 0.5:.1f}" r="10.5" fill="{c['trim']}" stroke="{ink}" stroke-width="2.5"/>
+    <circle cx="18" cy="{-136 - pose.shoulder_shrug * 0.5:.1f}" r="4.0" fill="{ink}"/>
     """
 
     svg = f"""<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}">
@@ -736,8 +771,8 @@ def build_character_svg(
           <!-- Torso, cloak, head & front arm -->
           <g transform="rotate({pose.torso_lean:.2f})">
             {torso_svg}
-            <g transform="translate(2, -154) rotate({pose.head_tilt:.2f})" {limb_filter}>
-              {_svg_head(pose.outfit, pose.expression, c, style_mode)}
+            <g transform="translate(2, {-154 - pose.shoulder_shrug * 0.4:.1f}) rotate({pose.head_tilt:.2f})" {limb_filter}>
+              {_svg_head(pose, c, style_mode)}
             </g>
             {render_arm(pose.sh_front, pose.el_front, pose.wr_front, pose.hand_front, pose.prop_front, is_front=True)}
           </g>
@@ -747,7 +782,7 @@ def build_character_svg(
     return svg
 
 
-@lru_cache(maxsize=256)
+@lru_cache(maxsize=384)
 def _render_quantized_character(
     q_pose: CharacterPose,
     style_mode: str,
@@ -784,7 +819,7 @@ def _render_quantized_character(
 
 
 def render_character_sprite(pose: CharacterPose, style_mode: str = "cutout", height_px: int = 480) -> Image.Image:
-    """Quantize continuous angles to 0.25-deg steps for deterministic sub-pixel smoothness + hold caching."""
+    """Quantize continuous angles and micro-acting channels for deterministic 24fps smoothness + hold caching."""
     qp = CharacterPose(
         outfit=pose.outfit,
         expression=pose.expression,
@@ -806,6 +841,12 @@ def render_character_sprite(pose: CharacterPose, style_mode: str = "cutout", hei
         hip_back=round(pose.hip_back * 2.0) / 2.0,
         knee_back=round(pose.knee_back * 2.0) / 2.0,
         cloak_flare=round(pose.cloak_flare),
+        pupil_dx=None if pose.pupil_dx is None else round(pose.pupil_dx * 2.0) / 2.0,
+        pupil_dy=round(pose.pupil_dy * 2.0) / 2.0,
+        lid_drop=None if pose.lid_drop is None else round(pose.lid_drop * 2.0) / 2.0,
+        brow_tilt=None if pose.brow_tilt is None else round(pose.brow_tilt),
+        brow_raise=round(pose.brow_raise * 2.0) / 2.0,
+        shoulder_shrug=round(pose.shoulder_shrug * 2.0) / 2.0,
     )
     return _render_quantized_character(qp, style_mode, height_px)
 

@@ -1,36 +1,31 @@
 # PROJECT_STATUS.md — Humans, Apparently
 
-**Last Updated**: `2026-12-06T06:10:00Z`  
+**Last Updated**: `2026-12-06T15:38:00Z`  
 **Active Episode**: `ep001_derinkuyu` (*The City Humans Built Beneath Their Own City*)  
-**Current Pipeline State**: **V6 — THE PAPER ARCHIVE PROOF-OF-CONCEPT GATE — THREE 29.0s 1080p24 PREVIEWS (A: PAPER CUTOUT, B: SELECTIVE ENGRAVING, C: HYBRID EDITORIAL DIORAMA), MODULAR CHARACTER SHEETS & V6 vs. V5 BENCHMARKS PUBLISHED (`index.html` / `v6.html`) — AWAITING ARTISTIC DIRECTION SELECTION**
+**Current Pipeline State**: **V6.1 — PAPER ARCHIVE APPROVED AS PRODUCTION FOUNDATION (`84/100` BASELINE UPGRADED) & NARRATOR TEMPO REFINEMENT (`E0`–`E4` PUBLISHED AT `v6_1.html` / `index.html`) — AWAITING PREFERRED NARRATOR TEMPO APPROVAL BEFORE EXPANDING TO COMPLETE DOCUMENTARY**
 
 ---
 
-## 1. Completed Tasks in V6 — The Paper Archive Proof of Concept
+## 1. Completed Tasks in V6.1 — Artistic Approval & Narrator Refinement
 
-- [x] **1. Original Non-Photorealistic Visual Identity (`src/paper_archive/`)**:
-  - Replaced uncanny photorealistic 3D human animation with three distinct, handcrafted editorial directions built from deterministic local Python, SVG/Cairo (`cairosvg`), procedural rag-paper & copperplate textures (`NumPy`/`Pillow`), Blender 3D diorama staging, and `FFmpeg` (`$0.00` recurring visual/video API spend; zero stick figures, zero whiteboard animation, zero optical-flow interpolation):
-    - **Direction A (`preview_v6_a_paper_cutout.mp4`)**: Textured multi-ply cotton-rag & dyed cardstock collage with 2px deckle-cut bevels, layered shadowbox drop-shadows, and brass joint rivets.
-    - **Direction B (`preview_v6_b_engraving.mp4`)**: 19th-century archaeological copperplate etching (`TABULA V`) on aged ivory laid rag paper with iron-gall crosshatching and selective terracotta, ochre, and verdigris washes.
-    - **Direction C (`preview_v6_c_hybrid_diorama.mp4` + `v6_paper_diorama_stage.blend`)**: Nocturnal verdigris-teal, terracotta & ochre mid-century retro editorial gouache illustration staged inside a miniature shadowbox theater (`DIORAMA CASE 05`) with halftone screens, screenprint offset, and stage spotlighting.
-- [x] **2. Modular Adult-Editorial Historical Character System & Design Sheets**:
-  - Built [`src/paper_archive/characters.py`](src/paper_archive/characters.py) featuring `1 : 3.55` head-to-body proportions, 4 interchangeable restrained comedy expressions (`deadpan_neutral`, `weary_side_eye`, `stoic_exertion`, `mild_disbelief`), 5 sculptural hand & prop modules, interchangeable Byzantine-Cappadocian outfits, and hierarchical 2D joint articulation.
-  - Published `v6_character_sheet_lineup.png` (with pure-ink silhouette test) and `v6_character_sheet_modular_kit.png`.
-- [x] **3. Three 29.0s (`696`-Frame) Native `1920×1080 @ 24 fps` Previews with Preserved Voice E**:
-  - Synchronized identically to locked **Candidate E (*The Disappointed Machine*, `UBLHUGM5TXUP5zyPBpdS`)** Segment 05 narration (`-16.0 LUFS`, `0` new ElevenLabs credits used).
-  - Demonstrates all 6 required elements: subterranean environment, distinctive human characters, rolling the ~500-kg circular stone door, museum-exhibit architectural cutaway (`55 m` shaft + `0.65 m` single-file bottleneck), `RECEPTION / KNOCK WITH ROCK` + peephole shutter + parcel-on-floor deadpan gag, and smooth 24 fps multi-plane parallax.
-- [x] **4. Measured V6 vs. V5 Production Benchmarks & 5 / 7 / 10 / 12 / 15-Minute Projections**:
-  - Recorded measured asset creation, 1080p24 compositing, FFmpeg muxing, CPU/RAM telemetry, and Blender 3D Cycles diorama stage timings in [`episodes/ep001_derinkuyu/review/v6_paper_archive_benchmark.json`](episodes/ep001_derinkuyu/review/v6_paper_archive_benchmark.json), clearly separated from extrapolated `5, 7, 10, 12, and 15-minute` estimates.
-
----
-
-## 2. Preserved Prior Baselines (V1–V5)
-
-- **Locked Permanent Narrator**: Candidate E (`UBLHUGM5TXUP5zyPBpdS`) + all 10 Episode 001 segments synthesized & cached (`7,820 / 15,000` pilot credits used; `0` additional TTS calls needed).
-- **V5 Slow-Paced 24-Shot Animatic (`7m 15.9s`)**: Preserved at `review_portal/v5.html` and in [`episodes/ep001_derinkuyu/previews/animatic_ep001_v5.mp4`](episodes/ep001_derinkuyu/previews/animatic_ep001_v5.mp4).
+- [x] **1. Narrator Tempo Refinement (`E0`–`E4`, `0` ElevenLabs Credits Consumed)**:
+  - Built [`scripts/build_narrator_tempo_tests.py`](scripts/build_narrator_tempo_tests.py) applying pitch-preserving 48 kHz WSOLA (`atempo`) + selective ordinary-gap trimming while preserving the `0.87s` deadpan comedic hold before the parcel punchline, normalized to `-16.3..-16.4 LUFS` with locked deep baritone resonance (`F0 ≈ 85–91 Hz`):
+    - **E0 (`1.00x` Original)**: `29.00s` · `122.1` clip WPM / `125.5` active WPM (`87.0 Hz`, `-16.4 LUFS`)
+    - **E1 (`1.10x`)**: `25.43s` · `139.2` clip WPM / `142.2` active WPM (`85.1 Hz`, `-16.4 LUFS`)
+    - **E2 (`1.15x` Recommended)**: `24.37s` · `145.3` clip WPM / **`148.2` active WPM** (`89.4 Hz`, `-16.3 LUFS`)
+    - **E3 (`1.20x`)**: `23.37s` · `151.5` clip WPM / `154.7` active WPM (`90.6 Hz`, `-16.3 LUFS`)
+    - **E4 (`1.25x`)**: `22.44s` · `157.7` clip WPM / `161.1` active WPM (`91.1 Hz`, `-16.4 LUFS`)
+  - Documented long-term comparison of native ElevenLabs `speed` parameter vs. local WSOLA + selective pause sculpting.
+- [x] **2. Permanent Channel-Wide Visual Style Guide & Reusable Asset Library**:
+  - Published [`docs/paper_archive_style_guide.md`](docs/paper_archive_style_guide.md) and [`assets/paper_archive_library/manifest.json`](assets/paper_archive_library/manifest.json).
+- [x] **3. Targeted Visual & Storytelling Improvements (`src/paper_archive/scenes_v61.py`)**:
+  - Upgraded [`src/paper_archive/characters.py`](src/paper_archive/characters.py) with continuous eyebrow tilt/elevation, horizontal/vertical pupil gaze tracking, natural blinks, and shoulder posture shifts (`v6_1_character_sheet_micro_acting.png`).
+  - Added 5-plane subterranean environmental depth without clutter, flush outer-rim hand contact + planted-boot stone floor cleat, `25–27 px` mobile-legible callout cards (verified at `360×202` 1:1 mobile scale), and 4 distinct shot scales (Establishing Wide, Medium Action, Museum Cross-Section, Intimate Medium-Close Gag) with calm, un-accelerated camera velocities.
+- [x] **4. Measured Pipeline Benchmarks & QA Portal (`v6_1.html` + `index.html`)**:
+  - Published [`episodes/ep001_derinkuyu/review/v6_1_refinement_benchmark.json`](episodes/ep001_derinkuyu/review/v6_1_refinement_benchmark.json) comparing V6.1 against the previous 3D workflow and projecting 5, 7, 10, 12, and 15-minute documentary times. Preserved `v6.html`, `v5.html`, and `v4.html` intact.
 
 ---
 
-## 3. Current Approval Gate
+## 2. Current Approval Gate
 
-1. **Select Preferred Artistic Direction (`A`, `B`, or `C`)**: Review the three 29.0s 1080p24 previews, character design sheets, representative stills, and V6 vs. V5 production benchmarks at `https://kaganlove.github.io/humans-apparently-qa/` before rebuilding the complete Episode 001 documentary.
+1. **Select Preferred Narrator Tempo (`E0`, `E1`, `E2`, `E3`, or `E4`)**: Review the five playable audio comparisons and the refined `1080p24` visual preview at `https://kaganlove.github.io/humans-apparently-qa/` (`v6_1.html`) so we can expand the approved Paper Archive approach across the complete Episode 001 documentary.

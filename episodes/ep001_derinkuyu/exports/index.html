@@ -6,7 +6,7 @@
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"/>
   <meta http-equiv="Pragma" content="no-cache"/>
   <meta http-equiv="Expires" content="0"/>
-  <title>Humans, Apparently — EP001 Derinkuyu V6 Paper Archive QA Portal</title>
+  <title>Humans, Apparently — EP001 V6.1 Paper Archive &amp; Narrator Tempo Refinement</title>
   <style>
     :root {
       --bg: #191D21; --panel: #22272C; --stone: #51463C;
@@ -19,6 +19,7 @@
     h1 { margin: 0.2rem 0 0; font-size: clamp(1.15rem, 3.5vw, 1.55rem); font-weight: 600; }
     h2 { font-size: 1.08rem; color: var(--amber); border-bottom: 1px solid #323940; padding-bottom: 0.45rem; margin-top: 2rem; }
     main { max-width: 1280px; margin: 0 auto; padding: 0.85rem 4% 3rem; }
+    .rev-nav { display: flex; flex-wrap: wrap; gap: 0.55rem; align-items: center; margin-top: 0.55rem; padding: 0.55rem 0.8rem; background: var(--panel); border: 1px solid #313840; border-radius: 6px; font-size: 0.8rem; }
     .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1rem; }
     .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; margin-top: 0.75rem; }
     @media (max-width: 680px) { .grid-2 { grid-template-columns: 1fr; } }
@@ -52,20 +53,348 @@
 <body>
   <header>
     <div>
-      <div class="eyebrow">Humans, Apparently · V6 — The Paper Archive Proof of Concept · Built 2026-12-06T06:32:03Z</div>
+      <div class="eyebrow">Humans, Apparently · V6.1 — Approved Paper Archive &amp; Narrator Tempo Refinement · Built 2026-12-06T15:40:49Z</div>
       <h1>Episode 001: The City Humans Built Beneath Their Own City</h1>
     </div>
-    <div><span class="badge teal">REVISION: stage_4_v6_paper_archive</span></div>
+    <div><span class="badge teal">LATEST REVISION: v6_1.html</span></div>
   </header>
   <main>
+    <div class="rev-nav">
+      <span class="mono">PORTAL REVISIONS:</span>
+      <a class="dl-link" href="v6_1.html"><strong>V6.1 Tempo &amp; Visual Refinement (Latest)</strong></a> ·
+      <a class="dl-link" href="v6.html">Preserved V6.0 (A/B/C Proof of Concept)</a> ·
+      <a class="dl-link" href="v5.html">Preserved V5.0 (Slow-Paced 3D Animatic)</a> ·
+      <a class="dl-link" href="v4.html">Preserved V4.0</a>
+    </div>
+
     <div class="metrics-row">
-      <div class="metric"><div class="small">V6 Previews (A / B / C)</div><div class="val">3 × 29.0s · 1080p24</div><div class="small">696 native fr each · 0 interpolation</div></div>
-      <div class="metric"><div class="small">Render Speed vs. V5</div><div class="val">656.8x faster per 1080p frame</div><div class="small">CPU-native 1080p (GPU optional)</div></div>
-      <div class="metric"><div class="small">Locked Narrator</div><div class="val">Candidate E</div><div class="small">0 new credits used in V6</div></div>
-      <div class="metric"><div class="small">Extra Recurring Cost</div><div class="val">$0.00 / ep</div><div class="small"><a class="dl-link" href="v6_paper_archive_benchmark.json">v6_paper_archive_benchmark.json</a></div></div>
+      <div class="metric"><div class="small">Tempo Auditions (E0–E4)</div><div class="val">125 → 161 WPM</div><div class="small">E2 (1.15x) = 148.2 WPM · Pitch locked</div></div>
+      <div class="metric"><div class="small">Visual Foundation</div><div class="val">Paper Archive V6.1</div><div class="small">Upgraded from 84/100 · 4 shot scales</div></div>
+      <div class="metric"><div class="small">1080p Render Speedup</div><div class="val">581.2x</div><div class="small">vs. 3D Cycles · 0 interpolation</div></div>
+      <div class="metric"><div class="small">New Credits / Paid APIs</div><div class="val">0 Credits · $0</div><div class="small"><a class="dl-link" href="v6_1_refinement_benchmark.json">v6_1_refinement_benchmark.json</a></div></div>
     </div>
 
     
+    <h2>1. Narrator Tempo Refinement — Five Pitch-Preserving Candidate E Comparisons (Target: 140–155 WPM · 0 Credits Used)</h2>
+    <div class="card proposed-border" style="margin-bottom:1rem;">
+      <div class="card-head">
+        <strong>Bored With Humanity, Efficient at His Job — Pitch-Locked 48kHz WSOLA + Selective Pause Sculpting</strong>
+        <span class="badge teal">APPROVAL GATE — SELECT PREFERRED TEMPO (E0–E4)</span>
+      </div>
+      <p class="small">
+        Preserves Candidate E's deep baritone chest resonance (median <code>F0 ≈ 87–91 Hz</code>, zero chipmunk pitch-shift), British articulation, and deadpan <code>0.87s</code> comedic pause before the parcel punchline while selectively tightening ordinary non-comedic gaps and normalizing all 5 clips to <code>-16.3..-16.4 LUFS</code> (<code>0</code> ElevenLabs credits spent).<br/>
+        <strong>Long-Term Engineering Recommendation:</strong> HYBRID OPTIMUM: (1) For Episode 001 (already 100% synthesized &amp; cached at speed=0.88), apply deterministic local 48kHz WSOLA atempo (1.15x or 1.20x per user selection) + selective ordinary-gap trimming — consuming 0 additional ElevenLabs credits! (2) For Episode 002+, raise config/voice.yaml native `speed` from `0.88` to `1.00` (neutral, un-dragged cadence ~138 WPM) plus mild local selective gap sculpting (+1.05x WSOLA if needed) to hit 145–150 WPM with zero artifacts and deadpan comedic holds.
+      </p>
+      <div class="table-wrap" style="margin-top:0.55rem;">
+        <table>
+          <thead><tr><th>Variant</th><th>Duration</th><th>Active Speech WPM</th><th>Overall Clip WPM</th><th>Median Pitch (F0)</th><th>Loudness / Peak</th><th>Processing Pipeline</th></tr></thead>
+          <tbody>
+                <tr>
+                  <td class="mono"><strong>E0 (1.00x)</strong></td>
+                  <td class="mono">29.0 s</td>
+                  <td class="mono"><strong>125.5 WPM</strong></td>
+                  <td class="mono">122.1 WPM</td>
+                  <td class="mono">87.0 Hz (locked)</td>
+                  <td class="mono">-16.4 LUFS / -2.2 dBFS</td>
+                  <td>Original 48kHz PCM</td>
+                </tr>
+                
+                <tr>
+                  <td class="mono"><strong>E1 (1.10x)</strong></td>
+                  <td class="mono">25.43 s</td>
+                  <td class="mono"><strong>142.2 WPM</strong></td>
+                  <td class="mono">139.2 WPM</td>
+                  <td class="mono">85.1 Hz (locked)</td>
+                  <td class="mono">-16.4 LUFS / -2.3 dBFS</td>
+                  <td>FFmpeg 48kHz WSOLA pitch-preserving atempo=1.10 + selective ordinary-gap trim + preserved 0.74s comedic hold</td>
+                </tr>
+                
+                <tr>
+                  <td class="mono"><strong>E2 (1.15x)</strong> <span class="badge teal">CENTER TARGET</span></td>
+                  <td class="mono">24.367 s</td>
+                  <td class="mono"><strong>148.2 WPM</strong></td>
+                  <td class="mono">145.3 WPM</td>
+                  <td class="mono">89.4 Hz (locked)</td>
+                  <td class="mono">-16.3 LUFS / -2.2 dBFS</td>
+                  <td>FFmpeg 48kHz WSOLA pitch-preserving atempo=1.15 + selective ordinary-gap trim + preserved 0.74s comedic hold</td>
+                </tr>
+                
+                <tr>
+                  <td class="mono"><strong>E3 (1.20x)</strong></td>
+                  <td class="mono">23.365 s</td>
+                  <td class="mono"><strong>154.7 WPM</strong></td>
+                  <td class="mono">151.5 WPM</td>
+                  <td class="mono">90.6 Hz (locked)</td>
+                  <td class="mono">-16.3 LUFS / -2.2 dBFS</td>
+                  <td>FFmpeg 48kHz WSOLA pitch-preserving atempo=1.20 + selective ordinary-gap trim + preserved 0.74s comedic hold</td>
+                </tr>
+                
+                <tr>
+                  <td class="mono"><strong>E4 (1.25x)</strong></td>
+                  <td class="mono">22.442 s</td>
+                  <td class="mono"><strong>161.1 WPM</strong></td>
+                  <td class="mono">157.7 WPM</td>
+                  <td class="mono">91.1 Hz (locked)</td>
+                  <td class="mono">-16.4 LUFS / -2.2 dBFS</td>
+                  <td>FFmpeg 48kHz WSOLA pitch-preserving atempo=1.25 + selective ordinary-gap trim + preserved 0.74s comedic hold</td>
+                </tr>
+                </tbody>
+        </table>
+      </div>
+    </div>
+    <div class="grid-3">
+                <div class="card">
+                  <div class="card-head"><strong>E0 — Original Narration (1.00x Baseline)</strong> <span class="badge">REFERENCE</span></div>
+                  <p class="small">
+                    Active Speech: <strong><code>125.5 WPM</code></strong> (Clip: <code>122.1 WPM</code>) ·
+                    Duration: <code>29.0s</code> ·
+                    Pitch F0: <code>87.0 Hz</code> ·
+                    Loudness: <code>-16.4 LUFS</code>
+                  </p>
+                  <audio controls preload="metadata" src="assets/tempo_E0_100x.mp3"></audio>
+                  <div class="dl-row">
+                    <a class="dl-link" href="assets/tempo_E0_100x.mp3" download="tempo_E0_100x.mp3">Download MP3</a>
+                    <a class="dl-link" href="assets/tempo_E0_100x.wav" download="tempo_E0_100x.wav">48kHz WAV</a>
+                  </div>
+                </div>
+                
+                <div class="card proposed-border">
+                  <div class="card-head"><strong>E1 — 1.10x Tempo + Selective Ordinary-Gap Trim</strong> <span class="badge teal">IN 140–155 WPM TARGET</span></div>
+                  <p class="small">
+                    Active Speech: <strong><code>142.2 WPM</code></strong> (Clip: <code>139.2 WPM</code>) ·
+                    Duration: <code>25.43s</code> ·
+                    Pitch F0: <code>85.1 Hz</code> ·
+                    Loudness: <code>-16.4 LUFS</code>
+                  </p>
+                  <audio controls preload="metadata" src="assets/tempo_E1_110x.mp3"></audio>
+                  <div class="dl-row">
+                    <a class="dl-link" href="assets/tempo_E1_110x.mp3" download="tempo_E1_110x.mp3">Download MP3</a>
+                    <a class="dl-link" href="assets/tempo_E1_110x.wav" download="tempo_E1_110x.wav">48kHz WAV</a>
+                  </div>
+                </div>
+                
+                <div class="card proposed-border">
+                  <div class="card-head"><strong>E2 — 1.15x Tempo + Selective Ordinary-Gap Trim (Recommended Center Target)</strong> <span class="badge teal">RECOMMENDED (148 WPM)</span></div>
+                  <p class="small">
+                    Active Speech: <strong><code>148.2 WPM</code></strong> (Clip: <code>145.3 WPM</code>) ·
+                    Duration: <code>24.367s</code> ·
+                    Pitch F0: <code>89.4 Hz</code> ·
+                    Loudness: <code>-16.3 LUFS</code>
+                  </p>
+                  <audio controls preload="metadata" src="assets/tempo_E2_115x.mp3"></audio>
+                  <div class="dl-row">
+                    <a class="dl-link" href="assets/tempo_E2_115x.mp3" download="tempo_E2_115x.mp3">Download MP3</a>
+                    <a class="dl-link" href="assets/tempo_E2_115x.wav" download="tempo_E2_115x.wav">48kHz WAV</a>
+                  </div>
+                </div>
+                
+                <div class="card proposed-border">
+                  <div class="card-head"><strong>E3 — 1.20x Tempo + Selective Ordinary-Gap Trim</strong> <span class="badge teal">IN 140–155 WPM TARGET</span></div>
+                  <p class="small">
+                    Active Speech: <strong><code>154.7 WPM</code></strong> (Clip: <code>151.5 WPM</code>) ·
+                    Duration: <code>23.365s</code> ·
+                    Pitch F0: <code>90.6 Hz</code> ·
+                    Loudness: <code>-16.3 LUFS</code>
+                  </p>
+                  <audio controls preload="metadata" src="assets/tempo_E3_120x.mp3"></audio>
+                  <div class="dl-row">
+                    <a class="dl-link" href="assets/tempo_E3_120x.mp3" download="tempo_E3_120x.mp3">Download MP3</a>
+                    <a class="dl-link" href="assets/tempo_E3_120x.wav" download="tempo_E3_120x.wav">48kHz WAV</a>
+                  </div>
+                </div>
+                
+                <div class="card">
+                  <div class="card-head"><strong>E4 — 1.25x Tempo + Selective Ordinary-Gap Trim</strong> <span class="badge">REFERENCE</span></div>
+                  <p class="small">
+                    Active Speech: <strong><code>161.1 WPM</code></strong> (Clip: <code>157.7 WPM</code>) ·
+                    Duration: <code>22.442s</code> ·
+                    Pitch F0: <code>91.1 Hz</code> ·
+                    Loudness: <code>-16.4 LUFS</code>
+                  </p>
+                  <audio controls preload="metadata" src="assets/tempo_E4_125x.mp3"></audio>
+                  <div class="dl-row">
+                    <a class="dl-link" href="assets/tempo_E4_125x.mp3" download="tempo_E4_125x.mp3">Download MP3</a>
+                    <a class="dl-link" href="assets/tempo_E4_125x.wav" download="tempo_E4_125x.wav">48kHz WAV</a>
+                  </div>
+                </div>
+                </div>
+
+    <h2>2. Refined Paper Archive Visual Preview (Upgraded from 84/100 Foundation · Synced to E2 · 1.15x)</h2>
+    
+            <div class="card proposed-border" style="margin-bottom:1rem;">
+              <div class="card-head">
+                <strong>Updated V6.1 Paper Archive Preview — 4-Scale Shot Variety, Micro-Expressions &amp; Mobile-Safe Callouts (Synced to E2 · 1.15x · 148.2 WPM)</strong>
+                <span class="badge teal">24.4s · 585 NATIVE 1080p24 FRAMES · ZERO INTERPOLATION</span>
+              </div>
+              <p class="small">Un-accelerated calm camera velocities preserved (6.2–7.5 px/s narrative shots, 18.0 px/s cutaway scan — slower than V6.0 despite faster speech)</p>
+              <video controls playsinline preload="metadata" poster="assets/v6_1_still_02_medium_action_v6_1_e1dabdb4.png" style="width:100%; max-height:580px; border-radius:6px; background:#0E1114; margin-top:0.45rem;">
+                <source src="assets/preview_v6_1_paper_archive_refined_v6_1_51403612.mp4" type="video/mp4"/>
+              </video>
+              <div class="asset-hash" title="Full SHA-256: 51403612001b6d6ecd2b6caede8a3a67a01232f2788f150dedb62336dee4e328">Rev: <strong>stage_5_v6_1_refinement</strong> · Generated: 2026-12-06T15:37:30Z · SHA-256: <code>51403612001b</code></div>
+              <div class="dl-row">
+                <a class="dl-link" href="assets/preview_v6_1_paper_archive_refined_v6_1_51403612.mp4" download="preview_v6_1_paper_archive_refined_v6_1_51403612.mp4">Download V6.1 Refined 1080p24 MP4 (10.08 MB)</a>
+                <a class="dl-link" href="assets/paper_archive_style_guide.md" target="_blank">Permanent Channel Visual Style Guide (.md)</a>
+                <a class="dl-link" href="assets/paper_archive_library_manifest.json" target="_blank">Reusable Asset Library Manifest (.json)</a>
+              </div>
+            </div>
+            
+    <div class="grid-2">
+                    <div class="still-card proposed-border">
+                      <a href="assets/v6_1_still_01_establishing_v6_1_dd80ca33.png" target="_blank"><img src="assets/v6_1_still_01_establishing_v6_1_dd80ca33.png" alt="Shot 1 (0.0–4.4s) — Wide 5-Plane Subterranean Establishing Shot" loading="lazy"/></a>
+                      <div class="still-meta">
+                        <strong>Shot 1 (0.0–4.4s) — Wide 5-Plane Subterranean Establishing Shot</strong>
+                        <div class="asset-hash" title="Full SHA-256: dd80ca3351c44e853a6106432920642a50b6bbbe290df6122f4f38a03eaaeefb">Rev: <strong>stage_5_v6_1_refinement</strong> · Generated: 2026-12-06T15:33:05Z · SHA-256: <code>dd80ca3351c4</code></div>
+                        <p class="small">Uncluttered 5-plane depth hierarchy: distant vault sacks, secondary rib arch, cross medallion, lamp placed on stone plinth, and upward boulder appraisal.</p>
+                        <a class="dl-link" href="assets/v6_1_still_01_establishing_v6_1_dd80ca33.png" download="v6_1_still_01_establishing_v6_1_dd80ca33.png">Download 1080p PNG</a>
+                      </div>
+                    </div>
+                    
+                    <div class="still-card proposed-border">
+                      <a href="assets/v6_1_still_02_medium_action_v6_1_e1dabdb4.png" target="_blank"><img src="assets/v6_1_still_02_medium_action_v6_1_e1dabdb4.png" alt="Shot 2 (4.4–9.7s) — Medium Action Shot (Flush Rim Contact &amp; Boot Cleat)" loading="lazy"/></a>
+                      <div class="still-meta">
+                        <strong>Shot 2 (4.4–9.7s) — Medium Action Shot (Flush Rim Contact &amp; Boot Cleat)</strong>
+                        <div class="asset-hash" title="Full SHA-256: e1dabdb445cda98c764a775e9b45a858ec35201455c97efde3e029d164f3899d">Rev: <strong>stage_5_v6_1_refinement</strong> · Generated: 2026-12-06T15:33:12Z · SHA-256: <code>e1dabdb445cd</code></div>
+                        <p class="small">1.31× medium framing verifying flush palm-on-rim contact, planted rear boot heel against stone cleat, 31° torso pitch, and hinged oak locking crossbar.</p>
+                        <a class="dl-link" href="assets/v6_1_still_02_medium_action_v6_1_e1dabdb4.png" download="v6_1_still_02_medium_action_v6_1_e1dabdb4.png">Download 1080p PNG</a>
+                      </div>
+                    </div>
+                    
+                    <div class="still-card proposed-border">
+                      <a href="assets/v6_1_still_03_cutaway_mobile_v6_1_17e0da48.png" target="_blank"><img src="assets/v6_1_still_03_cutaway_mobile_v6_1_17e0da48.png" alt="Shot 3 (9.7–17.8s) — Museum Cross-Section (25–27px Mobile Typography)" loading="lazy"/></a>
+                      <div class="still-meta">
+                        <strong>Shot 3 (9.7–17.8s) — Museum Cross-Section (25–27px Mobile Typography)</strong>
+                        <div class="asset-hash" title="Full SHA-256: 17e0da48d9d4aa9b2f5b1bd381dd99d102856495688689787780762f9c70d262">Rev: <strong>stage_5_v6_1_refinement</strong> · Generated: 2026-12-06T15:33:18Z · SHA-256: <code>17e0da48d9d4</code></div>
+                        <p class="small">Upgraded mobile-legible ivory specimen callout cards (25–27px bold headers, 21px subtitles, 4px leader lines) with calm 18 px/s lateral camera scan.</p>
+                        <a class="dl-link" href="assets/v6_1_still_03_cutaway_mobile_v6_1_17e0da48.png" download="v6_1_still_03_cutaway_mobile_v6_1_17e0da48.png">Download 1080p PNG</a>
+                      </div>
+                    </div>
+                    
+                    <div class="still-card proposed-border">
+                      <a href="assets/v6_1_still_04_closeup_gag_v6_1_6577e53a.png" target="_blank"><img src="assets/v6_1_still_04_closeup_gag_v6_1_6577e53a.png" alt="Shot 4 (17.8–24.4s) — Intimate Medium-Close Comedic Two-Shot" loading="lazy"/></a>
+                      <div class="still-meta">
+                        <strong>Shot 4 (17.8–24.4s) — Intimate Medium-Close Comedic Two-Shot</strong>
+                        <div class="asset-hash" title="Full SHA-256: 6577e53ae35c7c7a59b4881d1a8f6f94e9baaa043aa85527b6b9154246730f09">Rev: <strong>stage_5_v6_1_refinement</strong> · Generated: 2026-12-06T15:33:26Z · SHA-256: <code>6577e53ae35c</code></div>
+                        <p class="small">1.44× close framing showcasing spy-hole eye-slide &amp; shutter slam, Courier shoulder sigh during preserved 0.87s pause, parcel set-down &amp; arched-brow side-eye.</p>
+                        <a class="dl-link" href="assets/v6_1_still_04_closeup_gag_v6_1_6577e53a.png" download="v6_1_still_04_closeup_gag_v6_1_6577e53a.png">Download 1080p PNG</a>
+                      </div>
+                    </div>
+                    </div>
+
+    <h2>3. Reusable Channel Character Design Sheets (I, II &amp; New Sheet III: Micro-Acting &amp; Mobile Proof)</h2>
+    <div class="grid-3">
+                    <div class="still-card proposed-border">
+                      <a href="assets/v6_character_sheet_lineup_v6_26eaa99c.png" target="_blank"><img src="assets/v6_character_sheet_lineup_v6_26eaa99c.png" alt="Character Design Sheet I — Cast Lineup, 1:3.55 Proportions, Palette &amp; Pure-Ink Silhouette Test" loading="lazy"/></a>
+                      <div class="still-meta">
+                        <strong>Character Design Sheet I — Cast Lineup, 1:3.55 Proportions, Palette &amp; Pure-Ink Silhouette Test</strong>
+                        <div class="asset-hash" title="Full SHA-256: 26eaa99cbe3b6014b6a4078b1a5bc0fc3640ee069fa5699bc341017108477ea6">Rev: <strong>stage_4_v6_paper_archive</strong> · Generated: 2026-12-06T15:32:54Z · SHA-256: <code>26eaa99cbe3b</code></div>
+                        <p class="small">Exaggerated adult-editorial silhouettes (Nikephoros the Keeper, Cappadocian Courier, Eirene the Vintner) across Paper Cutout (A), Copperplate Engraving (B), and Editorial Diorama (C), with pure-ink silhouette verification.</p>
+                        <a class="dl-link" href="assets/v6_character_sheet_lineup_v6_26eaa99c.png" download="v6_character_sheet_lineup_v6_26eaa99c.png">Download 1080p Character Sheet (26eaa99c)</a>
+                      </div>
+                    </div>
+                    
+                    <div class="still-card proposed-border">
+                      <a href="assets/v6_character_sheet_modular_kit_v6_54bedda1.png" target="_blank"><img src="assets/v6_character_sheet_modular_kit_v6_54bedda1.png" alt="Character Design Sheet II — Modular Facial States (4), Hand/Prop Kit (5) &amp; Hierarchical Rig" loading="lazy"/></a>
+                      <div class="still-meta">
+                        <strong>Character Design Sheet II — Modular Facial States (4), Hand/Prop Kit (5) &amp; Hierarchical Rig</strong>
+                        <div class="asset-hash" title="Full SHA-256: 54bedda195b320e3c6de2c46a5a8f1c33c1f000e40dabeaa183e402b15f24720">Rev: <strong>stage_4_v6_paper_archive</strong> · Generated: 2026-12-06T15:32:57Z · SHA-256: <code>54bedda195b3</code></div>
+                        <p class="small">Reusable component kit: 4 restrained comedy expressions, 5 sculptural hand &amp; prop modules, key-pose action breakdown, and JSON-driven pivot hierarchy.</p>
+                        <a class="dl-link" href="assets/v6_character_sheet_modular_kit_v6_54bedda1.png" download="v6_character_sheet_modular_kit_v6_54bedda1.png">Download 1080p Character Sheet (54bedda1)</a>
+                      </div>
+                    </div>
+                    
+            <div class="still-card proposed-border">
+              <a href="assets/v6_1_character_sheet_micro_acting_v6_1_193cb4d6.png" target="_blank"><img src="assets/v6_1_character_sheet_micro_acting_v6_1_193cb4d6.png" alt="Character Design Sheet III" loading="lazy"/></a>
+              <div class="still-meta">
+                <strong>Character Design Sheet III — Continuous Micro-Expressions, 4-Scale Framing &amp; 1:1 360×202 Mobile Screen Proof</strong>
+                <div class="asset-hash" title="Full SHA-256: 193cb4d6f77d17019780ac34460c76c53276eeacdf36171b9e2dc5c129777e0b">Rev: <strong>stage_5_v6_1_refinement</strong> · Generated: 2026-12-06T15:40:03Z · SHA-256: <code>193cb4d6f77d</code></div>
+                <p class="small">Demonstrates eyebrow tilts, vertical/horizontal gaze tracking, natural mid-sentence blinks, resigned shoulder drop, and 1:1 pixel mobile legibility.</p>
+                <a class="dl-link" href="assets/v6_1_character_sheet_micro_acting_v6_1_193cb4d6.png" download="v6_1_character_sheet_micro_acting_v6_1_193cb4d6.png">Download 1080p Sheet III (193cb4d6)</a>
+              </div>
+            </div>
+            </div>
+
+    <h2>4. V6.1 Measured Pipeline Benchmarks vs. Previous 3D Workflow &amp; 5 / 7 / 10 / 12 / 15-Minute Projections</h2>
+    <div class="card proposed-border" style="margin-bottom:1rem;">
+      <div class="card-head">
+        <strong>4A. Measured V6.1 Pipeline Performance vs. Previous 3D Workflow (2-vCPU Cloud VM, 7.8 GB RAM, 0 GPU)</strong>
+        <a class="dl-link" href="v6_1_refinement_benchmark.json" target="_blank">Open v6_1_refinement_benchmark.json</a>
+      </div>
+      <div class="table-wrap" style="margin-top:0.55rem;">
+        <table>
+          <thead><tr><th>Metric</th><th>V6.1 Paper Archive (Measured)</th><th>Previous V5 3D Workflow (Measured)</th><th>Measured Improvement</th></tr></thead>
+          <tbody>
+            <tr><td class="mono"><strong>Asset Creation Time</strong></td><td class="mono">16.294 s (5-plane sets + sheets)</td><td class="mono">0.87s script + multi-hr 3D sculpt/UV</td><td class="mono">Reusable deterministic SVG/rag library</td></tr>
+            <tr><td class="mono"><strong>Animation Generation Time</strong></td><td class="mono">0.691 s (rig pose pre-warm)</td><td class="mono">World-space IK bake + deform debug</td><td class="mono">Zero foot-slip or uncanny mesh deform</td></tr>
+            <tr><td class="mono"><strong>Rendering &amp; Compositing Time</strong></td><td class="mono"><strong>230.726 s</strong> (585 native 1080p fr)</td><td class="mono">~37.2 hrs for 585 1080p Cycles fr on CPU</td><td class="mono"><strong>581.2x faster per 1080p frame on identical 2-vCPU hardware</strong></td></tr>
+            <tr><td class="mono"><strong>Average Seconds / Output Frame</strong></td><td class="mono"><strong>0.3944 s/fr</strong> (394.4 ms/fr)</td><td class="mono">229.213 s/fr (Cycles CPU) / 26.34 s/fr (Eevee SW)</td><td class="mono">CPU-native 1080p24 (GPU optional)</td></tr>
+            <tr><td class="mono"><strong>CPU / GPU / Peak RAM</strong></td><td class="mono">CPU 67.8% · GPU 0% · RAM 460.6 MB</td><td class="mono">CPU 100% · GPU req · RAM 875.4 MB</td><td class="mono">-47.4% lower RAM; zero GPU bottleneck</td></tr>
+            <tr><td class="mono"><strong>Total Elapsed Production Time</strong></td><td class="mono"><strong>309.99 s</strong> (audio E0–E4 + sheets + 1080p24 MP4)</td><td class="mono">Multi-hour render + manual QA cycles</td><td class="mono">Single-pass deterministic build</td></tr>
+            <tr><td class="mono"><strong>ElevenLabs &amp; Antigravity Quota</strong></td><td class="mono"><strong>0 new credits</strong> (7,820 cum.) · Host quota: <code>not_exposed_in_vm</code></td><td class="mono">7,820 credits</td><td class="mono">$0.00 additional recurring spend</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="card-head" style="margin-top:1.2rem;">
+        <strong>4B. Projected Total Documentary Production Times (5, 7, 10, 12 &amp; 15 Minutes @ 1080p24) — Extrapolated Estimates</strong>
+        <span class="badge">MEASURED vs. PROJECTED CLEARLY SEPARATED</span>
+      </div>
+      <div class="table-wrap" style="margin-top:0.5rem;">
+        <table>
+          <thead><tr><th>Documentary Length</th><th>Est. Multi-Plane Sets</th><th>Paper Archive V6.1 (2-vCPU VM)</th><th>Paper Archive V6.1 (8-Core Desktop Est.)</th><th>Previous 3D Workflow Baseline</th><th>Est. Human Involvement</th></tr></thead>
+          <tbody>
+                <tr>
+                  <td class="mono"><strong>5 min</strong> (7,200 fr)</td>
+                  <td class="mono">12 multi-plane sets</td>
+                  <td class="mono"><strong>50.39 min</strong> (2-vCPU VM)</td>
+                  <td class="mono"><strong>~11.2 min</strong> (8-core CPU est.)</td>
+                  <td class="mono">42.9 hrs (Cloud CPU)<br/><span class="small">OptiX: pending local GPU</span></td>
+                  <td class="mono">~28.0 min (vs. ~95.0 min 3D)</td>
+                </tr>
+                
+                <tr>
+                  <td class="mono"><strong>7 min</strong> (10,080 fr)</td>
+                  <td class="mono">18 multi-plane sets</td>
+                  <td class="mono"><strong>70.65 min</strong> (2-vCPU VM)</td>
+                  <td class="mono"><strong>~15.7 min</strong> (8-core CPU est.)</td>
+                  <td class="mono">60.05 hrs (Cloud CPU)<br/><span class="small">OptiX: pending local GPU</span></td>
+                  <td class="mono">~32.0 min (vs. ~107.0 min 3D)</td>
+                </tr>
+                
+                <tr>
+                  <td class="mono"><strong>10 min</strong> (14,400 fr)</td>
+                  <td class="mono">25 multi-plane sets</td>
+                  <td class="mono"><strong>100.87 min</strong> (2-vCPU VM)</td>
+                  <td class="mono"><strong>~22.42 min</strong> (8-core CPU est.)</td>
+                  <td class="mono">85.79 hrs (Cloud CPU)<br/><span class="small">OptiX: pending local GPU</span></td>
+                  <td class="mono">~38.0 min (vs. ~125.0 min 3D)</td>
+                </tr>
+                
+                <tr>
+                  <td class="mono"><strong>12 min</strong> (17,280 fr)</td>
+                  <td class="mono">30 multi-plane sets</td>
+                  <td class="mono"><strong>121.04 min</strong> (2-vCPU VM)</td>
+                  <td class="mono"><strong>~26.9 min</strong> (8-core CPU est.)</td>
+                  <td class="mono">102.95 hrs (Cloud CPU)<br/><span class="small">OptiX: pending local GPU</span></td>
+                  <td class="mono">~42.0 min (vs. ~137.0 min 3D)</td>
+                </tr>
+                
+                <tr>
+                  <td class="mono"><strong>15 min</strong> (21,600 fr)</td>
+                  <td class="mono">38 multi-plane sets</td>
+                  <td class="mono"><strong>151.35 min</strong> (2-vCPU VM)</td>
+                  <td class="mono"><strong>~33.63 min</strong> (8-core CPU est.)</td>
+                  <td class="mono">128.69 hrs (Cloud CPU)<br/><span class="small">OptiX: pending local GPU</span></td>
+                  <td class="mono">~48.0 min (vs. ~155.0 min 3D)</td>
+                </tr>
+                </tbody>
+        </table>
+      </div>
+    </div>
+        
+
+    <hr style="border:none; border-top:1px solid #323940; margin:2.5rem 0 1rem;"/>
+    <details>
+      <summary class="mono" style="cursor:pointer; color:var(--amber); font-size:0.92rem;">Inspect Preserved V6.0 (A/B/C Style Comparison), V5 Animatic, A–E Voice Auditions, 23-Claim Source Ledger &amp; Script</summary>
+      
     <h2>1. V6 — THE PAPER ARCHIVE: Three 29.0s 1080p24 Proof-of-Concept Previews (Identical Voice E Narration)</h2>
     <div class="card proposed-border" style="margin-bottom:1rem;">
       <div class="card-head">
@@ -158,7 +487,7 @@
                       <a href="assets/v6_character_sheet_lineup_v6_26eaa99c.png" target="_blank"><img src="assets/v6_character_sheet_lineup_v6_26eaa99c.png" alt="Character Design Sheet I — Cast Lineup, 1:3.55 Proportions, Palette &amp; Pure-Ink Silhouette Test" loading="lazy"/></a>
                       <div class="still-meta">
                         <strong>Character Design Sheet I — Cast Lineup, 1:3.55 Proportions, Palette &amp; Pure-Ink Silhouette Test</strong>
-                        <div class="asset-hash" title="Full SHA-256: 26eaa99cbe3b6014b6a4078b1a5bc0fc3640ee069fa5699bc341017108477ea6">Rev: <strong>stage_4_v6_paper_archive</strong> · Generated: 2026-12-06T06:23:19Z · SHA-256: <code>26eaa99cbe3b</code></div>
+                        <div class="asset-hash" title="Full SHA-256: 26eaa99cbe3b6014b6a4078b1a5bc0fc3640ee069fa5699bc341017108477ea6">Rev: <strong>stage_4_v6_paper_archive</strong> · Generated: 2026-12-06T15:32:54Z · SHA-256: <code>26eaa99cbe3b</code></div>
                         <p class="small">Exaggerated adult-editorial silhouettes (Nikephoros the Keeper, Cappadocian Courier, Eirene the Vintner) across Paper Cutout (A), Copperplate Engraving (B), and Editorial Diorama (C), with pure-ink silhouette verification.</p>
                         <a class="dl-link" href="assets/v6_character_sheet_lineup_v6_26eaa99c.png" download="v6_character_sheet_lineup_v6_26eaa99c.png">Download 1080p Character Sheet (26eaa99c)</a>
                       </div>
@@ -168,7 +497,7 @@
                       <a href="assets/v6_character_sheet_modular_kit_v6_54bedda1.png" target="_blank"><img src="assets/v6_character_sheet_modular_kit_v6_54bedda1.png" alt="Character Design Sheet II — Modular Facial States (4), Hand/Prop Kit (5) &amp; Hierarchical Rig" loading="lazy"/></a>
                       <div class="still-meta">
                         <strong>Character Design Sheet II — Modular Facial States (4), Hand/Prop Kit (5) &amp; Hierarchical Rig</strong>
-                        <div class="asset-hash" title="Full SHA-256: 54bedda195b320e3c6de2c46a5a8f1c33c1f000e40dabeaa183e402b15f24720">Rev: <strong>stage_4_v6_paper_archive</strong> · Generated: 2026-12-06T06:23:22Z · SHA-256: <code>54bedda195b3</code></div>
+                        <div class="asset-hash" title="Full SHA-256: 54bedda195b320e3c6de2c46a5a8f1c33c1f000e40dabeaa183e402b15f24720">Rev: <strong>stage_4_v6_paper_archive</strong> · Generated: 2026-12-06T15:32:57Z · SHA-256: <code>54bedda195b3</code></div>
                         <p class="small">Reusable component kit: 4 restrained comedy expressions, 5 sculptural hand &amp; prop modules, key-pose action breakdown, and JSON-driven pivot hierarchy.</p>
                         <a class="dl-link" href="assets/v6_character_sheet_modular_kit_v6_54bedda1.png" download="v6_character_sheet_modular_kit_v6_54bedda1.png">Download 1080p Character Sheet (54bedda1)</a>
                       </div>
@@ -403,11 +732,7 @@
       </div>
     </div>
         
-
-    <hr style="border:none; border-top:1px solid #323940; margin:2.5rem 0 1rem;"/>
-    <div class="eyebrow" style="margin-bottom:0.5rem;">Preserved Prior Baselines (V5 Slow-Paced Animatic, Locked Narrator A–E Auditions, V4 3D Stills &amp; Historical Ledger)</div>
-
-    
+      
     <h2>1. Revised V5 Slow-Paced Documentary Animatic — Candidate E Locked Narration (24 Shots · 7m 15.9s)</h2>
     <div class="card proposed-border" style="border-color: var(--teal);">
       <div class="card-head">
@@ -685,8 +1010,7 @@
       </details>
     </div>
     
-
-    
+      
     <h2>2. V4 vs. V5 Cinematic Pacing, Camera Speed &amp; Presentation Comparison</h2>
     <div class="card proposed-border">
       <div class="card-head">
@@ -750,9 +1074,8 @@
       </div>
     </div>
     
-
-    <h2>Locked Permanent Narrator (Candidate E) &amp; Preserved Auditions (A–E)</h2>
-    
+      <h2>Locked Permanent Narrator (Candidate E) &amp; Preserved Auditions (A–E)</h2>
+      
         <div class="card proposed-border" style="margin-bottom:1rem;">
           <div class="card-head">
             <strong>LOCKED PERMANENT CHANNEL NARRATOR — Candidate E: The Disappointed Machine</strong>
@@ -763,7 +1086,7 @@
           <div class="asset-hash" title="Full SHA-256: 1c24e69a66de1387e1e19dbe8d573ce73078e802131bf9436a04b4b38cfd963b">Rev: <strong>stage_3_v5_cinematic_pacing</strong> · Generated: 2026-12-06T05:38:28Z · SHA-256: <code>1c24e69a66de</code></div>
         </div>
         
-    <div class="grid-3">
+      <div class="grid-3">
             <div class="card proposed-border">
               <div class="card-head"><strong>Candidate E — The Disappointed Machine (Clinical Ancient AI Observer)</strong> <span class="badge teal">LOCKED CHANNEL NARRATOR</span></div>
               <p class="small">Voice ID: <code>UBLHUGM5TXUP5zyPBpdS</code> · -16.4 LUFS · -3.0 dBTP · 52.9s · 676 credits</p>
@@ -819,115 +1142,8 @@
               </div>
             </div>
             </div>
-
-    <h2>Preserved V5 GPU Workload Table &amp; Resource Ledger</h2>
-    <div class="card" style="margin-bottom:1rem;">
-      <div class="card-head">
-        <strong>Preserved V5 Hybrid 3D Workload Reference</strong>
-        <a class="dl-link" href="production_benchmark.json" target="_blank">Open production_benchmark.json</a>
-      </div>
-      <div class="table-wrap" style="margin-top:0.65rem;">
-        <table>
-          <thead><tr><th>Documentary Length</th><th>V5 Hybrid Render Workload (24 fps)</th><th>3D Frame Savings</th><th>Unattended GPU Render</th><th>Audio &amp; Compositing</th><th>Total End-to-End / Weekly Capacity</th></tr></thead>
-          <tbody>
-            <tr>
-              <td class="mono"><strong>5 min</strong> (7,200 out fr)</td>
-              <td class="mono">587 fr Cycles + 567 fr Eevee + <strong>13 plates</strong> (2880×1620)</td>
-              <td class="mono"><strong>-83.8%</strong> fewer 3D frames vs. naive all-frame render</td>
-              <td class="mono"><strong>pending local Windows GPU</strong><br/><span class='small'>((587 * T_cycles + 567 * T_eevee + 13 * T_plate2.5k) / 3600)</span></td>
-              <td class="mono">0.009 h audio · 0.04 h comp</td>
-              <td class="mono">Populated automatically by <code>run_windows_gpu.ps1</code></td>
-            </tr>
-            
-            <tr>
-              <td class="mono"><strong>7 min</strong> (10,080 out fr) <span class="badge teal">EP001 TARGET</span></td>
-              <td class="mono">822 fr Cycles + 794 fr Eevee + <strong>18 plates</strong> (2880×1620)</td>
-              <td class="mono"><strong>-83.8%</strong> fewer 3D frames vs. naive all-frame render</td>
-              <td class="mono"><strong>pending local Windows GPU</strong><br/><span class='small'>((822 * T_cycles + 794 * T_eevee + 18 * T_plate2.5k) / 3600)</span></td>
-              <td class="mono">0.013 h audio · 0.05 h comp</td>
-              <td class="mono">Populated automatically by <code>run_windows_gpu.ps1</code></td>
-            </tr>
-            
-            <tr>
-              <td class="mono"><strong>10 min</strong> (14,400 out fr)</td>
-              <td class="mono">1,174 fr Cycles + 1,134 fr Eevee + <strong>26 plates</strong> (2880×1620)</td>
-              <td class="mono"><strong>-83.8%</strong> fewer 3D frames vs. naive all-frame render</td>
-              <td class="mono"><strong>pending local Windows GPU</strong><br/><span class='small'>((1174 * T_cycles + 1134 * T_eevee + 26 * T_plate2.5k) / 3600)</span></td>
-              <td class="mono">0.018 h audio · 0.08 h comp</td>
-              <td class="mono">Populated automatically by <code>run_windows_gpu.ps1</code></td>
-            </tr>
-            
-            <tr>
-              <td class="mono"><strong>12 min</strong> (17,280 out fr)</td>
-              <td class="mono">1,409 fr Cycles + 1,361 fr Eevee + <strong>32 plates</strong> (2880×1620)</td>
-              <td class="mono"><strong>-83.8%</strong> fewer 3D frames vs. naive all-frame render</td>
-              <td class="mono"><strong>pending local Windows GPU</strong><br/><span class='small'>((1409 * T_cycles + 1361 * T_eevee + 32 * T_plate2.5k) / 3600)</span></td>
-              <td class="mono">0.022 h audio · 0.09 h comp</td>
-              <td class="mono">Populated automatically by <code>run_windows_gpu.ps1</code></td>
-            </tr>
-            
-            <tr>
-              <td class="mono"><strong>15 min</strong> (21,600 out fr)</td>
-              <td class="mono">1,761 fr Cycles + 1,701 fr Eevee + <strong>39 plates</strong> (2880×1620)</td>
-              <td class="mono"><strong>-83.8%</strong> fewer 3D frames vs. naive all-frame render</td>
-              <td class="mono"><strong>pending local Windows GPU</strong><br/><span class='small'>((1761 * T_cycles + 1701 * T_eevee + 39 * T_plate2.5k) / 3600)</span></td>
-              <td class="mono">0.027 h audio · 0.12 h comp</td>
-              <td class="mono">Populated automatically by <code>run_windows_gpu.ps1</code></td>
-            </tr>
-            </tbody>
-        </table>
-      </div>
-    </div>
-
-    <h2>Preserved V4 3D Baseline Stills (1920×1080) &amp; Biomechanics Proof</h2>
-    <div class="grid-3">
-        <div class="still-card proposed-border">
-          <a href="assets/still_01_underground_chamber_v4_b42dd4fa.png" target="_blank"><img src="assets/still_01_underground_chamber_v4_b42dd4fa.png" alt="Still 01 — Carved Volcanic Tuff Winery &amp; Storage Cavern (V4 Approved Baseline · 83/100)" loading="lazy"/></a>
-          <div class="still-meta">
-            <strong>Still 01 — Carved Volcanic Tuff Winery &amp; Storage Cavern (V4 Approved Baseline · 83/100)</strong>
-            <div class="asset-hash" title="Full SHA-256: b42dd4fabf24807f355c8fc3e101ff48d9642087c68a132488526e11b6279248">Rev: <strong>stage_2_v4_approved_baseline</strong> · Generated: 2026-12-05T20:59:13Z · SHA-256: <code>b42dd4fabf24</code></div>
-            <p class="small">Cohesive dusty Cappadocian volcanic tuff, directional adze/chisel tool marks, soot plumes, and warm oil-lamp vs. cool air-shaft contrast.</p>
-            <a class="dl-link" href="assets/still_01_underground_chamber_v4_b42dd4fa.png" download="still_01_underground_chamber_v4_b42dd4fa.png">Download 1080p PNG (b42dd4fa)</a>
-          </div>
-        </div>
-        
-
-        <div class="still-card proposed-border">
-          <a href="assets/still_02_architectural_cutaway_v4_41d8592f.png" target="_blank"><img src="assets/still_02_architectural_cutaway_v4_41d8592f.png" alt="Still 02 — High-Utilization (~82%) Subterranean Cutaway &amp; Airflow Network (V4 Approved Baseline)" loading="lazy"/></a>
-          <div class="still-meta">
-            <strong>Still 02 — High-Utilization (~82%) Subterranean Cutaway &amp; Airflow Network (V4 Approved Baseline)</strong>
-            <div class="asset-hash" title="Full SHA-256: 41d8592f6b8ff38a1dd57bf61fad38a23984d5cc5ecc2a1b6fefb1de4ef1f6ec">Rev: <strong>stage_2_v4_approved_baseline</strong> · Generated: 2026-12-05T20:59:13Z · SHA-256: <code>41d8592f6b8f</code></div>
-            <p class="small">Tight ~82% screen utilization, prominent vertical + lateral directional muted-teal airflow chevrons (~55 m shaft), surface-isolated cistern well vs. ~85 m deep well, and human-scale inhabitants.</p>
-            <a class="dl-link" href="assets/still_02_architectural_cutaway_v4_41d8592f.png" download="still_02_architectural_cutaway_v4_41d8592f.png">Download 1080p PNG (41d8592f)</a>
-          </div>
-        </div>
-        
-
-        <div class="still-card proposed-border">
-          <a href="assets/still_03_inhabitant_stone_door_v4_08a7afed.png" target="_blank"><img src="assets/still_03_inhabitant_stone_door_v4_08a7afed.png" alt="Still 03 — High-Exertion Planted-Boot Biomechanics &amp; Rolling Stone Door (V4 Approved Baseline)" loading="lazy"/></a>
-          <div class="still-meta">
-            <strong>Still 03 — High-Exertion Planted-Boot Biomechanics &amp; Rolling Stone Door (V4 Approved Baseline)</strong>
-            <div class="asset-hash" title="Full SHA-256: 08a7afed0126ca40b48ff148526e422a3c1b45aa065ea8457c99abb240ab6ed1">Rev: <strong>stage_2_v4_approved_baseline</strong> · Generated: 2026-12-05T20:59:13Z · SHA-256: <code>08a7afed0126</code></div>
-            <p class="small">World-space Leg IK locks both boots firmly to the stone floor (0.00 mm foot slip) with ~33° torso pitch, shoulder protraction, and rim-locked hand contact on the ~200–500 kg volcanic-stone door.</p>
-            <a class="dl-link" href="assets/still_03_inhabitant_stone_door_v4_08a7afed.png" download="still_03_inhabitant_stone_door_v4_08a7afed.png">Download 1080p PNG (08a7afed)</a>
-          </div>
-        </div>
-        </div>
-    
-        <div class="card" style="margin-top:1rem;">
-          <div class="card-head">
-            <strong>Preserved V4 Close-Up 3-Shot Biomechanics &amp; Shader Proof (720p)</strong>
-            <span class="badge">PRESERVED BASELINE</span>
-          </div>
-          <video controls playsinline preload="metadata" poster="assets/still_03_inhabitant_stone_door_v4_08a7afed.png" style="width:100%; max-height:460px; border-radius:6px; background:#0E1114; margin-top:0.5rem;">
-            <source src="assets/preview_motion_v4_999af59f.mp4" type="video/mp4"/>
-          </video>
-          <div class="asset-hash" title="Full SHA-256: 999af59f894acb67c3a8f2f0840c0653ff566e8ed9fcb55e4e38c93f9dfe725d">Rev: <strong>stage_2_v4_approved_baseline</strong> · Generated: 2026-12-05T20:59:13Z · SHA-256: <code>999af59f894a</code></div>
-        </div>
-        
-
-    <h2>Preserved Thumbnail Candidates (1280×720)</h2>
-    <div class="grid-3">
+      <h2>Preserved Thumbnail Candidates (1280×720)</h2>
+      <div class="grid-3">
         <div class="still-card proposed-border">
           <a href="assets/thumbnail_a_v3_f1d74c9f.jpg" target="_blank"><img src="assets/thumbnail_a_v3_f1d74c9f.jpg" alt="Candidate A (Priority) — AN ENTIRE CITY BELOW" loading="lazy"/></a>
           <div class="still-meta">
@@ -957,9 +1173,8 @@
           </div>
         </div>
         </div>
-
-    <h2>Validated Historical Sources &amp; Claim Ledger (23 Claims)</h2>
-    <div class="card" style="margin-bottom:1rem;"><ul class="sources-list"><li><strong>Turkish Ministry of Culture and Tourism — Derinkuyu Underground City</strong> — <a class="dl-link" href="https://www.ktb.gov.tr/EN-113738/derinkuyu-underground-city.html" target="_blank" rel="noopener">https://www.ktb.gov.tr/EN-113738/derinkuyu-underground-city.html</a></li>
+      <h2>Validated Historical Sources &amp; Claim Ledger (23 Claims)</h2>
+      <div class="card" style="margin-bottom:1rem;"><ul class="sources-list"><li><strong>Turkish Ministry of Culture and Tourism — Derinkuyu Underground City</strong> — <a class="dl-link" href="https://www.ktb.gov.tr/EN-113738/derinkuyu-underground-city.html" target="_blank" rel="noopener">https://www.ktb.gov.tr/EN-113738/derinkuyu-underground-city.html</a></li>
 <li><strong>Turkish Museums — Nevşehir Derinkuyu Underground City</strong> — <a class="dl-link" href="https://turkishmuseums.com/museum/detail/2203-nevsehir-derinkuyu-underground-city/2203/4" target="_blank" rel="noopener">https://turkishmuseums.com/museum/detail/2203-nevsehir-derinkuyu-underground-city/2203/4</a></li>
 <li><strong>Turkish Ministry of Culture and Tourism — Museum Information</strong> — <a class="dl-link" href="https://muze.gov.tr/muze-detay?DistId=DKY&amp;SectionId=DKY01" target="_blank" rel="noopener">https://muze.gov.tr/muze-detay?DistId=DKY&amp;SectionId=DKY01</a></li>
 <li><strong>Cappadocia Heritage Authority (Kapadokya Alan Başkanlığı)</strong> — <a class="dl-link" href="https://kapadokyaalan-arsiv.ktb.gov.tr/TR-288407/derinkuyu-yeralti-sehri.html" target="_blank" rel="noopener">https://kapadokyaalan-arsiv.ktb.gov.tr/TR-288407/derinkuyu-yeralti-sehri.html</a></li>
@@ -969,10 +1184,10 @@
 <li><strong>Ömer Aydan &amp; Reşat Ulusay (2013), &#x27;Geomechanical Evaluation of Derinkuyu Antique Underground City and its Implications in Geoengineering&#x27;, Rock Mechanics and Rock Engineering 46(4): 731–754</strong> — <a class="dl-link" href="https://doi.org/10.1007/s00603-012-0301-7" target="_blank" rel="noopener">https://doi.org/10.1007/s00603-012-0301-7</a></li>
 <li><strong>Architectural Digest — Maya Chawla (2026), quoting archaeologist Prof. Davide Tanasi on excavation, dating uncertainty, and refuge capacity</strong> — <a class="dl-link" href="https://www.architecturaldigest.com/story/inside-derinkuyu-t%C3%BCrkiyes-massive-underground-city-carved-out-of-volcanic-rock" target="_blank" rel="noopener">https://www.architecturaldigest.com/story/inside-derinkuyu-t%C3%BCrkiyes-massive-underground-city-carved-out-of-volcanic-rock</a></li>
 <li><strong>BBC Travel — Geena Truman (11 August 2022), &#x27;Turkey&#x27;s underground city of 20,000 people&#x27; (quotes Prof. Andrea De Giorgi; also records the popular 1963 disappearing-chickens renovation anecdote, which remains unverified in official records)</strong> — <a class="dl-link" href="https://www.bbc.com/travel/article/20220810-derinkuyu-turkeys-underground-city-of-20000-people" target="_blank" rel="noopener">https://www.bbc.com/travel/article/20220810-derinkuyu-turkeys-underground-city-of-20000-people</a></li></ul></div>
-    <div class="table-wrap">
-      <table>
-        <thead><tr><th>ID</th><th>Classification</th><th>Claim</th><th>Segments</th><th>Sources</th></tr></thead>
-        <tbody>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>ID</th><th>Classification</th><th>Claim</th><th>Segments</th><th>Sources</th></tr></thead>
+          <tbody>
         <tr>
           <td class="mono">CLM_01</td>
           <td><span class="badge">VERIFIED</span></td>
@@ -1179,11 +1394,10 @@
           <td class="mono">Persona</td>
         </tr>
         </tbody>
-      </table>
-    </div>
-
-    <h2>Locked Narration Script (10 Segments — 5,139 Characters)</h2>
-    <div class="seg-grid">
+        </table>
+      </div>
+      <h2>Locked Narration Script (10 Segments — 5,139 Characters)</h2>
+      <div class="seg-grid">
         <div class="seg-item">
           <div class="mono-tag">SEG_01 — An Alternative to the Surface</div>
           <p>Humans generally prefer to live above ground.</p><p>There is sunlight. Fresh air. And relatively little rock between the bedroom and the sky.</p><p>In central Turkey, the inhabitants of Derinkuyu made other arrangements.</p><p>Beneath their town lies an elaborate network of chambers, staircases, wells and passages, carved into volcanic rock.</p><p>Turkey&#x27;s heritage authorities describe the complex as extending approximately eighty-five meters below the surface, although that figure includes deeper well shafts.</p><p>That is comparable to the height of a twenty-five-story building.</p><p>The view from the lower floors is presumably disappointing.</p>
@@ -1243,9 +1457,9 @@
           <p>The architects remain largely anonymous.</p><p>Their work, however, has survived.</p><p>They understood the properties of the local rock, organized an elaborate underground refuge and addressed several difficult engineering problems using the resources available to them.</p><p>I find this genuinely impressive.</p><p>Please do not tell them.</p><p>End of archive entry.</p>
         </div>
         </div>
-
-    <h2>Automated Quality Assurance Findings</h2>
-    <div class="card"><ul><li>Zero open defects detected by deterministic QA.</li></ul></div>
+      <h2>Automated Quality Assurance Findings</h2>
+      <div class="card"><ul><li>Zero open defects detected by deterministic QA.</li></ul></div>
+    </details>
   </main>
 </body>
 </html>

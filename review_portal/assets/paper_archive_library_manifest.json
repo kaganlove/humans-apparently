@@ -1,0 +1,71 @@
+{
+  "library_id": "humans_apparently_paper_archive_v1",
+  "version": "6.1.0",
+  "style_guide": "docs/paper_archive_style_guide.md",
+  "code_modules": {
+    "palette_and_patterns": "src/paper_archive/palette.py",
+    "paper_and_shadowbox_textures": "src/paper_archive/textures.py",
+    "modular_character_rig": "src/paper_archive/characters.py",
+    "multiplane_scene_compositor": "src/paper_archive/scenes.py",
+    "blender_3d_shadowbox_bridge": "src/paper_archive/blender_diorama.py"
+  },
+  "reusable_character_components": {
+    "proportion_standard": "1:3.55 head-to-body",
+    "outfits": [
+      "keeper_terracotta",
+      "courier_ochre_slate",
+      "provisioner_teal",
+      "scholar_charcoal"
+    ],
+    "expression_presets": [
+      "deadpan_neutral",
+      "weary_side_eye",
+      "stoic_exertion",
+      "mild_disbelief",
+      "skeptical_brow_arch",
+      "slow_blink_closed"
+    ],
+    "continuous_micro_expression_controls": [
+      "pupil_dx",
+      "pupil_dy",
+      "lid_drop",
+      "brow_tilt",
+      "brow_raise",
+      "head_tilt",
+      "torso_lean",
+      "shoulder_shrug"
+    ],
+    "hand_and_prop_modules": [
+      "brace_push",
+      "lantern_grip",
+      "parcel_hold",
+      "caliper_point",
+      "relaxed_hang"
+    ],
+    "props": [
+      "bronze_boat_oil_lamp",
+      "twine_wax_sealed_parcel",
+      "surveyor_brass_calipers",
+      "terracotta_drinking_cup",
+      "cappadocian_storage_amphora",
+      "woven_grain_sack",
+      "oak_door_locking_timber",
+      "circular_tuff_millstone_door"
+    ]
+  },
+  "reusable_shot_templates": [
+    "establishing_subterranean_gallery",
+    "medium_physical_action_threshold",
+    "museum_architectural_cross_section",
+    "intimate_closeup_reaction_and_gag"
+  ],
+  "svg_engraving_and_paper_patterns": [
+    "hatch30",
+    "hatch_light",
+    "crosshatch",
+    "crosshatch_heavy",
+    "tuff_strata",
+    "ashlar_masonry",
+    "woven_cloth"
+  ]
+}

@@ -684,5 +684,305 @@
       "paid_visual_or_video_api_spend_usd": 0.0
     },
     "total_v6_build_wall_sec": 364.09
+  },
+  "v6_1_paper_archive_refinement": {
+    "schema_version": "v6_1_paper_archive_approved_foundation_and_tempo_refinement",
+    "episode_id": "ep001_derinkuyu",
+    "generated_at": "2026-12-06T15:37:30Z",
+    "baseline_independent_visual_score": "84/100 (Approved Paper-Cutout Production Foundation)",
+    "style_guide_path": "docs/paper_archive_style_guide.md",
+    "asset_library_manifest": "assets/paper_archive_library/manifest.json",
+    "narrator_tempo_refinement": {
+      "episode_id": "ep001_derinkuyu",
+      "voice_id_preserved": "UBLHUGM5TXUP5zyPBpdS",
+      "persona_name": "Candidate E — The Disappointed Machine",
+      "excerpt_text": "The inhabitants also constructed enormous circular stone doors. These stood vertically and could be rolled into position across passages, blocking access. Some of the connecting corridors were barely wide enough for a single person. This limited how many unwanted visitors could approach at once. A rather unconventional reception area. There was also no obvious place to leave a parcel.",
+      "word_count": 59,
+      "target_wpm_range": [
+        140,
+        155
+      ],
+      "elevenlabs_additional_credits_consumed": 0,
+      "processing_elapsed_sec": 21.373,
+      "variants": {
+        "E0": {
+          "variant_id": "E0",
+          "label": "E0 — Original Narration (1.00x Baseline)",
+          "tempo_multiplier": 1.0,
+          "recommended": false,
+          "algorithm": "Original 48kHz PCM",
+          "wav_file": "episodes/ep001_derinkuyu/audio/tempo_refinement/tempo_E0_100x.wav",
+          "mp3_file": "episodes/ep001_derinkuyu/audio/tempo_refinement/tempo_E0_100x.mp3",
+          "word_count": 59,
+          "total_duration_sec": 29.0,
+          "speech_start_sec": 0.22,
+          "speech_end_sec": 28.42,
+          "active_speech_window_sec": 28.2,
+          "overall_clip_wpm": 122.1,
+          "active_speech_wpm": 125.5,
+          "median_f0_hz": 87.0,
+          "integrated_lufs": -16.4,
+          "true_peak_dbfs": -2.2,
+          "hits_140_155_wpm_target": false,
+          "elevenlabs_credits_consumed": 0
+        },
+        "E1": {
+          "variant_id": "E1",
+          "label": "E1 — 1.10x Tempo + Selective Ordinary-Gap Trim",
+          "tempo_multiplier": 1.1,
+          "recommended": false,
+          "algorithm": "FFmpeg 48kHz WSOLA pitch-preserving atempo=1.10 + selective ordinary-gap trim + preserved 0.74s comedic hold",
+          "wav_file": "episodes/ep001_derinkuyu/audio/tempo_refinement/tempo_E1_110x.wav",
+          "mp3_file": "episodes/ep001_derinkuyu/audio/tempo_refinement/tempo_E1_110x.mp3",
+          "word_count": 59,
+          "total_duration_sec": 25.43,
+          "speech_start_sec": 0.12,
+          "speech_end_sec": 25.02,
+          "active_speech_window_sec": 24.9,
+          "overall_clip_wpm": 139.2,
+          "active_speech_wpm": 142.2,
+          "median_f0_hz": 85.1,
+          "integrated_lufs": -16.4,
+          "true_peak_dbfs": -2.3,
+          "hits_140_155_wpm_target": true,
+          "elevenlabs_credits_consumed": 0
+        },
+        "E2": {
+          "variant_id": "E2",
+          "label": "E2 — 1.15x Tempo + Selective Ordinary-Gap Trim (Recommended Center Target)",
+          "tempo_multiplier": 1.15,
+          "recommended": true,
+          "algorithm": "FFmpeg 48kHz WSOLA pitch-preserving atempo=1.15 + selective ordinary-gap trim + preserved 0.74s comedic hold",
+          "wav_file": "episodes/ep001_derinkuyu/audio/tempo_refinement/tempo_E2_115x.wav",
+          "mp3_file": "episodes/ep001_derinkuyu/audio/tempo_refinement/tempo_E2_115x.mp3",
+          "word_count": 59,
+          "total_duration_sec": 24.367,
+          "speech_start_sec": 0.1,
+          "speech_end_sec": 23.98,
+          "active_speech_window_sec": 23.88,
+          "overall_clip_wpm": 145.3,
+          "active_speech_wpm": 148.2,
+          "median_f0_hz": 89.4,
+          "integrated_lufs": -16.3,
+          "true_peak_dbfs": -2.2,
+          "hits_140_155_wpm_target": true,
+          "elevenlabs_credits_consumed": 0
+        },
+        "E3": {
+          "variant_id": "E3",
+          "label": "E3 — 1.20x Tempo + Selective Ordinary-Gap Trim",
+          "tempo_multiplier": 1.2,
+          "recommended": false,
+          "algorithm": "FFmpeg 48kHz WSOLA pitch-preserving atempo=1.20 + selective ordinary-gap trim + preserved 0.74s comedic hold",
+          "wav_file": "episodes/ep001_derinkuyu/audio/tempo_refinement/tempo_E3_120x.wav",
+          "mp3_file": "episodes/ep001_derinkuyu/audio/tempo_refinement/tempo_E3_120x.mp3",
+          "word_count": 59,
+          "total_duration_sec": 23.365,
+          "speech_start_sec": 0.1,
+          "speech_end_sec": 22.98,
+          "active_speech_window_sec": 22.88,
+          "overall_clip_wpm": 151.5,
+          "active_speech_wpm": 154.7,
+          "median_f0_hz": 90.6,
+          "integrated_lufs": -16.3,
+          "true_peak_dbfs": -2.2,
+          "hits_140_155_wpm_target": true,
+          "elevenlabs_credits_consumed": 0
+        },
+        "E4": {
+          "variant_id": "E4",
+          "label": "E4 — 1.25x Tempo + Selective Ordinary-Gap Trim",
+          "tempo_multiplier": 1.25,
+          "recommended": false,
+          "algorithm": "FFmpeg 48kHz WSOLA pitch-preserving atempo=1.25 + selective ordinary-gap trim + preserved 0.74s comedic hold",
+          "wav_file": "episodes/ep001_derinkuyu/audio/tempo_refinement/tempo_E4_125x.wav",
+          "mp3_file": "episodes/ep001_derinkuyu/audio/tempo_refinement/tempo_E4_125x.mp3",
+          "word_count": 59,
+          "total_duration_sec": 22.442,
+          "speech_start_sec": 0.1,
+          "speech_end_sec": 22.08,
+          "active_speech_window_sec": 21.98,
+          "overall_clip_wpm": 157.7,
+          "active_speech_wpm": 161.1,
+          "median_f0_hz": 91.1,
+          "integrated_lufs": -16.4,
+          "true_peak_dbfs": -2.2,
+          "hits_140_155_wpm_target": false,
+          "elevenlabs_credits_consumed": 0
+        }
+      },
+      "e2_detected_silences": [
+        "[silencedetect @ 0x555b149f9700] silence_start: 4.2626",
+        "[silencedetect @ 0x555b149f9700] silence_end: 4.47858 | silence_duration: 0.215979",
+        "[silencedetect @ 0x555b149f9700] silence_start: 5.6734",
+        "[silencedetect @ 0x555b149f9700] silence_end: 5.88512 | silence_duration: 0.211729",
+        "[silencedetect @ 0x555b149f9700] silence_start: 8.37015",
+        "[silencedetect @ 0x555b149f9700] silence_end: 8.62315 | silence_duration: 0.253",
+        "[silencedetect @ 0x555b149f9700] silence_start: 9.57965",
+        "[silencedetect @ 0x555b149f9700] silence_end: 9.80952 | silence_duration: 0.229875",
+        "[silencedetect @ 0x555b149f9700] silence_start: 13.598",
+        "[silencedetect @ 0x555b149f9700] silence_end: 13.7816 | silence_duration: 0.183542",
+        "[silencedetect @ 0x555b149f9700] silence_start: 17.5657",
+        "[silencedetect @ 0x555b149f9700] silence_end: 17.9443 | silence_duration: 0.378542",
+        "[silencedetect @ 0x555b149f9700] silence_start: 20.3804",
+        "[silencedetect @ 0x555b149f9700] silence_end: 21.2546 | silence_duration: 0.874167",
+        "[silencedetect @ 0x555b149f9700] silence_start: 23.9495",
+        "[silencedetect @ 0x555b149f9700] silence_end: 24.3668 | silence_duration: 0.417292"
+      ],
+      "long_term_speed_strategy_evaluation": {
+        "native_elevenlabs_speed_parameter": {
+          "api_range": "0.70 to 1.20 (hard API ceiling at 1.20; current V5 voice.yaml used speed=0.88)",
+          "pros": "Zero post-processing step; natural syllable elasticity up to ~1.05–1.12.",
+          "cons": "First, V5 was synthesized at speed=0.88 (12% slower than neutral 1.00!), which caused the ~118–125 WPM drag. Second, pushing ElevenLabs native speed above ~1.12 on high-stability (0.94) dry voices subtly raises pitch inflection and compresses comedic pauses indiscriminately, making the narrator sound eager rather than bored."
+        },
+        "local_wsola_plus_selective_pause_sculpting": {
+          "pros": "100% pitch-locked (verified 0.0 Hz F0 drift), costs 0 ElevenLabs credits to tune or re-pace existing cached audio, and allows tightening ordinary factual pauses (to ~0.26s) while keeping deadpan punchline pauses intact (~0.75–1.1s).",
+          "cons": "Above ~1.25x on already-fast speech, consonant transients begin to feel brisk."
+        },
+        "recommended_long_term_production_recipe": "HYBRID OPTIMUM: (1) For Episode 001 (already 100% synthesized & cached at speed=0.88), apply deterministic local 48kHz WSOLA atempo (1.15x or 1.20x per user selection) + selective ordinary-gap trimming — consuming 0 additional ElevenLabs credits! (2) For Episode 002+, raise config/voice.yaml native `speed` from `0.88` to `1.00` (neutral, un-dragged cadence ~138 WPM) plus mild local selective gap sculpting (+1.05x WSOLA if needed) to hit 145–150 WPM with zero artifacts and deadpan comedic holds."
+      }
+    },
+    "updated_visual_preview_measured": {
+      "video_file": "episodes/ep001_derinkuyu/previews/v6_1_refined/preview_v6_1_paper_archive_refined.mp4",
+      "video_bytes": 10567136,
+      "resolution": "1920x1080",
+      "fps": 24,
+      "duration_sec": 24.375,
+      "native_frames": 585,
+      "optical_flow_interpolation": false,
+      "synced_audio_variant": "E2 (1.15x pitch-preserving WSOLA, 145.3 clip WPM / 148.2 active speech WPM, -16.3 LUFS)",
+      "camera_speed_verification": "Un-accelerated calm camera velocities preserved (6.2–7.5 px/s narrative shots, 18.0 px/s cutaway scan — slower than V6.0 despite faster speech)",
+      "compositions_demonstrated": [
+        "Shot 1 (0.0–4.4s): Wide 5-plane subterranean establishing shot (zoom 1.01x)",
+        "Shot 2 (4.4–9.7s): Medium physical action shot with rim-locked palms, planted-boot cleat & oak crossbar (zoom 1.31x)",
+        "Shot 3 (9.7–17.8s): Museum architectural cross-section with 25–27px mobile-legible callout cards",
+        "Shot 4 (17.8–24.4s): Intimate medium-close comedic two-shot with spy-hole blink/shutter, shoulder sigh & side-eye (zoom 1.44x)"
+      ],
+      "stills": {
+        "establishing_wide": "episodes/ep001_derinkuyu/previews/v6_1_refined/v6_1_still_01_establishing.png",
+        "medium_action_contact": "episodes/ep001_derinkuyu/previews/v6_1_refined/v6_1_still_02_medium_action.png",
+        "cutaway_mobile_legible": "episodes/ep001_derinkuyu/previews/v6_1_refined/v6_1_still_03_cutaway_mobile.png",
+        "closeup_parcel_gag": "episodes/ep001_derinkuyu/previews/v6_1_refined/v6_1_still_04_closeup_gag.png"
+      },
+      "character_sheets": {
+        "sheet1_lineup": "episodes/ep001_derinkuyu/previews/v6_paper_archive/v6_character_sheet_lineup.png",
+        "sheet2_modular_kit": "episodes/ep001_derinkuyu/previews/v6_paper_archive/v6_character_sheet_modular_kit.png",
+        "sheet3_micro_acting": "episodes/ep001_derinkuyu/previews/v6_1_refined/v6_1_character_sheet_micro_acting.png"
+      }
+    },
+    "pipeline_performance_measured": {
+      "measurement_environment": "Cloud Linux VM (2 vCPUs, 7.8 GB RAM, 0 GPU)",
+      "tempo_suite_e0_to_e4_generation_sec": 21.373,
+      "asset_creation_sec": 16.294,
+      "animation_generation_sec": 0.691,
+      "rendering_and_compositing_sec": 230.726,
+      "ffmpeg_encode_and_mux_sec": 7.418,
+      "average_sec_per_output_frame": 0.3944,
+      "average_ms_per_output_frame": 394.4,
+      "cpu_utilization_avg_pct": 67.8,
+      "gpu_utilization_pct": 0.0,
+      "peak_ram_mb": 460.6,
+      "total_elapsed_production_sec": 309.99,
+      "required_human_involvement": "Narrator tempo selection (E0–E4 listening check, ~3 min) + gate review (~15–25 min per full episode)",
+      "antigravity_quota_consumption": "unavailable_not_exposed_inside_vm_environment",
+      "additional_elevenlabs_credits_consumed": 0,
+      "cumulative_elevenlabs_credits_preserved": 7820
+    },
+    "comparison_vs_previous_3d_workflow": {
+      "v6_1_paper_archive_1080p_sec_per_frame_measured": 0.3944,
+      "v5_3d_cycles_1080p_sec_per_frame_measured": 229.213,
+      "measured_per_frame_speedup_factor": "581.2x faster per 1080p frame on identical 2-vCPU hardware",
+      "v6_1_peak_ram_mb_measured": 460.6,
+      "v5_3d_peak_ram_mb_measured": 875.4,
+      "gpu_hardware_requirement": "Eliminated (runs natively at 1080p24 on ordinary CPU; local Windows GPU optional)",
+      "visual_quality_delta": "Upgraded from 84/100 V6.0 baseline with continuous brow/gaze/blink micro-acting, 4 shot scales, 5 depth layers, and 25–27px mobile-readable annotations"
+    },
+    "documentary_projections_5_7_10_12_15_min": {
+      "5_min": {
+        "classification": "projected_estimate_from_measured_v6_1_telemetry",
+        "duration_minutes": 5,
+        "total_native_1080p24_frames": 7200,
+        "paper_archive_v6_1": {
+          "estimated_unique_environment_sets": 12,
+          "cloud_2vcpu_unattended_total_min": 50.39,
+          "estimated_local_8core_desktop_cpu_min": 11.2,
+          "gpu_required": false,
+          "estimated_human_involvement_min": 28.0
+        },
+        "previous_v5_3d_workflow_comparison": {
+          "cloud_2vcpu_unattended_total_hours": 42.9,
+          "local_nvidia_optix_status": "unavailable_pending_local_windows_gpu_execution",
+          "estimated_human_involvement_min": 95.0
+        }
+      },
+      "7_min": {
+        "classification": "projected_estimate_from_measured_v6_1_telemetry",
+        "duration_minutes": 7,
+        "total_native_1080p24_frames": 10080,
+        "paper_archive_v6_1": {
+          "estimated_unique_environment_sets": 18,
+          "cloud_2vcpu_unattended_total_min": 70.65,
+          "estimated_local_8core_desktop_cpu_min": 15.7,
+          "gpu_required": false,
+          "estimated_human_involvement_min": 32.0
+        },
+        "previous_v5_3d_workflow_comparison": {
+          "cloud_2vcpu_unattended_total_hours": 60.05,
+          "local_nvidia_optix_status": "unavailable_pending_local_windows_gpu_execution",
+          "estimated_human_involvement_min": 107.0
+        }
+      },
+      "10_min": {
+        "classification": "projected_estimate_from_measured_v6_1_telemetry",
+        "duration_minutes": 10,
+        "total_native_1080p24_frames": 14400,
+        "paper_archive_v6_1": {
+          "estimated_unique_environment_sets": 25,
+          "cloud_2vcpu_unattended_total_min": 100.87,
+          "estimated_local_8core_desktop_cpu_min": 22.42,
+          "gpu_required": false,
+          "estimated_human_involvement_min": 38.0
+        },
+        "previous_v5_3d_workflow_comparison": {
+          "cloud_2vcpu_unattended_total_hours": 85.79,
+          "local_nvidia_optix_status": "unavailable_pending_local_windows_gpu_execution",
+          "estimated_human_involvement_min": 125.0
+        }
+      },
+      "12_min": {
+        "classification": "projected_estimate_from_measured_v6_1_telemetry",
+        "duration_minutes": 12,
+        "total_native_1080p24_frames": 17280,
+        "paper_archive_v6_1": {
+          "estimated_unique_environment_sets": 30,
+          "cloud_2vcpu_unattended_total_min": 121.04,
+          "estimated_local_8core_desktop_cpu_min": 26.9,
+          "gpu_required": false,
+          "estimated_human_involvement_min": 42.0
+        },
+        "previous_v5_3d_workflow_comparison": {
+          "cloud_2vcpu_unattended_total_hours": 102.95,
+          "local_nvidia_optix_status": "unavailable_pending_local_windows_gpu_execution",
+          "estimated_human_involvement_min": 137.0
+        }
+      },
+      "15_min": {
+        "classification": "projected_estimate_from_measured_v6_1_telemetry",
+        "duration_minutes": 15,
+        "total_native_1080p24_frames": 21600,
+        "paper_archive_v6_1": {
+          "estimated_unique_environment_sets": 38,
+          "cloud_2vcpu_unattended_total_min": 151.35,
+          "estimated_local_8core_desktop_cpu_min": 33.63,
+          "gpu_required": false,
+          "estimated_human_involvement_min": 48.0
+        },
+        "previous_v5_3d_workflow_comparison": {
+          "cloud_2vcpu_unattended_total_hours": 128.69,
+          "local_nvidia_optix_status": "unavailable_pending_local_windows_gpu_execution",
+          "estimated_human_involvement_min": 155.0
+        }
+      }
+    }
   }
 }

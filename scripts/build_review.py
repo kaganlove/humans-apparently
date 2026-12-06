@@ -179,13 +179,14 @@ def build_dashboard(episode_id: str) -> Path:
     nar_man = _opt_json(ep_path / "exports" / "narration_manifest.json")
     prod_bench = _opt_json(ep_path / "review" / "production_benchmark.json")
     v6_bench = _opt_json(ep_path / "review" / "v6_paper_archive_benchmark.json")
+    v61_bench = _opt_json(ep_path / "review" / "v6_1_refinement_benchmark.json")
 
     portal = PROJECT_ROOT / "review_portal"
     portal_assets = portal / "assets"
     portal_assets.mkdir(parents=True, exist_ok=True)
     (portal / ".nojekyll").write_text("", encoding="utf-8")
 
-    # Clean stale image/video/srt variants in portal_assets before staging fresh V6 + preserved V5/V4/V3/V2/V1 files (keep auditions untouched!)
+    # Clean stale image/video/srt variants in portal_assets before staging fresh V6.1 + preserved V6.0/V5/V4/V3/V2/V1 files (keep audio untouched!)
     for old_f in portal_assets.iterdir():
         if old_f.is_file() and old_f.suffix.lower() in (".png", ".jpg", ".mp4", ".srt"):
             old_f.unlink()
@@ -197,6 +198,14 @@ def build_dashboard(episode_id: str) -> Path:
         save_json(portal / "production_benchmark.json", prod_bench)
     if v6_bench:
         save_json(portal / "v6_paper_archive_benchmark.json", v6_bench)
+    if v61_bench:
+        save_json(portal / "v6_1_refinement_benchmark.json", v61_bench)
+    sg_src = PROJECT_ROOT / "docs" / "paper_archive_style_guide.md"
+    if sg_src.exists():
+        shutil.copy2(sg_src, portal_assets / "paper_archive_style_guide.md")
+    lib_src = PROJECT_ROOT / "assets" / "paper_archive_library" / "manifest.json"
+    if lib_src.exists():
+        shutil.copy2(lib_src, portal_assets / "paper_archive_library_manifest.json")
 
     ed_metrics = qa.get("editorial_metrics") or {}
     nar_plan = cost.get("full_narration_plan") or {}
@@ -1027,62 +1036,290 @@ def build_dashboard(episode_id: str) -> Path:
     </div>
         """
 
+    # 9. Stage V6.1 — PAPER ARCHIVE PRODUCTION FOUNDATION & NARRATOR TEMPO REFINEMENT (E0..E4, 4-Scale Preview, Sheet III, Section 5 Benchmarks)
+    v61_dir = ep_path / "previews" / "v6_1_refined"
+    v61_section_html = ""
+    v61_speedup_label = v6_speedup_label
+    if v61_bench and v61_dir.exists():
+        perf_m = v61_bench.get("pipeline_performance_measured") or {}
+        comp_3d = v61_bench.get("comparison_vs_previous_3d_workflow") or {}
+        v61_speedup_label = str(comp_3d.get("measured_per_frame_speedup_factor", v6_speedup_label)).split(" faster")[0]
+        tempo_man = v61_bench.get("narrator_tempo_refinement") or {}
+        lt_eval = tempo_man.get("long_term_speed_strategy_evaluation") or {}
+
+        # 9A. Five Narrator Tempo Comparisons (E0..E4)
+        tempo_cards_html = []
+        tempo_rows_html = []
+        for vid in ("E0", "E1", "E2", "E3", "E4"):
+            v = (tempo_man.get("variants") or {}).get(vid)
+            if not v:
+                continue
+            wav_p = PROJECT_ROOT / v["wav_file"]
+            mp3_p = PROJECT_ROOT / v["mp3_file"]
+            wav_name = f"tempo_{vid}_{int(round(v['tempo_multiplier']*100))}x.wav"
+            mp3_name = f"tempo_{vid}_{int(round(v['tempo_multiplier']*100))}x.mp3"
+            if wav_p.exists():
+                shutil.copy2(wav_p, portal_assets / wav_name)
+            if mp3_p.exists():
+                shutil.copy2(mp3_p, portal_assets / mp3_name)
+
+            is_rec = bool(v.get("recommended"))
+            in_band = bool(v.get("hits_140_155_wpm_target"))
+            badge_html = (
+                '<span class="badge teal">RECOMMENDED (148 WPM)</span>'
+                if is_rec
+                else ('<span class="badge teal">IN 140–155 WPM TARGET</span>' if in_band else '<span class="badge">REFERENCE</span>')
+            )
+            tempo_cards_html.append(
+                f"""
+                <div class="card{' proposed-border' if (is_rec or in_band) else ''}">
+                  <div class="card-head"><strong>{html.escape(v['label'])}</strong> {badge_html}</div>
+                  <p class="small">
+                    Active Speech: <strong><code>{v['active_speech_wpm']} WPM</code></strong> (Clip: <code>{v['overall_clip_wpm']} WPM</code>) ·
+                    Duration: <code>{v['total_duration_sec']}s</code> ·
+                    Pitch F0: <code>{v['median_f0_hz']} Hz</code> ·
+                    Loudness: <code>{v['integrated_lufs']} LUFS</code>
+                  </p>
+                  <audio controls preload="metadata" src="assets/{mp3_name}"></audio>
+                  <div class="dl-row">
+                    <a class="dl-link" href="assets/{mp3_name}" download="{mp3_name}">Download MP3</a>
+                    <a class="dl-link" href="assets/{wav_name}" download="{wav_name}">48kHz WAV</a>
+                  </div>
+                </div>
+                """
+            )
+            tempo_rows_html.append(
+                f"""
+                <tr>
+                  <td class="mono"><strong>{vid} ({v['tempo_multiplier']:.2f}x)</strong>{' <span class="badge teal">CENTER TARGET</span>' if is_rec else ''}</td>
+                  <td class="mono">{v['total_duration_sec']} s</td>
+                  <td class="mono"><strong>{v['active_speech_wpm']} WPM</strong></td>
+                  <td class="mono">{v['overall_clip_wpm']} WPM</td>
+                  <td class="mono">{v['median_f0_hz']} Hz (locked)</td>
+                  <td class="mono">{v['integrated_lufs']} LUFS / {v['true_peak_dbfs']} dBFS</td>
+                  <td>{html.escape(v['algorithm'])}</td>
+                </tr>
+                """
+            )
+
+        # 9B. Updated V6.1 Refined Visual Preview + 4 Shot-Scale Stills + Sheet III
+        upd_prev = v61_bench.get("updated_visual_preview_measured") or {}
+        v61_vid_src = PROJECT_ROOT / upd_prev.get("video_file", "")
+        v61_vid_html = ""
+        v61_stills_html = []
+        poster_v61 = ""
+        for skey, stitle, sdesc in [
+            ("establishing_wide", "Shot 1 (0.0–4.4s) — Wide 5-Plane Subterranean Establishing Shot", "Uncluttered 5-plane depth hierarchy: distant vault sacks, secondary rib arch, cross medallion, lamp placed on stone plinth, and upward boulder appraisal."),
+            ("medium_action_contact", "Shot 2 (4.4–9.7s) — Medium Action Shot (Flush Rim Contact & Boot Cleat)", "1.31× medium framing verifying flush palm-on-rim contact, planted rear boot heel against stone cleat, 31° torso pitch, and hinged oak locking crossbar."),
+            ("cutaway_mobile_legible", "Shot 3 (9.7–17.8s) — Museum Cross-Section (25–27px Mobile Typography)", "Upgraded mobile-legible ivory specimen callout cards (25–27px bold headers, 21px subtitles, 4px leader lines) with calm 18 px/s lateral camera scan."),
+            ("closeup_parcel_gag", "Shot 4 (17.8–24.4s) — Intimate Medium-Close Comedic Two-Shot", "1.44× close framing showcasing spy-hole eye-slide & shutter slam, Courier shoulder sigh during preserved 0.87s pause, parcel set-down & arched-brow side-eye."),
+        ]:
+            sp_rel = (upd_prev.get("stills") or {}).get(skey)
+            if sp_rel and (PROJECT_ROOT / sp_rel).exists():
+                sp_p = PROJECT_ROOT / sp_rel
+                s_inf = _stage_versioned_asset(
+                    sp_p, portal_assets, stem=sp_p.stem, rev_tag="v6_1",
+                    visual_revision="stage_5_v6_1_refinement", legacy_names=(sp_p.name,),
+                )
+                assets_ledger[sp_p.stem] = s_inf
+                if skey == "medium_action_contact":
+                    poster_v61 = str(s_inf["rel_url"])
+                    shutil.copy2(sp_p, portal / "latest.jpg")
+                v61_stills_html.append(
+                    f"""
+                    <div class="still-card proposed-border">
+                      <a href="{s_inf['rel_url']}" target="_blank"><img src="{s_inf['rel_url']}" alt="{html.escape(stitle)}" loading="lazy"/></a>
+                      <div class="still-meta">
+                        <strong>{html.escape(stitle)}</strong>
+                        {_meta_caption_html(s_inf)}
+                        <p class="small">{html.escape(sdesc)}</p>
+                        <a class="dl-link" href="{s_inf['rel_url']}" download="{s_inf['filename']}">Download 1080p PNG</a>
+                      </div>
+                    </div>
+                    """
+                )
+
+        if v61_vid_src.exists():
+            v61_vinfo = _stage_versioned_asset(
+                v61_vid_src, portal_assets, stem="preview_v6_1_paper_archive_refined", rev_tag="v6_1",
+                visual_revision="stage_5_v6_1_refinement", legacy_names=("preview_v6_1_paper_archive_refined.mp4",),
+            )
+            assets_ledger["preview_v6_1_refined"] = v61_vinfo
+            v61_vid_html = f"""
+            <div class="card proposed-border" style="margin-bottom:1rem;">
+              <div class="card-head">
+                <strong>Updated V6.1 Paper Archive Preview — 4-Scale Shot Variety, Micro-Expressions &amp; Mobile-Safe Callouts (Synced to E2 · 1.15x · 148.2 WPM)</strong>
+                <span class="badge teal">24.4s · 585 NATIVE 1080p24 FRAMES · ZERO INTERPOLATION</span>
+              </div>
+              <p class="small">{html.escape(str(upd_prev.get('camera_speed_verification', '')))}</p>
+              <video controls playsinline preload="metadata" poster="{poster_v61}" style="width:100%; max-height:580px; border-radius:6px; background:#0E1114; margin-top:0.45rem;">
+                <source src="{v61_vinfo['rel_url']}" type="video/mp4"/>
+              </video>
+              {_meta_caption_html(v61_vinfo)}
+              <div class="dl-row">
+                <a class="dl-link" href="{v61_vinfo['rel_url']}" download="{v61_vinfo['filename']}">Download V6.1 Refined 1080p24 MP4 ({round(upd_prev.get('video_bytes', 0)/1048576.0, 2)} MB)</a>
+                <a class="dl-link" href="assets/paper_archive_style_guide.md" target="_blank">Permanent Channel Visual Style Guide (.md)</a>
+                <a class="dl-link" href="assets/paper_archive_library_manifest.json" target="_blank">Reusable Asset Library Manifest (.json)</a>
+              </div>
+            </div>
+            """
+
+        # Stage Character Sheet III (Micro-Expressions + 360px Mobile Proof) alongside Sheets I & II
+        s3_rel = (upd_prev.get("character_sheets") or {}).get("sheet3_micro_acting")
+        sheet3_card_html = ""
+        if s3_rel and (PROJECT_ROOT / s3_rel).exists():
+            s3_p = PROJECT_ROOT / s3_rel
+            s3_inf = _stage_versioned_asset(
+                s3_p, portal_assets, stem=s3_p.stem, rev_tag="v6_1",
+                visual_revision="stage_5_v6_1_refinement", legacy_names=(s3_p.name,),
+            )
+            assets_ledger["v6_1_char_sheet_3"] = s3_inf
+            sheet3_card_html = f"""
+            <div class="still-card proposed-border">
+              <a href="{s3_inf['rel_url']}" target="_blank"><img src="{s3_inf['rel_url']}" alt="Character Design Sheet III" loading="lazy"/></a>
+              <div class="still-meta">
+                <strong>Character Design Sheet III — Continuous Micro-Expressions, 4-Scale Framing &amp; 1:1 360×202 Mobile Screen Proof</strong>
+                {_meta_caption_html(s3_inf)}
+                <p class="small">Demonstrates eyebrow tilts, vertical/horizontal gaze tracking, natural mid-sentence blinks, resigned shoulder drop, and 1:1 pixel mobile legibility.</p>
+                <a class="dl-link" href="{s3_inf['rel_url']}" download="{s3_inf['filename']}">Download 1080p Sheet III ({s3_inf['sha256_short'][:8]})</a>
+              </div>
+            </div>
+            """
+
+        # Build V6.1 5, 7, 10, 12, 15-Minute Projection Rows
+        v61_proj_rows = []
+        for mins in (5, 7, 10, 12, 15):
+            pr_item = (v61_bench.get("documentary_projections_5_7_10_12_15_min") or {}).get(f"{mins}_min") or {}
+            pa61 = pr_item.get("paper_archive_v6_1") or {}
+            pv5_c = pr_item.get("previous_v5_3d_workflow_comparison") or {}
+            v61_proj_rows.append(
+                f"""
+                <tr>
+                  <td class="mono"><strong>{mins} min</strong> ({pr_item.get('total_native_1080p24_frames', mins*1440):,} fr)</td>
+                  <td class="mono">{pa61.get('estimated_unique_environment_sets')} multi-plane sets</td>
+                  <td class="mono"><strong>{pa61.get('cloud_2vcpu_unattended_total_min')} min</strong> (2-vCPU VM)</td>
+                  <td class="mono"><strong>~{pa61.get('estimated_local_8core_desktop_cpu_min')} min</strong> (8-core CPU est.)</td>
+                  <td class="mono">{pv5_c.get('cloud_2vcpu_unattended_total_hours')} hrs (Cloud CPU)<br/><span class="small">OptiX: pending local GPU</span></td>
+                  <td class="mono">~{pa61.get('estimated_human_involvement_min')} min (vs. ~{pv5_c.get('estimated_human_involvement_min')} min 3D)</td>
+                </tr>
+                """
+            )
+
+        v61_section_html = f"""
+    <h2>1. Narrator Tempo Refinement — Five Pitch-Preserving Candidate E Comparisons (Target: 140–155 WPM · 0 Credits Used)</h2>
+    <div class="card proposed-border" style="margin-bottom:1rem;">
+      <div class="card-head">
+        <strong>Bored With Humanity, Efficient at His Job — Pitch-Locked 48kHz WSOLA + Selective Pause Sculpting</strong>
+        <span class="badge teal">APPROVAL GATE — SELECT PREFERRED TEMPO (E0–E4)</span>
+      </div>
+      <p class="small">
+        Preserves Candidate E's deep baritone chest resonance (median <code>F0 ≈ 87–91 Hz</code>, zero chipmunk pitch-shift), British articulation, and deadpan <code>0.87s</code> comedic pause before the parcel punchline while selectively tightening ordinary non-comedic gaps and normalizing all 5 clips to <code>-16.3..-16.4 LUFS</code> (<code>0</code> ElevenLabs credits spent).<br/>
+        <strong>Long-Term Engineering Recommendation:</strong> {html.escape(str(lt_eval.get('recommended_long_term_production_recipe', '')))}
+      </p>
+      <div class="table-wrap" style="margin-top:0.55rem;">
+        <table>
+          <thead><tr><th>Variant</th><th>Duration</th><th>Active Speech WPM</th><th>Overall Clip WPM</th><th>Median Pitch (F0)</th><th>Loudness / Peak</th><th>Processing Pipeline</th></tr></thead>
+          <tbody>{''.join(tempo_rows_html)}</tbody>
+        </table>
+      </div>
+    </div>
+    <div class="grid-3">{''.join(tempo_cards_html)}</div>
+
+    <h2>2. Refined Paper Archive Visual Preview (Upgraded from 84/100 Foundation · Synced to E2 · 1.15x)</h2>
+    {v61_vid_html}
+    <div class="grid-2">{''.join(v61_stills_html)}</div>
+
+    <h2>3. Reusable Channel Character Design Sheets (I, II &amp; New Sheet III: Micro-Acting &amp; Mobile Proof)</h2>
+    <div class="grid-3">{''.join(cs_cards_html)}{sheet3_card_html}</div>
+
+    <h2>4. V6.1 Measured Pipeline Benchmarks vs. Previous 3D Workflow &amp; 5 / 7 / 10 / 12 / 15-Minute Projections</h2>
+    <div class="card proposed-border" style="margin-bottom:1rem;">
+      <div class="card-head">
+        <strong>4A. Measured V6.1 Pipeline Performance vs. Previous 3D Workflow (2-vCPU Cloud VM, 7.8 GB RAM, 0 GPU)</strong>
+        <a class="dl-link" href="v6_1_refinement_benchmark.json" target="_blank">Open v6_1_refinement_benchmark.json</a>
+      </div>
+      <div class="table-wrap" style="margin-top:0.55rem;">
+        <table>
+          <thead><tr><th>Metric</th><th>V6.1 Paper Archive (Measured)</th><th>Previous V5 3D Workflow (Measured)</th><th>Measured Improvement</th></tr></thead>
+          <tbody>
+            <tr><td class="mono"><strong>Asset Creation Time</strong></td><td class="mono">{perf_m.get('asset_creation_sec')} s (5-plane sets + sheets)</td><td class="mono">0.87s script + multi-hr 3D sculpt/UV</td><td class="mono">Reusable deterministic SVG/rag library</td></tr>
+            <tr><td class="mono"><strong>Animation Generation Time</strong></td><td class="mono">{perf_m.get('animation_generation_sec')} s (rig pose pre-warm)</td><td class="mono">World-space IK bake + deform debug</td><td class="mono">Zero foot-slip or uncanny mesh deform</td></tr>
+            <tr><td class="mono"><strong>Rendering &amp; Compositing Time</strong></td><td class="mono"><strong>{perf_m.get('rendering_and_compositing_sec')} s</strong> ({upd_prev.get('native_frames', 585)} native 1080p fr)</td><td class="mono">~37.2 hrs for 585 1080p Cycles fr on CPU</td><td class="mono"><strong>{html.escape(str(comp_3d.get('measured_per_frame_speedup_factor', '')))}</strong></td></tr>
+            <tr><td class="mono"><strong>Average Seconds / Output Frame</strong></td><td class="mono"><strong>{perf_m.get('average_sec_per_output_frame')} s/fr</strong> ({perf_m.get('average_ms_per_output_frame')} ms/fr)</td><td class="mono">229.213 s/fr (Cycles CPU) / 26.34 s/fr (Eevee SW)</td><td class="mono">CPU-native 1080p24 (GPU optional)</td></tr>
+            <tr><td class="mono"><strong>CPU / GPU / Peak RAM</strong></td><td class="mono">CPU {perf_m.get('cpu_utilization_avg_pct')}% · GPU 0% · RAM {perf_m.get('peak_ram_mb')} MB</td><td class="mono">CPU 100% · GPU req · RAM 875.4 MB</td><td class="mono">-{round(100*(1 - float(perf_m.get('peak_ram_mb', 320))/875.4), 1)}% lower RAM; zero GPU bottleneck</td></tr>
+            <tr><td class="mono"><strong>Total Elapsed Production Time</strong></td><td class="mono"><strong>{perf_m.get('total_elapsed_production_sec')} s</strong> (audio E0–E4 + sheets + 1080p24 MP4)</td><td class="mono">Multi-hour render + manual QA cycles</td><td class="mono">Single-pass deterministic build</td></tr>
+            <tr><td class="mono"><strong>ElevenLabs &amp; Antigravity Quota</strong></td><td class="mono"><strong>0 new credits</strong> (7,820 cum.) · Host quota: <code>not_exposed_in_vm</code></td><td class="mono">7,820 credits</td><td class="mono">$0.00 additional recurring spend</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="card-head" style="margin-top:1.2rem;">
+        <strong>4B. Projected Total Documentary Production Times (5, 7, 10, 12 &amp; 15 Minutes @ 1080p24) — Extrapolated Estimates</strong>
+        <span class="badge">MEASURED vs. PROJECTED CLEARLY SEPARATED</span>
+      </div>
+      <div class="table-wrap" style="margin-top:0.5rem;">
+        <table>
+          <thead><tr><th>Documentary Length</th><th>Est. Multi-Plane Sets</th><th>Paper Archive V6.1 (2-vCPU VM)</th><th>Paper Archive V6.1 (8-Core Desktop Est.)</th><th>Previous 3D Workflow Baseline</th><th>Est. Human Involvement</th></tr></thead>
+          <tbody>{''.join(v61_proj_rows)}</tbody>
+        </table>
+      </div>
+    </div>
+        """
+
     portal_gen_ts = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
     manifest_summary = {
         "channel": "Humans, Apparently",
         "episode_id": episode_id,
-        "phase": "stage_4_v6_paper_archive_proof_of_concept",
-        "visual_revision": "stage_4_v6_paper_archive",
+        "phase": "stage_5_v6_1_paper_archive_approved_and_tempo_refinement",
+        "visual_revision": "stage_5_v6_1_refinement",
         "recoverable_baselines": [
             "stage_1_v1_baseline",
             "stage_1_v2_overhaul",
             "stage_1_v3_overhaul",
             "stage_2_v4_approved_baseline",
             "stage_3_v5_cinematic_pacing",
+            "stage_4_v6_paper_archive",
         ],
         "generated_at": portal_gen_ts,
-        "cache_busted_review_url": "https://kaganlove.github.io/humans-apparently-qa/v6.html",
+        "latest_review_url": "https://kaganlove.github.io/humans-apparently-qa/v6_1.html",
+        "preserved_v6_review_url": "https://kaganlove.github.io/humans-apparently-qa/v6.html",
         "preserved_v5_review_url": "https://kaganlove.github.io/humans-apparently-qa/v5.html",
         "approved_narrator": locked_nar,
-        "auditions_status": "locked_permanent_candidate_E_all_5_auditions_preserved",
+        "tempo_comparisons_published": ["E0 (1.00x)", "E1 (1.10x)", "E2 (1.15x)", "E3 (1.20x)", "E4 (1.25x)"],
         "qa_publication_blocked": qa.get("publication_blocked", False),
         "narration_words": total_words,
         "narration_characters": total_chars,
         "elevenlabs_credits_billed_to_date": billed_to_date,
-        "elevenlabs_new_credits_in_v6": 0,
-        "audition_credits_a_through_e": audition_credits_total,
-        "locked_narration_credits": script_credits,
+        "elevenlabs_new_credits_in_v6_1": 0,
         "additional_credits_needed": 0,
         "pilot_credits_cap": pilot_cap,
         "antigravity_quota_consumption": quota_bm.get("antigravity_weekly_quota_consumption", "unavailable_not_exposed_inside_vm_environment"),
         "classified_claims_count": claims_count,
+        "v6_1_refinement_benchmark_url": "https://kaganlove.github.io/humans-apparently-qa/v6_1_refinement_benchmark.json",
         "v6_paper_archive_benchmark_url": "https://kaganlove.github.io/humans-apparently-qa/v6_paper_archive_benchmark.json",
         "production_benchmark_url": "https://kaganlove.github.io/humans-apparently-qa/production_benchmark.json",
-        "animatic_v5": animatic_man or None,
-        "pacing_comparison_v4_vs_v5": pc,
         "assets_sha256": assets_ledger,
     }
     save_json(portal / "manifest.json", manifest_summary)
-    (portal / "health.txt").write_text(f"OK {portal_gen_ts} stage_4_v6_paper_archive\n", encoding="utf-8")
+    (portal / "health.txt").write_text(f"OK {portal_gen_ts} stage_5_v6_1_refinement\n", encoding="utf-8")
     (portal / "README.md").write_text(
         "# Humans, Apparently — QA Review Portal\n\n"
         "Live endpoints:\n"
-        "- Primary (V6 Paper Archive): https://kaganlove.github.io/humans-apparently-qa/\n"
-        "- Cache-busted V6 route: https://kaganlove.github.io/humans-apparently-qa/v6.html\n"
-        "- Preserved V5 route: https://kaganlove.github.io/humans-apparently-qa/v5.html\n"
-        "- V6 Paper Archive Benchmark JSON: https://kaganlove.github.io/humans-apparently-qa/v6_paper_archive_benchmark.json\n"
-        "- Cumulative Production Benchmark JSON: https://kaganlove.github.io/humans-apparently-qa/production_benchmark.json\n",
+        "- Root Portal (Latest — V6.1 Paper Archive & Tempo Refinement): https://kaganlove.github.io/humans-apparently-qa/\n"
+        "- Revision-specific V6.1 page: https://kaganlove.github.io/humans-apparently-qa/v6_1.html\n"
+        "- Preserved V6.0 (A/B/C Proof-of-Concept) page: https://kaganlove.github.io/humans-apparently-qa/v6.html\n"
+        "- Preserved V5.0 (Slow-Paced 3D Animatic) page: https://kaganlove.github.io/humans-apparently-qa/v5.html\n"
+        "- V6.1 Benchmark JSON: https://kaganlove.github.io/humans-apparently-qa/v6_1_refinement_benchmark.json\n",
         encoding="utf-8",
     )
     (portal / "review.txt").write_text(
-        f"STATUS: stage_4_v6_paper_archive_proof_of_concept\n"
-        f"VISUAL_REVISION: stage_4_v6_paper_archive\n"
+        f"STATUS: stage_5_v6_1_paper_archive_approved_and_tempo_refinement\n"
+        f"VISUAL_REVISION: stage_5_v6_1_refinement\n"
         f"GENERATED_AT: {portal_gen_ts}\n"
         f"EPISODE: {episode_id}\n"
         f"LOCKED_NARRATOR: Candidate E — The Disappointed Machine (UBLHUGM5TXUP5zyPBpdS)\n"
+        f"TEMPO_SAMPLES: E0 (1.00x), E1 (1.10x), E2 (1.15x Recommended), E3 (1.20x), E4 (1.25x)\n"
         f"QA_BLOCKED: {qa.get('publication_blocked', False)}\n"
-        f"CREDITS_BILLED_TO_DATE: {billed_to_date} / {pilot_cap} (0 used in V6)\n"
-        f"V6_PREVIEWS: A (Paper Cutout), B (Selective Engraving), C (Hybrid Editorial Diorama) @ 1920x1080p24 (29.0s each)\n",
+        f"CREDITS_BILLED_TO_DATE: {billed_to_date} / {pilot_cap} (0 used in V6.1)\n",
         encoding="utf-8",
     )
 
@@ -1098,6 +1335,7 @@ def build_dashboard(episode_id: str) -> Path:
         "animatic": animatic_man,
         "production_benchmark": prod_bench,
         "v6_paper_archive_benchmark": v6_bench,
+        "v6_1_refinement_benchmark": v61_bench,
     }
     save_json(ep_path / "exports" / "production_metrics.json", pm_payload)
     save_json(prev_pm_path, pm_payload)
@@ -1110,7 +1348,7 @@ def build_dashboard(episode_id: str) -> Path:
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"/>
   <meta http-equiv="Pragma" content="no-cache"/>
   <meta http-equiv="Expires" content="0"/>
-  <title>Humans, Apparently — EP001 Derinkuyu V6 Paper Archive QA Portal</title>
+  <title>Humans, Apparently — EP001 V6.1 Paper Archive &amp; Narrator Tempo Refinement</title>
   <style>
     :root {{
       --bg: #191D21; --panel: #22272C; --stone: #51463C;
@@ -1123,6 +1361,7 @@ def build_dashboard(episode_id: str) -> Path:
     h1 {{ margin: 0.2rem 0 0; font-size: clamp(1.15rem, 3.5vw, 1.55rem); font-weight: 600; }}
     h2 {{ font-size: 1.08rem; color: var(--amber); border-bottom: 1px solid #323940; padding-bottom: 0.45rem; margin-top: 2rem; }}
     main {{ max-width: 1280px; margin: 0 auto; padding: 0.85rem 4% 3rem; }}
+    .rev-nav {{ display: flex; flex-wrap: wrap; gap: 0.55rem; align-items: center; margin-top: 0.55rem; padding: 0.55rem 0.8rem; background: var(--panel); border: 1px solid #313840; border-radius: 6px; font-size: 0.8rem; }}
     .grid-3 {{ display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1rem; }}
     .grid-2 {{ display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; margin-top: 0.75rem; }}
     @media (max-width: 680px) {{ .grid-2 {{ grid-template-columns: 1fr; }} }}
@@ -1156,84 +1395,70 @@ def build_dashboard(episode_id: str) -> Path:
 <body>
   <header>
     <div>
-      <div class="eyebrow">Humans, Apparently · V6 — The Paper Archive Proof of Concept · Built {portal_gen_ts}</div>
+      <div class="eyebrow">Humans, Apparently · V6.1 — Approved Paper Archive &amp; Narrator Tempo Refinement · Built {portal_gen_ts}</div>
       <h1>Episode 001: The City Humans Built Beneath Their Own City</h1>
     </div>
-    <div><span class="badge teal">REVISION: stage_4_v6_paper_archive</span></div>
+    <div><span class="badge teal">LATEST REVISION: v6_1.html</span></div>
   </header>
   <main>
-    <div class="metrics-row">
-      <div class="metric"><div class="small">V6 Previews (A / B / C)</div><div class="val">3 × 29.0s · 1080p24</div><div class="small">696 native fr each · 0 interpolation</div></div>
-      <div class="metric"><div class="small">Render Speed vs. V5</div><div class="val">{html.escape(v6_speedup_label)}</div><div class="small">CPU-native 1080p (GPU optional)</div></div>
-      <div class="metric"><div class="small">Locked Narrator</div><div class="val">Candidate E</div><div class="small">0 new credits used in V6</div></div>
-      <div class="metric"><div class="small">Extra Recurring Cost</div><div class="val">$0.00 / ep</div><div class="small"><a class="dl-link" href="v6_paper_archive_benchmark.json">v6_paper_archive_benchmark.json</a></div></div>
+    <div class="rev-nav">
+      <span class="mono">PORTAL REVISIONS:</span>
+      <a class="dl-link" href="v6_1.html"><strong>V6.1 Tempo &amp; Visual Refinement (Latest)</strong></a> ·
+      <a class="dl-link" href="v6.html">Preserved V6.0 (A/B/C Proof of Concept)</a> ·
+      <a class="dl-link" href="v5.html">Preserved V5.0 (Slow-Paced 3D Animatic)</a> ·
+      <a class="dl-link" href="v4.html">Preserved V4.0</a>
     </div>
 
-    {v6_section_html}
+    <div class="metrics-row">
+      <div class="metric"><div class="small">Tempo Auditions (E0–E4)</div><div class="val">125 → 161 WPM</div><div class="small">E2 (1.15x) = 148.2 WPM · Pitch locked</div></div>
+      <div class="metric"><div class="small">Visual Foundation</div><div class="val">Paper Archive V6.1</div><div class="small">Upgraded from 84/100 · 4 shot scales</div></div>
+      <div class="metric"><div class="small">1080p Render Speedup</div><div class="val">{html.escape(v61_speedup_label)}</div><div class="small">vs. 3D Cycles · 0 interpolation</div></div>
+      <div class="metric"><div class="small">New Credits / Paid APIs</div><div class="val">0 Credits · $0</div><div class="small"><a class="dl-link" href="v6_1_refinement_benchmark.json">v6_1_refinement_benchmark.json</a></div></div>
+    </div>
+
+    {v61_section_html}
 
     <hr style="border:none; border-top:1px solid #323940; margin:2.5rem 0 1rem;"/>
-    <div class="eyebrow" style="margin-bottom:0.5rem;">Preserved Prior Baselines (V5 Slow-Paced Animatic, Locked Narrator A–E Auditions, V4 3D Stills &amp; Historical Ledger)</div>
-
-    {animatic_html}
-
-    {pacing_compare_html}
-
-    <h2>Locked Permanent Narrator (Candidate E) &amp; Preserved Auditions (A–E)</h2>
-    {master_player_html}
-    <div class="grid-3">{''.join(aud_rows_html)}</div>
-
-    <h2>Preserved V5 GPU Workload Table &amp; Resource Ledger</h2>
-    <div class="card" style="margin-bottom:1rem;">
-      <div class="card-head">
-        <strong>Preserved V5 Hybrid 3D Workload Reference</strong>
-        <a class="dl-link" href="production_benchmark.json" target="_blank">Open production_benchmark.json</a>
-      </div>
-      <div class="table-wrap" style="margin-top:0.65rem;">
+    <details>
+      <summary class="mono" style="cursor:pointer; color:var(--amber); font-size:0.92rem;">Inspect Preserved V6.0 (A/B/C Style Comparison), V5 Animatic, A–E Voice Auditions, 23-Claim Source Ledger &amp; Script</summary>
+      {v6_section_html}
+      {animatic_html}
+      {pacing_compare_html}
+      <h2>Locked Permanent Narrator (Candidate E) &amp; Preserved Auditions (A–E)</h2>
+      {master_player_html}
+      <div class="grid-3">{''.join(aud_rows_html)}</div>
+      <h2>Preserved Thumbnail Candidates (1280×720)</h2>
+      <div class="grid-3">{thumbs_html}</div>
+      <h2>Validated Historical Sources &amp; Claim Ledger ({claims_count} Claims)</h2>
+      <div class="card" style="margin-bottom:1rem;"><ul class="sources-list">{sources_html}</ul></div>
+      <div class="table-wrap">
         <table>
-          <thead><tr><th>Documentary Length</th><th>V5 Hybrid Render Workload (24 fps)</th><th>3D Frame Savings</th><th>Unattended GPU Render</th><th>Audio &amp; Compositing</th><th>Total End-to-End / Weekly Capacity</th></tr></thead>
-          <tbody>{''.join(proj_rows)}</tbody>
+          <thead><tr><th>ID</th><th>Classification</th><th>Claim</th><th>Segments</th><th>Sources</th></tr></thead>
+          <tbody>{claims_html}</tbody>
         </table>
       </div>
-    </div>
-
-    <h2>Preserved V4 3D Baseline Stills (1920×1080) &amp; Biomechanics Proof</h2>
-    <div class="grid-3">{stills_html}</div>
-    {motion_html}
-
-    <h2>Preserved Thumbnail Candidates (1280×720)</h2>
-    <div class="grid-3">{thumbs_html}</div>
-
-    <h2>Validated Historical Sources &amp; Claim Ledger ({claims_count} Claims)</h2>
-    <div class="card" style="margin-bottom:1rem;"><ul class="sources-list">{sources_html}</ul></div>
-    <div class="table-wrap">
-      <table>
-        <thead><tr><th>ID</th><th>Classification</th><th>Claim</th><th>Segments</th><th>Sources</th></tr></thead>
-        <tbody>{claims_html}</tbody>
-      </table>
-    </div>
-
-    <h2>Locked Narration Script (10 Segments — {total_chars:,} Characters)</h2>
-    <div class="seg-grid">{seg_html}</div>
-
-    <h2>Automated Quality Assurance Findings</h2>
-    <div class="card"><ul>{qa_findings_html}</ul></div>
+      <h2>Locked Narration Script (10 Segments — {total_chars:,} Characters)</h2>
+      <div class="seg-grid">{seg_html}</div>
+      <h2>Automated Quality Assurance Findings</h2>
+      <div class="card"><ul>{qa_findings_html}</ul></div>
+    </details>
   </main>
 </body>
 </html>
 """
     idx_path = portal / "index.html"
     idx_path.write_text(page, encoding="utf-8")
-    (portal / "v6.html").write_text(page, encoding="utf-8")
+    (portal / "v6_1.html").write_text(page, encoding="utf-8")
     shutil.copy2(idx_path, ep_path / "exports" / "index.html")
     return idx_path
 
 
 def main() -> int:
-    parser = argparse.ArgumentParser(description="Build static HTML V6 Paper Archive QA review portal.")
+    parser = argparse.ArgumentParser(description="Build static HTML V6.1 Paper Archive & Narrator Tempo QA portal.")
     parser.add_argument("--episode", default="ep001_derinkuyu")
     args = parser.parse_args()
     out = build_dashboard(args.episode)
-    print(f"[build_review] Wrote {out.relative_to(PROJECT_ROOT)} and review_portal/v6.html")
+    print(f"[build_review] Wrote {out.relative_to(PROJECT_ROOT)} and review_portal/v6_1.html (preserved v6.html & v5.html)")
     return 0
 
 

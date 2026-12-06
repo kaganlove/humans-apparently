@@ -1,8 +1,8 @@
-STATUS: stage_4_v6_paper_archive_proof_of_concept
-VISUAL_REVISION: stage_4_v6_paper_archive
-GENERATED_AT: 2026-12-06T06:32:03Z
+STATUS: stage_5_v6_1_paper_archive_approved_and_tempo_refinement
+VISUAL_REVISION: stage_5_v6_1_refinement
+GENERATED_AT: 2026-12-06T15:40:49Z
 EPISODE: ep001_derinkuyu
 LOCKED_NARRATOR: Candidate E — The Disappointed Machine (UBLHUGM5TXUP5zyPBpdS)
+TEMPO_SAMPLES: E0 (1.00x), E1 (1.10x), E2 (1.15x Recommended), E3 (1.20x), E4 (1.25x)
 QA_BLOCKED: False
-CREDITS_BILLED_TO_DATE: 7820 / 15000 (0 used in V6)
-V6_PREVIEWS: A (Paper Cutout), B (Selective Engraving), C (Hybrid Editorial Diorama) @ 1920x1080p24 (29.0s each)
+CREDITS_BILLED_TO_DATE: 7820 / 15000 (0 used in V6.1)

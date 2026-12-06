@@ -43,3 +43,22 @@ def test_three_directions_render_distinct_1080p_frames():
     assert fa.tobytes() != fb.tobytes()
     assert fb.tobytes() != fc.tobytes()
     assert fa.tobytes() != fc.tobytes()
+
+
+def test_v61_micro_expressions_and_four_shot_scales():
+    from src.paper_archive.characters import CharacterPose
+    from src.paper_archive.scenes_v61 import V61_TOTAL_FRAMES, render_v61_frame
+
+    assert V61_TOTAL_FRAMES == 585
+    p_neutral = CharacterPose(outfit="courier_ochre_slate", pupil_dx=4.0, brow_raise=0.0)
+    p_side_eye = CharacterPose(outfit="courier_ochre_slate", pupil_dx=-4.5, brow_raise=4.0, shoulder_shrug=-4.0)
+    s0 = render_character_sprite(p_neutral, style_mode="cutout", height_px=260)
+    s1 = render_character_sprite(p_side_eye, style_mode="cutout", height_px=260)
+    assert s0.tobytes() != s1.tobytes()
+
+    f_est = render_v61_frame(20)
+    f_cut = render_v61_frame(350)
+    assert f_est.size == (OUT_W, OUT_H)
+    assert f_cut.size == (OUT_W, OUT_H)
+    assert f_est.tobytes() != f_cut.tobytes()
+
