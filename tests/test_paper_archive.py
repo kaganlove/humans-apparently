@@ -108,3 +108,39 @@ def test_v7_full_episode_cast_timeline_and_historical_rules():
     assert f_open.tobytes() != f_end.tobytes()
 
 
+def test_v71_entertainment_first_script_foley_and_decluttering():
+    import json
+    from src.audio.foley import mix_foley_cue_sheet, synth_quiet_chicken_cluck, synth_stone_door_roll
+    from src.paper_archive.v71_directors_cut import (
+        build_v71_foley_cues,
+        build_v71_shot_schedule,
+        render_v71_dc_frame,
+    )
+
+    root = Path(__file__).resolve().parent.parent
+    s71 = json.loads((root / "episodes/ep001_derinkuyu/narration_segments_v7_1.json").read_text())
+    assert len(s71["segments"]) == 10
+    # Verify all 23 historical claims CLM_01..CLM_23 are preserved across the rewritten script
+    all_claims = {c for seg in s71["segments"] for c in seg["preserved_claims"]}
+    assert len(all_claims) == 23
+
+    shots, tot_sec, tot_frames = build_v71_shot_schedule(60.0)
+    assert 60.0 <= tot_sec <= 90.0
+    assert tot_frames == int(round(tot_sec * 24))
+    # Verify >=75% explanatory word reduction vs V7's 147 words
+    tot_words = sum(s["explanatory_word_count"] for s in shots)
+    assert tot_words <= 36
+
+    # Verify procedural foley synthesizer
+    roll = synth_stone_door_roll(1.2)
+    cluck = synth_quiet_chicken_cluck()
+    assert roll.shape[1] == 2 and cluck.shape[1] == 2
+    bed, log = mix_foley_cue_sheet(8.0, build_v71_foley_cues(shots)[:4])
+    assert bed.shape[1] == 2 and len(log) >= 3
+
+    # Verify Director's Cut 1080p frame rendering
+    f_dc = render_v71_dc_frame(shots[4]["start_frame"] + 60, shots)
+    assert f_dc.size == (OUT_W, OUT_H) and f_dc.mode == "RGB"
+
+
+

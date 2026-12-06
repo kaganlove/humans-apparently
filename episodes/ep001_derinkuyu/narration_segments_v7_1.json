@@ -1,0 +1,80 @@
+{
+  "episode_id": "ep001_derinkuyu",
+  "revision": "v7_1_entertainment_first_rewrite",
+  "title": "The City Humans Built Beneath Their Own City",
+  "script_status": "proposed_for_director_cut_approval",
+  "target_wpm_range": [145, 150],
+  "audition_excerpt_v7_1": "Suppose an army actually found the entrance. To get inside, they had to stoop single-file down passages barely wide enough for one person, straight toward a circular stone wheel the size of a dining table. One defender on the inside could roll it shut across the tunnel. Very effective security, though hopeless if anyone was expecting a parcel.\n\nBehind those doors, people kept livestock, stored grain, cooked meals, carved a cross-shaped church, and built full-scale wine presses. Several floors of solid rock overhead, an invading army upstairs, and someone still checked on the vintage.\n\nGuidebooks love claiming twenty thousand people hid down here. Archaeologist Davide Tanasi points out nobody ever showed the math for that. Counting the actual rooms gives something closer to two thousand, though the true capacity remains uncertain. Either way, after week three in a four-square-meter cave, you knew how loudly your neighbor chewed.",
+  "segments": [
+    {
+      "segment_id": "seg_01",
+      "chapter_title": "Downstairs from Derinkuyu",
+      "text": "Most sensible animals stay near the surface, where the air is free and the ceiling rarely weighs a million tons. In central Turkey, the residents of Derinkuyu took a different view of home improvement.\n\nDirectly beneath their town, they hollowed out a sprawling multi-level maze of rooms, steep staircases, narrow corridors, and wells. Turkish heritage authorities put the deepest point at roughly eighty-five meters down, once you count the deepest well shaft, with the main excavated floors reaching forty to fifty meters. That is twenty-five stories of basement, and every single window faces solid rock.",
+      "preserved_claims": ["CLM_01", "CLM_02", "CLM_03", "CLM_04", "CLM_05"],
+      "visual_storytelling": "Open on a quiet sunlit Cappadocian lane as a resident sweeps his doorstep; camera drops straight through his floorboards past sleeping goats, wine jars, and a resident opening basement shutters onto uncut volcanic rock (0 explanatory banners)."
+    },
+    {
+      "segment_id": "seg_02",
+      "chapter_title": "Soft Rock, Missing Paperwork",
+      "text": "They pulled this off because ancient volcanoes buried Cappadocia in thick ash that hardened into tuff, a stone soft enough to carve with picks and chisels yet sturdy enough not to collapse on the furniture.\n\nGeneration after generation chipped out extra rooms whenever the neighborhood grew tense. As for who threw the first swing, nobody actually knows. Popular accounts credit Hittites or Phrygians; firmer evidence shows Christian and Byzantine communities expanding the network into a vast refuge. Whoever started it neglected to sign their work, which is typical of ancient contractors.",
+      "preserved_claims": ["CLM_06", "CLM_07", "CLM_08"],
+      "visual_storytelling": "Three generations of masons successively widen the same rock arch (bronze-age tunic -> Hellenistic cloak -> Byzantine mason), ending with a mason glancing at an unsigned stone tablet, shrugging, and tossing it onto a rubble heap."
+    },
+    {
+      "segment_id": "seg_03",
+      "chapter_title": "Retreating with the Goat",
+      "text": "The motivation, at least, is easy to reconstruct. Whenever raiders appeared on the horizon, whole families vanished through concealed courtyard hatches, dragging grain sacks, oil lamps, and reluctant livestock down the stairs behind them.\n\nHiding underground solves the immediate problem of men with swords, right up until everyone remembers they still need food, water, dry beds, and a steady supply of oxygen.",
+      "preserved_claims": ["CLM_09"],
+      "visual_storytelling": "Dusk courtyard: dust rises on the horizon; a family hurries down a hidden stair while two residents negotiate with a stubborn goat bracing all four hooves at the threshold."
+    },
+    {
+      "segment_id": "seg_04",
+      "chapter_title": "Breathing and Untrusted Neighbors",
+      "text": "So the builders cut vertical air shafts straight to the sky. One major shaft described by Turkish authorities plunges roughly fifty-five meters and doubled as a water well.\n\nCleverer still, several deeper wells stopped short of the surface altogether. Anyone camping angrily overhead could neither find the water nor poison it, which tells you almost everything you need to know about local diplomacy.",
+      "preserved_claims": ["CLM_10", "CLM_11"],
+      "visual_storytelling": "Follow an overheated mason fanning himself, tilt briefly up a kinetic ~55 m air-and-water shaft cutaway, then show an inhabitant calmly drawing clean water below while a baffled raider paces across solid rock above."
+    },
+    {
+      "segment_id": "seg_05",
+      "chapter_title": "The One-Person Reception",
+      "text": "Suppose an army actually found the entrance. To get inside, they had to stoop single-file down passages barely wide enough for one person, straight toward a circular stone wheel the size of a dining table. One defender on the inside could roll it shut across the tunnel. Very effective security, though hopeless if anyone was expecting a parcel.",
+      "preserved_claims": ["CLM_12", "CLM_13"],
+      "visual_storytelling": "Nikephoros heaves the circular stone disc shut and drops the oak bar; quick cutaway of stooped intruders bumping helmets single-file; outside, a courier taps the boulder, watches the spy-hole shutter click shut, sets down his twine parcel, and glances sideways."
+    },
+    {
+      "segment_id": "seg_06",
+      "chapter_title": "Pressing Wine Under Siege",
+      "text": "Behind those doors, people kept livestock, stored grain, cooked meals, carved a cross-shaped church, and built full-scale wine presses. Several floors of solid rock overhead, an invading army upstairs, and someone still checked on the vintage.",
+      "preserved_claims": ["CLM_14"],
+      "visual_storytelling": "While an exhausted resident trudges through the background hauling a heavy water bucket, Eirene cheerfully presses grapes in the rock-cut winery and Nikephoros raises a goblet with an approving eyebrow lift."
+    },
+    {
+      "segment_id": "seg_07",
+      "chapter_title": "Twenty Thousand, Give or Take",
+      "text": "Guidebooks love claiming twenty thousand people hid down here. Archaeologist Davide Tanasi points out nobody ever showed the math for that. Counting the actual rooms gives something closer to two thousand, though the true capacity remains uncertain.\n\nArchaeologists think people sheltered down here temporarily during raids rather than moving in permanently, though nobody knows how long a stay lasted. Either way, after week three in a four-square-meter cave, you knew how loudly your neighbor chewed.",
+      "preserved_claims": ["CLM_15", "CLM_16"],
+      "visual_storytelling": "Replace static statistical panels with a 4 m² rock chamber where two inhabitants sit comfortably (~2,000), then progressively pack in neighbors, courier, mason, and the goat's head (20,000? unverified) before cutting back to two weary neighbors inching apart."
+    },
+    {
+      "segment_id": "seg_08",
+      "chapter_title": "The 1963 Chicken Investigation",
+      "text": "In modern times, official records confirm Derinkuyu returned to wider notice in nineteen sixty-three. According to a popular local story—which I cannot verify in any government archive—a homeowner knocking down a basement wall kept losing his chickens through a crack in the stone.\n\nHe went looking for missing poultry and found an ancient staircase vanishing into the dark. Assuming the tale is even half true, those were the most productive chickens in Anatolian archaeology.",
+      "preserved_claims": ["CLM_17", "CLM_18", "CLM_19"],
+      "visual_storytelling": "Comedic reenactment: moustached 1963 homeowner with plaster trowel freezes, blinks twice as two white cutout hens hop through a dark wall breach, then peers in with a lantern to find the vast descending staircase."
+    },
+    {
+      "segment_id": "seg_09",
+      "chapter_title": "Mind Your Head",
+      "text": "Visitors began descending into the upper levels later in the nineteen-sixties, though Turkish authorities note only about ten percent of the complex is open today.\n\nEven with electric lights and handrails, modern tourists spend most of the afternoon folded at a forty-five-degree angle shuffling past giant stone doors. Comfort was never high on the medieval priority list.",
+      "preserved_claims": ["CLM_20", "CLM_21", "CLM_22"],
+      "visual_storytelling": "Tall modern tourist in sun cap and daypack ducks awkwardly down steep lit stone steps, rubs his hat brim against the low tuff ceiling, and pauses beside an ancient circular stone door."
+    },
+    {
+      "segment_id": "seg_10",
+      "chapter_title": "Reluctant Admiration",
+      "text": "We have no names for the architects and no blueprints in an archive. Yet armed with hand tools and soft volcanic rock, ordinary townspeople engineered air, clean water, wine cellars, and an impenetrable refuge beneath their own kitchens.\n\nFor an improvised species, that is genuinely impressive work. Just keep that between us.",
+      "preserved_claims": ["CLM_23"],
+      "visual_storytelling": "Warm lamp-lit chambers glow quietly beneath twilight Cappadocia as our recurring cast (mason, vintner, keeper, goat) settle in peacefully below a calm night sky."
+    }
+  ]
+}

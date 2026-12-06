@@ -1,0 +1,268 @@
+{
+  "episode_id": "ep001_derinkuyu",
+  "revision": "v7_1_controlled_directors_cut",
+  "generated_at": "2026-12-06T22:31:10.984698+00:00",
+  "preview_duration_sec": 65.583,
+  "preview_frames_24fps": 1574,
+  "preview_mp4": "episodes/ep001_derinkuyu/exports/preview_v7_1_directors_cut.mp4",
+  "preview_size_mb": 17.07,
+  "v7_baseline_comparison_mp4": "episodes/ep001_derinkuyu/exports/comparison_v7_seg05_07_baseline.mp4",
+  "additional_v7_1_production_metrics": {
+    "additional_script_and_editorial_dev_sec": 380.0,
+    "additional_foley_and_scene_choreography_dev_sec": 340.0,
+    "narrator_auditions_synthesis_and_mastering_sec": 70.169,
+    "directors_cut_rendering_and_encoding_sec": 350.479,
+    "comparisons_and_qa_sec": 124.58,
+    "total_v7_1_additional_elapsed_sec": 1265.2,
+    "sec_per_frame_2vcpu": 0.2227,
+    "mean_cpu_utilization_pct": 96.7,
+    "elevenlabs_credits_consumed_v7_1": 2823.0,
+    "elevenlabs_remaining_account_credits": 123637,
+    "additional_paid_services": 0,
+    "antigravity_quota_status": "Host-managed quota not exposed inside Linux VM; V7.1 preview & 3 auditions completed in a single incremental pass reusing existing Paper Archive assets."
+  },
+  "shots": [
+    {
+      "shot_id": "DC_01",
+      "category": "character_and_environment",
+      "start_frame": 0,
+      "end_frame": 290,
+      "frame_count": 290,
+      "start_sec": 0.0,
+      "end_sec": 12.0833,
+      "duration_sec": 12.0833,
+      "explanatory_word_count": 0,
+      "description": "Subterranean threshold: Eirene carries grapes in background while Nikephoros heaves stone disc shut"
+    },
+    {
+      "shot_id": "DC_02",
+      "category": "animated_cutaway",
+      "start_frame": 290,
+      "end_frame": 463,
+      "frame_count": 173,
+      "start_sec": 12.0833,
+      "end_sec": 19.2917,
+      "duration_sec": 7.2083,
+      "explanatory_word_count": 3,
+      "description": "Kinetic bottleneck cutaway: stooped intruders bump helmets single-file; '~55 m AIR SHAFT'"
+    },
+    {
+      "shot_id": "DC_03",
+      "category": "character_comedy",
+      "start_frame": 463,
+      "end_frame": 679,
+      "frame_count": 216,
+      "start_sec": 19.2917,
+      "end_sec": 28.2917,
+      "duration_sec": 9.0,
+      "explanatory_word_count": 0,
+      "description": "Courier taps stone, waits through delayed spy-hole shutter close, sets parcel down, glances sideways"
+    },
+    {
+      "shot_id": "DC_04",
+      "category": "character_comedy",
+      "start_frame": 679,
+      "end_frame": 1025,
+      "frame_count": 346,
+      "start_sec": 28.2917,
+      "end_sec": 42.7083,
+      "duration_sec": 14.4167,
+      "explanatory_word_count": 0,
+      "description": "Rock-cut winery: exhausted mason hauls bucket behind vintner & Keeper toasting the vintage"
+    },
+    {
+      "shot_id": "DC_05",
+      "category": "character_crowd_demo",
+      "start_frame": 1025,
+      "end_frame": 1327,
+      "frame_count": 302,
+      "start_sec": 42.7083,
+      "end_sec": 55.2917,
+      "duration_sec": 12.5833,
+      "explanatory_word_count": 7,
+      "description": "4m2 chamber progressively crowds from 2 residents (~2,000) to 10+goat ('20,000? UNVERIFIED') and back"
+    },
+    {
+      "shot_id": "DC_06",
+      "category": "character_comedy",
+      "start_frame": 1327,
+      "end_frame": 1574,
+      "frame_count": 247,
+      "start_sec": 55.2917,
+      "end_sec": 65.5833,
+      "duration_sec": 10.2917,
+      "explanatory_word_count": 0,
+      "description": "Week three in a 4m2 cave: neighbor chews rhythmically; companion slowly inches toward bare rock wall"
+    }
+  ],
+  "audio_and_subtitles": {
+    "wav": "episodes/ep001_derinkuyu/exports/audio_v7_1_directors_cut.wav",
+    "mp3": "episodes/ep001_derinkuyu/exports/audio_v7_1_directors_cut.mp3",
+    "foley_stem_mp3": "episodes/ep001_derinkuyu/exports/foley_only_v7_1_stem.mp3",
+    "srt": "episodes/ep001_derinkuyu/exports/subtitles_v7_1_dc.srt",
+    "vtt": "episodes/ep001_derinkuyu/exports/subtitles_v7_1_dc.vtt",
+    "integrated_lufs": -16.09,
+    "true_peak_dbtp": -1.89,
+    "foley_cues": [
+      {
+        "time_sec": 0.35,
+        "foley_type": "excavation_tap",
+        "duration_sec": 0.34
+      },
+      {
+        "time_sec": 0.75,
+        "foley_type": "footstep",
+        "duration_sec": 0.18
+      },
+      {
+        "time_sec": 1.22,
+        "foley_type": "footstep",
+        "duration_sec": 0.18
+      },
+      {
+        "time_sec": 1.68,
+        "foley_type": "footstep",
+        "duration_sec": 0.18
+      },
+      {
+        "time_sec": 4.11,
+        "foley_type": "stone_door_roll",
+        "duration_sec": 6.04
+      },
+      {
+        "time_sec": 12.88,
+        "foley_type": "footstep",
+        "duration_sec": 0.18
+      },
+      {
+        "time_sec": 13.48,
+        "foley_type": "footstep",
+        "duration_sec": 0.18
+      },
+      {
+        "time_sec": 14.18,
+        "foley_type": "cloth",
+        "duration_sec": 0.25
+      },
+      {
+        "time_sec": 20.91,
+        "foley_type": "excavation_tap",
+        "duration_sec": 0.34
+      },
+      {
+        "time_sec": 24.33,
+        "foley_type": "cloth",
+        "duration_sec": 0.32
+      },
+      {
+        "time_sec": 26.85,
+        "foley_type": "footstep",
+        "duration_sec": 0.18
+      },
+      {
+        "time_sec": 27.48,
+        "foley_type": "footstep",
+        "duration_sec": 0.18
+      },
+      {
+        "time_sec": 29.39,
+        "foley_type": "water_pour",
+        "duration_sec": 2.4
+      },
+      {
+        "time_sec": 32.09,
+        "foley_type": "footstep",
+        "duration_sec": 0.18
+      },
+      {
+        "time_sec": 32.79,
+        "foley_type": "footstep",
+        "duration_sec": 0.18
+      },
+      {
+        "time_sec": 34.49,
+        "foley_type": "water_pour",
+        "duration_sec": 1.9
+      },
+      {
+        "time_sec": 45.73,
+        "foley_type": "footstep",
+        "duration_sec": 0.18
+      },
+      {
+        "time_sec": 47.24,
+        "foley_type": "cloth",
+        "duration_sec": 0.35
+      },
+      {
+        "time_sec": 48.75,
+        "foley_type": "footstep",
+        "duration_sec": 0.18
+      },
+      {
+        "time_sec": 50.01,
+        "foley_type": "cloth",
+        "duration_sec": 0.4
+      },
+      {
+        "time_sec": 56.89,
+        "foley_type": "water_drip",
+        "duration_sec": 0.24
+      },
+      {
+        "time_sec": 62.29,
+        "foley_type": "cloth",
+        "duration_sec": 0.26
+      },
+      {
+        "time_sec": 63.94,
+        "foley_type": "water_drip",
+        "duration_sec": 0.24
+      }
+    ],
+    "subtitle_cue_count": 15
+  },
+  "visual_comparisons": [
+    {
+      "comparison_jpg": "episodes/ep001_derinkuyu/review/v7_1_comparisons/v7_vs_v71_compare_01_cutaway.jpg",
+      "v71_still_png": "episodes/ep001_derinkuyu/review/v7_1_comparisons/v71_still_01_cutaway.png",
+      "before_label": "V7 (BEFORE): 38-Word Top Banner + Dual Lecture Cards",
+      "after_label": "V7.1 (AFTER): Kinetic Traffic Jam + Single 3-Word Tag"
+    },
+    {
+      "comparison_jpg": "episodes/ep001_derinkuyu/review/v7_1_comparisons/v7_vs_v71_compare_02_winery.jpg",
+      "v71_still_png": "episodes/ep001_derinkuyu/review/v7_1_comparisons/v71_still_02_winery.png",
+      "before_label": "V7 (BEFORE): Top Header + Explanatory Callout Box",
+      "after_label": "V7.1 (AFTER): Zero Text · Exhausted Worker vs. Wine Tasting"
+    },
+    {
+      "comparison_jpg": "episodes/ep001_derinkuyu/review/v7_1_comparisons/v7_vs_v71_compare_03_crowd_vs_slide.jpg",
+      "v71_still_png": "episodes/ep001_derinkuyu/review/v7_1_comparisons/v71_still_03_crowd_vs_slide.png",
+      "before_label": "V7 (BEFORE): 82-Word Static Statistical Slide Panel",
+      "after_label": "V7.1 (AFTER): Progressive Crowd + Goat Packing a 4 m2 Cave"
+    }
+  ],
+  "editorial_telemetry": {
+    "v7_corresponding_explanatory_words": 147,
+    "v7_1_explanatory_words": 10,
+    "explanatory_word_reduction_pct": 93.2,
+    "meets_75pct_reduction_requirement": true,
+    "zero_text_scenes_count": 4,
+    "total_scenes_count": 6,
+    "zero_text_scenes_pct": 66.7,
+    "presentation_panel_time_sec": 0.0,
+    "presentation_panel_time_pct": 0.0,
+    "scene_mix_pct": {
+      "character_driven_storytelling_pct": 63.2,
+      "environmental_storytelling_pct": 22.2,
+      "animated_explanatory_diagrams_pct": 11.0,
+      "text_based_information_pct": 3.6
+    },
+    "target_mix_pct": {
+      "character_driven_storytelling_pct": 60.0,
+      "environmental_storytelling_pct": 25.0,
+      "animated_explanatory_diagrams_pct": 10.0,
+      "text_based_information_pct": 5.0
+    }
+  }
+}

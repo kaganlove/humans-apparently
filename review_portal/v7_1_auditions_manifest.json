@@ -1,0 +1,172 @@
+{
+  "episode_id": "ep001_derinkuyu",
+  "revision": "v7_1_narrator_refinement",
+  "generated_at": "2026-12-06T22:18:53.425503+00:00",
+  "voice_id_preserved": "UBLHUGM5TXUP5zyPBpdS",
+  "identical_text_verified": true,
+  "audition_text": "Suppose an army actually found the entrance. To get inside, they had to stoop single-file down passages barely wide enough for one person, straight toward a circular stone wheel the size of a dining table. One defender on the inside could roll it shut across the tunnel. Very effective security, though hopeless if anyone was expecting a parcel.\n\nBehind those doors, people kept livestock, stored grain, cooked meals, carved a cross-shaped church, and built full-scale wine presses. Several floors of solid rock overhead, an invading army upstairs, and someone still checked on the vintage.\n\nGuidebooks love claiming twenty thousand people hid down here. Archaeologist Davide Tanasi points out nobody ever showed the math for that. Counting the actual rooms gives something closer to two thousand, though the true capacity remains uncertain. Either way, after week three in a four-square-meter cave, you knew how loudly your neighbor chewed.",
+  "word_count": 147,
+  "character_count": 941,
+  "creative_targets": {
+    "deep_vocal_register": "9/10",
+    "boredom": "5/10",
+    "cynicism": "8/10",
+    "expressiveness": "5/10",
+    "intellectual_curiosity": "8/10",
+    "comedic_delivery": "9/10",
+    "warmth": "4/10"
+  },
+  "recommended_audition": "E6",
+  "elevenlabs_credits_consumed_v7_1": 2823.0,
+  "elevenlabs_remaining_account_credits": 123637,
+  "processing_elapsed_sec": 70.169,
+  "auditions": {
+    "E2": {
+      "candidate_id": "E2",
+      "label": "E2 — Approved V7 Baseline (1.15x Clinical Deadpan)",
+      "recommended": false,
+      "voice_id": "UBLHUGM5TXUP5zyPBpdS",
+      "creative_intent": "Existing high-stability (0.94) emotionally flat reference baseline.",
+      "elevenlabs_settings": {
+        "stability": 0.94,
+        "similarity_boost": 0.84,
+        "style": 0.0,
+        "use_speaker_boost": false,
+        "speed": 0.88
+      },
+      "contextual_conditioning_used": false,
+      "post_wsola_atempo": 1.1695,
+      "wav_file": "episodes/ep001_derinkuyu/audio/v7_1_auditions/audition_v7_1_E2.wav",
+      "mp3_file": "episodes/ep001_derinkuyu/audio/v7_1_auditions/audition_v7_1_E2.mp3",
+      "word_count": 147,
+      "characters": 941,
+      "total_duration_sec": 60.212,
+      "active_speech_sec": 60.16,
+      "overall_wpm": 146.5,
+      "active_speech_wpm": 146.6,
+      "median_f0_hz": 73.8,
+      "f0_85_15_iqr_hz": 33.2,
+      "inflection_span_semitones": 9.6,
+      "integrated_lufs": -16.44,
+      "true_peak_dbtp": -1.72,
+      "cache_hit": false,
+      "credits_billed_this_call": 941.0
+    },
+    "E5": {
+      "candidate_id": "E5",
+      "label": "E5 — Conversational Inflection & Understated Amusement",
+      "recommended": false,
+      "voice_id": "UBLHUGM5TXUP5zyPBpdS",
+      "creative_intent": "Same deep British Voice E, relaxed stability (0.50) + conversational context for natural upward/downward phrasing and dry warmth.",
+      "elevenlabs_settings": {
+        "stability": 0.5,
+        "similarity_boost": 0.84,
+        "style": 0.14,
+        "use_speaker_boost": true,
+        "speed": 1.01
+      },
+      "contextual_conditioning_used": true,
+      "post_wsola_atempo": 1.0,
+      "wav_file": "episodes/ep001_derinkuyu/audio/v7_1_auditions/audition_v7_1_E5.wav",
+      "mp3_file": "episodes/ep001_derinkuyu/audio/v7_1_auditions/audition_v7_1_E5.mp3",
+      "word_count": 147,
+      "characters": 941,
+      "total_duration_sec": 59.324,
+      "active_speech_sec": 59.28,
+      "overall_wpm": 148.7,
+      "active_speech_wpm": 148.8,
+      "median_f0_hz": 89.1,
+      "f0_85_15_iqr_hz": 64.1,
+      "inflection_span_semitones": 14.31,
+      "integrated_lufs": -16.16,
+      "true_peak_dbtp": -3.39,
+      "cache_hit": false,
+      "credits_billed_this_call": 941.0
+    },
+    "E6": {
+      "candidate_id": "E6",
+      "label": "E6 — Dry, Cynical, Curious & Crisp Comedic Timing (Recommended)",
+      "recommended": true,
+      "voice_id": "UBLHUGM5TXUP5zyPBpdS",
+      "creative_intent": "Same deep British Voice E, expressive stability (0.38) + style (0.24) for intellectual curiosity, slight incredulity on 20,000 math, and sharp comedic landings.",
+      "elevenlabs_settings": {
+        "stability": 0.38,
+        "similarity_boost": 0.85,
+        "style": 0.24,
+        "use_speaker_boost": true,
+        "speed": 1.0
+      },
+      "contextual_conditioning_used": true,
+      "post_wsola_atempo": 1.0043,
+      "wav_file": "episodes/ep001_derinkuyu/audio/v7_1_auditions/audition_v7_1_E6.wav",
+      "mp3_file": "episodes/ep001_derinkuyu/audio/v7_1_auditions/audition_v7_1_E6.mp3",
+      "word_count": 147,
+      "characters": 941,
+      "total_duration_sec": 60.004,
+      "active_speech_sec": 59.96,
+      "overall_wpm": 147.0,
+      "active_speech_wpm": 147.1,
+      "median_f0_hz": 94.7,
+      "f0_85_15_iqr_hz": 70.0,
+      "inflection_span_semitones": 15.04,
+      "integrated_lufs": -16.13,
+      "true_peak_dbtp": -3.3,
+      "cache_hit": false,
+      "credits_billed_this_call": 941.0
+    }
+  },
+  "e6_phrase_windows_sec": [
+    [
+      0.0,
+      3.904
+    ],
+    [
+      4.057,
+      12.386
+    ],
+    [
+      12.539,
+      16.377
+    ],
+    [
+      17.098,
+      21.254
+    ],
+    [
+      21.975,
+      25.773
+    ],
+    [
+      25.927,
+      28.41
+    ],
+    [
+      28.563,
+      30.778
+    ],
+    [
+      30.931,
+      35.038
+    ],
+    [
+      35.759,
+      41.778
+    ],
+    [
+      41.931,
+      46.864
+    ],
+    [
+      47.018,
+      50.855
+    ],
+    [
+      51.576,
+      54.08
+    ],
+    [
+      54.233,
+      60.004
+    ]
+  ]
+}

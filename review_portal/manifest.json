@@ -1,18 +1,18 @@
 {
   "channel": "Humans, Apparently",
   "episode_id": "ep001_derinkuyu",
-  "latest_revision": "v7",
-  "latest_page": "v7.html",
-  "preserved_reference_baseline": "v6_1.html",
+  "latest_revision": "v7_1",
+  "latest_page": "v7_1.html",
   "preserved_history": [
+    "v7.html",
     "v6_1.html",
     "v6.html",
     "v5.html",
     "v4.html"
   ],
-  "generated_at": "2026-12-06 21:04 UTC",
+  "generated_at": "2026-12-06 22:33 UTC",
+  "awaiting_user_approval_for_full_episode_regen": true,
   "publish_authorized": false,
-  "awaiting_human_publication_approval": true,
-  "overall_qa_score_100": 92.2,
-  "critical_defects": 0
+  "weighted_qa_score_100": 91.1,
+  "explanatory_word_reduction_pct": 93.2
 }

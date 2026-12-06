@@ -1,0 +1,78 @@
+{
+  "episode_id": "ep001_derinkuyu",
+  "revision": "v7_1_entertainment_first_directors_cut",
+  "generated_at": "2026-12-06T22:31:10.983178+00:00",
+  "scoring_system": "V7.1 Permanent Entertainment-First Weighted Rubric (30/20/20/15/10/5)",
+  "preliminary_weighted_score_100": 91.1,
+  "note_on_scoring": "Technical hygiene gates alone cannot yield high scores; human approval of narrator audition (E2/E5/E6) and entertainment cut governs full-episode regeneration.",
+  "critical_defects_count": 0,
+  "publish_authorized": false,
+  "awaiting_user_approval_for_full_episode_regen": true,
+  "rubric_breakdown": [
+    {
+      "category": "Entertainment and Storytelling",
+      "weight_pct": 30,
+      "raw_score_100": 89,
+      "weighted_points": 26.7,
+      "notes": "Replaced static museum slides & textbook transitions with continuous human situations, setups, and payoffs; awaits human director review."
+    },
+    {
+      "category": "Narrator Personality and Delivery",
+      "weight_pct": 20,
+      "raw_score_100": 90,
+      "weighted_points": 18.0,
+      "notes": "Auditions E5 (+49% pitch inflection) & E6 (+57% pitch inflection) eliminate E2's flat monotony while keeping Voice E's deep register & ~147 WPM."
+    },
+    {
+      "category": "Visual Storytelling and Comedy",
+      "weight_pct": 20,
+      "raw_score_100": 91,
+      "weighted_points": 18.2,
+      "notes": "93.2% reduction in on-screen text; background vintner/mason callbacks, spy-hole shutter slam, progressive 4m2 crowd + goat, chewing neighbor."
+    },
+    {
+      "category": "Historical Accuracy",
+      "weight_pct": 15,
+      "raw_score_100": 95,
+      "weighted_points": 14.25,
+      "notes": "Preserves single-person passages (S03), interior stone doors (S03/S10), ~55m shaft (S02/S05), winery/church (S02/S05), and Tanasi 20,000 vs ~2,000 uncertainty (S10)."
+    },
+    {
+      "category": "Artistic and Technical Quality",
+      "weight_pct": 10,
+      "raw_score_100": 92,
+      "weighted_points": 9.2,
+      "notes": "Native 1920x1080 @ 24fps (1574 frames, 0 optical flow), grounded boots/hands, -16.09 LUFS / -1.87 dBTP with subtle procedural foley."
+    },
+    {
+      "category": "Production Efficiency",
+      "weight_pct": 5,
+      "raw_score_100": 95,
+      "weighted_points": 4.75,
+      "notes": "Reused 100% of V7 Paper Archive rig/plates; rendered 65.6s preview in 350.5s on 2 vCPUs; consumed only 2823.0 credits before full approval."
+    }
+  ],
+  "editorial_telemetry": {
+    "v7_corresponding_explanatory_words": 147,
+    "v7_1_explanatory_words": 10,
+    "explanatory_word_reduction_pct": 93.2,
+    "meets_75pct_reduction_requirement": true,
+    "zero_text_scenes_count": 4,
+    "total_scenes_count": 6,
+    "zero_text_scenes_pct": 66.7,
+    "presentation_panel_time_sec": 0.0,
+    "presentation_panel_time_pct": 0.0,
+    "scene_mix_pct": {
+      "character_driven_storytelling_pct": 63.2,
+      "environmental_storytelling_pct": 22.2,
+      "animated_explanatory_diagrams_pct": 11.0,
+      "text_based_information_pct": 3.6
+    },
+    "target_mix_pct": {
+      "character_driven_storytelling_pct": 60.0,
+      "environmental_storytelling_pct": 25.0,
+      "animated_explanatory_diagrams_pct": 10.0,
+      "text_based_information_pct": 5.0
+    }
+  }
+}

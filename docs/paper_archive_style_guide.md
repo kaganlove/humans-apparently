@@ -55,9 +55,8 @@ Every sequence alternates deliberately across **four canonical shot scales** to 
 
 ---
 
-## 5. Mobile-Readable Educational Typography
-Over 65% of YouTube documentary viewing occurs on mobile screens (`360–430 px` CSS width). All in-frame museum annotations must obey:
-- **Minimum Headline / Callout Title Size**: `>= 26 px` (`IBM Plex Mono Medium` or `IBM Plex Sans Bold` on `1920×1080` canvas).
-- **Minimum Subtitle / Metric Size**: `>= 21 px` (`IBM Plex Sans Medium`).
-- **High-Contrast Specimen Cards**: `#F4ECDD` ivory card stock (`>= 94%` opacity) with `3 px` `#181B1E` border, `14–18 px` internal padding, and `3 px` leader lines with terminal target dots.
-- **Maximum Concurrent Callouts**: Never exceed `2` callout cards plus `1` section title banner on screen simultaneously.
+## 5. V7.1 Presentation De-Cluttering & Minimalist Typography
+Over 65% of YouTube viewing occurs on mobile screens, and episodes must feel like **animated historical cinema**, never an instructional slide deck:
+- **No Persistent Top Banners or Section Headers**: Never place persistent museum header bars across scenes or display written captions that repeat spoken narration. Use optional synchronized `.srt`/`.vtt` subtitles instead.
+- **60 / 25 / 10 / 5 Editorial Mix**: Target ~`60%` character-driven storytelling, ~`25%` environmental storytelling, ~`10%` animated explanatory cutaways, and ~`5%` text-based information (`>= 75%` reduction in explanatory word count relative to V7).
+- **Most Scenes Contain Zero Explanatory Text**: Reserve in-frame text strictly for diegetic signage (e.g., a carved `KNOCK` tag) or concise `2–5` word measurements, dates, and epistemic uncertainty qualifiers (`~55 m AIR SHAFT`, `20,000? [UNVERIFIED]`) rendered at mobile-legible scale (`>= 24 px` bold/mono on `1920×1080`) without paragraphs.
