@@ -1,0 +1,43 @@
+{
+  "aesthetic": "V6.1 Paper Archive",
+  "reused_3d_assets": false,
+  "elapsed_sec": 78.391,
+  "thumbnails": [
+    {
+      "option": "A",
+      "style": "V6.1 Paper Archive (100% Illustrated Cutout — Zero 3D Reuse)",
+      "description": "Paper Archive Vertical City Cutaway ('A CITY BENEATH')",
+      "file_1280x720": "episodes/ep001_derinkuyu/exports/thumbnail_a.jpg",
+      "file_clean": "episodes/ep001_derinkuyu/exports/thumbnail_a_clean.jpg",
+      "file_mobile_160x90": "episodes/ep001_derinkuyu/exports/thumbnail_a_160x90.jpg"
+    },
+    {
+      "option": "B",
+      "style": "V6.1 Paper Archive (100% Illustrated Cutout — Zero 3D Reuse)",
+      "description": "Paper Archive Keeper & Circular Stone Door ('SEALED IN STONE')",
+      "file_1280x720": "episodes/ep001_derinkuyu/exports/thumbnail_b.jpg",
+      "file_clean": "episodes/ep001_derinkuyu/exports/thumbnail_b_clean.jpg",
+      "file_mobile_160x90": "episodes/ep001_derinkuyu/exports/thumbnail_b_160x90.jpg"
+    },
+    {
+      "option": "C",
+      "style": "V6.1 Paper Archive (100% Illustrated Cutout — Zero 3D Reuse)",
+      "description": "1963 Breached Basement Wall & Subterranean Stairs ('BEHIND THE WALL')",
+      "file_1280x720": "episodes/ep001_derinkuyu/exports/thumbnail_c.jpg",
+      "file_clean": "episodes/ep001_derinkuyu/exports/thumbnail_c_clean.jpg",
+      "file_mobile_160x90": "episodes/ep001_derinkuyu/exports/thumbnail_c_160x90.jpg"
+    }
+  ],
+  "qa_sample_stills": [
+    "/home/antigravity/humans-apparently/episodes/ep001_derinkuyu/review/v7_stills/still_v7_01a_surface_village.png",
+    "/home/antigravity/humans-apparently/episodes/ep001_derinkuyu/review/v7_stills/still_v7_01a_subterranean_descent.png",
+    "/home/antigravity/humans-apparently/episodes/ep001_derinkuyu/review/v7_stills/still_v7_01c_scale_and_window_gag.png",
+    "/home/antigravity/humans-apparently/episodes/ep001_derinkuyu/review/v7_stills/still_v7_02a_tuff_excavation.png",
+    "/home/antigravity/humans-apparently/episodes/ep001_derinkuyu/review/v7_stills/still_v7_03a_retreat_with_goat.png",
+    "/home/antigravity/humans-apparently/episodes/ep001_derinkuyu/review/v7_stills/still_v7_05c_verified_corridor_cutaway.png",
+    "/home/antigravity/humans-apparently/episodes/ep001_derinkuyu/review/v7_stills/still_v7_06b_winery_priorities.png",
+    "/home/antigravity/humans-apparently/episodes/ep001_derinkuyu/review/v7_stills/still_v7_07a_capacity_comparison.png",
+    "/home/antigravity/humans-apparently/episodes/ep001_derinkuyu/review/v7_stills/still_v7_08a_1963_chickens_qualified.png",
+    "/home/antigravity/humans-apparently/episodes/ep001_derinkuyu/review/v7_stills/still_v7_09b_modern_tourists_stooping.png"
+  ]
+}

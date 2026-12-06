@@ -2,9 +2,18 @@ channel:
   working_name: "Humans, Apparently"
   working_tagline: "Documenting humanity. With reservations."
   status: "provisional_unregistered"
-  narrator_designation: "The Archivist"
+  narrator_designation: "The Archivist (Candidate E2 — 1.15x Pitch-Preserving Reference)"
+  visual_direction: "V6.1 Paper Archive (Locked Permanent Channel Foundation)"
+  style_guide_doc: "docs/paper_archive_style_guide.md"
+  asset_library_manifest: "assets/paper_archive_library/manifest.json"
   target_standard_duration_minutes: [10, 15]
-  pilot_target_duration_seconds: [240, 330]
+  pilot_target_duration_seconds: [280, 360]
+
+video_standards:
+  resolution: [1920, 1080]
+  fps: 24
+  optical_flow_interpolation: false
+  paid_generation_apis: false
 
 repositories:
   production_repo_url: "https://github.com/kaganlove/humans-apparently.git"
@@ -12,6 +21,12 @@ repositories:
   qa_portal_public_url: "https://kaganlove.github.io/humans-apparently-qa/"
 
 palette:
+  parchment_ivory: "#F2E9D8"
+  parchment_base: "#E5D7BE"
+  charcoal_ink: "#1E2226"
+  teal_deep: "#23494D"
+  terracotta_base: "#B55239"
+  ochre_base: "#C89643"
   archive_charcoal: "#191D21"
   stone_brown: "#51463C"
   warm_sand: "#B6A18A"

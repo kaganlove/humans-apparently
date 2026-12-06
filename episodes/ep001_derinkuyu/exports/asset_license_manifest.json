@@ -1,0 +1,56 @@
+{
+  "generated_at": "2026-12-06T21:03:21.912901+00:00",
+  "episode_id": "ep001_derinkuyu",
+  "visual_standard": "V6.1 Paper Archive",
+  "policy": "Zero unlicensed third-party media, zero paid stock subscriptions, zero external image/video generation APIs. 100% commercially cleared.",
+  "assets": [
+    {
+      "asset_id": "paper_archive_character_cast_v7",
+      "name": "Paper Archive Modular Character Rigs (6 Outfits: Keeper, Courier, Vintner, Mason, 1963 Villager, Modern Tourist; 9 Props; Cutout Chicken & Goat)",
+      "path": "src/paper_archive/characters.py",
+      "source": "First-party deterministic Python/SVG/Cairo hierarchical illustration authored in-project",
+      "license": "First-Party Original Work (Full Commercial Ownership)",
+      "commercial_use": true
+    },
+    {
+      "asset_id": "paper_archive_ep001_environments_v7",
+      "name": "Episode 001 Derinkuyu 24-Shot Layered Paper Environments, Museum Cutaways & Paper Archive Thumbnails (A/B/C)",
+      "path": "src/paper_archive/ep001_scenes.py",
+      "source": "First-party deterministic Python/SVG/Cairo/Pillow multi-plane compositions & procedural cotton-rag paper textures",
+      "license": "First-Party Original Work (Full Commercial Ownership)",
+      "commercial_use": true
+    },
+    {
+      "asset_id": "font_ibm_plex_sans",
+      "name": "IBM Plex Sans (Regular, Medium, Bold)",
+      "path": "assets/fonts/",
+      "source": "IBM Corp. (Open Font Library / Ubuntu fonts-ibm-plex)",
+      "license": "SIL Open Font License 1.1",
+      "commercial_use": true
+    },
+    {
+      "asset_id": "font_ibm_plex_mono",
+      "name": "IBM Plex Mono (Regular, Medium)",
+      "path": "assets/fonts/",
+      "source": "IBM Corp. (Open Font Library / Ubuntu fonts-ibm-plex)",
+      "license": "SIL Open Font License 1.1",
+      "commercial_use": true
+    },
+    {
+      "asset_id": "narrator_candidate_e2_master",
+      "name": "Candidate E2 ('The Disappointed Machine', Voice ID UBLHUGM5TXUP5zyPBpdS) 1.15x Pitch-Preserving Episode 001 Narration",
+      "path": "episodes/ep001_derinkuyu/exports/narration_e2_master.wav",
+      "source": "Cached Episode 001 ElevenLabs synthesis refined locally via FFmpeg 48kHz WSOLA atempo=1.15 (0 new credits used in V7)",
+      "license": "ElevenLabs Commercial Creator Terms (Account-licensed custom Voice Design)",
+      "commercial_use": true
+    },
+    {
+      "asset_id": "procedural_subterranean_room_tone",
+      "name": "Subtle Subterranean Air & Stone Room Tone (-43 dBFS bed)",
+      "path": "src/audio/mastering.py",
+      "source": "First-party deterministic NumPy filtered room tone authored in-project",
+      "license": "First-Party Original Work (Full Commercial Ownership)",
+      "commercial_use": true
+    }
+  ]
+}

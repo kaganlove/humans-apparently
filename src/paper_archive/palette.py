@@ -35,6 +35,7 @@ PALETTE: Dict[str, str] = {
     "terracotta_deep": "#8F3925",
     "terracotta_base": "#B34D34",
     "terracotta_warm": "#CC694E",
+    "terracotta_soft": "#CC694E",
     "terracotta_wash": "#DF937B",
     # Muted Ochre family
     "ochre_umber": "#7A5725",

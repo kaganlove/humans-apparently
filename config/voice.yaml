@@ -1,5 +1,6 @@
 approved_narrator:
   candidate_id: "E"
+  reference_variant_id: "E2"
   persona_name: "The Disappointed Machine"
   voice_id: "UBLHUGM5TXUP5zyPBpdS"
   voice_name: "Humans Apparently — Candidate E (The Disappointed Machine)"
@@ -11,12 +12,19 @@ approved_narrator:
     style: 0.00
     use_speaker_boost: false
     speed: 0.88
+  approved_tempo_processing:
+    reference_id: "Candidate_E2"
+    algorithm: "FFmpeg 48kHz WSOLA pitch-preserving atempo=1.15 + selective ordinary-gap trim"
+    tempo_multiplier: 1.15
+    preserve_comedic_pauses: true
+    target_wpm_range: [145, 150]
+    future_episode_recipe: "Synthesize at native speed=1.00 + fine-tune via 48kHz WSOLA atempo (~1.04x-1.08x) + selective pause trim"
 
 narrator:
   character_id: "the_archivist"
   accent: "British English"
   register: "mature_masculine_lower"
-  target_wpm_range: [115, 130]
+  target_wpm_range: [145, 150]
   model_id_default: "eleven_multilingual_v2"
   output_format_preferred: "mp3_44100_128"
   working_wav_sample_rate: 48000

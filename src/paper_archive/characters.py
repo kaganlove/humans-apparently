@@ -385,6 +385,60 @@ def _outfit_colors(outfit: str, style_mode: str) -> Dict[str, str]:
             "stroke_w": stroke_w,
             "brad_op": brad_op,
         }
+    if outfit == "mason_tunic":
+        return {
+            "skin": PALETTE["parchment_warm"],
+            "skin_shadow": PALETTE["parchment_dark"],
+            "tunic": PALETTE["parchment_base"],
+            "tunic_pat": "url(#woven_cloth)",
+            "cloak": PALETTE["ochre_umber"],
+            "cloak_back": PALETTE["charcoal_stone"],
+            "cloak_pat": "url(#hatch_light)",
+            "trim": PALETTE["terracotta_base"],
+            "leg": PALETTE["parchment_dark"],
+            "boot": PALETTE["charcoal_deep"],
+            "hat": PALETTE["ochre_base"],
+            "hair": PALETTE["charcoal_ink"],
+            "stroke": ink,
+            "stroke_w": stroke_w,
+            "brad_op": brad_op,
+        }
+    if outfit == "villager_1963":
+        return {
+            "skin": PALETTE["parchment_light"],
+            "skin_shadow": PALETTE["parchment_warm"],
+            "tunic": PALETTE["parchment_ivory"],
+            "tunic_pat": "url(#hatch_light)",
+            "cloak": PALETTE["charcoal_stone"],
+            "cloak_back": PALETTE["charcoal_slate"],
+            "cloak_pat": "url(#woven_cloth)",
+            "trim": PALETTE["terracotta_deep"],
+            "leg": PALETTE["charcoal_slate"],
+            "boot": PALETTE["charcoal_ink"],
+            "hat": PALETTE["charcoal_stone"],
+            "hair": PALETTE["charcoal_ink"],
+            "stroke": ink,
+            "stroke_w": stroke_w,
+            "brad_op": brad_op,
+        }
+    if outfit == "tourist_modern":
+        return {
+            "skin": PALETTE["parchment_light"],
+            "skin_shadow": PALETTE["parchment_warm"],
+            "tunic": PALETTE["terracotta_soft"],
+            "tunic_pat": "url(#woven_cloth)",
+            "cloak": PALETTE["teal_mid"],
+            "cloak_back": PALETTE["teal_deep"],
+            "cloak_pat": "url(#hatch_light)",
+            "trim": PALETTE["ochre_warm"],
+            "leg": PALETTE["charcoal_slate"],
+            "boot": PALETTE["ochre_umber"],
+            "hat": PALETTE["ochre_warm"],
+            "hair": PALETTE["charcoal_deep"],
+            "stroke": ink,
+            "stroke_w": stroke_w,
+            "brad_op": brad_op,
+        }
     # provisioner_teal / scholar
     return {
         "skin": PALETTE["parchment_light"],
@@ -507,6 +561,41 @@ def _svg_hand_and_prop(hand_pose: str, prop: str, c: Dict[str, str], style_mode:
           <path d="M 12 -10 C 21 -10, 21 6, 10 8" fill="none" stroke="{ink}" stroke-width="2.4"/>
         </g>
         """
+    elif prop == "goblet":
+        prop_svg = f"""
+        <g transform="translate(12, -8) rotate(-8)">
+          <path d="M -14 -24 L 14 -24 C 12 -4, 6 4, 0 6 C -6 4, -12 -4, -14 -24 Z"
+                fill="{PALETTE['ochre_base']}" stroke="{ink}" stroke-width="2.5"/>
+          <path d="M -11 -18 L 11 -18 C 9 -6, 5 0, 0 2 C -5 0, -9 -6, -11 -18 Z"
+                fill="{PALETTE['terracotta_deep']}"/>
+          <line x1="0" y1="6" x2="0" y2="20" stroke="{ink}" stroke-width="3.2"/>
+          <ellipse cx="0" cy="21" rx="11" ry="3.5" fill="{PALETTE['ochre_base']}" stroke="{ink}" stroke-width="2.2"/>
+        </g>
+        """
+    elif prop == "pickaxe":
+        prop_svg = f"""
+        <g transform="translate(10, 6) rotate(32)">
+          <rect x="-4" y="-62" width="8" height="106" rx="3" fill="{PALETTE['ochre_umber']}" stroke="{ink}" stroke-width="2.4"/>
+          <path d="M -48 -52 Q 0 -72, 52 -46 L 46 -38 Q 0 -56, -42 -42 Z"
+                fill="{PALETTE['charcoal_slate']}" stroke="{ink}" stroke-width="2.6" stroke-linejoin="round"/>
+        </g>
+        """
+    elif prop == "trowel":
+        prop_svg = f"""
+        <g transform="translate(12, 6) rotate(22)">
+          <rect x="-4" y="-12" width="8" height="22" rx="3" fill="{PALETTE['terracotta_base']}" stroke="{ink}" stroke-width="2.2"/>
+          <path d="M 0 10 L 8 18 L 28 18 L 4 56 L -14 18 Z"
+                fill="{PALETTE['parchment_ivory']}" stroke="{ink}" stroke-width="2.4" stroke-linejoin="round"/>
+        </g>
+        """
+    elif prop == "tablet":
+        prop_svg = f"""
+        <g transform="translate(16, -6) rotate(-12)">
+          <rect x="-22" y="-32" width="52" height="66" rx="5" fill="{PALETTE['parchment_light']}" stroke="{ink}" stroke-width="2.8"/>
+          <line x1="-12" y1="-16" x2="20" y2="-16" stroke="{ink}" stroke-width="1.8" stroke-dasharray="4 5" opacity="0.45"/>
+          <text x="-8" y="8" font-family="monospace" font-size="22" font-weight="bold" fill="{PALETTE['terracotta_deep']}">?</text>
+        </g>
+        """
     return hand_svg + prop_svg
 
 
@@ -598,7 +687,6 @@ def _svg_head(pose: CharacterPose, c: Dict[str, str], style_mode: str) -> str:
         <path d="M -47 -86 C -20 -98, 22 -98, 50 -85 C 52 -78, 46 -73, 38 -75 C 14 -83, -18 -83, -43 -75 C -49 -74, -50 -81, -47 -86 Z"
               fill="{c['trim']}" stroke="{ink}" stroke-width="{sw}" stroke-linejoin="round"/>
         """
-        # Redraw mouth clean on beard
         mouth_svg = f'<path d="M 22 -28 Q 33 -30, 43 -27" fill="none" stroke="{PALETTE["parchment_light"]}" stroke-width="2.4" stroke-linecap="round"/>'
     elif outfit == "courier_ochre_slate":
         # Clean-shaven lanky courier with peaked Anatolian traveler's hood (cucullus)
@@ -607,8 +695,38 @@ def _svg_head(pose: CharacterPose, c: Dict[str, str], style_mode: str) -> str:
                  C 22 -94, -12 -92, -26 -72 L -28 -26 L -44 -36 Z"
               fill="{c['hat']}" stroke="{ink}" stroke-width="{sw}" stroke-linejoin="round"/>
         <path d="M -48 -116 L -14 -96" stroke="{ink}" stroke-width="1.9" opacity="0.65"/>
-        <!-- Sideburn tuft -->
         <path d="M -22 -74 L -16 -52 L -24 -54 Z" fill="{c['hair']}"/>
+        """
+    elif outfit == "mason_tunic":
+        # Curly dark Anatolian hair bound with linen dust-fillet headband + short stubble beard
+        hair_hat_svg = f"""
+        <path d="M -42 -84 C -46 -118, -14 -132, 24 -124 C 42 -118, 46 -98, 44 -84
+                 C 18 -92, -16 -92, -38 -80 Z"
+              fill="{c['hair']}" stroke="{ink}" stroke-width="{sw}"/>
+        <path d="M -44 -86 C -14 -96, 22 -96, 47 -84 L 45 -74 C 18 -84, -14 -84, -42 -75 Z"
+              fill="{c['hat']}" stroke="{ink}" stroke-width="2.4"/>
+        <path d="M -38 -80 L -56 -64 L -50 -56 L -34 -72 Z" fill="{c['hat']}" stroke="{ink}" stroke-width="2.0"/>
+        """
+    elif outfit == "villager_1963":
+        # 1960s Turkish villager: tweed flat cap (kasket) with forward peak + expressive thick moustache!
+        hair_hat_svg = f"""
+        <!-- 1960s Anatolian flat cap (kasket) -->
+        <path d="M -44 -88 C -46 -118, -6 -130, 38 -114 C 52 -108, 52 -92, 44 -84 Z"
+              fill="{c['hat']}" stroke="{ink}" stroke-width="{sw}" stroke-linejoin="round"/>
+        <path d="M 16 -86 L 70 -80 C 72 -74, 62 -72, 38 -76 Z"
+              fill="{PALETTE['charcoal_ink']}" stroke="{ink}" stroke-width="2.2"/>
+        <!-- Iconic thick Anatolian handlebar moustache -->
+        <path d="M 14 -34 C 24 -44, 44 -44, 54 -30 C 44 -28, 34 -32, 28 -33 C 20 -31, 14 -28, 10 -32 Z"
+              fill="{c['hair']}" stroke="{ink}" stroke-width="1.8"/>
+        """
+    elif outfit == "tourist_modern":
+        # Modern visitor: tousled dark hair + sun-visor baseball/field cap
+        hair_hat_svg = f"""
+        <path d="M -42 -88 C -44 -120, -8 -132, 32 -120 C 44 -114, 46 -96, 44 -84 Z"
+              fill="{c['hat']}" stroke="{ink}" stroke-width="{sw}"/>
+        <path d="M 22 -86 L 72 -82 C 72 -76, 56 -75, 36 -79 Z"
+              fill="{c['trim']}" stroke="{ink}" stroke-width="2.4"/>
+        <path d="M -36 -82 L -28 -52 L -38 -56 Z" fill="{c['hair']}"/>
         """
     else:
         # Provisioner Eirene: draped patterned maphorion headscarf with geometric trim
@@ -1032,3 +1150,91 @@ def generate_character_design_sheets(out_dir) -> Dict[str, str]:
     p2 = out_dir / "v6_character_sheet_modular_kit.png"
     sheet2.convert("RGB").save(p2, "PNG", optimize=True)
     return {"lineup_sheet": str(p1), "modular_kit_sheet": str(p2)}
+
+
+@lru_cache(maxsize=64)
+def render_cutout_chicken(facing: int = 1, stride: int = 0, peck: int = 0, height_px: int = 130) -> Image.Image:
+    """Render an adult-editorial Paper Archive cutout white Anatolian hen (for Seg 08 folklore qualification)."""
+    ink = PALETTE["charcoal_ink"]
+    w, h = 220, 200
+    flip = "" if facing >= 0 else f"translate({w}, 0) scale(-1, 1)"
+    leg_a = stride * 12
+    head_r = peck * 10
+    svg = f"""<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}">
+      {svg_shared_defs("cutout")}
+      <g transform="{flip}">
+        <!-- Legs -->
+        <g transform="translate(102, 134) rotate({-leg_a})">
+          <line x1="0" y1="0" x2="-4" y2="38" stroke="{PALETTE['ochre_base']}" stroke-width="4.2" stroke-linecap="round"/>
+          <line x1="-14" y1="38" x2="10" y2="38" stroke="{PALETTE['ochre_base']}" stroke-width="3.6" stroke-linecap="round"/>
+        </g>
+        <g transform="translate(118, 134) rotate({leg_a})">
+          <line x1="0" y1="0" x2="4" y2="38" stroke="{PALETTE['ochre_umber']}" stroke-width="4.2" stroke-linecap="round"/>
+          <line x1="-6" y1="38" x2="16" y2="38" stroke="{PALETTE['ochre_umber']}" stroke-width="3.6" stroke-linecap="round"/>
+        </g>
+        <!-- Sculpted paper-cutout hen body & tail fan -->
+        <path d="M 52 98 L 24 62 L 42 74 L 30 48 L 56 68
+                 C 74 58, 118 58, 138 78 C 154 94, 150 132, 114 140
+                 C 78 144, 54 128, 52 98 Z"
+              fill="{PALETTE['parchment_ivory']}" stroke="{ink}" stroke-width="3.2" stroke-linejoin="round"/>
+        <!-- Folded wing cutout -->
+        <path d="M 76 88 C 98 82, 122 92, 118 116 C 102 124, 78 116, 76 88 Z"
+              fill="{PALETTE['parchment_light']}" stroke="{ink}" stroke-width="2.5"/>
+        <!-- Neck, comb, beak & deadpan chicken eye -->
+        <g transform="translate(134, 78) rotate({head_r})">
+          <path d="M -12 8 L -4 -26 C 4 -38, 22 -36, 26 -20 L 22 12 Z"
+                fill="{PALETTE['parchment_ivory']}" stroke="{ink}" stroke-width="3.0"/>
+          <!-- Terracotta comb & wattle -->
+          <path d="M -2 -30 C 0 -44, 10 -44, 10 -34 C 14 -44, 24 -40, 20 -28 Z"
+                fill="{PALETTE['terracotta_base']}" stroke="{ink}" stroke-width="2.2"/>
+          <path d="M 22 -8 C 28 -2, 26 8, 18 6 Z" fill="{PALETTE['terracotta_base']}" stroke="{ink}" stroke-width="1.8"/>
+          <!-- Beak -->
+          <polygon points="24,-18 42,-12 24,-6" fill="{PALETTE['ochre_base']}" stroke="{ink}" stroke-width="2.2"/>
+          <circle cx="14" cy="-18" r="3.2" fill="{ink}"/>
+        </g>
+      </g>
+    </svg>"""
+    out_w = int(round(w * (height_px / float(h))))
+    rgba = svg_to_rgba(svg, out_w, height_px)
+    rgba = apply_paper_stock_grain(rgba, strength=10.0, seed=808, laid_lines=True)
+    return add_cutout_bevel_and_shadow(rgba, bevel_px=1, shadow_offset=(4, 6), shadow_blur=4.0, shadow_opacity=0.42)
+
+
+@lru_cache(maxsize=32)
+def render_cutout_goat(facing: int = -1, brace: int = 0, height_px: int = 210) -> Image.Image:
+    """Render an Anatolian livestock goat in layered Paper Archive cutout style (for Seg 03 & Seg 06)."""
+    ink = PALETTE["charcoal_ink"]
+    w, h = 300, 240
+    flip = "" if facing >= 0 else f"translate({w}, 0) scale(-1, 1)"
+    lean = -brace * 8
+    svg = f"""<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}">
+      {svg_shared_defs("cutout")}
+      <g transform="{flip}">
+        <g transform="translate(140, 140) rotate({lean})">
+          <!-- Four sturdy legs -->
+          <line x1="-54" y1="22" x2="-64" y2="78" stroke="{ink}" stroke-width="6.5" stroke-linecap="round"/>
+          <line x1="-36" y1="22" x2="-42" y2="78" stroke="{PALETTE['charcoal_stone']}" stroke-width="6.5" stroke-linecap="round"/>
+          <line x1="36" y1="22" x2="48" y2="78" stroke="{ink}" stroke-width="6.5" stroke-linecap="round"/>
+          <line x1="52" y1="22" x2="66" y2="78" stroke="{PALETTE['charcoal_stone']}" stroke-width="6.5" stroke-linecap="round"/>
+          <!-- Shaggy parchment-warm wool body -->
+          <path d="M -72 -24 C -68 -48, 48 -52, 68 -22 C 78 6, 68 34, 42 34 L -52 34 C -76 32, -80 0, -72 -24 Z"
+                fill="{PALETTE['parchment_warm']}" stroke="{ink}" stroke-width="3.2"/>
+          <path d="M -72 -18 L -90 -32 L -82 -8 Z" fill="{PALETTE['parchment_warm']}" stroke="{ink}" stroke-width="2.4"/>
+          <!-- Neck, curved horns, beard & horizontal-pupil goat eye -->
+          <g transform="translate(58, -22)">
+            <path d="M -8 12 L 12 -38 L 48 -26 L 44 -8 L 16 14 Z"
+                  fill="{PALETTE['parchment_light']}" stroke="{ink}" stroke-width="3.0" stroke-linejoin="round"/>
+            <path d="M 14 -36 C -6 -66, -34 -64, -42 -44 C -26 -50, -8 -48, 6 -30 Z"
+                  fill="{PALETTE['charcoal_stone']}" stroke="{ink}" stroke-width="2.6"/>
+            <path d="M 34 -8 L 38 14 L 26 4 Z" fill="{PALETTE['charcoal_stone']}" stroke="{ink}" stroke-width="2.0"/>
+            <ellipse cx="26" cy="-24" rx="5.5" ry="4.2" fill="{PALETTE['ochre_glow']}" stroke="{ink}" stroke-width="1.8"/>
+            <rect x="23" y="-25.5" width="6" height="2.6" fill="{ink}"/>
+          </g>
+        </g>
+      </g>
+    </svg>"""
+    out_w = int(round(w * (height_px / float(h))))
+    rgba = svg_to_rgba(svg, out_w, height_px)
+    rgba = apply_paper_stock_grain(rgba, strength=11.0, seed=809, laid_lines=True)
+    return add_cutout_bevel_and_shadow(rgba, bevel_px=1, shadow_offset=(5, 7), shadow_blur=4.5, shadow_opacity=0.42)
+

@@ -62,3 +62,49 @@ def test_v61_micro_expressions_and_four_shot_scales():
     assert f_cut.size == (OUT_W, OUT_H)
     assert f_est.tobytes() != f_cut.tobytes()
 
+
+def test_v7_full_episode_cast_timeline_and_historical_rules():
+    import json
+    from src.paper_archive.characters import CharacterPose, render_cutout_chicken, render_cutout_goat
+    from src.paper_archive.ep001_scenes import load_ep001_timeline, render_ep001_frame
+
+    root = Path(__file__).resolve().parent.parent
+    tl = load_ep001_timeline()
+    assert len(tl["segments"]) == 10
+    assert len(tl["shots"]) == 24
+    assert tl["fps"] == 24
+    assert tl["optical_flow_interpolation"] is False
+
+    # Contiguous frame coverage from 0 to total_frames
+    assert tl["shots"][0]["start_frame"] == 0
+    assert tl["shots"][-1]["end_frame"] == tl["total_frames"]
+    for i in range(1, len(tl["shots"])):
+        assert tl["shots"][i]["start_frame"] == tl["shots"][i - 1]["end_frame"]
+
+    # Candidate E2 narrator & broadcast loudness invariants
+    nar = tl["approved_narrator"]
+    assert nar["elevenlabs_new_credits_consumed"] == 0
+    assert 143.0 <= nar["measured_active_speech_wpm"] <= 152.0
+    assert -17.0 <= nar["integrated_lufs"] <= -15.2
+    assert nar["true_peak_dbtp"] < -1.0
+
+    # New V7 modular outfits & cutout animals
+    for outfit in ("mason_tunic", "villager_1963", "tourist_modern"):
+        spr = render_character_sprite(CharacterPose(outfit=outfit, prop_front="lantern"), style_mode="cutout", height_px=240)
+        assert spr.mode == "RGBA" and spr.height == 240
+    assert render_cutout_chicken(height_px=110).height == 110
+    assert render_cutout_goat(height_px=150).height == 150
+
+    # Verify YouTube metadata excludes unreachable S08 and keeps publish_authorized=False
+    yt = json.loads((root / "episodes/ep001_derinkuyu/exports/youtube_metadata.json").read_text())
+    assert yt["publish_authorized"] is False
+    assert "S08" not in yt["description"]
+    assert "[S10]" in yt["description"] and "[S11]" in yt["description"]
+
+    # Verify distinct 1080p frames across opening surface, winery, and end card
+    f_open = render_ep001_frame(10)
+    f_end = render_ep001_frame(tl["total_frames"] - 5)
+    assert f_open.size == (OUT_W, OUT_H) and f_end.size == (OUT_W, OUT_H)
+    assert f_open.tobytes() != f_end.tobytes()
+
+

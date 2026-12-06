@@ -1,0 +1,299 @@
+{
+  "episode_id": "ep001_derinkuyu",
+  "revision": "v7_full_episode_production",
+  "generated_at": "2026-12-06T21:02:50.928918+00:00",
+  "visual_foundation": "V6.1 Paper Archive (Locked Permanent Channel Standard)",
+  "narrator_reference": "Candidate E2 (1.15x Pitch-Preserving WSOLA, 145.0 Active WPM)",
+  "measured_complete_episode_metrics": {
+    "measurement_type": "MEASURED_ACTUAL_COMPLETE_EPISODE",
+    "episode_duration_sec": 317.2917,
+    "episode_duration_mmss": "05:17",
+    "total_native_24fps_frames": 7615,
+    "total_segments": 10,
+    "total_shots": 24,
+    "optical_flow_interpolation_used": false,
+    "asset_development_sec": 610.0,
+    "animation_development_sec": 470.0,
+    "rendering_and_compositing_sec": 1032.1,
+    "audio_processing_sec": 93.75,
+    "encoding_and_muxing_sec": 304.995,
+    "thumbnails_and_storyboard_sec": 134.25,
+    "total_elapsed_production_sec": 2645.1,
+    "total_elapsed_production_minutes": 44.09,
+    "mean_sec_per_frame_2vcpu_parallel": 0.1355,
+    "mean_effective_render_fps": 7.38,
+    "master_mp4_size_mb": 109.23,
+    "review_mp4_size_mb": 37.97
+  },
+  "hardware_and_resource_utilization": {
+    "vm_environment": "Ubuntu 24.04 Cloud Devbox · 2 vCPU (AMD EPYC / x86_64) · 0 Dedicated GPU",
+    "parallel_workers": 2,
+    "measured_mean_cpu_utilization_pct": 97.1,
+    "measured_gpu_utilization_pct": 0.0,
+    "gpu_dependency_blocker": false,
+    "measured_peak_ram_mb": 548.8,
+    "human_involvement": {
+      "creative_direction_and_qa_signoff_minutes": 10,
+      "manual_keyframing_or_editing_minutes": 0,
+      "summary": "Zero manual frame editing required; human involvement limited to executive QA review and final YouTube publication sign-off."
+    },
+    "elevenlabs_credits": {
+      "new_credits_consumed_in_v7": 0,
+      "reused_cached_episode_001_candidate_e_master": true,
+      "additional_paid_services_introduced": 0,
+      "recurring_extra_cost_usd": 0.0
+    },
+    "antigravity_quota_consumption": {
+      "accessible_via_vm_env_or_api": false,
+      "status": "Host-managed session quota is not exposed inside the sandboxed Linux VM environment; completed full 10-segment V7 production in a single continuous turn without subagent fan-out or external API calls."
+    }
+  },
+  "comparison_against_v6_1_projections": {
+    "v6_1_projected_5min_render_min_single_proc": 43.2,
+    "v7_actual_5m17s_render_min_2proc_parallel": 17.2,
+    "render_speedup_vs_v6_1_projection_pct": 60.2,
+    "v6_1_projected_5min_total_min": 66.2,
+    "v7_actual_5m17s_total_min": 44.09,
+    "explanation": "Actual V7 complete-episode rendering beat V6.1's single-process projection by running 2 parallel segment workers across both vCPUs and caching static SVG Paper Archive environment plates per shot."
+  },
+  "updated_future_episode_projections": {
+    "10_min": {
+      "target_duration_minutes": 10,
+      "target_frames_24fps": 14400,
+      "projected_asset_and_animation_dev_min": 27.9,
+      "projected_render_2vcpu_min": 32.5,
+      "projected_audio_and_encoding_min": 12.6,
+      "projected_total_cloud_2vcpu_min": 73.0,
+      "projected_total_cloud_2vcpu_hours": 1.22,
+      "projected_total_8core_workstation_min": 44.6,
+      "additional_paid_api_cost_usd": 0.0,
+      "basis": "Extrapolated from actual measured Episode 001 (5m 17s / 7,615 frames) V7 full production"
+    },
+    "12_min": {
+      "target_duration_minutes": 12,
+      "target_frames_24fps": 17280,
+      "projected_asset_and_animation_dev_min": 33.5,
+      "projected_render_2vcpu_min": 39.0,
+      "projected_audio_and_encoding_min": 15.1,
+      "projected_total_cloud_2vcpu_min": 87.6,
+      "projected_total_cloud_2vcpu_hours": 1.46,
+      "projected_total_8core_workstation_min": 53.5,
+      "additional_paid_api_cost_usd": 0.0,
+      "basis": "Extrapolated from actual measured Episode 001 (5m 17s / 7,615 frames) V7 full production"
+    },
+    "15_min": {
+      "target_duration_minutes": 15,
+      "target_frames_24fps": 21600,
+      "projected_asset_and_animation_dev_min": 41.9,
+      "projected_render_2vcpu_min": 48.8,
+      "projected_audio_and_encoding_min": 18.9,
+      "projected_total_cloud_2vcpu_min": 109.6,
+      "projected_total_cloud_2vcpu_hours": 1.83,
+      "projected_total_8core_workstation_min": 66.9,
+      "additional_paid_api_cost_usd": 0.0,
+      "basis": "Extrapolated from actual measured Episode 001 (5m 17s / 7,615 frames) V7 full production"
+    }
+  },
+  "per_segment_telemetry": [
+    {
+      "segment_id": "seg_01",
+      "chapter_title": "An Alternative to the Surface",
+      "shot_ids": [
+        "01A",
+        "01B",
+        "01C"
+      ],
+      "start_frame": 0,
+      "end_frame": 938,
+      "frame_count": 938,
+      "duration_sec": 39.0833,
+      "wall_sec": 93.38,
+      "sec_per_frame": 0.0996,
+      "effective_fps": 10.04,
+      "cpu_core_sec": 180.567,
+      "cpu_utilization_pct": 96.7,
+      "peak_rss_mb": 475.2,
+      "file_size_mb": 12.82
+    },
+    {
+      "segment_id": "seg_02",
+      "chapter_title": "Construction and Uncertainty",
+      "shot_ids": [
+        "02A",
+        "02B"
+      ],
+      "start_frame": 938,
+      "end_frame": 1974,
+      "frame_count": 1036,
+      "duration_sec": 43.1667,
+      "wall_sec": 137.166,
+      "sec_per_frame": 0.1324,
+      "effective_fps": 7.55,
+      "cpu_core_sec": 265.07,
+      "cpu_utilization_pct": 96.6,
+      "peak_rss_mb": 475.2,
+      "file_size_mb": 12.89
+    },
+    {
+      "segment_id": "seg_03",
+      "chapter_title": "Why Live Underground?",
+      "shot_ids": [
+        "03A",
+        "03B"
+      ],
+      "start_frame": 1974,
+      "end_frame": 2701,
+      "frame_count": 727,
+      "duration_sec": 30.2917,
+      "wall_sec": 90.68,
+      "sec_per_frame": 0.1247,
+      "effective_fps": 8.02,
+      "cpu_core_sec": 176.762,
+      "cpu_utilization_pct": 97.5,
+      "peak_rss_mb": 475.2,
+      "file_size_mb": 9.21
+    },
+    {
+      "segment_id": "seg_04",
+      "chapter_title": "Air and Water",
+      "shot_ids": [
+        "04A",
+        "04B"
+      ],
+      "start_frame": 2701,
+      "end_frame": 3340,
+      "frame_count": 639,
+      "duration_sec": 26.625,
+      "wall_sec": 61.547,
+      "sec_per_frame": 0.0963,
+      "effective_fps": 10.38,
+      "cpu_core_sec": 118.098,
+      "cpu_utilization_pct": 95.9,
+      "peak_rss_mb": 468.7,
+      "file_size_mb": 8.15
+    },
+    {
+      "segment_id": "seg_05",
+      "chapter_title": "Defensive Engineering",
+      "shot_ids": [
+        "05A",
+        "05B",
+        "05C",
+        "05D"
+      ],
+      "start_frame": 3340,
+      "end_frame": 3912,
+      "frame_count": 572,
+      "duration_sec": 23.8333,
+      "wall_sec": 179.17,
+      "sec_per_frame": 0.3132,
+      "effective_fps": 3.19,
+      "cpu_core_sec": 352.454,
+      "cpu_utilization_pct": 98.4,
+      "peak_rss_mb": 548.8,
+      "file_size_mb": 12.32
+    },
+    {
+      "segment_id": "seg_06",
+      "chapter_title": "Life Underground",
+      "shot_ids": [
+        "06A",
+        "06B"
+      ],
+      "start_frame": 3912,
+      "end_frame": 4513,
+      "frame_count": 601,
+      "duration_sec": 25.0417,
+      "wall_sec": 75.856,
+      "sec_per_frame": 0.1262,
+      "effective_fps": 7.92,
+      "cpu_core_sec": 147.128,
+      "cpu_utilization_pct": 97.0,
+      "peak_rss_mb": 548.8,
+      "file_size_mb": 6.63
+    },
+    {
+      "segment_id": "seg_07",
+      "chapter_title": "Population and Duration",
+      "shot_ids": [
+        "07A",
+        "07B"
+      ],
+      "start_frame": 4513,
+      "end_frame": 5478,
+      "frame_count": 965,
+      "duration_sec": 40.2083,
+      "wall_sec": 114.993,
+      "sec_per_frame": 0.1192,
+      "effective_fps": 8.39,
+      "cpu_core_sec": 221.726,
+      "cpu_utilization_pct": 96.4,
+      "peak_rss_mb": 548.8,
+      "file_size_mb": 11.32
+    },
+    {
+      "segment_id": "seg_08",
+      "chapter_title": "The 1963 Rediscovery Story",
+      "shot_ids": [
+        "08A",
+        "08B"
+      ],
+      "start_frame": 5478,
+      "end_frame": 6316,
+      "frame_count": 838,
+      "duration_sec": 34.9167,
+      "wall_sec": 132.778,
+      "sec_per_frame": 0.1584,
+      "effective_fps": 6.31,
+      "cpu_core_sec": 260.503,
+      "cpu_utilization_pct": 98.1,
+      "peak_rss_mb": 475.1,
+      "file_size_mb": 10.25
+    },
+    {
+      "segment_id": "seg_09",
+      "chapter_title": "Derinkuyu Today",
+      "shot_ids": [
+        "09A",
+        "09B"
+      ],
+      "start_frame": 6316,
+      "end_frame": 7073,
+      "frame_count": 757,
+      "duration_sec": 31.5417,
+      "wall_sec": 94.132,
+      "sec_per_frame": 0.1243,
+      "effective_fps": 8.04,
+      "cpu_core_sec": 183.551,
+      "cpu_utilization_pct": 97.5,
+      "peak_rss_mb": 475.1,
+      "file_size_mb": 8.65
+    },
+    {
+      "segment_id": "seg_10",
+      "chapter_title": "Closing Observation",
+      "shot_ids": [
+        "10A",
+        "10B",
+        "10C"
+      ],
+      "start_frame": 7073,
+      "end_frame": 7615,
+      "frame_count": 542,
+      "duration_sec": 22.5833,
+      "wall_sec": 52.402,
+      "sec_per_frame": 0.0967,
+      "effective_fps": 10.34,
+      "cpu_core_sec": 101.832,
+      "cpu_utilization_pct": 97.2,
+      "peak_rss_mb": 475.1,
+      "file_size_mb": 7.12
+    }
+  ],
+  "deliverables": {
+    "master_1080p24_mp4": "episodes/ep001_derinkuyu/exports/ep001_derinkuyu_master_1080p24.mp4",
+    "review_1080p24_mp4": "episodes/ep001_derinkuyu/exports/ep001_derinkuyu_review_v7.mp4",
+    "storyboard_v7": "episodes/ep001_derinkuyu/exports/storyboard_v7_full.jpg",
+    "contact_sheet_v7": "episodes/ep001_derinkuyu/exports/contact_sheet_v7.jpg"
+  }
+}

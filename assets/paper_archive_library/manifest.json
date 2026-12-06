@@ -67,5 +67,32 @@
     "tuff_strata",
     "ashlar_masonry",
     "woven_cloth"
-  ]
+  ],
+  "library_version": "v7.0_permanent_channel_standard",
+  "updated_at": "2026-12-06T21:03:21.914443+00:00",
+  "modular_outfits": [
+    "keeper_terracotta",
+    "courier_ochre_slate",
+    "provisioner_teal",
+    "mason_tunic",
+    "villager_1963",
+    "tourist_modern"
+  ],
+  "modular_props": [
+    "none",
+    "lantern",
+    "parcel",
+    "calipers",
+    "cup",
+    "goblet",
+    "pickaxe",
+    "trowel",
+    "tablet"
+  ],
+  "cutout_creatures": [
+    "cutout_chicken",
+    "cutout_goat"
+  ],
+  "ep001_scene_plates_count": 15,
+  "ep001_shots_count": 24
 }

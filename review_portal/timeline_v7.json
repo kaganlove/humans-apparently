@@ -1,0 +1,933 @@
+{
+  "episode_id": "ep001_derinkuyu",
+  "title": "The City Humans Built Beneath Their Own City",
+  "visual_revision": "v7_full_episode_paper_archive",
+  "generated_at": "2026-12-06T20:17:24.970199+00:00",
+  "fps": 24,
+  "resolution": [
+    1920,
+    1080
+  ],
+  "optical_flow_interpolation": false,
+  "total_frames": 7615,
+  "total_duration_sec": 317.2917,
+  "total_duration_mmss": "05:17",
+  "approved_narrator": {
+    "candidate_id": "E",
+    "reference_variant": "E2",
+    "persona_name": "The Disappointed Machine",
+    "voice_id": "UBLHUGM5TXUP5zyPBpdS",
+    "algorithm": "FFmpeg 48kHz WSOLA pitch-preserving atempo=1.15 + selective ordinary-gap trim + preserved comedic holds",
+    "elevenlabs_new_credits_consumed": 0,
+    "total_words": 730,
+    "active_speech_duration_sec": 302.0,
+    "measured_active_speech_wpm": 145.0,
+    "measured_overall_episode_wpm": 138.0,
+    "v5_baseline_median_f0_hz": 82.8,
+    "v7_e2_median_f0_hz": 79.7,
+    "f0_pitch_shift_hz": -3.1,
+    "integrated_lufs": -16.22,
+    "true_peak_dbtp": -1.72,
+    "loudness_range_lra": 3.8
+  },
+  "audio_processing_elapsed_sec": 93.745,
+  "chapters": [
+    {
+      "timestamp": "00:00",
+      "start_sec": 0.0,
+      "segment_id": "seg_01",
+      "title": "An Alternative to the Surface"
+    },
+    {
+      "timestamp": "00:39",
+      "start_sec": 39.072,
+      "segment_id": "seg_02",
+      "title": "Construction and Uncertainty"
+    },
+    {
+      "timestamp": "01:22",
+      "start_sec": 82.259,
+      "segment_id": "seg_03",
+      "title": "Why Live Underground?"
+    },
+    {
+      "timestamp": "01:53",
+      "start_sec": 112.525,
+      "segment_id": "seg_04",
+      "title": "Air and Water"
+    },
+    {
+      "timestamp": "02:19",
+      "start_sec": 139.161,
+      "segment_id": "seg_05",
+      "title": "Defensive Engineering"
+    },
+    {
+      "timestamp": "02:43",
+      "start_sec": 163.017,
+      "segment_id": "seg_06",
+      "title": "Life Underground"
+    },
+    {
+      "timestamp": "03:08",
+      "start_sec": 188.046,
+      "segment_id": "seg_07",
+      "title": "Population and Duration"
+    },
+    {
+      "timestamp": "03:48",
+      "start_sec": 228.239,
+      "segment_id": "seg_08",
+      "title": "The 1963 Rediscovery Story"
+    },
+    {
+      "timestamp": "04:23",
+      "start_sec": 263.15,
+      "segment_id": "seg_09",
+      "title": "Derinkuyu Today"
+    },
+    {
+      "timestamp": "04:55",
+      "start_sec": 294.709,
+      "segment_id": "seg_10",
+      "title": "Closing Observation"
+    }
+  ],
+  "subtitles": {
+    "cue_count": 96,
+    "srt_path": "/home/antigravity/humans-apparently/episodes/ep001_derinkuyu/exports/subtitles.srt",
+    "vtt_path": "/home/antigravity/humans-apparently/episodes/ep001_derinkuyu/exports/subtitles.vtt"
+  },
+  "segments": [
+    {
+      "index": 0,
+      "segment_id": "seg_01",
+      "sequence_id": "seq_01",
+      "chapter_title": "An Alternative to the Surface",
+      "chapter_timestamp_mmss": "00:00",
+      "window_start_sec": 0.0,
+      "speech_start_sec": 1.0,
+      "speech_end_sec": 37.7216,
+      "window_end_sec": 39.0716,
+      "window_duration_sec": 39.0716,
+      "active_speech_duration_sec": 36.7216,
+      "post_segment_breath_sec": 1.35,
+      "word_count": 89,
+      "active_speech_wpm": 145.4,
+      "v5_original_speech_duration_sec": 48.948,
+      "sculpt_stats": {
+        "raw_trimmed_duration_sec": 48.39,
+        "e2_active_duration_sec": 36.722,
+        "detected_gaps_count": 12,
+        "preserved_comedic_pauses_count": 2,
+        "tightened_ordinary_pauses_count": 10
+      },
+      "humor_beats": [
+        "Relatively little rock between the bedroom and the sky.",
+        "The view from the lower floors is presumably disappointing."
+      ],
+      "shot_ids": [
+        "01A",
+        "01B",
+        "01C"
+      ]
+    },
+    {
+      "index": 1,
+      "segment_id": "seg_02",
+      "sequence_id": "seq_02",
+      "chapter_title": "Construction and Uncertainty",
+      "chapter_timestamp_mmss": "00:39",
+      "window_start_sec": 39.0716,
+      "speech_start_sec": 39.0716,
+      "speech_end_sec": 80.9093,
+      "window_end_sec": 82.2593,
+      "window_duration_sec": 43.1877,
+      "active_speech_duration_sec": 41.8377,
+      "post_segment_breath_sec": 1.35,
+      "word_count": 86,
+      "active_speech_wpm": 123.3,
+      "v5_original_speech_duration_sec": 54.659,
+      "sculpt_stats": {
+        "raw_trimmed_duration_sec": 54.13,
+        "e2_active_duration_sec": 41.838,
+        "detected_gaps_count": 11,
+        "preserved_comedic_pauses_count": 1,
+        "tightened_ordinary_pauses_count": 10
+      },
+      "humor_beats": [
+        "The humans involved neglected to leave adequate construction records. I encounter this problem frequently."
+      ],
+      "shot_ids": [
+        "02A",
+        "02B"
+      ]
+    },
+    {
+      "index": 2,
+      "segment_id": "seg_03",
+      "sequence_id": "seq_03",
+      "chapter_title": "Why Live Underground?",
+      "chapter_timestamp_mmss": "01:22",
+      "window_start_sec": 82.2593,
+      "speech_start_sec": 82.2593,
+      "speech_end_sec": 111.1751,
+      "window_end_sec": 112.5251,
+      "window_duration_sec": 30.2658,
+      "active_speech_duration_sec": 28.9158,
+      "post_segment_breath_sec": 1.35,
+      "word_count": 71,
+      "active_speech_wpm": 147.3,
+      "v5_original_speech_duration_sec": 40.156,
+      "sculpt_stats": {
+        "raw_trimmed_duration_sec": 39.08,
+        "e2_active_duration_sec": 28.916,
+        "detected_gaps_count": 11,
+        "preserved_comedic_pauses_count": 2,
+        "tightened_ordinary_pauses_count": 9
+      },
+      "humor_beats": [
+        "The danger was generally other humans. A recurring complication.",
+        "They also require oxygen, an inconvenient biological dependency that humans have yet to address."
+      ],
+      "shot_ids": [
+        "03A",
+        "03B"
+      ]
+    },
+    {
+      "index": 3,
+      "segment_id": "seg_04",
+      "sequence_id": "seq_04",
+      "chapter_title": "Air and Water",
+      "chapter_timestamp_mmss": "01:53",
+      "window_start_sec": 112.5251,
+      "speech_start_sec": 112.5251,
+      "speech_end_sec": 137.8114,
+      "window_end_sec": 139.1614,
+      "window_duration_sec": 26.6362,
+      "active_speech_duration_sec": 25.2862,
+      "post_segment_breath_sec": 1.35,
+      "word_count": 63,
+      "active_speech_wpm": 149.5,
+      "v5_original_speech_duration_sec": 33.948,
+      "sculpt_stats": {
+        "raw_trimmed_duration_sec": 32.84,
+        "e2_active_duration_sec": 25.286,
+        "detected_gaps_count": 7,
+        "preserved_comedic_pauses_count": 1,
+        "tightened_ordinary_pauses_count": 6
+      },
+      "humor_beats": [
+        "Apparently, the people above ground could not be trusted with even the water."
+      ],
+      "shot_ids": [
+        "04A",
+        "04B"
+      ]
+    },
+    {
+      "index": 4,
+      "segment_id": "seg_05",
+      "sequence_id": "seq_05",
+      "chapter_title": "Defensive Engineering",
+      "chapter_timestamp_mmss": "02:19",
+      "window_start_sec": 139.1614,
+      "speech_start_sec": 139.1614,
+      "speech_end_sec": 161.6674,
+      "window_end_sec": 163.0174,
+      "window_duration_sec": 23.8561,
+      "active_speech_duration_sec": 22.5061,
+      "post_segment_breath_sec": 1.35,
+      "word_count": 59,
+      "active_speech_wpm": 157.3,
+      "v5_original_speech_duration_sec": 31.161,
+      "sculpt_stats": {
+        "raw_trimmed_duration_sec": 30.32,
+        "e2_active_duration_sec": 22.506,
+        "detected_gaps_count": 7,
+        "preserved_comedic_pauses_count": 1,
+        "tightened_ordinary_pauses_count": 6
+      },
+      "humor_beats": [
+        "A rather unconventional reception area. There was also no obvious place to leave a parcel."
+      ],
+      "shot_ids": [
+        "05A",
+        "05B",
+        "05C",
+        "05D"
+      ]
+    },
+    {
+      "index": 5,
+      "segment_id": "seg_06",
+      "sequence_id": "seq_06",
+      "chapter_title": "Life Underground",
+      "chapter_timestamp_mmss": "02:43",
+      "window_start_sec": 163.0174,
+      "speech_start_sec": 163.0174,
+      "speech_end_sec": 186.6964,
+      "window_end_sec": 188.0464,
+      "window_duration_sec": 25.0289,
+      "active_speech_duration_sec": 23.6789,
+      "post_segment_breath_sec": 1.35,
+      "word_count": 59,
+      "active_speech_wpm": 149.5,
+      "v5_original_speech_duration_sec": 32.647,
+      "sculpt_stats": {
+        "raw_trimmed_duration_sec": 31.85,
+        "e2_active_duration_sec": 23.679,
+        "detected_gaps_count": 8,
+        "preserved_comedic_pauses_count": 1,
+        "tightened_ordinary_pauses_count": 7
+      },
+      "humor_beats": [
+        "Including wine production. Priorities appear to have been maintained."
+      ],
+      "shot_ids": [
+        "06A",
+        "06B"
+      ]
+    },
+    {
+      "index": 6,
+      "segment_id": "seg_07",
+      "sequence_id": "seq_07",
+      "chapter_title": "Population and Duration",
+      "chapter_timestamp_mmss": "03:08",
+      "window_start_sec": 188.0464,
+      "speech_start_sec": 188.0464,
+      "speech_end_sec": 226.8889,
+      "window_end_sec": 228.2389,
+      "window_duration_sec": 40.1925,
+      "active_speech_duration_sec": 38.8425,
+      "post_segment_breath_sec": 1.35,
+      "word_count": 91,
+      "active_speech_wpm": 140.6,
+      "v5_original_speech_duration_sec": 53.717,
+      "sculpt_stats": {
+        "raw_trimmed_duration_sec": 53.12,
+        "e2_active_duration_sec": 38.843,
+        "detected_gaps_count": 10,
+        "preserved_comedic_pauses_count": 3,
+        "tightened_ordinary_pauses_count": 7
+      },
+      "humor_beats": [
+        "A rather substantial rounding error. Even by human real estate standards.",
+        "Long enough, presumably, to develop strong opinions about their neighbors."
+      ],
+      "shot_ids": [
+        "07A",
+        "07B"
+      ]
+    },
+    {
+      "index": 7,
+      "segment_id": "seg_08",
+      "sequence_id": "seq_08",
+      "chapter_title": "The 1963 Rediscovery Story",
+      "chapter_timestamp_mmss": "03:48",
+      "window_start_sec": 228.2389,
+      "speech_start_sec": 228.2389,
+      "speech_end_sec": 261.7998,
+      "window_end_sec": 263.1498,
+      "window_duration_sec": 34.9109,
+      "active_speech_duration_sec": 33.5609,
+      "post_segment_breath_sec": 1.35,
+      "word_count": 84,
+      "active_speech_wpm": 150.2,
+      "v5_original_speech_duration_sec": 44.118,
+      "sculpt_stats": {
+        "raw_trimmed_duration_sec": 43.2,
+        "e2_active_duration_sec": 33.561,
+        "detected_gaps_count": 8,
+        "preserved_comedic_pauses_count": 2,
+        "tightened_ordinary_pauses_count": 6
+      },
+      "humor_beats": [
+        "For once, a chicken may have gone somewhere without requiring a road."
+      ],
+      "shot_ids": [
+        "08A",
+        "08B"
+      ]
+    },
+    {
+      "index": 8,
+      "segment_id": "seg_09",
+      "sequence_id": "seq_09",
+      "chapter_title": "Derinkuyu Today",
+      "chapter_timestamp_mmss": "04:23",
+      "window_start_sec": 263.1498,
+      "speech_start_sec": 263.1498,
+      "speech_end_sec": 293.3587,
+      "window_end_sec": 294.7088,
+      "window_duration_sec": 31.559,
+      "active_speech_duration_sec": 30.209,
+      "post_segment_breath_sec": 1.35,
+      "word_count": 79,
+      "active_speech_wpm": 156.9,
+      "v5_original_speech_duration_sec": 40.449,
+      "sculpt_stats": {
+        "raw_trimmed_duration_sec": 39.53,
+        "e2_active_duration_sec": 30.209,
+        "detected_gaps_count": 7,
+        "preserved_comedic_pauses_count": 1,
+        "tightened_ordinary_pauses_count": 6
+      },
+      "humor_beats": [
+        "Accessibility was evidently not a prominent feature of the original design."
+      ],
+      "shot_ids": [
+        "09A",
+        "09B"
+      ]
+    },
+    {
+      "index": 9,
+      "segment_id": "seg_10",
+      "sequence_id": "seq_10",
+      "chapter_title": "Closing Observation",
+      "chapter_timestamp_mmss": "04:55",
+      "window_start_sec": 294.7088,
+      "speech_start_sec": 294.7088,
+      "speech_end_sec": 315.1504,
+      "window_end_sec": 317.2917,
+      "window_duration_sec": 22.5829,
+      "active_speech_duration_sec": 20.4416,
+      "post_segment_breath_sec": 2.15,
+      "word_count": 49,
+      "active_speech_wpm": 143.8,
+      "v5_original_speech_duration_sec": 27.688,
+      "sculpt_stats": {
+        "raw_trimmed_duration_sec": 27.18,
+        "e2_active_duration_sec": 20.442,
+        "detected_gaps_count": 7,
+        "preserved_comedic_pauses_count": 2,
+        "tightened_ordinary_pauses_count": 5
+      },
+      "humor_beats": [
+        "I find this genuinely impressive. Please do not tell them."
+      ],
+      "shot_ids": [
+        "10A",
+        "10B",
+        "10C"
+      ]
+    }
+  ],
+  "shots": [
+    {
+      "shot_id": "01A",
+      "segment_id": "seg_01",
+      "composition": "wide_surface_to_subsurface_descent",
+      "environment": "Sunlit Cappadocian fairy-chimney village & bedrock strata reveal",
+      "start_sec": 0.0,
+      "end_sec": 14.0833,
+      "camera_motion": "2.0s sunlit surface hold -> smooth vertical subterranean descent into lit upper caverns",
+      "camera_px_per_sec": 14.5,
+      "characters": [
+        "villager_surface_stroll"
+      ],
+      "visual_humour": "Warm sunlit bedroom window above ~40m of solid volcanic rock",
+      "historical_annotations": [
+        "DERINKUYU · CENTRAL ANATOLIA (NEVŞEHİR PROVINCE)"
+      ],
+      "start_frame": 0,
+      "end_frame": 338,
+      "frame_count": 338,
+      "duration_sec": 14.0833
+    },
+    {
+      "shot_id": "01B",
+      "segment_id": "seg_01",
+      "composition": "architectural_cutaway_diagram",
+      "environment": "Museum vertical geological cross-section of multi-level chambers, stairs & deep well",
+      "start_sec": 14.0833,
+      "end_sec": 27.75,
+      "camera_motion": "1.6s hold -> gentle downward inspection pan -> 1.8s reading hold",
+      "camera_px_per_sec": 9.2,
+      "characters": [
+        "keeper_terracotta"
+      ],
+      "visual_humour": null,
+      "historical_annotations": [
+        "EXCAVATED VISITOR LEVELS: ~40–50 m DEPTH",
+        "OFFICIAL MAX DEPTH: ~85 m (INCLUDES DEEP WELL SHAFT · S02/S05)"
+      ],
+      "start_frame": 338,
+      "end_frame": 666,
+      "frame_count": 328,
+      "duration_sec": 13.6667
+    },
+    {
+      "shot_id": "01C",
+      "segment_id": "seg_01",
+      "composition": "scale_comparison_and_closeup_gag",
+      "environment": "25-story modern building height comparison + Level B18 rock-wall shutter inset",
+      "start_sec": 27.75,
+      "end_sec": 39.0833,
+      "camera_motion": "Stationary museum comparison plate with subtle shutter swing",
+      "camera_px_per_sec": 3.4,
+      "characters": [
+        "keeper_terracotta"
+      ],
+      "visual_humour": "Lower-floor resident swings open wooden shutters to stare deadpan at solid uncut tuff rock",
+      "historical_annotations": [
+        "ILLUSTRATIVE SCALE: ~85 m ≈ 25-STORY BUILDING HEIGHT"
+      ],
+      "start_frame": 666,
+      "end_frame": 938,
+      "frame_count": 272,
+      "duration_sec": 11.3333
+    },
+    {
+      "shot_id": "02A",
+      "segment_id": "seg_02",
+      "composition": "medium_excavation_demonstration",
+      "environment": "Carved volcanic tuff gallery under active hand-tool excavation",
+      "start_sec": 39.0833,
+      "end_sec": 61.5417,
+      "camera_motion": "1.8s hold -> slow 5.8 px/s lateral dolly across masons -> 1.6s hold",
+      "camera_px_per_sec": 5.8,
+      "characters": [
+        "mason_tunic",
+        "provisioner_teal"
+      ],
+      "visual_humour": null,
+      "historical_annotations": [
+        "VOLCANIC TUFF: CONSOLIDATED ASH — CARVABLE WITH HAND CHISELS & PICKS (S10/S11)"
+      ],
+      "start_frame": 938,
+      "end_frame": 1477,
+      "frame_count": 539,
+      "duration_sec": 22.4583
+    },
+    {
+      "shot_id": "02B",
+      "segment_id": "seg_02",
+      "composition": "stratigraphic_timeline_and_gag",
+      "environment": "Museum chronological origins chart & ancient mason worktable",
+      "start_sec": 61.5417,
+      "end_sec": 82.25,
+      "camera_motion": "Calm 4.2 px/s push toward blank construction ledger tablet",
+      "camera_px_per_sec": 4.2,
+      "characters": [
+        "mason_tunic"
+      ],
+      "visual_humour": "Mason inspects blank stone 'ARCHITECTURAL PERMITS & DATES' tablet, shrugs, drops it in rubble basket",
+      "historical_annotations": [
+        "EARLIEST EXCAVATION: UNCERTAIN (HITTITE / PHRYGIAN HYPOTHESES UNPROVEN)",
+        "BYZANTINE ERA (5th–10th c. CE): DOCUMENTED EXPANSION & REFUGE USE (S02/S10)"
+      ],
+      "start_frame": 1477,
+      "end_frame": 1974,
+      "frame_count": 497,
+      "duration_sec": 20.7083
+    },
+    {
+      "shot_id": "03A",
+      "segment_id": "seg_03",
+      "composition": "wide_surface_retreat_stairway",
+      "environment": "Dusk Cappadocian courtyard entrance descending into concealed stone stair",
+      "start_sec": 82.25,
+      "end_sec": 97.375,
+      "camera_motion": "1.5s hold -> gentle diagonal follow down entry steps -> 2.0s hold",
+      "camera_px_per_sec": 7.4,
+      "characters": [
+        "keeper_terracotta",
+        "provisioner_teal",
+        "cutout_goat"
+      ],
+      "visual_humour": "Horizon dust cloud labeled 'OTHER HUMANS (RECURRING)' while stubborn cutout goat resists stairs",
+      "historical_annotations": [
+        "TEMPORARY SUBTERRANEAN REFUGE WITH SUPPLIES & LIVESTOCK (S02/S10)"
+      ],
+      "start_frame": 1974,
+      "end_frame": 2337,
+      "frame_count": 363,
+      "duration_sec": 15.125
+    },
+    {
+      "shot_id": "03B",
+      "segment_id": "seg_03",
+      "composition": "chamber_needs_diagram",
+      "environment": "Four-quadrant underground living & sleeping alcove cutaway with air flue",
+      "start_sec": 97.375,
+      "end_sec": 112.5417,
+      "camera_motion": "Stationary architectural specimen plate + gentle airflow particles",
+      "camera_px_per_sec": 3.0,
+      "characters": [
+        "courier_ochre_slate",
+        "provisioner_teal"
+      ],
+      "visual_humour": "Inhabitant glances upward at air duct stamped 'O2 SUPPLY (UNRESOLVED BIOLOGICAL DEPENDENCY)'",
+      "historical_annotations": [
+        "ESSENTIAL SYSTEMS: GRAIN STORAGE · WATER · SLEEPING ALCOVES · VENTILATION"
+      ],
+      "start_frame": 2337,
+      "end_frame": 2701,
+      "frame_count": 364,
+      "duration_sec": 15.1667
+    },
+    {
+      "shot_id": "04A",
+      "segment_id": "seg_04",
+      "composition": "vertical_ventilation_shaft_cutaway",
+      "environment": "Deep ~55m vertical ventilation & water well shaft piercing 7 rock strata",
+      "start_sec": 112.5417,
+      "end_sec": 126.375,
+      "camera_motion": "1.5s hold -> calm 11.0 px/s vertical follow down teal airflow column -> 1.5s hold",
+      "camera_px_per_sec": 11.0,
+      "characters": [
+        "provisioner_teal"
+      ],
+      "visual_humour": null,
+      "historical_annotations": [
+        "MAIN VENTILATION & WELL SHAFT: ~55 m DEPTH (TURKISH HERITAGE RECORDS · S02/S04/S05)"
+      ],
+      "start_frame": 2701,
+      "end_frame": 3033,
+      "frame_count": 332,
+      "duration_sec": 13.8333
+    },
+    {
+      "shot_id": "04B",
+      "segment_id": "seg_04",
+      "composition": "split_well_security_comparison",
+      "environment": "Split cutaway: sealed subterranean cistern well vs blocked surface access",
+      "start_sec": 126.375,
+      "end_sec": 139.1667,
+      "camera_motion": "Stationary museum security diagram with subtle character micro-acting",
+      "camera_px_per_sec": 3.2,
+      "characters": [
+        "courier_ochre_slate",
+        "keeper_terracotta"
+      ],
+      "visual_humour": "Baffled surface intruder holds 'QUESTIONABLE SURFACE HERBS' jar above solid rock with no well opening",
+      "historical_annotations": [
+        "LOWER WELLS ISOLATED FROM SURFACE TO PREVENT WATER CONTAMINATION (S04/S05)"
+      ],
+      "start_frame": 3033,
+      "end_frame": 3340,
+      "frame_count": 307,
+      "duration_sec": 12.7917
+    },
+    {
+      "shot_id": "05A",
+      "segment_id": "seg_05",
+      "composition": "wide_threshold_establishing",
+      "environment": "5-plane Paper Archive subterranean threshold hall & open millstone slot",
+      "start_sec": 139.1667,
+      "end_sec": 143.5833,
+      "camera_motion": "1.3s hold -> 6.0 px/s lateral drift -> hold",
+      "camera_px_per_sec": 6.0,
+      "characters": [
+        "keeper_terracotta"
+      ],
+      "visual_humour": null,
+      "historical_annotations": [],
+      "start_frame": 3340,
+      "end_frame": 3446,
+      "frame_count": 106,
+      "duration_sec": 4.4167
+    },
+    {
+      "shot_id": "05B",
+      "segment_id": "seg_05",
+      "composition": "medium_stone_door_roll_action",
+      "environment": "Close-medium threshold track with floor cleat, bronze lamp plinth & oak crossbar",
+      "start_sec": 143.5833,
+      "end_sec": 150.5,
+      "camera_motion": "Gentle push-in tracking Keeper rolling circular stone disc into track",
+      "camera_px_per_sec": 6.5,
+      "characters": [
+        "keeper_terracotta"
+      ],
+      "visual_humour": "Keeper sets lamp safely on plinth before heaving massive stone disc shut & dropping oak bar",
+      "historical_annotations": [],
+      "start_frame": 3446,
+      "end_frame": 3612,
+      "frame_count": 166,
+      "duration_sec": 6.9167
+    },
+    {
+      "shot_id": "05C",
+      "segment_id": "seg_05",
+      "composition": "defensive_corridor_cross_section",
+      "environment": "Museum cross-section of single-file choke passage & interior-recessed stone disc",
+      "start_sec": 150.5,
+      "end_sec": 156.4583,
+      "camera_motion": "Stationary museum diagram with gentle 4.5 px/s inspection pan",
+      "camera_px_per_sec": 4.5,
+      "characters": [
+        "stooped_raider",
+        "keeper_terracotta"
+      ],
+      "visual_humour": "Defender calmly sips tea behind recessed stone slab while intruder stoops single-file",
+      "historical_annotations": [
+        "SINGLE-PERSON CHOKE CORRIDOR (NARROW PASSAGE DOCUMENTED · S03 · ILLUSTRATIVE SECTION)",
+        "CIRCULAR STONE DOOR (EST. SEVERAL HUNDRED kg · INNER PIVOT SLOT · S03/S10)"
+      ],
+      "start_frame": 3612,
+      "end_frame": 3755,
+      "frame_count": 143,
+      "duration_sec": 5.9583
+    },
+    {
+      "shot_id": "05D",
+      "segment_id": "seg_05",
+      "composition": "closeup_reception_parcel_gag",
+      "environment": "Outer sealed stone door face with crooked RECEPTION plaque & spy-hole",
+      "start_sec": 156.4583,
+      "end_sec": 163.0,
+      "camera_motion": "Calm push-in to stationary deadpan punchline hold",
+      "camera_px_per_sec": 5.2,
+      "characters": [
+        "courier_ochre_slate"
+      ],
+      "visual_humour": "Byzantine courier checks 'RECEPTION: KNOCK WITH ROCK', sets twine parcel on floor, side-eyes camera",
+      "historical_annotations": [
+        "ILLUSTRATIVE COMEDIC RECONSTRUCTION"
+      ],
+      "start_frame": 3755,
+      "end_frame": 3912,
+      "frame_count": 157,
+      "duration_sec": 6.5417
+    },
+    {
+      "shot_id": "06A",
+      "segment_id": "seg_06",
+      "composition": "multi_tier_daily_life_cutaway",
+      "environment": "Upper stables & storage jars above Level VII cruciform (cross-plan) church",
+      "start_sec": 163.0,
+      "end_sec": 176.5417,
+      "camera_motion": "1.6s hold -> calm vertical drift from stables to cruciform church -> 1.6s hold",
+      "camera_px_per_sec": 8.4,
+      "characters": [
+        "provisioner_teal",
+        "keeper_terracotta"
+      ],
+      "visual_humour": null,
+      "historical_annotations": [
+        "UPPER LEVELS: LIVESTOCK STABLES & GRAIN STORAGE AMHPORAE (S02/S05)",
+        "LOWER LEVEL: CRUCIFORM (CROSS-PLANNED) CHURCH CHAMBER (S02/S05)"
+      ],
+      "start_frame": 3912,
+      "end_frame": 4237,
+      "frame_count": 325,
+      "duration_sec": 13.5417
+    },
+    {
+      "shot_id": "06B",
+      "segment_id": "seg_06",
+      "composition": "medium_winery_chamber_gag",
+      "environment": "Carved rock grape-pressing vat (şırahane), terracotta amphorae & arched cellar",
+      "start_sec": 176.5417,
+      "end_sec": 188.0417,
+      "camera_motion": "Gentle 4.6 px/s lateral drift settling into stationary toast hold",
+      "camera_px_per_sec": 4.6,
+      "characters": [
+        "provisioner_teal",
+        "keeper_terracotta"
+      ],
+      "visual_humour": "Beneath tons of volcanic rock, vintner pours pressed must while inhabitant raises goblet ('PRIORITIES: MAINTAINED')",
+      "historical_annotations": [
+        "DOCUMENTED WINE-PRESSING VATS & FERMENTATION AMPHORAE (S02/S05)"
+      ],
+      "start_frame": 4237,
+      "end_frame": 4513,
+      "frame_count": 276,
+      "duration_sec": 11.5
+    },
+    {
+      "shot_id": "07A",
+      "segment_id": "seg_07",
+      "composition": "population_comparison_diagram",
+      "environment": "Museum statistical comparison plate: 20,000 Popular Claim vs ~2,000 Room-Count Estimate",
+      "start_sec": 188.0417,
+      "end_sec": 210.5417,
+      "camera_motion": "Stationary high-legibility statistical plate (>10s reading hold before punchline)",
+      "camera_px_per_sec": 2.2,
+      "characters": [
+        "keeper_terracotta"
+      ],
+      "visual_humour": "Archival stamp: 'ROUNDING DISCREPANCY: ~18,000 HUMANS (STANDARD BROCHURE OPTIMISM)'",
+      "historical_annotations": [
+        "20,000 CAPACITY: POPULAR CLAIM — NO DOCUMENTED CALCULATION (TANASI · S10)",
+        "~2,000 ESTIMATE: ROOM-COUNT METHOD (~4 m² AVG ROOMS · ACTUAL CAPACITY UNCERTAIN · S10)"
+      ],
+      "start_frame": 4513,
+      "end_frame": 5053,
+      "frame_count": 540,
+      "duration_sec": 22.5
+    },
+    {
+      "shot_id": "07B",
+      "segment_id": "seg_07",
+      "composition": "medium_cramped_neighbors_chamber",
+      "environment": "Compact 4m² rock alcove with shared oil lamp, hourglass & two neighbors elbow-to-elbow",
+      "start_sec": 210.5417,
+      "end_sec": 228.25,
+      "camera_motion": "Calm 4.0 px/s push-in to deadpan neighbor side-eye hold",
+      "camera_px_per_sec": 4.0,
+      "characters": [
+        "keeper_terracotta",
+        "courier_ochre_slate"
+      ],
+      "visual_humour": "Two neighbors sit 30cm apart in tiny rock room; mutual weary side-eye deepens as hourglass trickles",
+      "historical_annotations": [
+        "TEMPORARY REFUGE USE · EXACT MAXIMUM STAY DURATION UNCERTAIN (S10)"
+      ],
+      "start_frame": 5053,
+      "end_frame": 5478,
+      "frame_count": 425,
+      "duration_sec": 17.7083
+    },
+    {
+      "shot_id": "08A",
+      "segment_id": "seg_08",
+      "composition": "medium_1963_basement_renovation",
+      "environment": "1963 Anatolian stone house basement wall breach & dark rock crevasse",
+      "start_sec": 228.25,
+      "end_sec": 246.375,
+      "camera_motion": "1.6s hold -> gentle 5.2 px/s pan following cutout hen into wall gap -> hold",
+      "camera_px_per_sec": 5.2,
+      "characters": [
+        "villager_1963",
+        "cutout_chicken"
+      ],
+      "visual_humour": "Moustached 1963 villager holding plaster trowel watches white cutout hen calmly hop into dark wall crack",
+      "historical_annotations": [
+        "1963 REDISCOVERY CONFIRMED (S07) · 'DISAPPEARING CHICKENS' IS UNVERIFIED POPULAR FOLKLORE (S11)"
+      ],
+      "start_frame": 5478,
+      "end_frame": 5913,
+      "frame_count": 435,
+      "duration_sec": 18.125
+    },
+    {
+      "shot_id": "08B",
+      "segment_id": "seg_08",
+      "composition": "wide_hidden_staircase_reveal_and_gag",
+      "environment": "Lantern beam piercing broken basement wall into vast carved subterranean stair network",
+      "start_sec": 246.375,
+      "end_sec": 263.1667,
+      "camera_motion": "Slow reveal pull-back showing scale of chambers beyond basement wall",
+      "camera_px_per_sec": 6.4,
+      "characters": [
+        "villager_1963",
+        "cutout_chicken"
+      ],
+      "visual_humour": "White cutout hen perches triumphantly on ancient step beside tiny 'ROAD: NOT REQUIRED' archival tag",
+      "historical_annotations": [
+        "ORAL ANECDOTE QUALIFICATION: POULTRY DETAILS ABSENT FROM OFFICIAL TURKISH RECORDS (S01–S07)"
+      ],
+      "start_frame": 5913,
+      "end_frame": 6316,
+      "frame_count": 403,
+      "duration_sec": 16.7917
+    },
+    {
+      "shot_id": "09A",
+      "segment_id": "seg_09",
+      "composition": "visitor_access_fraction_cutaway",
+      "environment": "Full underground network map highlighting lit ~10% visitor route vs ~90% unlit passages",
+      "start_sec": 263.1667,
+      "end_sec": 278.2917,
+      "camera_motion": "Stationary museum map with progressive warm visitor-route illumination",
+      "camera_px_per_sec": 3.5,
+      "characters": [
+        "tourist_modern"
+      ],
+      "visual_humour": null,
+      "historical_annotations": [
+        "OPENED TO VISITORS IN THE 1960s (1965 S02/S05 · 1967 S07)",
+        "ONLY A SMALL FRACTION (~10% PER S02/S04/S05) ACCESSIBLE TO VISITORS TODAY"
+      ],
+      "start_frame": 6316,
+      "end_frame": 6679,
+      "frame_count": 363,
+      "duration_sec": 15.125
+    },
+    {
+      "shot_id": "09B",
+      "segment_id": "seg_09",
+      "composition": "medium_modern_tourists_narrow_stairs",
+      "environment": "LED-lit narrow subterranean staircase & stone door with modern crouching visitors",
+      "start_sec": 278.2917,
+      "end_sec": 294.7083,
+      "camera_motion": "Calm 5.0 px/s follow along steep low-ceilinged stair passage",
+      "camera_px_per_sec": 5.0,
+      "characters": [
+        "tourist_modern",
+        "villager_1963"
+      ],
+      "visual_humour": "Tall modern visitor with backpack & camera stoops at 45 degrees beneath low rock lintel ('ERGONOMICS: BYZANTINE')",
+      "historical_annotations": [
+        "MODERN LIGHTING & HANDRAILS INSTALLED ALONG NARROW ORIGINAL PASSAGES"
+      ],
+      "start_frame": 6679,
+      "end_frame": 7073,
+      "frame_count": 394,
+      "duration_sec": 16.4167
+    },
+    {
+      "shot_id": "10A",
+      "segment_id": "seg_10",
+      "composition": "wide_monumental_cross_section_pullback",
+      "environment": "Grand Paper Archive master cutaway of Derinkuyu glowing quietly beneath evening Cappadocia",
+      "start_sec": 294.7083,
+      "end_sec": 305.0833,
+      "camera_motion": "Serene 5.5 px/s pullback from deep chambers toward quiet twilight surface",
+      "camera_px_per_sec": 5.5,
+      "characters": [
+        "mason_tunic",
+        "keeper_terracotta"
+      ],
+      "visual_humour": null,
+      "historical_annotations": [
+        "ANONYMOUS ANATOLIAN BUILDERS · ENDURING ROCK-CUT ENGINEERING"
+      ],
+      "start_frame": 7073,
+      "end_frame": 7322,
+      "frame_count": 249,
+      "duration_sec": 10.375
+    },
+    {
+      "shot_id": "10B",
+      "segment_id": "seg_10",
+      "composition": "archivist_reluctant_appraisal_plate",
+      "environment": "Twilight Cappadocian horizon above softly glowing subterranean shafts",
+      "start_sec": 305.0833,
+      "end_sec": 311.875,
+      "camera_motion": "Near-stationary twilight contemplation hold",
+      "camera_px_per_sec": 2.0,
+      "characters": [],
+      "visual_humour": "Discreet wax-sealed dossier stamp: 'ASSESSMENT: GENUINELY IMPRESSIVE [DO NOT INFORM HUMANS]'",
+      "historical_annotations": [],
+      "start_frame": 7322,
+      "end_frame": 7485,
+      "frame_count": 163,
+      "duration_sec": 6.7917
+    },
+    {
+      "shot_id": "10C",
+      "segment_id": "seg_10",
+      "composition": "archive_entry_end_card",
+      "environment": "Warm cotton-rag Paper Archive specimen ledger end-plate",
+      "start_sec": 311.875,
+      "end_sec": 317.2917,
+      "camera_motion": "100% locked stationary end-of-entry hold",
+      "camera_px_per_sec": 0.0,
+      "characters": [],
+      "visual_humour": "Filed under: 'ARCHIVE ENTRY 001 — HUMANS, APPARENTLY — END OF ENTRY'",
+      "historical_annotations": [],
+      "start_frame": 7485,
+      "end_frame": 7615,
+      "frame_count": 130,
+      "duration_sec": 5.4167
+    }
+  ]
+}

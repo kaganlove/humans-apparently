@@ -1,0 +1,83 @@
+{
+  "candidate_id": "E",
+  "reference_variant": "E2",
+  "persona_name": "The Disappointed Machine",
+  "voice_id": "UBLHUGM5TXUP5zyPBpdS",
+  "algorithm": "FFmpeg 48kHz WSOLA pitch-preserving atempo=1.15 + selective ordinary-gap trim + preserved comedic holds",
+  "elevenlabs_new_credits_consumed": 0,
+  "total_words": 730,
+  "active_speech_duration_sec": 302.0,
+  "measured_active_speech_wpm": 145.0,
+  "measured_overall_episode_wpm": 138.0,
+  "v5_baseline_median_f0_hz": 82.8,
+  "v7_e2_median_f0_hz": 79.7,
+  "f0_pitch_shift_hz": -3.1,
+  "integrated_lufs": -16.22,
+  "true_peak_dbtp": -1.72,
+  "loudness_range_lra": 3.8,
+  "audio_processing_elapsed_sec": 93.745,
+  "wav_master": "episodes/ep001_derinkuyu/exports/narration_e2_master.wav",
+  "mp3_master": "episodes/ep001_derinkuyu/exports/narration_e2_master.mp3",
+  "chapters": [
+    {
+      "timestamp": "00:00",
+      "start_sec": 0.0,
+      "segment_id": "seg_01",
+      "title": "An Alternative to the Surface"
+    },
+    {
+      "timestamp": "00:39",
+      "start_sec": 39.072,
+      "segment_id": "seg_02",
+      "title": "Construction and Uncertainty"
+    },
+    {
+      "timestamp": "01:22",
+      "start_sec": 82.259,
+      "segment_id": "seg_03",
+      "title": "Why Live Underground?"
+    },
+    {
+      "timestamp": "01:53",
+      "start_sec": 112.525,
+      "segment_id": "seg_04",
+      "title": "Air and Water"
+    },
+    {
+      "timestamp": "02:19",
+      "start_sec": 139.161,
+      "segment_id": "seg_05",
+      "title": "Defensive Engineering"
+    },
+    {
+      "timestamp": "02:43",
+      "start_sec": 163.017,
+      "segment_id": "seg_06",
+      "title": "Life Underground"
+    },
+    {
+      "timestamp": "03:08",
+      "start_sec": 188.046,
+      "segment_id": "seg_07",
+      "title": "Population and Duration"
+    },
+    {
+      "timestamp": "03:48",
+      "start_sec": 228.239,
+      "segment_id": "seg_08",
+      "title": "The 1963 Rediscovery Story"
+    },
+    {
+      "timestamp": "04:23",
+      "start_sec": 263.15,
+      "segment_id": "seg_09",
+      "title": "Derinkuyu Today"
+    },
+    {
+      "timestamp": "04:55",
+      "start_sec": 294.709,
+      "segment_id": "seg_10",
+      "title": "Closing Observation"
+    }
+  ]
+}
