@@ -43,7 +43,8 @@ PROJECT_ROOT = Path(__file__).resolve().parent.parent.parent
 
 @lru_cache(maxsize=1)
 def load_ep001_timeline() -> Dict[str, Any]:
-    tl_path = PROJECT_ROOT / "episodes" / "ep001_derinkuyu" / "exports" / "timeline.json"
+    v7_preserved = PROJECT_ROOT / "review_portal" / "timeline_v7.json"
+    tl_path = v7_preserved if v7_preserved.exists() else (PROJECT_ROOT / "episodes" / "ep001_derinkuyu" / "exports" / "timeline.json")
     return json.loads(tl_path.read_text(encoding="utf-8"))
 
 

@@ -143,4 +143,64 @@ def test_v71_entertainment_first_script_foley_and_decluttering():
     assert f_dc.size == (OUT_W, OUT_H) and f_dc.mode == "RGB"
 
 
+def test_v72_intelligent_narration_pacing_and_full_episode():
+    import json
+    import numpy as np
+    from src.audio.pacing import (
+        PacingConfig,
+        apply_intelligent_pacing_to_segment,
+        extract_boundaries_from_alignment,
+    )
+    from src.paper_archive.ep001_v72_scenes import load_ep001_v72_timeline, render_ep001_v72_frame
 
+    root = Path(__file__).resolve().parent.parent
+
+    # 1. Test intelligent pacing extends rushed (<350ms) sentence pause without altering speech samples or extending adequate pauses
+    sr = 48000
+    rng = np.random.default_rng(42)
+    s1 = (0.18 * np.sin(2 * np.pi * 130.0 * np.arange(int(0.50 * sr)) / sr)).astype(np.float32)
+    rushed_gap = (0.0004 * rng.normal(size=int(0.08 * sr))).astype(np.float32)  # 80 ms rushed gap
+    s2 = (0.18 * np.sin(2 * np.pi * 145.0 * np.arange(int(0.50 * sr)) / sr)).astype(np.float32)
+    good_gap = (0.0004 * rng.normal(size=int(0.62 * sr))).astype(np.float32)    # 620 ms already natural gap
+    s3 = (0.18 * np.sin(2 * np.pi * 120.0 * np.arange(int(0.50 * sr)) / sr)).astype(np.float32)
+    mono = np.concatenate([s1, rushed_gap, s2, good_gap, s3])
+
+    text = "First sentence here. Second sentence follows. Third concludes."
+    sents_txt = ["First sentence here.", "Second sentence follows.", "Third concludes."]
+    chars, c_starts, c_ends = [], [], []
+    spans_t = [(0.0, 0.50), (0.58, 1.08), (1.70, 2.20)]
+    for idx_s, (st_txt, (t0, t1)) in enumerate(zip(sents_txt, spans_t)):
+        dt = (t1 - t0) / len(st_txt)
+        for ci, ch in enumerate(st_txt):
+            chars.append(ch)
+            c_starts.append(t0 + ci * dt)
+            c_ends.append(t0 + (ci + 1) * dt)
+        if idx_s < 2:
+            chars.append(" ")
+            c_starts.append(t1)
+            c_ends.append(spans_t[idx_s + 1][0])
+
+    alignment = {"characters": chars, "character_start_times_seconds": c_starts, "character_end_times_seconds": c_ends}
+    sentences, boundaries = extract_boundaries_from_alignment(text, alignment)
+    paced_mono, paced_sents, tel = apply_intelligent_pacing_to_segment("test_seg", mono, sentences, boundaries, PacingConfig())
+    assert len(tel) == 2
+    assert tel[0]["extended"] is True
+    assert 350.0 <= tel[0]["final_pause_ms"] <= 550.0
+    assert tel[1]["extended"] is False
+    assert tel[1]["added_ms"] == 0.0
+    assert len(paced_mono) > len(mono)
+
+    # 2. Verify Episode 001 V7.2 timeline, locked E6 settings, zero rushed gaps, and 1080p scene frames
+    tl = load_ep001_v72_timeline()
+    rep = json.loads((root / "episodes/ep001_derinkuyu/review/narration_pacing_report_v7_2.json").read_text())
+    assert tl["approved_narrator"]["reference_id"] == "E6"
+    assert tl["approved_narrator"]["settings"]["stability"] == 0.38
+    assert tl["approved_narrator"]["settings"]["style"] == 0.24
+    assert rep["summary"]["sentence_gap_stats_after_ms"]["rushed_under_300ms_count"] == 0
+    assert len(tl["shots"]) == 23
+    assert sum(sh["explanatory_words"] for sh in tl["shots"]) <= 40
+
+    f_win = render_ep001_v72_frame(tl["shots"][2]["start_frame"] + 60)
+    f_end = render_ep001_v72_frame(tl["total_frames"] - 5)
+    assert f_win.size == (OUT_W, OUT_H) and f_end.size == (OUT_W, OUT_H)
+    assert f_win.tobytes() != f_end.tobytes()

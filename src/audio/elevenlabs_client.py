@@ -333,3 +333,97 @@ class ElevenLabsManager:
             estimated_cost_usd=est["estimated_api_usd"],
             request_id=request_id,
         )
+
+    def synthesize_segment_with_timestamps(
+        self,
+        segment_id: str,
+        text: str,
+        voice_id: str,
+        voice_settings_dict: Dict[str, Any],
+        dst_wav_path: Path,
+        previous_text: Optional[str] = None,
+        next_text: Optional[str] = None,
+        account_remaining_credits: Optional[float] = None,
+    ) -> Dict[str, Any]:
+        """Synthesize narration with exact character-level alignment timestamps (cached deterministically)."""
+        import base64
+        import json as _json
+
+        norm_text = normalize_narration_text(text)
+        pron_cfg = self.voice_cfg.get("pronunciation_guide", {})
+        settings_with_ctx = {
+            **voice_settings_dict,
+            "_prev_ctx": (previous_text or "")[:80],
+            "_next_ctx": (next_text or "")[:80],
+        }
+        cache_key = compute_cache_key(
+            text=norm_text,
+            voice_id=voice_id,
+            model_id=self.model_id,
+            voice_settings=settings_with_ctx,
+            pronunciation_config=pron_cfg,
+            output_format=self.output_format,
+        )
+        align_cache_path = CACHE_DIR / f"{cache_key}_alignment.json"
+        cached = lookup_cached_audio(cache_key)
+        if cached is not None and align_cache_path.exists():
+            cached_wav = PROJECT_ROOT / cached["wav_rel_path"]
+            convert_to_working_wav(cached_wav, dst_wav_path, sample_rate=48000)
+            alignment = _json.loads(align_cache_path.read_text(encoding="utf-8"))
+            return {**cached, "alignment": alignment}
+
+        est = self.estimate_cost(norm_text, self.model_id)
+        self.check_budget_allowance(est["estimated_credits"], account_remaining_credits=account_remaining_credits)
+
+        client = self._client()
+        settings_obj = VoiceSettings(
+            stability=float(voice_settings_dict.get("stability", 0.38)),
+            similarity_boost=float(voice_settings_dict.get("similarity_boost", 0.85)),
+            style=float(voice_settings_dict.get("style", 0.24)),
+            use_speaker_boost=bool(voice_settings_dict.get("use_speaker_boost", True)),
+            speed=float(voice_settings_dict.get("speed", 1.00)),
+        )
+
+        CACHE_DIR.mkdir(parents=True, exist_ok=True)
+        raw_cache_path = CACHE_DIR / f"{cache_key}.mp3"
+        wav_cache_path = CACHE_DIR / f"{cache_key}_48k.wav"
+
+        resp = client.text_to_speech.convert_with_timestamps(
+            voice_id,
+            text=norm_text,
+            model_id=self.model_id,
+            output_format=self.output_format,
+            voice_settings=settings_obj,
+            previous_text=previous_text,
+            next_text=next_text,
+        )
+        audio_bytes = base64.b64decode(resp.audio_base_64)
+        raw_cache_path.write_bytes(audio_bytes)
+        convert_to_working_wav(raw_cache_path, wav_cache_path, sample_rate=48000)
+        measured_dur = probe_audio_duration(wav_cache_path)
+
+        align_obj = resp.alignment or resp.normalized_alignment
+        alignment = {
+            "characters": list(getattr(align_obj, "characters", []) or []),
+            "character_start_times_seconds": [float(x) for x in (getattr(align_obj, "character_start_times_seconds", []) or [])],
+            "character_end_times_seconds": [float(x) for x in (getattr(align_obj, "character_end_times_seconds", []) or [])],
+        }
+        align_cache_path.write_text(_json.dumps(alignment), encoding="utf-8")
+        convert_to_working_wav(wav_cache_path, dst_wav_path, sample_rate=48000)
+
+        rec = record_cached_audio(
+            cache_key=cache_key,
+            segment_id=segment_id,
+            text=norm_text,
+            voice_id=voice_id,
+            model_id=self.model_id,
+            voice_settings=settings_with_ctx,
+            output_format=self.output_format,
+            audio_rel_path=str(raw_cache_path.relative_to(PROJECT_ROOT)),
+            wav_rel_path=str(wav_cache_path.relative_to(PROJECT_ROOT)),
+            measured_duration_sec=measured_dur,
+            estimated_credits=est["estimated_credits"],
+            estimated_cost_usd=est["estimated_api_usd"],
+        )
+        return {**rec, "alignment": alignment}
+

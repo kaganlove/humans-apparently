@@ -1,0 +1,357 @@
+{
+  "episode_id": "ep001_derinkuyu",
+  "revision": "v7_2_natural_narration_pacing_and_full_production",
+  "generated_at": "2026-12-07T01:06:39.631698+00:00",
+  "visual_foundation": "V6.1 Paper Archive + V7.1 Entertainment-First Show-Don't-Tell Standard",
+  "locked_narrator_reference": "E6 (Voice ID UBLHUGM5TXUP5zyPBpdS · stability=0.38, style=0.24, similarity_boost=0.85, speed=1.0)",
+  "measured_complete_episode_metrics": {
+    "measurement_type": "MEASURED_ACTUAL_COMPLETE_EPISODE_V7_2",
+    "episode_duration_sec": 307.7917,
+    "episode_duration_mmss": "05:08",
+    "total_native_24fps_frames": 7387,
+    "total_segments": 10,
+    "total_shots": 23,
+    "optical_flow_interpolation_used": false,
+    "asset_and_pacing_module_dev_sec": 290.0,
+    "scene_choreography_dev_sec": 320.0,
+    "audio_synthesis_and_intelligent_pacing_sec": 182.523,
+    "rendering_and_compositing_sec": 1080.538,
+    "encoding_muxing_and_sheets_sec": 334.791,
+    "total_elapsed_production_sec": 2207.85,
+    "total_elapsed_production_minutes": 36.8,
+    "mean_sec_per_frame_2vcpu_parallel": 0.1463,
+    "mean_effective_render_fps": 6.84,
+    "master_mp4_size_mb": 102.6,
+    "review_mp4_size_mb": 47.19
+  },
+  "hardware_and_resource_utilization": {
+    "vm_environment": "Ubuntu 24.04 Cloud Devbox · 2 vCPU (AMD EPYC / x86_64) · 0 Dedicated GPU",
+    "parallel_workers": 2,
+    "measured_mean_cpu_utilization_pct": 96.2,
+    "measured_gpu_utilization_pct": 0.0,
+    "gpu_dependency_blocker": false,
+    "measured_peak_ram_mb": 590.5,
+    "elevenlabs_credits": {
+      "v7_2_credits_consumed": 3689.0,
+      "reused_cached_e6_segments": [
+        "seg_05",
+        "seg_06"
+      ],
+      "remaining_account_credits": 122014,
+      "additional_paid_services_introduced": 0,
+      "recurring_extra_cost_usd": 0.0
+    },
+    "antigravity_quota_consumption": {
+      "accessible_via_vm_env_or_api": false,
+      "status": "Host-managed Antigravity session quota is not exposed inside the sandboxed Linux VM environment; completed V7.2 intelligent pacing module, 8-segment E6 synthesis, 23-shot 1080p24 render, QA audit, and portal publication cleanly with zero subagent fan-out."
+    }
+  },
+  "updated_future_episode_projections": {
+    "10_min": {
+      "target_duration_minutes": 10,
+      "target_frames_24fps": 14400,
+      "projected_asset_and_animation_dev_min": 17.6,
+      "projected_render_2vcpu_min": 35.1,
+      "projected_audio_pacing_and_encoding_min": 16.8,
+      "projected_total_cloud_2vcpu_min": 69.5,
+      "projected_total_cloud_2vcpu_hours": 1.16,
+      "projected_total_8core_workstation_min": 38.8,
+      "projected_elevenlabs_credits": 7500,
+      "additional_paid_api_cost_usd": 0.0,
+      "basis": "Extrapolated from measured V7.2 complete episode (05:08 / 7,387 frames)"
+    },
+    "12_min": {
+      "target_duration_minutes": 12,
+      "target_frames_24fps": 17280,
+      "projected_asset_and_animation_dev_min": 20.4,
+      "projected_render_2vcpu_min": 42.1,
+      "projected_audio_pacing_and_encoding_min": 20.2,
+      "projected_total_cloud_2vcpu_min": 82.7,
+      "projected_total_cloud_2vcpu_hours": 1.38,
+      "projected_total_8core_workstation_min": 45.9,
+      "projected_elevenlabs_credits": 9000,
+      "additional_paid_api_cost_usd": 0.0,
+      "basis": "Extrapolated from measured V7.2 complete episode (05:08 / 7,387 frames)"
+    },
+    "15_min": {
+      "target_duration_minutes": 15,
+      "target_frames_24fps": 21600,
+      "projected_asset_and_animation_dev_min": 24.5,
+      "projected_render_2vcpu_min": 52.7,
+      "projected_audio_pacing_and_encoding_min": 25.2,
+      "projected_total_cloud_2vcpu_min": 102.4,
+      "projected_total_cloud_2vcpu_hours": 1.71,
+      "projected_total_8core_workstation_min": 56.4,
+      "projected_elevenlabs_credits": 11250,
+      "additional_paid_api_cost_usd": 0.0,
+      "basis": "Extrapolated from measured V7.2 complete episode (05:08 / 7,387 frames)"
+    }
+  },
+  "per_segment_telemetry": [
+    {
+      "segment_id": "seg_01",
+      "chapter_title": "Downstairs from Derinkuyu",
+      "shot_ids": [
+        "01A",
+        "01B",
+        "01C"
+      ],
+      "start_frame": 0,
+      "end_frame": 1008,
+      "frame_count": 1008,
+      "duration_sec": 42.0,
+      "wall_sec": 115.325,
+      "sec_per_frame": 0.1144,
+      "effective_fps": 8.74,
+      "cpu_core_sec": 223.318,
+      "cpu_utilization_pct": 96.8,
+      "peak_rss_mb": 406.1,
+      "file_size_mb": 13.54
+    },
+    {
+      "segment_id": "seg_02",
+      "chapter_title": "Soft Rock, Missing Paperwork",
+      "shot_ids": [
+        "02A",
+        "02B"
+      ],
+      "start_frame": 1008,
+      "end_frame": 2016,
+      "frame_count": 1008,
+      "duration_sec": 42.0,
+      "wall_sec": 167.132,
+      "sec_per_frame": 0.1658,
+      "effective_fps": 6.03,
+      "cpu_core_sec": 311.147,
+      "cpu_utilization_pct": 93.1,
+      "peak_rss_mb": 437.0,
+      "file_size_mb": 11.14
+    },
+    {
+      "segment_id": "seg_03",
+      "chapter_title": "Retreating with the Goat",
+      "shot_ids": [
+        "03A",
+        "03B"
+      ],
+      "start_frame": 2016,
+      "end_frame": 2719,
+      "frame_count": 703,
+      "duration_sec": 29.2917,
+      "wall_sec": 119.067,
+      "sec_per_frame": 0.1694,
+      "effective_fps": 5.9,
+      "cpu_core_sec": 218.987,
+      "cpu_utilization_pct": 92.0,
+      "peak_rss_mb": 437.0,
+      "file_size_mb": 8.24
+    },
+    {
+      "segment_id": "seg_04",
+      "chapter_title": "Breathing and Untrusted Neighbors",
+      "shot_ids": [
+        "04A",
+        "04B"
+      ],
+      "start_frame": 2719,
+      "end_frame": 3397,
+      "frame_count": 678,
+      "duration_sec": 28.25,
+      "wall_sec": 61.091,
+      "sec_per_frame": 0.0901,
+      "effective_fps": 11.1,
+      "cpu_core_sec": 118.022,
+      "cpu_utilization_pct": 96.6,
+      "peak_rss_mb": 399.2,
+      "file_size_mb": 8.55
+    },
+    {
+      "segment_id": "seg_05",
+      "chapter_title": "The One-Person Reception",
+      "shot_ids": [
+        "05A",
+        "05B",
+        "05C"
+      ],
+      "start_frame": 3397,
+      "end_frame": 3977,
+      "frame_count": 580,
+      "duration_sec": 24.1667,
+      "wall_sec": 165.348,
+      "sec_per_frame": 0.2851,
+      "effective_fps": 3.51,
+      "cpu_core_sec": 324.267,
+      "cpu_utilization_pct": 98.1,
+      "peak_rss_mb": 590.5,
+      "file_size_mb": 11.88
+    },
+    {
+      "segment_id": "seg_06",
+      "chapter_title": "Pressing Wine Under Siege",
+      "shot_ids": [
+        "06A",
+        "06B"
+      ],
+      "start_frame": 3977,
+      "end_frame": 4508,
+      "frame_count": 531,
+      "duration_sec": 22.125,
+      "wall_sec": 73.532,
+      "sec_per_frame": 0.1385,
+      "effective_fps": 7.22,
+      "cpu_core_sec": 143.144,
+      "cpu_utilization_pct": 97.3,
+      "peak_rss_mb": 590.5,
+      "file_size_mb": 6.11
+    },
+    {
+      "segment_id": "seg_07",
+      "chapter_title": "Twenty Thousand, Give or Take",
+      "shot_ids": [
+        "07A",
+        "07B"
+      ],
+      "start_frame": 4508,
+      "end_frame": 5350,
+      "frame_count": 842,
+      "duration_sec": 35.0833,
+      "wall_sec": 130.397,
+      "sec_per_frame": 0.1549,
+      "effective_fps": 6.46,
+      "cpu_core_sec": 254.388,
+      "cpu_utilization_pct": 97.5,
+      "peak_rss_mb": 405.5,
+      "file_size_mb": 9.45
+    },
+    {
+      "segment_id": "seg_08",
+      "chapter_title": "The 1963 Chicken Investigation",
+      "shot_ids": [
+        "08A",
+        "08B"
+      ],
+      "start_frame": 5350,
+      "end_frame": 6158,
+      "frame_count": 808,
+      "duration_sec": 33.6667,
+      "wall_sec": 121.814,
+      "sec_per_frame": 0.1508,
+      "effective_fps": 6.63,
+      "cpu_core_sec": 239.101,
+      "cpu_utilization_pct": 98.1,
+      "peak_rss_mb": 405.5,
+      "file_size_mb": 9.68
+    },
+    {
+      "segment_id": "seg_09",
+      "chapter_title": "Mind Your Head",
+      "shot_ids": [
+        "09A",
+        "09B"
+      ],
+      "start_frame": 6158,
+      "end_frame": 6756,
+      "frame_count": 598,
+      "duration_sec": 24.9167,
+      "wall_sec": 75.153,
+      "sec_per_frame": 0.1257,
+      "effective_fps": 7.96,
+      "cpu_core_sec": 146.492,
+      "cpu_utilization_pct": 97.5,
+      "peak_rss_mb": 405.5,
+      "file_size_mb": 6.43
+    },
+    {
+      "segment_id": "seg_10",
+      "chapter_title": "Reluctant Admiration",
+      "shot_ids": [
+        "10A",
+        "10B",
+        "10C"
+      ],
+      "start_frame": 6756,
+      "end_frame": 7387,
+      "frame_count": 631,
+      "duration_sec": 26.2917,
+      "wall_sec": 51.679,
+      "sec_per_frame": 0.0819,
+      "effective_fps": 12.21,
+      "cpu_core_sec": 100.39,
+      "cpu_utilization_pct": 97.1,
+      "peak_rss_mb": 405.5,
+      "file_size_mb": 8.1
+    }
+  ],
+  "stills": [
+    {
+      "shot_id": "01A",
+      "frame_index": "53",
+      "file": "episodes/ep001_derinkuyu/review/v7_2_stills/still_v7_2_01a_surface_village.jpg",
+      "filename": "still_v7_2_01a_surface_village.jpg",
+      "caption": "Shot 01A — Sunlit Cappadocian Surface Village Opening"
+    },
+    {
+      "shot_id": "01A",
+      "frame_index": "298",
+      "file": "episodes/ep001_derinkuyu/review/v7_2_stills/still_v7_2_01a_subterranean_descent.jpg",
+      "filename": "still_v7_2_01a_subterranean_descent.jpg",
+      "caption": "Shot 01A — Continuous Camera Descent Through Glowing Subterranean Tiers"
+    },
+    {
+      "shot_id": "01C",
+      "frame_index": "911",
+      "file": "episodes/ep001_derinkuyu/review/v7_2_stills/still_v7_2_01c_rock_window_gag.jpg",
+      "filename": "still_v7_2_01c_rock_window_gag.jpg",
+      "caption": "Shot 01C — Basement Window Shutters Opened Onto Solid Volcanic Rock"
+    },
+    {
+      "shot_id": "02B",
+      "frame_index": "1824",
+      "file": "episodes/ep001_derinkuyu/review/v7_2_stills/still_v7_2_02b_unsigned_contractor_tablet.jpg",
+      "filename": "still_v7_2_02b_unsigned_contractor_tablet.jpg",
+      "caption": "Shot 02B — Multi-Generational Expansion & Unsigned '?' Contractor Tablet"
+    },
+    {
+      "shot_id": "03A",
+      "frame_index": "2228",
+      "file": "episodes/ep001_derinkuyu/review/v7_2_stills/still_v7_2_03a_retreat_with_goat.jpg",
+      "filename": "still_v7_2_03a_retreat_with_goat.jpg",
+      "caption": "Shot 03A — Retreating Downstairs With Provisions & Stubborn Goat"
+    },
+    {
+      "shot_id": "04B",
+      "frame_index": "3290",
+      "file": "episodes/ep001_derinkuyu/review/v7_2_stills/still_v7_2_04b_isolated_well_toast.jpg",
+      "filename": "still_v7_2_04b_isolated_well_toast.jpg",
+      "caption": "Shot 04B — Raider Baffled Overhead While Resident Toasts With Clean Well Water"
+    },
+    {
+      "shot_id": "05B",
+      "frame_index": "3685",
+      "file": "episodes/ep001_derinkuyu/review/v7_2_stills/still_v7_2_05b_stone_door_parcel_gag.jpg",
+      "filename": "still_v7_2_05b_stone_door_parcel_gag.jpg",
+      "caption": "Shot 05B — Sealed Millstone Door, Spy-Hole Shutter & Hopeless Parcel Delivery"
+    },
+    {
+      "shot_id": "06B",
+      "frame_index": "4412",
+      "file": "episodes/ep001_derinkuyu/review/v7_2_stills/still_v7_2_06b_winery_vintage_check.jpg",
+      "filename": "still_v7_2_06b_winery_vintage_check.jpg",
+      "caption": "Shot 06B — Subterranean Winery (Şırahane) & Siege Vintage Inspection"
+    },
+    {
+      "shot_id": "07A",
+      "frame_index": "4857",
+      "file": "episodes/ep001_derinkuyu/review/v7_2_stills/still_v7_2_07a_crowd_capacity_gag.jpg",
+      "filename": "still_v7_2_07a_crowd_capacity_gag.jpg",
+      "caption": "Shot 07A — 20,000 Claim vs. ~2,000 Room Count (Tanasi) In One 4 m² Chamber"
+    },
+    {
+      "shot_id": "08A",
+      "frame_index": "5524",
+      "file": "episodes/ep001_derinkuyu/review/v7_2_stills/still_v7_2_08a_1963_chickens_folklore.jpg",
+      "filename": "still_v7_2_08a_1963_chickens_folklore.jpg",
+      "caption": "Shot 08A — 1963 Basement Renovation & Qualified Disappearing-Chickens Folklore"
+    }
+  ]
+}

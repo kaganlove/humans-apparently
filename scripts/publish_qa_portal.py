@@ -102,7 +102,7 @@ def stage_qa_repo(target_dir: Path, push: bool = False) -> dict:
     status = subprocess.check_output(["git", "status", "--porcelain"], cwd=str(target_dir), text=True).strip()
     if status:
         subprocess.run(
-            ["git", "commit", "-m", "Publish V7.1 Entertainment-First Director's Cut QA portal (v7_1.html + root index.html, E2/E5/E6 auditions, V7 comparison)"],
+            ["git", "commit", "-m", "Publish V7.2 Complete Episode 001 QA portal (v7_2.html + root index.html, intelligent E6 pacing, isolated narration, preserved history)"],
             cwd=str(target_dir),
             check=True,
         )

@@ -1,32 +1,42 @@
 approved_narrator:
   candidate_id: "E"
-  reference_variant_id: "E2"
-  persona_name: "The Disappointed Machine"
+  reference_variant_id: "E6"
+  reference_audition_file: "episodes/ep001_derinkuyu/audio/v7_1_auditions/audition_v7_1_E6.mp3"
+  persona_name: "The Disappointed Machine (V7.2 Curious & Dry Storyteller)"
   voice_id: "UBLHUGM5TXUP5zyPBpdS"
   voice_name: "Humans Apparently — Candidate E (The Disappointed Machine)"
   model_id: "eleven_multilingual_v2"
   locked_permanent: true
   settings:
-    stability: 0.94
-    similarity_boost: 0.84
-    style: 0.00
-    use_speaker_boost: false
-    speed: 0.88
-  approved_tempo_processing:
-    reference_id: "Candidate_E2"
-    algorithm: "FFmpeg 48kHz WSOLA pitch-preserving atempo=1.15 + selective ordinary-gap trim"
-    tempo_multiplier: 1.15
-    preserve_comedic_pauses: true
-    target_wpm_range: [145, 150]
-    future_episode_recipe: "Synthesize at native speed=1.00 + fine-tune via 48kHz WSOLA atempo (~1.04x-1.08x) + selective pause trim"
+    stability: 0.38
+    similarity_boost: 0.85
+    style: 0.24
+    use_speaker_boost: true
+    speed: 1.00
+  contextual_conditioning:
+    previous_text: "Pause for a second and appreciate both the sheer ingenuity of this arrangement and the wonderfully stubborn human behavior behind it."
+    next_text: "Honestly, for an improvised species armed with hand picks, it is hard not to be at least slightly impressed."
+
+intelligent_pacing:
+  preserve_intra_sentence_speed: true
+  preserve_pitch: true
+  extend_insufficient_only: true
+  crossfade_ms: 20.0
+  targets_ms:
+    within_sentence: [100, 250]
+    ordinary_sentence: [350, 550]
+    distinct_thought: [600, 850]
+    pre_punchline: [400, 700]
+    post_punchline: [800, 1200]
+    major_transition: [900, 1300]
 
 narrator:
   character_id: "the_archivist"
   accent: "British English"
   register: "mature_masculine_lower"
-  target_wpm_range: [145, 150]
+  target_wpm_range: [140, 155]
   model_id_default: "eleven_multilingual_v2"
-  output_format_preferred: "mp3_44100_128"
+  output_format_preferred: "mp3_44100_192"
   working_wav_sample_rate: 48000
 
 voice_design_prompt: >

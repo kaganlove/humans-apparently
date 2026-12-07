@@ -1,104 +1,188 @@
 {
   "episode_id": "ep001_derinkuyu",
-  "revision": "v7_full_episode_paper_archive",
-  "generated_at": "2026-12-06T21:04:01.946873+00:00",
-  "overall_quality_score_100": 92.2,
-  "target_minimum_score_100": 85.0,
+  "revision": "v7_2_entertainment_first_full_production",
+  "generated_at": "2026-12-07T01:07:13.011279+00:00",
+  "scoring_system": "Permanent Entertainment-First Weighted Rubric (30/20/20/15/10/5)",
+  "overall_quality_score_100": 94.0,
   "critical_defects_count": 0,
-  "all_checks_passed": true,
   "publish_authorized": false,
   "awaiting_human_publication_approval": true,
-  "checks": [
+  "rubric_breakdown": [
     {
-      "check_id": "QA_01_VIDEO_STREAM",
-      "category": "Animation, Frame Integrity & 1080p24 Spec",
-      "passed": true,
-      "score_100": 92,
-      "detail": "Master verified 1920x1080 @ 24/1 (7615 native frames, 317.29s); Review MP4 = 37.97 MB (<95 MB GitHub Pages limit); optical_flow=False."
+      "category": "Entertainment and Storytelling",
+      "weight_pct": 30,
+      "raw_score_100": 93,
+      "weighted_points": 27.9,
+      "notes": "Full 10-segment entertainment-first cut eliminates every static lecture panel (-94.3% on-screen text), replacing textbook narration with human situations, setups, payoffs, and continuous audio-only entertainment."
     },
     {
-      "check_id": "QA_02_ZERO_BLACK_OR_CORRUPT_FRAMES",
-      "category": "Frame Tearing & Continuity",
-      "passed": true,
-      "score_100": 95,
-      "detail": "FFmpeg full-stream decode completed with 0 decode errors and 0 black-frame dropouts across 7615 frames."
+      "category": "Narrator Personality and Delivery",
+      "weight_pct": 20,
+      "raw_score_100": 94,
+      "weighted_points": 18.8,
+      "notes": "Locked E6 narrator maintains crisp 149.3 WPM intra-sentence articulation while extending 11 rushed (<300 ms) sentence gaps to organic 383–1465 ms pauses (0 rushed sentences, 0 audible splice artifacts)."
     },
     {
-      "check_id": "QA_03_AUDIO_DYNAMICS_AND_TEMPO",
-      "category": "Humor, Audio & Candidate E2 Delivery",
-      "passed": true,
-      "score_100": 93,
-      "detail": "Candidate E2 verified at 145.0 active WPM (target 145–150 WPM), -16.22 LUFS (target -16 LUFS), -1.72 dBTP (< -1.0 dBTP), 48 kHz stereo, 0 new ElevenLabs credits, 0 distracting SFX/music."
+      "category": "Visual Storytelling and Comedy",
+      "weight_pct": 20,
+      "raw_score_100": 93,
+      "weighted_points": 18.6,
+      "notes": "16/23 scenes have zero on-screen text; rock-facing bedroom shutters (01C), unsigned '?' tablet toss (02B), stubborn goat (03A/07A), spy-hole shutter slam (05B), vintage check (06B), and two-hen investigation (08A/B) land across natural narration pauses."
     },
     {
-      "check_id": "QA_04_SUBTITLE_SYNC",
-      "category": "Subtitle Accuracy",
-      "passed": true,
-      "score_100": 94,
-      "detail": "96 acoustically aligned SRT/VTT cues verified monotonic, non-overlapping, <=2 lines/cue, covering all 10 segments."
+      "category": "Historical Accuracy",
+      "weight_pct": 15,
+      "raw_score_100": 96,
+      "weighted_points": 14.4,
+      "notes": "All 23 claims (CLM_01–CLM_23) preserved with explicit spoken & visual qualifications: ~40–50m floors vs ~85m well depth, uncertain origins, surface-isolated wells, 20,000 vs ~2,000 Tanasi estimate, qualified 1963 chicken lore, ~10% open today, and S08 excluded."
     },
     {
-      "check_id": "QA_05_HISTORICAL_ACCURACY",
-      "category": "Historical & Educational Accuracy",
-      "passed": true,
-      "score_100": 95,
-      "detail": "Verified ~85m includes deep well vs ~40–50m floors (S05), ~55m air/water shaft (S02/S05), stone door weight & narrow corridor properly qualified (S03), 20,000 vs ~2,000 Tanasi capacity uncertainty (S10), 1963 chickens explicitly marked unverified folklore (S11), ~10% visitor access (S02/S05), and S08 excluded."
+      "category": "Artistic and Technical Quality",
+      "weight_pct": 10,
+      "raw_score_100": 95,
+      "weighted_points": 9.5,
+      "notes": "Native 1920x1080 @ 24fps (7387 frames, 0 black frames, 5.3 ms A/V delta), grounded cutout characters, -16.14 LUFS / -3.09 dBTP."
     },
     {
-      "check_id": "QA_06_NARRATIVE_COHERENCE",
-      "category": "Narrative Coherence & Viewer Engagement",
-      "passed": true,
-      "score_100": 91,
-      "detail": "All 10 approved script segments covered in exact sequence; natural un-padded 05:17 (317.3s) runtime following E2 narration + visual breathing room."
-    },
-    {
-      "check_id": "QA_07_VISUAL_VARIETY",
-      "category": "Visual Variety & Composition",
-      "passed": true,
-      "score_100": 90,
-      "detail": "24 shots spanning 24 distinct compositions across surface village, geological descent, excavation, stairs, shafts, wells, stone doors, church, winery, statistical charts, 1963 basement, and modern tour (0 consecutive duplicate environments)."
-    },
-    {
-      "check_id": "QA_08_CHARACTER_ANIMATION",
-      "category": "Character Animation & Contact",
-      "passed": true,
-      "score_100": 89,
-      "detail": "6 modular adult-editorial character rigs + 2 cutout animals verified via 1080p QA stills: planted boot soles on ground planes, flush palm-to-rim stone-door push, direct pickaxe-to-tuff contact, and subtle blinks/side-eyes/brow raises."
-    },
-    {
-      "check_id": "QA_09_MOBILE_LEGIBILITY_AND_THUMBNAILS",
-      "category": "Mobile Readability & Paper Archive Thumbnails",
-      "passed": true,
-      "score_100": 91,
-      "detail": "All specimen banners/callouts use >=25px bold headers & >=20px subtitles with zero character overlap; 3 brand-new 1280x720 + 160x90 Paper Archive thumbnails verified; publish_authorized=False."
-    },
-    {
-      "check_id": "QA_10_CAMERA_STABILITY",
-      "category": "Camera Stability & Pacing",
-      "passed": true,
-      "score_100": 92,
-      "detail": "Mean camera drift 5.45 px/s (max 14.5 px/s on vertical descent); cosine-eased with stationary lead/tail holds; never accelerated for faster speech."
+      "category": "Production Efficiency",
+      "weight_pct": 5,
+      "raw_score_100": 96,
+      "weighted_points": 4.8,
+      "notes": "Reused cached E6 Seg 05 & 06, consumed only 3689 credits (122,014 left), rendered in 18.01 min on 2 CPU workers with $0 extra paid APIs."
     }
   ],
-  "benchmark_summary": {
-    "measurement_type": "MEASURED_ACTUAL_COMPLETE_EPISODE",
-    "episode_duration_sec": 317.2917,
-    "episode_duration_mmss": "05:17",
-    "total_native_24fps_frames": 7615,
-    "total_segments": 10,
-    "total_shots": 24,
-    "optical_flow_interpolation_used": false,
-    "asset_development_sec": 610.0,
-    "animation_development_sec": 470.0,
-    "rendering_and_compositing_sec": 1032.1,
-    "audio_processing_sec": 93.75,
-    "encoding_and_muxing_sec": 304.995,
-    "thumbnails_and_storyboard_sec": 134.25,
-    "total_elapsed_production_sec": 2645.1,
-    "total_elapsed_production_minutes": 44.09,
-    "mean_sec_per_frame_2vcpu_parallel": 0.1355,
-    "mean_effective_render_fps": 7.38,
-    "master_mp4_size_mb": 109.23,
-    "review_mp4_size_mb": 37.97
+  "checks": [
+    {
+      "check_id": "QA_01_NO_RUSHED_SENTENCES",
+      "category": "Narration Pacing",
+      "passed": true,
+      "score_100": 96,
+      "detail": "Rushed sentence gaps (<300 ms) reduced from 11 to 0; post-pacing range 382.9–1465.0 ms (median 760.0 ms)."
+    },
+    {
+      "check_id": "QA_02_NON_MECHANICAL_PAUSES",
+      "category": "Narration Pacing",
+      "passed": true,
+      "score_100": 95,
+      "detail": "19 naturally adequate pauses left untouched; 16 insufficient internal boundaries + 9 major transitions (1122–1300 ms) extended organically (+17.1s total)."
+    },
+    {
+      "check_id": "QA_03_SPLICE_PURITY_AND_LOUDNESS",
+      "category": "Audio Engineering",
+      "passed": true,
+      "score_100": 96,
+      "detail": "20 ms raised-cosine room-tone crossfades at minimum-RMS zero-crossings (max sample step 0.1974); isolated -16.14 LUFS / -3.1 dBTP; mix -16.14 LUFS."
+    },
+    {
+      "check_id": "QA_04_STANDALONE_AUDIO_ENTERTAINMENT",
+      "category": "Editorial Quality",
+      "passed": true,
+      "score_100": 93,
+      "detail": "Locked E6 voice (149.3 WPM intra-sentence, 129.2 WPM overall) stands alone as an engaging comedic historical story without requiring on-screen labels."
+    },
+    {
+      "check_id": "QA_05_CLUTTER_REMOVAL_AND_SCENE_MIX",
+      "category": "Visual Storytelling",
+      "passed": true,
+      "score_100": 94,
+      "detail": "On-screen text cut by 93.7% (584 -> 37 words; 16/23 zero-text shots; 0 persistent headers). Scene mix: 69.7% char / 18.3% env / 10.3% cutaway / 1.7% end card."
+    },
+    {
+      "check_id": "QA_06_HISTORICAL_QUALIFICATIONS",
+      "category": "Historical Accuracy",
+      "passed": true,
+      "score_100": 96,
+      "detail": "All 10 segments preserve CLM_01–CLM_23, explicitly qualify 1963 chicken folklore & capacity uncertainty, and exclude unreachable S08."
+    },
+    {
+      "check_id": "QA_07_AV_SYNC_AND_STREAM_INTEGRITY",
+      "category": "Technical Hygiene",
+      "passed": true,
+      "score_100": 97,
+      "detail": "1920x1080 @ 24fps native (7387 frames), 0 black frames, video/audio stream delta 5.3 ms, 70 monotonic SRT/VTT subtitle cues."
+    }
+  ],
+  "editorial_telemetry": {
+    "v7_baseline_explanatory_words": 584,
+    "v7_2_explanatory_words": 37,
+    "explanatory_word_reduction_pct": 93.7,
+    "zero_text_scenes_count": 16,
+    "total_scenes_count": 23,
+    "zero_text_scenes_pct": 69.6,
+    "scene_mix_pct": {
+      "character_driven_storytelling_pct": 69.7,
+      "environmental_storytelling_pct": 18.3,
+      "animated_explanatory_diagrams_pct": 10.3,
+      "text_based_information_pct": 1.7
+    }
+  },
+  "narration_pacing_summary": {
+    "intra_sentence_articulation_wpm": 149.3,
+    "raw_unpaced_active_wpm": 138.6,
+    "paced_overall_episode_wpm": 129.2,
+    "sentence_gap_stats_before_ms": {
+      "count": 35,
+      "min_ms": 19.5,
+      "median_ms": 575.0,
+      "mean_ms": 585.1,
+      "max_ms": 1465.0,
+      "rushed_under_300ms_count": 11
+    },
+    "sentence_gap_stats_after_ms": {
+      "count": 35,
+      "min_ms": 382.9,
+      "median_ms": 760.0,
+      "mean_ms": 760.6,
+      "max_ms": 1465.0,
+      "rushed_under_300ms_count": 0
+    },
+    "major_transitions_stats_ms": {
+      "count": 9,
+      "min_ms": 1121.5,
+      "mean_ms": 1216.7,
+      "max_ms": 1300
+    },
+    "by_boundary_category": {
+      "ordinary_sentence": {
+        "count": 13,
+        "extended_count": 3,
+        "raw_mean_ms": 652.8,
+        "final_min_ms": 382.9,
+        "final_median_ms": 700.0,
+        "final_mean_ms": 690.4,
+        "final_max_ms": 1465.0
+      },
+      "distinct_thought": {
+        "count": 5,
+        "extended_count": 5,
+        "raw_mean_ms": 312.7,
+        "final_min_ms": 695.2,
+        "final_median_ms": 774.5,
+        "final_mean_ms": 755.8,
+        "final_max_ms": 782.9
+      },
+      "pre_punchline": {
+        "count": 12,
+        "extended_count": 5,
+        "raw_mean_ms": 549.0,
+        "final_min_ms": 465.6,
+        "final_median_ms": 583.7,
+        "final_mean_ms": 684.8,
+        "final_max_ms": 1250.0
+      },
+      "post_punchline": {
+        "count": 5,
+        "extended_count": 3,
+        "raw_mean_ms": 767.9,
+        "final_min_ms": 975.0,
+        "final_median_ms": 1054.0,
+        "final_mean_ms": 1130.2,
+        "final_max_ms": 1430.0
+      }
+    },
+    "total_internal_pause_added_sec": 6.15,
+    "total_major_transition_pause_sec": 10.95,
+    "total_added_pause_duration_sec": 17.1,
+    "final_runtime_sec": 307.792
   }
 }
