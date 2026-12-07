@@ -1,0 +1,10 @@
+{
+  "root_cause_of_v7_2_seg_07_repetition": "In V7.2, `_cached_e6_audition_slices()` manually sliced `seg_06` out of the unaligned 3-paragraph V7.1 audition WAV (`8b4ffecd..._48k.wav`) at `23.60s..44.25s`. Because ElevenLabs left only a ~170ms gap after 'checked on the vintage.' (`40.18s`) before starting Paragraph 3 ('Guidebooks love claiming twenty thousand people hid down here.', `40.35s..44.20s`), that opening population sentence bled into the tail of `seg_06` (~03:02-03:07) and was then spoken a second time at the start of `seg_07` (~03:08), while `subtitles.srt` omitted the bled tail in `seg_06`.",
+  "v7_3_resolution": "Eliminated manual multi-paragraph slicing on `seg_06` by synthesizing `seg_06` independently via `convert_with_timestamps`, and replaced `seg_07` with the approved tightened non-repetitive passage ('Popular accounts put the city's capacity at twenty thousand people... A rather generous rounding error...'). Verified 100% 1-to-1 correspondence between aligned audio and SRT/VTT.",
+  "total_sentences_audited": 45,
+  "repeated_5_grams_across_episode": [],
+  "unintended_repetition_count": 0,
+  "cold_open_vs_intro_duplicated_content_words": [],
+  "cold_open_intro_duplication_free": true,
+  "subtitle_cue_blocks_count": 67
+}

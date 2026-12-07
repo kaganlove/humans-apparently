@@ -2,12 +2,25 @@ channel:
   working_name: "Humans, Apparently"
   working_tagline: "Documenting humanity. With reservations."
   status: "provisional_unregistered"
-  narrator_designation: "The Archivist (Candidate E2 — 1.15x Pitch-Preserving Reference)"
-  visual_direction: "V6.1 Paper Archive (Locked Permanent Channel Foundation)"
+  narrator_designation: "The Archivist (Locked E6 Reference — Natural Intelligent Pacing)"
+  visual_direction: "V6.1 Paper Archive + V7.1 Entertainment-First + V7.3 Permanent Archive Branding"
   style_guide_doc: "docs/paper_archive_style_guide.md"
   asset_library_manifest: "assets/paper_archive_library/manifest.json"
+  shared_branding_library: "assets/channel_branding/manifest.json"
   target_standard_duration_minutes: [10, 15]
   pilot_target_duration_seconds: [280, 360]
+
+channel_branding:
+  cold_open_target_seconds: [8.0, 15.0]
+  intro_sequence_target_seconds: [7.0, 10.0]
+  outro_end_screen_target_seconds: [10.0, 15.0]
+  recurring_intro_narration: "Welcome to Humans, Apparently. An archive of human history, ingenuity, and questionable decisions."
+  variable_intro_template: "Archive entry {entry_word}: {subject}."
+  recurring_outro_narration: "End of archive entry. Humanity remains under observation."
+  cached_permanent_intro_wav: "assets/channel_branding/audio/intro_permanent_e6_48k.wav"
+  cached_permanent_outro_wav: "assets/channel_branding/audio/outro_permanent_e6_48k.wav"
+  sfx_dir: "assets/channel_branding/sfx"
+  spoken_like_and_subscribe_allowed: false
 
 video_standards:
   resolution: [1920, 1080]

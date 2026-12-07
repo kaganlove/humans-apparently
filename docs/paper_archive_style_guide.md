@@ -60,3 +60,13 @@ Over 65% of YouTube viewing occurs on mobile screens, and episodes must feel lik
 - **No Persistent Top Banners or Section Headers**: Never place persistent museum header bars across scenes or display written captions that repeat spoken narration. Use optional synchronized `.srt`/`.vtt` subtitles instead.
 - **60 / 25 / 10 / 5 Editorial Mix**: Target ~`60%` character-driven storytelling, ~`25%` environmental storytelling, ~`10%` animated explanatory cutaways, and ~`5%` text-based information (`>= 75%` reduction in explanatory word count relative to V7).
 - **Most Scenes Contain Zero Explanatory Text**: Reserve in-frame text strictly for diegetic signage (e.g., a carved `KNOCK` tag) or concise `2–5` word measurements, dates, and epistemic uncertainty qualifiers (`~55 m AIR SHAFT`, `20,000? [UNVERIFIED]`) rendered at mobile-legible scale (`>= 24 px` bold/mono on `1920×1080`) without paragraphs.
+
+---
+
+## 6. Permanent Channel Branding: Animated Dossier Intro & Stamped End-Screen Outro (V7.3+)
+Implemented in `src/paper_archive/branding.py` and `assets/channel_branding/`:
+- **Animated Archive Introduction (`~7–10s`)**:
+  - A tactile laid-cardstock archival dossier opens on a dark engraved walnut desk (`#191D21`), revealing the `HUMANS, APPARENTLY` masthead, episode-specific illustrated specimen plates, and the `ARCHIVE ENTRY XXX · SUBJECT` index card before dissolving smoothly into the scene.
+  - Zero spinning 3D logos, zero digital glitch effects, and zero loud theme music—only subtle cardstock/paper movement and quiet archival foley (`folder_open`, `page_slide`).
+- **Illustrated Archive Outro & End-Screen (`~10–15s`)**:
+  - The episode's dossier closes on the left third (`x = 84..740`), receives a restrained terracotta `[ ARCHIVED ]` hand-stamp (`archive_stamp` foley), keeps `ARCHIVE ENTRY XXX` and `HUMANS, APPARENTLY` visible, and leaves the right two-thirds (`x = 800..1836`) as an unobstructed laid-parchment mounting mat sized for YouTube end-screen video and subscribe elements.

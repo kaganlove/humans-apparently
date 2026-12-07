@@ -1,0 +1,28 @@
+{
+  "channel": "Humans, Apparently",
+  "version": "v7_3_permanent_channel_branding",
+  "narrator_reference": "E6 (UBLHUGM5TXUP5zyPBpdS \u00b7 stability=0.38, style=0.24, similarity_boost=0.85, speed=1.0)",
+  "reusable_code_module": "src/paper_archive/branding.py",
+  "configurable_fields": [
+    "entry_number",
+    "entry_code",
+    "entry_spoken_word",
+    "episode_title",
+    "historical_subject",
+    "artifact_id",
+    "end_screen_layout"
+  ],
+  "cached_permanent_narration": {
+    "recurring_intro_text": "Welcome to Humans, Apparently. An archive of human history, ingenuity, and questionable decisions.",
+    "recurring_intro_wav": "assets/channel_branding/audio/intro_permanent_e6_48k.wav",
+    "recurring_outro_text": "End of archive entry. Humanity remains under observation.",
+    "recurring_outro_wav": "assets/channel_branding/audio/outro_permanent_e6_48k.wav",
+    "future_episode_credit_cost_for_recurring_lines": 0
+  },
+  "cached_archival_sfx": [
+    "assets/channel_branding/sfx/folder_open.wav",
+    "assets/channel_branding/sfx/page_slide.wav",
+    "assets/channel_branding/sfx/folder_close.wav",
+    "assets/channel_branding/sfx/archive_stamp.wav"
+  ]
+}

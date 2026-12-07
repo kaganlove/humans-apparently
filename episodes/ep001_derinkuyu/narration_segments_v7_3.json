@@ -1,0 +1,121 @@
+{
+  "episode_id": "ep001_derinkuyu",
+  "revision": "v7_3_final_editorial_polish_and_channel_branding",
+  "title": "The City Humans Built Beneath Their Own City",
+  "archive_entry_number": 1,
+  "archive_entry_code": "001",
+  "historical_subject": "Derinkuyu",
+  "script_status": "canonical_v7_3_release_candidate",
+  "target_wpm_range": [145, 150],
+  "branding": {
+    "recurring_intro_text": "Welcome to Humans, Apparently. An archive of human history, ingenuity, and questionable decisions.",
+    "variable_intro_identifier": "Archive entry one: Derinkuyu.",
+    "recurring_outro_text": "End of archive entry. Humanity remains under observation."
+  },
+  "segments": [
+    {
+      "segment_id": "seg_01_cold",
+      "chapter_title": "Cold Open: Downstairs from Derinkuyu",
+      "is_chapter_start": true,
+      "text": "Most sensible animals stay near the surface, where the air is free and the ceiling rarely weighs a million tons. In central Turkey, the residents of Derinkuyu took a different view of home improvement.",
+      "preserved_claims": ["CLM_01"],
+      "visual_storytelling": "Open on a sunlit Cappadocian village lane as a resident strolls past; camera drops straight through the bedrock revealing glowing multi-level chambers below."
+    },
+    {
+      "segment_id": "seg_intro",
+      "chapter_title": "Archive Entry 001: Derinkuyu",
+      "is_chapter_start": false,
+      "text": "Welcome to Humans, Apparently. An archive of human history, ingenuity, and questionable decisions. Archive entry one: Derinkuyu.",
+      "preserved_claims": [],
+      "visual_storytelling": "Reusable Paper Archive dossier folder opens on the archivist's desk, revealing illustrated Derinkuyu stone-wheel and oil-lamp specimen cards, the Humans, Apparently masthead, and ARCHIVE ENTRY 001: DERINKUYU before dissolving seamlessly into the underground city."
+    },
+    {
+      "segment_id": "seg_01_body",
+      "chapter_title": "Twenty-Five Stories of Basement",
+      "is_chapter_start": false,
+      "text": "Directly beneath their town, they hollowed out a sprawling multi-level maze of rooms, steep staircases, narrow corridors, and wells. Turkish heritage authorities put the deepest point at roughly eighty-five meters down, once you count the deepest well shaft, with the main excavated floors reaching forty to fifty meters. That is twenty-five stories of basement, and every single window faces solid rock.",
+      "preserved_claims": ["CLM_02", "CLM_03", "CLM_04", "CLM_05"],
+      "visual_storytelling": "Multi-tier subterranean profile (~40–50 m floors vs. ~85 m well depth) cutting to a lower-floor resident swinging open wooden bedroom shutters straight onto solid uncut volcanic rock."
+    },
+    {
+      "segment_id": "seg_02",
+      "chapter_title": "Soft Rock, Missing Paperwork",
+      "is_chapter_start": true,
+      "text": "They pulled this off because ancient volcanoes buried Cappadocia in thick ash that hardened into tuff, a stone soft enough to carve with picks and chisels yet sturdy enough not to collapse on the furniture.\n\nGeneration after generation chipped out extra rooms whenever the neighborhood grew tense. As for who threw the first swing, nobody actually knows. Popular accounts credit Hittites or Phrygians; firmer evidence shows Christian and Byzantine communities expanding the network into a vast refuge. Whoever started it neglected to sign their work, which is typical of ancient contractors.",
+      "preserved_claims": ["CLM_06", "CLM_07", "CLM_08"],
+      "visual_storytelling": "Masons carve soft volcanic tuff with hand picks; across an expanded Byzantine hall, a mason inspects an unsigned '?' stone tablet, shrugs, and drops it into a rubble basket."
+    },
+    {
+      "segment_id": "seg_03",
+      "chapter_title": "Retreating with the Goat",
+      "is_chapter_start": true,
+      "text": "The motivation, at least, is easy to reconstruct. Whenever raiders appeared on the horizon, whole families vanished through concealed courtyard hatches, dragging grain sacks, oil lamps, and reluctant livestock down the stairs behind them.\n\nHiding underground solves the immediate problem of men with swords, right up until everyone remembers they still need food, water, dry beds, and a steady supply of oxygen.",
+      "preserved_claims": ["CLM_09"],
+      "visual_storytelling": "Dusk courtyard retreat with stubborn bracing goat, cutting to a snug chamber where an overheated resident stands relieved beneath a fresh-air ceiling flue."
+    },
+    {
+      "segment_id": "seg_04",
+      "chapter_title": "Breathing and Untrusted Neighbors",
+      "is_chapter_start": true,
+      "text": "So the builders cut vertical air shafts straight to the sky. One major shaft described by Turkish authorities plunges roughly fifty-five meters and doubled as a water well.\n\nCleverer still, several deeper wells stopped short of the surface altogether. Anyone camping angrily overhead could neither find the water nor poison it, which tells you almost everything you need to know about local diplomacy.",
+      "preserved_claims": ["CLM_10", "CLM_11"],
+      "visual_storytelling": "Kinetic ~55 m air-and-well shaft cutaway, followed by a baffled raider pacing solid rock overhead while Nikephoros calmly toasts with clean water below."
+    },
+    {
+      "segment_id": "seg_05",
+      "chapter_title": "The One-Person Reception",
+      "is_chapter_start": true,
+      "text": "Suppose an army actually found the entrance. To get inside, they had to stoop single-file down passages barely wide enough for one person, straight toward a circular stone wheel the size of a dining table. One defender on the inside could roll it shut across the tunnel. Very effective security, though hopeless if anyone was expecting a parcel.",
+      "preserved_claims": ["CLM_12", "CLM_13"],
+      "visual_storytelling": "Nikephoros rolls the circular stone door shut; stooped intruders bump helmets single-file; outside, a courier knocks, watches the spy-hole shutter click shut, sets down his parcel, and glances sideways."
+    },
+    {
+      "segment_id": "seg_06",
+      "chapter_title": "Pressing Wine Under Siege",
+      "is_chapter_start": true,
+      "text": "Behind those doors, people kept livestock, stored grain, cooked meals, carved a cross-shaped church, and built full-scale wine presses. Several floors of solid rock overhead, an invading army upstairs, and someone still checked on the vintage.",
+      "preserved_claims": ["CLM_14"],
+      "visual_storytelling": "Clean two-level stables and cruciform church cutaway, followed by the rock-cut winery where Eirene and Nikephoros inspect the vintage while an exhausted mason stares."
+    },
+    {
+      "segment_id": "seg_07",
+      "chapter_title": "A Generous Rounding Error",
+      "is_chapter_start": true,
+      "text": "Popular accounts put the city's capacity at twenty thousand people. Archaeologist Davide Tanasi points out that nobody seems to have shown their calculations. Counting the rooms gives an estimate closer to two thousand.\n\nA rather generous rounding error.\n\nThe true capacity remains uncertain, as does how long people could stay underground. Either way, after a few weeks in there, I imagine everyone had developed fairly strong opinions about their neighbors.",
+      "preserved_claims": ["CLM_15", "CLM_16"],
+      "visual_storytelling": "Progressive 4 m² chamber packing in 9 grumpy inhabitants plus the goat ('20,000? UNVERIFIED') before snapping down to two ('~2,000 ESTIMATE · UNCERTAIN') on 'A rather generous rounding error', then cutting to two weary neighbors developing strong opinions as one chews loudly."
+    },
+    {
+      "segment_id": "seg_08",
+      "chapter_title": "The 1963 Chicken Investigation",
+      "is_chapter_start": true,
+      "text": "In modern times, official records confirm Derinkuyu returned to wider notice in nineteen sixty-three. According to a popular local story—which I cannot verify in any government archive—a homeowner knocking down a basement wall kept losing his chickens through a crack in the stone.\n\nHe went looking for missing poultry and found an ancient staircase vanishing into the dark. Assuming the tale is even half true, those were the most productive chickens in Anatolian archaeology.",
+      "preserved_claims": ["CLM_17", "CLM_18", "CLM_19"],
+      "visual_storytelling": "1963 moustached homeowner freezes mid-plastering as two cutout hens hop into a wall crack, then peers in with a lantern to find the ancient staircase."
+    },
+    {
+      "segment_id": "seg_09",
+      "chapter_title": "Mind Your Head",
+      "is_chapter_start": true,
+      "text": "Visitors began descending into the upper levels later in the nineteen-sixties, though Turkish authorities note only about ten percent of the complex is open today.\n\nEven with electric lights and handrails, modern tourists spend most of the afternoon folded at a forty-five-degree angle shuffling past giant stone doors. Comfort was never high on the medieval priority list.",
+      "preserved_claims": ["CLM_20", "CLM_21", "CLM_22"],
+      "visual_storytelling": "Upper ~10% visitor access cutaway followed by a tall modern tourist shuffling crouched at 45 degrees past a giant circular stone door."
+    },
+    {
+      "segment_id": "seg_10",
+      "chapter_title": "Reluctant Admiration",
+      "is_chapter_start": true,
+      "text": "We have no names for the architects and no blueprints in an archive. Yet armed with hand tools and soft volcanic rock, ordinary townspeople engineered air, clean water, wine cellars, and an impenetrable refuge beneath their own kitchens.\n\nFor an improvised species, that is genuinely impressive work. Just keep that between us.",
+      "preserved_claims": ["CLM_23"],
+      "visual_storytelling": "Ensemble pullback across glowing subterranean chambers and serene starlit Cappadocian twilight on 'Just keep that between us.'"
+    },
+    {
+      "segment_id": "seg_outro",
+      "chapter_title": "End of Archive Entry",
+      "is_chapter_start": false,
+      "text": "End of archive entry. Humanity remains under observation.",
+      "preserved_claims": [],
+      "visual_storytelling": "Reusable Paper Archive outro: the Episode 001 Derinkuyu dossier closes smoothly, receives a restrained terracotta ARCHIVED stamp beside ARCHIVE ENTRY 001 and HUMANS, APPARENTLY, and holds an unobstructed YouTube end-screen mat layout (~12.5s)."
+    }
+  ]
+}

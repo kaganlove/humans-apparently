@@ -1,112 +1,121 @@
 {
   "episode_id": "ep001_derinkuyu",
-  "revision": "v7_2_natural_narration_pacing_and_full_production",
-  "generated_at": "2026-12-07T01:06:39.631698+00:00",
-  "visual_foundation": "V6.1 Paper Archive + V7.1 Entertainment-First Show-Don't-Tell Standard",
-  "locked_narrator_reference": "E6 (Voice ID UBLHUGM5TXUP5zyPBpdS · stability=0.38, style=0.24, similarity_boost=0.85, speed=1.0)",
-  "measured_complete_episode_metrics": {
-    "measurement_type": "MEASURED_ACTUAL_COMPLETE_EPISODE_V7_2",
-    "episode_duration_sec": 307.7917,
-    "episode_duration_mmss": "05:08",
-    "total_native_24fps_frames": 7387,
-    "total_segments": 10,
-    "total_shots": 23,
-    "optical_flow_interpolation_used": false,
-    "asset_and_pacing_module_dev_sec": 290.0,
-    "scene_choreography_dev_sec": 320.0,
-    "audio_synthesis_and_intelligent_pacing_sec": 182.523,
-    "rendering_and_compositing_sec": 1080.538,
-    "encoding_muxing_and_sheets_sec": 334.791,
-    "total_elapsed_production_sec": 2207.85,
-    "total_elapsed_production_minutes": 36.8,
-    "mean_sec_per_frame_2vcpu_parallel": 0.1463,
-    "mean_effective_render_fps": 6.84,
-    "master_mp4_size_mb": 102.6,
-    "review_mp4_size_mb": 47.19
+  "revision": "v7_3_final_editorial_polish_and_channel_branding",
+  "generated_at": "2026-12-07T04:49:47.407310+00:00",
+  "incremental_production_metrics": {
+    "measurement_type": "MEASURED_INCREMENTAL_V7_3_PASS",
+    "episode_duration_sec": 323.2917,
+    "episode_duration_mmss": "05:23",
+    "cold_open_duration_sec": 14.2917,
+    "branded_intro_duration_sec": 12.4167,
+    "branded_outro_duration_sec": 12.5,
+    "total_native_24fps_frames": 7759,
+    "reused_unaffected_v7_2_frames": 4375,
+    "reused_unaffected_v7_2_pct": 56.4,
+    "incremental_rendered_frames": 3384,
+    "branding_and_script_polish_dev_sec": 210.0,
+    "incremental_audio_and_audit_sec": 184.545,
+    "incremental_render_wall_sec": 439.659,
+    "assembly_encode_and_previews_sec": 373.05,
+    "total_incremental_production_sec": 1207.25,
+    "total_incremental_production_minutes": 20.12,
+    "master_mp4_size_mb": 107.04,
+    "review_mp4_size_mb": 48.92
   },
-  "hardware_and_resource_utilization": {
-    "vm_environment": "Ubuntu 24.04 Cloud Devbox · 2 vCPU (AMD EPYC / x86_64) · 0 Dedicated GPU",
-    "parallel_workers": 2,
-    "measured_mean_cpu_utilization_pct": 96.2,
-    "measured_gpu_utilization_pct": 0.0,
-    "gpu_dependency_blocker": false,
-    "measured_peak_ram_mb": 590.5,
-    "elevenlabs_credits": {
-      "v7_2_credits_consumed": 3689.0,
-      "reused_cached_e6_segments": [
-        "seg_05",
-        "seg_06"
-      ],
-      "remaining_account_credits": 122014,
-      "additional_paid_services_introduced": 0,
-      "recurring_extra_cost_usd": 0.0
-    },
+  "elevenlabs_credits": {
+    "incremental_credits_consumed_v7_3": 886.0,
+    "cached_for_zero_cost_future_reuse": [
+      "assets/channel_branding/audio/intro_permanent_e6_48k.wav",
+      "assets/channel_branding/audio/outro_permanent_e6_48k.wav"
+    ],
+    "reused_v7_2_audio_segments": [
+      "seg_01_cold",
+      "seg_01_body",
+      "seg_02",
+      "seg_03",
+      "seg_04",
+      "seg_05",
+      "seg_08",
+      "seg_09",
+      "seg_10"
+    ],
+    "newly_synthesized_v7_3_segments": [
+      "seg_intro_perm",
+      "seg_intro_ep001_id",
+      "seg_06",
+      "seg_07",
+      "seg_outro"
+    ],
+    "remaining_account_credits": 121624,
+    "future_episode_branding_credit_cost_note": "Permanent intro & outro lines require 0 credits on all future episodes; only ~30 chars ('Archive entry two: [Subject].') needed per new episode."
+  },
+  "hardware_and_quota": {
+    "vm_environment": "Ubuntu 24.04 Cloud Devbox · 2 vCPU · 0 Dedicated GPU",
+    "measured_mean_cpu_utilization_pct": 96.7,
+    "measured_peak_ram_mb": 452.5,
     "antigravity_quota_consumption": {
       "accessible_via_vm_env_or_api": false,
-      "status": "Host-managed Antigravity session quota is not exposed inside the sandboxed Linux VM environment; completed V7.2 intelligent pacing module, 8-segment E6 synthesis, 23-shot 1080p24 render, QA audit, and portal publication cleanly with zero subagent fan-out."
-    }
-  },
-  "updated_future_episode_projections": {
-    "10_min": {
-      "target_duration_minutes": 10,
-      "target_frames_24fps": 14400,
-      "projected_asset_and_animation_dev_min": 17.6,
-      "projected_render_2vcpu_min": 35.1,
-      "projected_audio_pacing_and_encoding_min": 16.8,
-      "projected_total_cloud_2vcpu_min": 69.5,
-      "projected_total_cloud_2vcpu_hours": 1.16,
-      "projected_total_8core_workstation_min": 38.8,
-      "projected_elevenlabs_credits": 7500,
-      "additional_paid_api_cost_usd": 0.0,
-      "basis": "Extrapolated from measured V7.2 complete episode (05:08 / 7,387 frames)"
-    },
-    "12_min": {
-      "target_duration_minutes": 12,
-      "target_frames_24fps": 17280,
-      "projected_asset_and_animation_dev_min": 20.4,
-      "projected_render_2vcpu_min": 42.1,
-      "projected_audio_pacing_and_encoding_min": 20.2,
-      "projected_total_cloud_2vcpu_min": 82.7,
-      "projected_total_cloud_2vcpu_hours": 1.38,
-      "projected_total_8core_workstation_min": 45.9,
-      "projected_elevenlabs_credits": 9000,
-      "additional_paid_api_cost_usd": 0.0,
-      "basis": "Extrapolated from measured V7.2 complete episode (05:08 / 7,387 frames)"
-    },
-    "15_min": {
-      "target_duration_minutes": 15,
-      "target_frames_24fps": 21600,
-      "projected_asset_and_animation_dev_min": 24.5,
-      "projected_render_2vcpu_min": 52.7,
-      "projected_audio_pacing_and_encoding_min": 25.2,
-      "projected_total_cloud_2vcpu_min": 102.4,
-      "projected_total_cloud_2vcpu_hours": 1.71,
-      "projected_total_8core_workstation_min": 56.4,
-      "projected_elevenlabs_credits": 11250,
-      "additional_paid_api_cost_usd": 0.0,
-      "basis": "Extrapolated from measured V7.2 complete episode (05:08 / 7,387 frames)"
+      "status": "Host-managed Antigravity session quota is not exposed inside the sandboxed Linux VM environment; completed incremental V7.3 polish, reusable branding infrastructure, render, and QA cleanly in a single continuous turn."
     }
   },
   "per_segment_telemetry": [
     {
-      "segment_id": "seg_01",
-      "chapter_title": "Downstairs from Derinkuyu",
+      "segment_id": "seg_01_cold",
+      "chapter_title": "Cold Open: Downstairs from Derinkuyu",
       "shot_ids": [
-        "01A",
+        "01A"
+      ],
+      "start_frame": 0,
+      "end_frame": 343,
+      "frame_count": 343,
+      "duration_sec": 14.2917,
+      "reused_from_v7_2": false,
+      "wall_sec": 39.905,
+      "sec_per_frame": 0.1163,
+      "effective_fps": 8.6,
+      "cpu_core_sec": 75.328,
+      "cpu_utilization_pct": 94.4,
+      "peak_rss_mb": 402.8,
+      "file_size_mb": 5.66
+    },
+    {
+      "segment_id": "seg_intro",
+      "chapter_title": "Archive Entry 001: Derinkuyu",
+      "shot_ids": [
+        "INTRO"
+      ],
+      "start_frame": 343,
+      "end_frame": 641,
+      "frame_count": 298,
+      "duration_sec": 12.4167,
+      "reused_from_v7_2": false,
+      "wall_sec": 48.183,
+      "sec_per_frame": 0.1617,
+      "effective_fps": 6.18,
+      "cpu_core_sec": 92.51,
+      "cpu_utilization_pct": 96.0,
+      "peak_rss_mb": 402.8,
+      "file_size_mb": 3.33
+    },
+    {
+      "segment_id": "seg_01_body",
+      "chapter_title": "Twenty-Five Stories of Basement",
+      "shot_ids": [
         "01B",
         "01C"
       ],
-      "start_frame": 0,
-      "end_frame": 1008,
-      "frame_count": 1008,
-      "duration_sec": 42.0,
-      "wall_sec": 115.325,
-      "sec_per_frame": 0.1144,
-      "effective_fps": 8.74,
-      "cpu_core_sec": 223.318,
-      "cpu_utilization_pct": 96.8,
-      "peak_rss_mb": 406.1,
-      "file_size_mb": 13.54
+      "start_frame": 641,
+      "end_frame": 1293,
+      "frame_count": 652,
+      "duration_sec": 27.1667,
+      "reused_from_v7_2": false,
+      "wall_sec": 79.498,
+      "sec_per_frame": 0.1219,
+      "effective_fps": 8.2,
+      "cpu_core_sec": 154.32,
+      "cpu_utilization_pct": 97.1,
+      "peak_rss_mb": 402.8,
+      "file_size_mb": 7.74
     },
     {
       "segment_id": "seg_02",
@@ -115,16 +124,17 @@
         "02A",
         "02B"
       ],
-      "start_frame": 1008,
-      "end_frame": 2016,
+      "start_frame": 1293,
+      "end_frame": 2301,
       "frame_count": 1008,
       "duration_sec": 42.0,
-      "wall_sec": 167.132,
-      "sec_per_frame": 0.1658,
-      "effective_fps": 6.03,
-      "cpu_core_sec": 311.147,
-      "cpu_utilization_pct": 93.1,
-      "peak_rss_mb": 437.0,
+      "reused_from_v7_2": true,
+      "wall_sec": 0.0,
+      "sec_per_frame": 0.0,
+      "effective_fps": 0.0,
+      "cpu_core_sec": 0.0,
+      "cpu_utilization_pct": 0.0,
+      "peak_rss_mb": 402.8,
       "file_size_mb": 11.14
     },
     {
@@ -134,16 +144,17 @@
         "03A",
         "03B"
       ],
-      "start_frame": 2016,
-      "end_frame": 2719,
+      "start_frame": 2301,
+      "end_frame": 3004,
       "frame_count": 703,
       "duration_sec": 29.2917,
-      "wall_sec": 119.067,
-      "sec_per_frame": 0.1694,
-      "effective_fps": 5.9,
-      "cpu_core_sec": 218.987,
-      "cpu_utilization_pct": 92.0,
-      "peak_rss_mb": 437.0,
+      "reused_from_v7_2": true,
+      "wall_sec": 0.0,
+      "sec_per_frame": 0.0,
+      "effective_fps": 0.0,
+      "cpu_core_sec": 0.0,
+      "cpu_utilization_pct": 0.0,
+      "peak_rss_mb": 402.8,
       "file_size_mb": 8.24
     },
     {
@@ -153,16 +164,17 @@
         "04A",
         "04B"
       ],
-      "start_frame": 2719,
-      "end_frame": 3397,
+      "start_frame": 3004,
+      "end_frame": 3682,
       "frame_count": 678,
       "duration_sec": 28.25,
-      "wall_sec": 61.091,
-      "sec_per_frame": 0.0901,
-      "effective_fps": 11.1,
-      "cpu_core_sec": 118.022,
-      "cpu_utilization_pct": 96.6,
-      "peak_rss_mb": 399.2,
+      "reused_from_v7_2": true,
+      "wall_sec": 0.0,
+      "sec_per_frame": 0.0,
+      "effective_fps": 0.0,
+      "cpu_core_sec": 0.0,
+      "cpu_utilization_pct": 0.0,
+      "peak_rss_mb": 402.8,
       "file_size_mb": 8.55
     },
     {
@@ -173,16 +185,17 @@
         "05B",
         "05C"
       ],
-      "start_frame": 3397,
-      "end_frame": 3977,
+      "start_frame": 3682,
+      "end_frame": 4262,
       "frame_count": 580,
       "duration_sec": 24.1667,
-      "wall_sec": 165.348,
-      "sec_per_frame": 0.2851,
-      "effective_fps": 3.51,
-      "cpu_core_sec": 324.267,
-      "cpu_utilization_pct": 98.1,
-      "peak_rss_mb": 590.5,
+      "reused_from_v7_2": true,
+      "wall_sec": 0.0,
+      "sec_per_frame": 0.0,
+      "effective_fps": 0.0,
+      "cpu_core_sec": 0.0,
+      "cpu_utilization_pct": 0.0,
+      "peak_rss_mb": 402.8,
       "file_size_mb": 11.88
     },
     {
@@ -192,36 +205,38 @@
         "06A",
         "06B"
       ],
-      "start_frame": 3977,
-      "end_frame": 4508,
-      "frame_count": 531,
-      "duration_sec": 22.125,
-      "wall_sec": 73.532,
-      "sec_per_frame": 0.1385,
-      "effective_fps": 7.22,
-      "cpu_core_sec": 143.144,
-      "cpu_utilization_pct": 97.3,
-      "peak_rss_mb": 590.5,
-      "file_size_mb": 6.11
+      "start_frame": 4262,
+      "end_frame": 4706,
+      "frame_count": 444,
+      "duration_sec": 18.5,
+      "reused_from_v7_2": false,
+      "wall_sec": 66.183,
+      "sec_per_frame": 0.1491,
+      "effective_fps": 6.71,
+      "cpu_core_sec": 127.876,
+      "cpu_utilization_pct": 96.6,
+      "peak_rss_mb": 403.0,
+      "file_size_mb": 5.24
     },
     {
       "segment_id": "seg_07",
-      "chapter_title": "Twenty Thousand, Give or Take",
+      "chapter_title": "A Generous Rounding Error",
       "shot_ids": [
         "07A",
         "07B"
       ],
-      "start_frame": 4508,
-      "end_frame": 5350,
-      "frame_count": 842,
-      "duration_sec": 35.0833,
-      "wall_sec": 130.397,
-      "sec_per_frame": 0.1549,
-      "effective_fps": 6.46,
-      "cpu_core_sec": 254.388,
-      "cpu_utilization_pct": 97.5,
-      "peak_rss_mb": 405.5,
-      "file_size_mb": 9.45
+      "start_frame": 4706,
+      "end_frame": 5451,
+      "frame_count": 745,
+      "duration_sec": 31.0417,
+      "reused_from_v7_2": false,
+      "wall_sec": 117.82,
+      "sec_per_frame": 0.1581,
+      "effective_fps": 6.32,
+      "cpu_core_sec": 229.291,
+      "cpu_utilization_pct": 97.3,
+      "peak_rss_mb": 403.0,
+      "file_size_mb": 8.36
     },
     {
       "segment_id": "seg_08",
@@ -230,16 +245,17 @@
         "08A",
         "08B"
       ],
-      "start_frame": 5350,
-      "end_frame": 6158,
+      "start_frame": 5451,
+      "end_frame": 6259,
       "frame_count": 808,
       "duration_sec": 33.6667,
-      "wall_sec": 121.814,
-      "sec_per_frame": 0.1508,
-      "effective_fps": 6.63,
-      "cpu_core_sec": 239.101,
-      "cpu_utilization_pct": 98.1,
-      "peak_rss_mb": 405.5,
+      "reused_from_v7_2": true,
+      "wall_sec": 0.0,
+      "sec_per_frame": 0.0,
+      "effective_fps": 0.0,
+      "cpu_core_sec": 0.0,
+      "cpu_utilization_pct": 0.0,
+      "peak_rss_mb": 403.0,
       "file_size_mb": 9.68
     },
     {
@@ -249,16 +265,17 @@
         "09A",
         "09B"
       ],
-      "start_frame": 6158,
-      "end_frame": 6756,
+      "start_frame": 6259,
+      "end_frame": 6857,
       "frame_count": 598,
       "duration_sec": 24.9167,
-      "wall_sec": 75.153,
-      "sec_per_frame": 0.1257,
-      "effective_fps": 7.96,
-      "cpu_core_sec": 146.492,
-      "cpu_utilization_pct": 97.5,
-      "peak_rss_mb": 405.5,
+      "reused_from_v7_2": true,
+      "wall_sec": 0.0,
+      "sec_per_frame": 0.0,
+      "effective_fps": 0.0,
+      "cpu_core_sec": 0.0,
+      "cpu_utilization_pct": 0.0,
+      "peak_rss_mb": 403.0,
       "file_size_mb": 6.43
     },
     {
@@ -266,92 +283,97 @@
       "chapter_title": "Reluctant Admiration",
       "shot_ids": [
         "10A",
-        "10B",
-        "10C"
+        "10B"
       ],
-      "start_frame": 6756,
-      "end_frame": 7387,
-      "frame_count": 631,
-      "duration_sec": 26.2917,
-      "wall_sec": 51.679,
-      "sec_per_frame": 0.0819,
-      "effective_fps": 12.21,
-      "cpu_core_sec": 100.39,
-      "cpu_utilization_pct": 97.1,
-      "peak_rss_mb": 405.5,
-      "file_size_mb": 8.1
+      "start_frame": 6857,
+      "end_frame": 7459,
+      "frame_count": 602,
+      "duration_sec": 25.0833,
+      "reused_from_v7_2": false,
+      "wall_sec": 49.623,
+      "sec_per_frame": 0.0824,
+      "effective_fps": 12.13,
+      "cpu_core_sec": 96.787,
+      "cpu_utilization_pct": 97.5,
+      "peak_rss_mb": 452.5,
+      "file_size_mb": 7.61
+    },
+    {
+      "segment_id": "seg_outro",
+      "chapter_title": "End of Archive Entry",
+      "shot_ids": [
+        "OUTRO"
+      ],
+      "start_frame": 7459,
+      "end_frame": 7759,
+      "frame_count": 300,
+      "duration_sec": 12.5,
+      "reused_from_v7_2": false,
+      "wall_sec": 38.447,
+      "sec_per_frame": 0.1282,
+      "effective_fps": 7.8,
+      "cpu_core_sec": 73.834,
+      "cpu_utilization_pct": 96.0,
+      "peak_rss_mb": 452.5,
+      "file_size_mb": 3.24
     }
   ],
   "stills": [
     {
       "shot_id": "01A",
-      "frame_index": "53",
-      "file": "episodes/ep001_derinkuyu/review/v7_2_stills/still_v7_2_01a_surface_village.jpg",
-      "filename": "still_v7_2_01a_surface_village.jpg",
-      "caption": "Shot 01A — Sunlit Cappadocian Surface Village Opening"
+      "frame_index": "68",
+      "file": "episodes/ep001_derinkuyu/review/v7_3_stills/still_v7_3_01a_cold_open.jpg",
+      "filename": "still_v7_3_01a_cold_open.jpg",
+      "caption": "Cold Open (01A) — Sunlit Cappadocian Village Dropping Into Hidden Bedrock"
     },
     {
-      "shot_id": "01A",
-      "frame_index": "298",
-      "file": "episodes/ep001_derinkuyu/review/v7_2_stills/still_v7_2_01a_subterranean_descent.jpg",
-      "filename": "still_v7_2_01a_subterranean_descent.jpg",
-      "caption": "Shot 01A — Continuous Camera Descent Through Glowing Subterranean Tiers"
+      "shot_id": "INTRO",
+      "frame_index": "408",
+      "file": "episodes/ep001_derinkuyu/review/v7_3_stills/still_v7_3_intro_opening.jpg",
+      "filename": "still_v7_3_intro_opening.jpg",
+      "caption": "Permanent Channel Intro — Archival Dossier Opening & Masthead Reveal"
+    },
+    {
+      "shot_id": "INTRO",
+      "frame_index": "581",
+      "file": "episodes/ep001_derinkuyu/review/v7_3_stills/still_v7_3_intro_entry001.jpg",
+      "filename": "still_v7_3_intro_entry001.jpg",
+      "caption": "Permanent Channel Intro — Specimen Plates & ARCHIVE ENTRY 001: DERINKUYU"
     },
     {
       "shot_id": "01C",
-      "frame_index": "911",
-      "file": "episodes/ep001_derinkuyu/review/v7_2_stills/still_v7_2_01c_rock_window_gag.jpg",
-      "filename": "still_v7_2_01c_rock_window_gag.jpg",
+      "frame_index": "1192",
+      "file": "episodes/ep001_derinkuyu/review/v7_3_stills/still_v7_3_01c_rock_shutters.jpg",
+      "filename": "still_v7_3_01c_rock_shutters.jpg",
       "caption": "Shot 01C — Basement Window Shutters Opened Onto Solid Volcanic Rock"
     },
     {
-      "shot_id": "02B",
-      "frame_index": "1824",
-      "file": "episodes/ep001_derinkuyu/review/v7_2_stills/still_v7_2_02b_unsigned_contractor_tablet.jpg",
-      "filename": "still_v7_2_02b_unsigned_contractor_tablet.jpg",
-      "caption": "Shot 02B — Multi-Generational Expansion & Unsigned '?' Contractor Tablet"
-    },
-    {
-      "shot_id": "03A",
-      "frame_index": "2228",
-      "file": "episodes/ep001_derinkuyu/review/v7_2_stills/still_v7_2_03a_retreat_with_goat.jpg",
-      "filename": "still_v7_2_03a_retreat_with_goat.jpg",
-      "caption": "Shot 03A — Retreating Downstairs With Provisions & Stubborn Goat"
-    },
-    {
-      "shot_id": "04B",
-      "frame_index": "3290",
-      "file": "episodes/ep001_derinkuyu/review/v7_2_stills/still_v7_2_04b_isolated_well_toast.jpg",
-      "filename": "still_v7_2_04b_isolated_well_toast.jpg",
-      "caption": "Shot 04B — Raider Baffled Overhead While Resident Toasts With Clean Well Water"
-    },
-    {
-      "shot_id": "05B",
-      "frame_index": "3685",
-      "file": "episodes/ep001_derinkuyu/review/v7_2_stills/still_v7_2_05b_stone_door_parcel_gag.jpg",
-      "filename": "still_v7_2_05b_stone_door_parcel_gag.jpg",
-      "caption": "Shot 05B — Sealed Millstone Door, Spy-Hole Shutter & Hopeless Parcel Delivery"
-    },
-    {
       "shot_id": "06B",
-      "frame_index": "4412",
-      "file": "episodes/ep001_derinkuyu/review/v7_2_stills/still_v7_2_06b_winery_vintage_check.jpg",
-      "filename": "still_v7_2_06b_winery_vintage_check.jpg",
-      "caption": "Shot 06B — Subterranean Winery (Şırahane) & Siege Vintage Inspection"
+      "frame_index": "4626",
+      "file": "episodes/ep001_derinkuyu/review/v7_3_stills/still_v7_3_06b_winery_clean.jpg",
+      "filename": "still_v7_3_06b_winery_clean.jpg",
+      "caption": "Shot 06B — Cleanly Aligned Winery Vintage Check (0s Bleed Into Seg 07)"
     },
     {
       "shot_id": "07A",
-      "frame_index": "4857",
-      "file": "episodes/ep001_derinkuyu/review/v7_2_stills/still_v7_2_07a_crowd_capacity_gag.jpg",
-      "filename": "still_v7_2_07a_crowd_capacity_gag.jpg",
-      "caption": "Shot 07A — 20,000 Claim vs. ~2,000 Room Count (Tanasi) In One 4 m² Chamber"
+      "frame_index": "5014",
+      "file": "episodes/ep001_derinkuyu/review/v7_3_stills/still_v7_3_07a_rounding_error.jpg",
+      "filename": "still_v7_3_07a_rounding_error.jpg",
+      "caption": "Shot 07A — Corrected Seg 07 ('A rather generous rounding error' · 20,000 vs ~2,000)"
     },
     {
-      "shot_id": "08A",
-      "frame_index": "5524",
-      "file": "episodes/ep001_derinkuyu/review/v7_2_stills/still_v7_2_08a_1963_chickens_folklore.jpg",
-      "filename": "still_v7_2_08a_1963_chickens_folklore.jpg",
-      "caption": "Shot 08A — 1963 Basement Renovation & Qualified Disappearing-Chickens Folklore"
+      "shot_id": "OUTRO",
+      "frame_index": "7483",
+      "file": "episodes/ep001_derinkuyu/review/v7_3_stills/still_v7_3_outro_closing.jpg",
+      "filename": "still_v7_3_outro_closing.jpg",
+      "caption": "Permanent Channel Outro — Episode 001 Dossier Folding Shut"
+    },
+    {
+      "shot_id": "OUTRO",
+      "frame_index": "7594",
+      "file": "episodes/ep001_derinkuyu/review/v7_3_stills/still_v7_3_outro_stamped_endscreen.jpg",
+      "filename": "still_v7_3_outro_stamped_endscreen.jpg",
+      "caption": "Permanent Channel Outro — Restrained ARCHIVED Stamp & Unobstructed End-Screen Mat"
     }
   ]
 }

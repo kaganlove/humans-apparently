@@ -1,0 +1,280 @@
+{
+  "episode_id": "ep001_derinkuyu",
+  "revision": "v7_3_final_editorial_polish_and_channel_branding",
+  "generated_at": "2026-12-07T04:49:27.098847+00:00",
+  "total_frames": 7759,
+  "reused_v7_2_frames": 4375,
+  "incremental_rendered_frames": 3384,
+  "incremental_render_wall_sec": 439.659,
+  "incremental_render_wall_min": 7.33,
+  "assembly_encode_sec": 373.05,
+  "effective_incremental_fps": 7.7,
+  "avg_cpu_utilization_pct": 96.7,
+  "peak_rss_mb": 452.5,
+  "master_mp4_size_mb": 107.04,
+  "review_mp4_size_mb": 48.92,
+  "intro_preview_mp4": "episodes/ep001_derinkuyu/exports/preview_v7_3_channel_intro.mp4",
+  "outro_preview_mp4": "episodes/ep001_derinkuyu/exports/preview_v7_3_channel_outro.mp4",
+  "per_segment_telemetry": [
+    {
+      "segment_id": "seg_01_cold",
+      "chapter_title": "Cold Open: Downstairs from Derinkuyu",
+      "shot_ids": [
+        "01A"
+      ],
+      "start_frame": 0,
+      "end_frame": 343,
+      "frame_count": 343,
+      "duration_sec": 14.2917,
+      "reused_from_v7_2": false,
+      "wall_sec": 39.905,
+      "sec_per_frame": 0.1163,
+      "effective_fps": 8.6,
+      "cpu_core_sec": 75.328,
+      "cpu_utilization_pct": 94.4,
+      "peak_rss_mb": 402.8,
+      "file_size_mb": 5.66
+    },
+    {
+      "segment_id": "seg_intro",
+      "chapter_title": "Archive Entry 001: Derinkuyu",
+      "shot_ids": [
+        "INTRO"
+      ],
+      "start_frame": 343,
+      "end_frame": 641,
+      "frame_count": 298,
+      "duration_sec": 12.4167,
+      "reused_from_v7_2": false,
+      "wall_sec": 48.183,
+      "sec_per_frame": 0.1617,
+      "effective_fps": 6.18,
+      "cpu_core_sec": 92.51,
+      "cpu_utilization_pct": 96.0,
+      "peak_rss_mb": 402.8,
+      "file_size_mb": 3.33
+    },
+    {
+      "segment_id": "seg_01_body",
+      "chapter_title": "Twenty-Five Stories of Basement",
+      "shot_ids": [
+        "01B",
+        "01C"
+      ],
+      "start_frame": 641,
+      "end_frame": 1293,
+      "frame_count": 652,
+      "duration_sec": 27.1667,
+      "reused_from_v7_2": false,
+      "wall_sec": 79.498,
+      "sec_per_frame": 0.1219,
+      "effective_fps": 8.2,
+      "cpu_core_sec": 154.32,
+      "cpu_utilization_pct": 97.1,
+      "peak_rss_mb": 402.8,
+      "file_size_mb": 7.74
+    },
+    {
+      "segment_id": "seg_02",
+      "chapter_title": "Soft Rock, Missing Paperwork",
+      "shot_ids": [
+        "02A",
+        "02B"
+      ],
+      "start_frame": 1293,
+      "end_frame": 2301,
+      "frame_count": 1008,
+      "duration_sec": 42.0,
+      "reused_from_v7_2": true,
+      "wall_sec": 0.0,
+      "sec_per_frame": 0.0,
+      "effective_fps": 0.0,
+      "cpu_core_sec": 0.0,
+      "cpu_utilization_pct": 0.0,
+      "peak_rss_mb": 402.8,
+      "file_size_mb": 11.14
+    },
+    {
+      "segment_id": "seg_03",
+      "chapter_title": "Retreating with the Goat",
+      "shot_ids": [
+        "03A",
+        "03B"
+      ],
+      "start_frame": 2301,
+      "end_frame": 3004,
+      "frame_count": 703,
+      "duration_sec": 29.2917,
+      "reused_from_v7_2": true,
+      "wall_sec": 0.0,
+      "sec_per_frame": 0.0,
+      "effective_fps": 0.0,
+      "cpu_core_sec": 0.0,
+      "cpu_utilization_pct": 0.0,
+      "peak_rss_mb": 402.8,
+      "file_size_mb": 8.24
+    },
+    {
+      "segment_id": "seg_04",
+      "chapter_title": "Breathing and Untrusted Neighbors",
+      "shot_ids": [
+        "04A",
+        "04B"
+      ],
+      "start_frame": 3004,
+      "end_frame": 3682,
+      "frame_count": 678,
+      "duration_sec": 28.25,
+      "reused_from_v7_2": true,
+      "wall_sec": 0.0,
+      "sec_per_frame": 0.0,
+      "effective_fps": 0.0,
+      "cpu_core_sec": 0.0,
+      "cpu_utilization_pct": 0.0,
+      "peak_rss_mb": 402.8,
+      "file_size_mb": 8.55
+    },
+    {
+      "segment_id": "seg_05",
+      "chapter_title": "The One-Person Reception",
+      "shot_ids": [
+        "05A",
+        "05B",
+        "05C"
+      ],
+      "start_frame": 3682,
+      "end_frame": 4262,
+      "frame_count": 580,
+      "duration_sec": 24.1667,
+      "reused_from_v7_2": true,
+      "wall_sec": 0.0,
+      "sec_per_frame": 0.0,
+      "effective_fps": 0.0,
+      "cpu_core_sec": 0.0,
+      "cpu_utilization_pct": 0.0,
+      "peak_rss_mb": 402.8,
+      "file_size_mb": 11.88
+    },
+    {
+      "segment_id": "seg_06",
+      "chapter_title": "Pressing Wine Under Siege",
+      "shot_ids": [
+        "06A",
+        "06B"
+      ],
+      "start_frame": 4262,
+      "end_frame": 4706,
+      "frame_count": 444,
+      "duration_sec": 18.5,
+      "reused_from_v7_2": false,
+      "wall_sec": 66.183,
+      "sec_per_frame": 0.1491,
+      "effective_fps": 6.71,
+      "cpu_core_sec": 127.876,
+      "cpu_utilization_pct": 96.6,
+      "peak_rss_mb": 403.0,
+      "file_size_mb": 5.24
+    },
+    {
+      "segment_id": "seg_07",
+      "chapter_title": "A Generous Rounding Error",
+      "shot_ids": [
+        "07A",
+        "07B"
+      ],
+      "start_frame": 4706,
+      "end_frame": 5451,
+      "frame_count": 745,
+      "duration_sec": 31.0417,
+      "reused_from_v7_2": false,
+      "wall_sec": 117.82,
+      "sec_per_frame": 0.1581,
+      "effective_fps": 6.32,
+      "cpu_core_sec": 229.291,
+      "cpu_utilization_pct": 97.3,
+      "peak_rss_mb": 403.0,
+      "file_size_mb": 8.36
+    },
+    {
+      "segment_id": "seg_08",
+      "chapter_title": "The 1963 Chicken Investigation",
+      "shot_ids": [
+        "08A",
+        "08B"
+      ],
+      "start_frame": 5451,
+      "end_frame": 6259,
+      "frame_count": 808,
+      "duration_sec": 33.6667,
+      "reused_from_v7_2": true,
+      "wall_sec": 0.0,
+      "sec_per_frame": 0.0,
+      "effective_fps": 0.0,
+      "cpu_core_sec": 0.0,
+      "cpu_utilization_pct": 0.0,
+      "peak_rss_mb": 403.0,
+      "file_size_mb": 9.68
+    },
+    {
+      "segment_id": "seg_09",
+      "chapter_title": "Mind Your Head",
+      "shot_ids": [
+        "09A",
+        "09B"
+      ],
+      "start_frame": 6259,
+      "end_frame": 6857,
+      "frame_count": 598,
+      "duration_sec": 24.9167,
+      "reused_from_v7_2": true,
+      "wall_sec": 0.0,
+      "sec_per_frame": 0.0,
+      "effective_fps": 0.0,
+      "cpu_core_sec": 0.0,
+      "cpu_utilization_pct": 0.0,
+      "peak_rss_mb": 403.0,
+      "file_size_mb": 6.43
+    },
+    {
+      "segment_id": "seg_10",
+      "chapter_title": "Reluctant Admiration",
+      "shot_ids": [
+        "10A",
+        "10B"
+      ],
+      "start_frame": 6857,
+      "end_frame": 7459,
+      "frame_count": 602,
+      "duration_sec": 25.0833,
+      "reused_from_v7_2": false,
+      "wall_sec": 49.623,
+      "sec_per_frame": 0.0824,
+      "effective_fps": 12.13,
+      "cpu_core_sec": 96.787,
+      "cpu_utilization_pct": 97.5,
+      "peak_rss_mb": 452.5,
+      "file_size_mb": 7.61
+    },
+    {
+      "segment_id": "seg_outro",
+      "chapter_title": "End of Archive Entry",
+      "shot_ids": [
+        "OUTRO"
+      ],
+      "start_frame": 7459,
+      "end_frame": 7759,
+      "frame_count": 300,
+      "duration_sec": 12.5,
+      "reused_from_v7_2": false,
+      "wall_sec": 38.447,
+      "sec_per_frame": 0.1282,
+      "effective_fps": 7.8,
+      "cpu_core_sec": 73.834,
+      "cpu_utilization_pct": 96.0,
+      "peak_rss_mb": 452.5,
+      "file_size_mb": 3.24
+    }
+  ],
+  "storyboard_v7_3": "episodes/ep001_derinkuyu/exports/storyboard_v7_3_full.jpg",
+  "contact_sheet_v7_3": "episodes/ep001_derinkuyu/exports/contact_sheet_v7_3.jpg"
+}

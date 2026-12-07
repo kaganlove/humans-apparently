@@ -68,3 +68,19 @@ Every episode must remain entertaining and completely understandable **without w
 - **Cut Textbook Transitions**: Avoid *"What is much clearer is..."*, *"The chambers served different purposes..."*, *"The builders provided..."*, *"Let us examine..."*. Enter scenes mid-action or through a concrete human problem.
 - **Ban Formulaic AI Patterns**: Zero contrastive negations (*"It wasn't just X—it was Y"*), zero predictable triplets, zero self-answered rhetorical questions, zero mechanical joke-at-the-end-of-every-paragraph cadence.
 - **Organic Humor**: Every joke must grow directly out of the engineering reality, source discrepancy, or physical predicament on screen.
+
+---
+
+## 6. Permanent Channel Opening & Closing Structure (V7.3+)
+
+1. **Episode-Specific Cold Open (`~8–15s`)**:
+   - Open immediately *in media res* with an intriguing human situation, unusual historical fact, or dry observation before any title card appears.
+   - Never duplicate facts or jokes between the cold open and the subsequent introduction.
+2. **Recurring Archive Introduction (`~7–10s`)**:
+   - Cached permanent `E6` line: *"Welcome to Humans, Apparently. An archive of human history, ingenuity, and questionable decisions."*
+   - Followed by the episode-specific identifier: *"Archive entry [number]: [subject]."*
+   - Transitions seamlessly back into the documentary narrative with matched loudness, room tone, and visual continuity.
+3. **Episode Closing Observation & Permanent Signature Outro (`~10–15s` End-Screen Hold)**:
+   - Conclude the historical narrative with an episode-specific observation and understated final comedic beat.
+   - Follow with the cached permanent `E6` signature closing: *"End of archive entry. Humanity remains under observation."*
+   - Never include spoken *"like and subscribe"* prompts or loud outro music unless explicitly authorized.

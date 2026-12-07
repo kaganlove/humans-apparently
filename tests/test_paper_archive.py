@@ -204,3 +204,51 @@ def test_v72_intelligent_narration_pacing_and_full_episode():
     f_end = render_ep001_v72_frame(tl["total_frames"] - 5)
     assert f_win.size == (OUT_W, OUT_H) and f_end.size == (OUT_W, OUT_H)
     assert f_win.tobytes() != f_end.tobytes()
+
+
+def test_v73_channel_branding_and_zero_repetition():
+    import json
+    from src.audio.foley import synth_archive_folder_close, synth_archive_folder_open, synth_archive_stamp
+    from src.paper_archive.branding import (
+        ArchiveBrandingConfig,
+        render_archive_intro_frame,
+        render_archive_outro_frame,
+    )
+    from src.paper_archive.ep001_v73_scenes import load_ep001_v73_timeline, render_ep001_v73_frame
+
+    root = Path(__file__).resolve().parent.parent
+
+    # 1. Configurable reusable channel branding templates & archival SFX
+    cfg_ep2 = ArchiveBrandingConfig(
+        entry_number=2,
+        entry_code="002",
+        entry_spoken_word="two",
+        episode_title="The Antikythera Mechanism",
+        historical_subject="Antikythera",
+        artifact_id="generic_specimen",
+    )
+    f_in0 = render_archive_intro_frame(0.10, cfg_ep2)
+    f_in1 = render_archive_intro_frame(0.78, cfg_ep2)
+    f_out = render_archive_outro_frame(4.0, 12.5, cfg_ep2)
+    assert f_in0.size == (OUT_W, OUT_H) and f_in1.size == (OUT_W, OUT_H) and f_out.size == (OUT_W, OUT_H)
+    assert f_in0.tobytes() != f_in1.tobytes()
+    assert synth_archive_folder_open().shape[1] == 2
+    assert synth_archive_folder_close().shape[1] == 2
+    assert synth_archive_stamp().shape[1] == 2
+
+    # 2. Verify Episode 001 V7.3 repetition audit, shared branding manifest, and timeline
+    rep_aud = json.loads((root / "episodes/ep001_derinkuyu/review/narration_repetition_audit_v7_3.json").read_text())
+    assert rep_aud["unintended_repetition_count"] == 0
+    assert rep_aud["cold_open_intro_duplication_free"] is True
+
+    brand_man = json.loads((root / "assets/channel_branding/manifest.json").read_text())
+    assert brand_man["cached_permanent_narration"]["future_episode_credit_cost_for_recurring_lines"] == 0
+    assert (root / brand_man["cached_permanent_narration"]["recurring_intro_wav"]).exists()
+    assert (root / brand_man["cached_permanent_narration"]["recurring_outro_wav"]).exists()
+
+    tl73 = load_ep001_v73_timeline()
+    assert 8.0 <= tl73["cold_open_duration_sec"] <= 15.5
+    assert 10.0 <= tl73["branded_outro_duration_sec"] <= 15.0
+    f73 = render_ep001_v73_frame(tl73["shots"][1]["start_frame"] + 100)
+    assert f73.size == (OUT_W, OUT_H)
+

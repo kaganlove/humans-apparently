@@ -136,6 +136,52 @@ def synth_quiet_chicken_cluck(seed: int = 716) -> np.ndarray:
     return np.column_stack([sig, sig * 0.95])
 
 
+def synth_archive_folder_open(duration_sec: float = 0.52, seed: int = 731) -> np.ndarray:
+    """Subtle heavy cardstock dossier cover lifting open + linen spine flex (~ -29 dBFS)."""
+    n = int(round(duration_sec * SAMPLE_RATE))
+    t = np.linspace(0.0, duration_sec, n, dtype=np.float32)
+    rng = np.random.default_rng(seed)
+    paper_sweep = _bandpass_approx(rng.standard_normal(n).astype(np.float32), lp_k=7, hp_k=44)
+    env = np.maximum(0.0, np.sin(np.clip(t / duration_sec, 0.0, 1.0) * math.pi)) ** 0.85
+    spine_creak = np.sin(2.0 * math.pi * (145.0 - 30.0 * t) * t) * np.exp(-((t - 0.14) ** 2) / 0.004) * 0.011
+    mono = paper_sweep * env * 0.022 + spine_creak
+    return np.column_stack([mono * 1.03, np.roll(mono, 16) * 0.94])
+
+
+def synth_archive_page_slide(duration_sec: float = 0.36, seed: int = 732) -> np.ndarray:
+    """Quiet cotton-rag specimen plate sliding across archival desk (~ -32 dBFS)."""
+    n = int(round(duration_sec * SAMPLE_RATE))
+    t = np.linspace(0.0, duration_sec, n, dtype=np.float32)
+    rng = np.random.default_rng(seed)
+    friction = _bandpass_approx(rng.standard_normal(n).astype(np.float32), lp_k=5, hp_k=30)
+    env = np.exp(-((t - duration_sec * 0.45) ** 2) / 0.018)
+    mono = friction * env * 0.016
+    return np.column_stack([mono * 0.94, np.roll(mono, 20) * 1.04])
+
+
+def synth_archive_folder_close(duration_sec: float = 0.46, seed: int = 733) -> np.ndarray:
+    """Warm damped cardstock dossier cover settling shut onto wooden desk (~ -28 dBFS)."""
+    n = int(round(duration_sec * SAMPLE_RATE))
+    t = np.linspace(0.0, duration_sec, n, dtype=np.float32)
+    rng = np.random.default_rng(seed)
+    air_whoosh = _bandpass_approx(rng.standard_normal(n).astype(np.float32), lp_k=12, hp_k=68) * np.exp(-((t - 0.14) ** 2) / 0.008) * 0.018
+    settle_thud = np.sin(2.0 * math.pi * (88.0 - 26.0 * np.clip(t - 0.18, 0.0, 0.25)) * np.clip(t - 0.18, 0.0, 0.28)) * np.exp(-np.clip(t - 0.18, 0.0, 1.0) * 26.0) * (t >= 0.18) * 0.030
+    mono = air_whoosh + settle_thud
+    return np.column_stack([mono, np.roll(mono, 12) * 0.96])
+
+
+def synth_archive_stamp(seed: int = 734) -> np.ndarray:
+    """Restrained wooden hand-stamp press ('ARCHIVED') + subtle ink release (~0.32s, ~ -27 dBFS)."""
+    n = int(0.32 * SAMPLE_RATE)
+    t = np.linspace(0.0, 0.32, n, dtype=np.float32)
+    rng = np.random.default_rng(seed)
+    wood_press = np.sin(2.0 * math.pi * 112.0 * t) * np.exp(-t * 36.0) * 0.030
+    crisp_contact = _bandpass_approx(rng.standard_normal(n).astype(np.float32), lp_k=8, hp_k=48) * np.exp(-t * 48.0) * 0.025
+    lift = _bandpass_approx(rng.standard_normal(n).astype(np.float32), lp_k=6, hp_k=32) * np.exp(-((t - 0.18) ** 2) / 0.0008) * 0.009
+    mono = wood_press + crisp_contact + lift
+    return np.column_stack([mono * 1.02, mono * 0.96])
+
+
 def mix_foley_cue_sheet(
     duration_sec: float,
     cues: List[Tuple[float, str, Dict]],
@@ -160,6 +206,14 @@ def mix_foley_cue_sheet(
             clip = synth_water_pour_or_drip("pour", duration_sec=float(params.get("dur", 1.8)), seed=int(params.get("seed", 715)))
         elif kind == "quiet_chicken":
             clip = synth_quiet_chicken_cluck(seed=int(params.get("seed", 716)))
+        elif kind == "folder_open":
+            clip = synth_archive_folder_open(duration_sec=float(params.get("dur", 0.52)), seed=int(params.get("seed", 731)))
+        elif kind == "page_slide":
+            clip = synth_archive_page_slide(duration_sec=float(params.get("dur", 0.36)), seed=int(params.get("seed", 732)))
+        elif kind == "folder_close":
+            clip = synth_archive_folder_close(duration_sec=float(params.get("dur", 0.46)), seed=int(params.get("seed", 733)))
+        elif kind == "archive_stamp":
+            clip = synth_archive_stamp(seed=int(params.get("seed", 734)))
         else:
             continue
 

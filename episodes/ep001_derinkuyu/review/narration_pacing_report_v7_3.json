@@ -1,0 +1,1140 @@
+{
+  "episode_id": "ep001_derinkuyu",
+  "revision": "v7_3_final_editorial_polish_and_branding",
+  "generated_at": "2026-12-07T04:31:25.401892+00:00",
+  "locked_narrator_reference": "E6",
+  "voice_id": "UBLHUGM5TXUP5zyPBpdS",
+  "locked_elevenlabs_settings": {
+    "stability": 0.38,
+    "similarity_boost": 0.85,
+    "style": 0.24,
+    "use_speaker_boost": true,
+    "speed": 1.0
+  },
+  "reused_audio_segments": [
+    "seg_01_cold",
+    "seg_01_body",
+    "seg_02",
+    "seg_03",
+    "seg_04",
+    "seg_05",
+    "seg_08",
+    "seg_09",
+    "seg_10"
+  ],
+  "newly_synthesized_segments": [
+    "seg_intro_perm",
+    "seg_intro_ep001_id",
+    "seg_06",
+    "seg_07",
+    "seg_outro"
+  ],
+  "elevenlabs_incremental_credits_v7_3": 886.0,
+  "elevenlabs_remaining_account_credits": 121624,
+  "audio_processing_elapsed_sec": 184.545,
+  "isolated_narration_loudness": {
+    "integrated_lufs": -16.13,
+    "true_peak_dbtp": -3.24,
+    "lra": 4.3
+  },
+  "episode_mix_loudness": {
+    "integrated_lufs": -16.14,
+    "true_peak_dbtp": -3.24,
+    "lra": 4.3
+  },
+  "summary": {
+    "intra_sentence_articulation_wpm": 149.5,
+    "raw_unpaced_active_wpm": 138.9,
+    "paced_overall_episode_wpm": 126.8,
+    "sentence_gap_stats_before_ms": {
+      "count": 37,
+      "min_ms": 19.5,
+      "median_ms": 513.4,
+      "mean_ms": 565.8,
+      "max_ms": 1430.0,
+      "rushed_under_300ms_count": 10
+    },
+    "sentence_gap_stats_after_ms": {
+      "count": 37,
+      "min_ms": 382.9,
+      "median_ms": 695.2,
+      "mean_ms": 706.8,
+      "max_ms": 1430.0,
+      "rushed_under_300ms_count": 0
+    },
+    "major_transitions_stats_ms": {
+      "count": 10,
+      "min_ms": 1127.2,
+      "mean_ms": 1222.8,
+      "max_ms": 1304.4
+    },
+    "by_boundary_category": {
+      "ordinary_sentence": {
+        "count": 14,
+        "extended_count": 4,
+        "raw_mean_ms": 564.5,
+        "final_min_ms": 382.9,
+        "final_median_ms": 542.2,
+        "final_mean_ms": 617.8,
+        "final_max_ms": 1115.0
+      },
+      "distinct_thought": {
+        "count": 4,
+        "extended_count": 4,
+        "raw_mean_ms": 339.1,
+        "final_min_ms": 695.2,
+        "final_median_ms": 774.5,
+        "final_mean_ms": 756.8,
+        "final_max_ms": 782.9
+      },
+      "pre_punchline": {
+        "count": 15,
+        "extended_count": 5,
+        "raw_mean_ms": 574.1,
+        "final_min_ms": 483.0,
+        "final_median_ms": 582.4,
+        "final_mean_ms": 668.9,
+        "final_max_ms": 1250.0
+      },
+      "post_punchline": {
+        "count": 4,
+        "extended_count": 2,
+        "raw_mean_ms": 766.1,
+        "final_min_ms": 820.0,
+        "final_median_ms": 1096.0,
+        "final_mean_ms": 1110.5,
+        "final_max_ms": 1430.0
+      }
+    },
+    "total_internal_pause_added_sec": 5.22,
+    "total_major_transition_pause_sec": 12.23,
+    "total_added_pause_duration_sec": 17.45,
+    "final_runtime_sec": 323.292
+  },
+  "repetition_audit": {
+    "root_cause_of_v7_2_seg_07_repetition": "In V7.2, `_cached_e6_audition_slices()` manually sliced `seg_06` out of the unaligned 3-paragraph V7.1 audition WAV (`8b4ffecd..._48k.wav`) at `23.60s..44.25s`. Because ElevenLabs left only a ~170ms gap after 'checked on the vintage.' (`40.18s`) before starting Paragraph 3 ('Guidebooks love claiming twenty thousand people hid down here.', `40.35s..44.20s`), that opening population sentence bled into the tail of `seg_06` (~03:02-03:07) and was then spoken a second time at the start of `seg_07` (~03:08), while `subtitles.srt` omitted the bled tail in `seg_06`.",
+    "v7_3_resolution": "Eliminated manual multi-paragraph slicing on `seg_06` by synthesizing `seg_06` independently via `convert_with_timestamps`, and replaced `seg_07` with the approved tightened non-repetitive passage ('Popular accounts put the city's capacity at twenty thousand people... A rather generous rounding error...'). Verified 100% 1-to-1 correspondence between aligned audio and SRT/VTT.",
+    "total_sentences_audited": 45,
+    "repeated_5_grams_across_episode": [],
+    "unintended_repetition_count": 0,
+    "cold_open_vs_intro_duplicated_content_words": [],
+    "cold_open_intro_duplication_free": true,
+    "subtitle_cue_blocks_count": 67
+  },
+  "per_segment": [
+    {
+      "index": 0,
+      "segment_id": "seg_01_cold",
+      "chapter_title": "Cold Open: Downstairs from Derinkuyu",
+      "is_chapter_start": true,
+      "chapter_timestamp_mmss": "00:00",
+      "reused_v72_video_segment": false,
+      "start_frame": 0,
+      "end_frame": 343,
+      "frame_count": 343,
+      "window_start_sec": 0.0,
+      "speech_start_sec": 1.1,
+      "speech_end_sec": 13.59,
+      "window_end_sec": 14.2917,
+      "window_duration_sec": 14.2917,
+      "raw_spoken_duration_sec": 12.49,
+      "paced_spoken_duration_sec": 12.49,
+      "added_internal_pause_ms": 0.0,
+      "post_transition_ms": 701.7,
+      "word_count": 34,
+      "paced_segment_wpm": 163.3,
+      "preserved_claims": [
+        "CLM_01"
+      ],
+      "shot_ids": [
+        "01A"
+      ]
+    },
+    {
+      "index": 1,
+      "segment_id": "seg_intro",
+      "chapter_title": "Archive Entry 001: Derinkuyu",
+      "is_chapter_start": false,
+      "chapter_timestamp_mmss": "00:14",
+      "reused_v72_video_segment": false,
+      "start_frame": 343,
+      "end_frame": 641,
+      "frame_count": 298,
+      "window_start_sec": 14.2917,
+      "speech_start_sec": 14.6717,
+      "speech_end_sec": 26.0565,
+      "window_end_sec": 26.7083,
+      "window_duration_sec": 12.4167,
+      "raw_spoken_duration_sec": 10.8649,
+      "paced_spoken_duration_sec": 11.3849,
+      "added_internal_pause_ms": 0,
+      "post_transition_ms": 651.8,
+      "word_count": 17,
+      "paced_segment_wpm": 89.6,
+      "preserved_claims": [],
+      "shot_ids": [
+        "INTRO"
+      ]
+    },
+    {
+      "index": 2,
+      "segment_id": "seg_01_body",
+      "chapter_title": "Twenty-Five Stories of Basement",
+      "is_chapter_start": false,
+      "chapter_timestamp_mmss": "00:27",
+      "reused_v72_video_segment": false,
+      "start_frame": 641,
+      "end_frame": 1293,
+      "frame_count": 652,
+      "window_start_sec": 26.7083,
+      "speech_start_sec": 26.7083,
+      "speech_end_sec": 52.7113,
+      "window_end_sec": 53.875,
+      "window_duration_sec": 27.1667,
+      "raw_spoken_duration_sec": 25.845,
+      "paced_spoken_duration_sec": 26.003,
+      "added_internal_pause_ms": 158.0,
+      "post_transition_ms": 1163.7,
+      "word_count": 61,
+      "paced_segment_wpm": 140.8,
+      "preserved_claims": [
+        "CLM_02",
+        "CLM_03",
+        "CLM_04",
+        "CLM_05"
+      ],
+      "shot_ids": [
+        "01B",
+        "01C"
+      ]
+    },
+    {
+      "index": 3,
+      "segment_id": "seg_02",
+      "chapter_title": "Soft Rock, Missing Paperwork",
+      "is_chapter_start": true,
+      "chapter_timestamp_mmss": "00:54",
+      "reused_v72_video_segment": true,
+      "start_frame": 1293,
+      "end_frame": 2301,
+      "frame_count": 1008,
+      "window_start_sec": 53.875,
+      "speech_start_sec": 53.875,
+      "speech_end_sec": 94.6062,
+      "window_end_sec": 95.875,
+      "window_duration_sec": 42.0,
+      "raw_spoken_duration_sec": 39.43,
+      "paced_spoken_duration_sec": 40.7312,
+      "added_internal_pause_ms": 1301.2,
+      "post_transition_ms": 1268.8,
+      "word_count": 91,
+      "paced_segment_wpm": 134.0,
+      "preserved_claims": [
+        "CLM_06",
+        "CLM_07",
+        "CLM_08"
+      ],
+      "shot_ids": [
+        "02A",
+        "02B"
+      ]
+    },
+    {
+      "index": 4,
+      "segment_id": "seg_03",
+      "chapter_title": "Retreating with the Goat",
+      "is_chapter_start": true,
+      "chapter_timestamp_mmss": "01:36",
+      "reused_v72_video_segment": true,
+      "start_frame": 2301,
+      "end_frame": 3004,
+      "frame_count": 703,
+      "window_start_sec": 95.875,
+      "speech_start_sec": 95.875,
+      "speech_end_sec": 123.9377,
+      "window_end_sec": 125.1667,
+      "window_duration_sec": 29.2917,
+      "raw_spoken_duration_sec": 27.6282,
+      "paced_spoken_duration_sec": 28.0627,
+      "added_internal_pause_ms": 434.5,
+      "post_transition_ms": 1229.0,
+      "word_count": 62,
+      "paced_segment_wpm": 132.6,
+      "preserved_claims": [
+        "CLM_09"
+      ],
+      "shot_ids": [
+        "03A",
+        "03B"
+      ]
+    },
+    {
+      "index": 5,
+      "segment_id": "seg_04",
+      "chapter_title": "Breathing and Untrusted Neighbors",
+      "is_chapter_start": true,
+      "chapter_timestamp_mmss": "02:05",
+      "reused_v72_video_segment": true,
+      "start_frame": 3004,
+      "end_frame": 3682,
+      "frame_count": 678,
+      "window_start_sec": 125.1667,
+      "speech_start_sec": 125.1667,
+      "speech_end_sec": 152.2119,
+      "window_end_sec": 153.4167,
+      "window_duration_sec": 28.25,
+      "raw_spoken_duration_sec": 26.63,
+      "paced_spoken_duration_sec": 27.0452,
+      "added_internal_pause_ms": 415.2,
+      "post_transition_ms": 1204.8,
+      "word_count": 63,
+      "paced_segment_wpm": 139.8,
+      "preserved_claims": [
+        "CLM_10",
+        "CLM_11"
+      ],
+      "shot_ids": [
+        "04A",
+        "04B"
+      ]
+    },
+    {
+      "index": 6,
+      "segment_id": "seg_05",
+      "chapter_title": "The One-Person Reception",
+      "is_chapter_start": true,
+      "chapter_timestamp_mmss": "02:33",
+      "reused_v72_video_segment": true,
+      "start_frame": 3682,
+      "end_frame": 4262,
+      "frame_count": 580,
+      "window_start_sec": 153.4167,
+      "speech_start_sec": 153.4167,
+      "speech_end_sec": 176.2846,
+      "window_end_sec": 177.5833,
+      "window_duration_sec": 24.1667,
+      "raw_spoken_duration_sec": 22.62,
+      "paced_spoken_duration_sec": 22.8679,
+      "added_internal_pause_ms": 247.9,
+      "post_transition_ms": 1298.8,
+      "word_count": 58,
+      "paced_segment_wpm": 152.2,
+      "preserved_claims": [
+        "CLM_12",
+        "CLM_13"
+      ],
+      "shot_ids": [
+        "05A",
+        "05B",
+        "05C"
+      ]
+    },
+    {
+      "index": 7,
+      "segment_id": "seg_06",
+      "chapter_title": "Pressing Wine Under Siege",
+      "is_chapter_start": true,
+      "chapter_timestamp_mmss": "02:58",
+      "reused_v72_video_segment": false,
+      "start_frame": 4262,
+      "end_frame": 4706,
+      "frame_count": 444,
+      "window_start_sec": 177.5833,
+      "speech_start_sec": 177.5833,
+      "speech_end_sec": 194.908,
+      "window_end_sec": 196.0833,
+      "window_duration_sec": 18.5,
+      "raw_spoken_duration_sec": 17.1428,
+      "paced_spoken_duration_sec": 17.3247,
+      "added_internal_pause_ms": 181.9,
+      "post_transition_ms": 1175.3,
+      "word_count": 36,
+      "paced_segment_wpm": 124.7,
+      "preserved_claims": [
+        "CLM_14"
+      ],
+      "shot_ids": [
+        "06A",
+        "06B"
+      ]
+    },
+    {
+      "index": 8,
+      "segment_id": "seg_07",
+      "chapter_title": "A Generous Rounding Error",
+      "is_chapter_start": true,
+      "chapter_timestamp_mmss": "03:16",
+      "reused_v72_video_segment": false,
+      "start_frame": 4706,
+      "end_frame": 5451,
+      "frame_count": 745,
+      "window_start_sec": 196.0833,
+      "speech_start_sec": 196.0833,
+      "speech_end_sec": 225.8206,
+      "window_end_sec": 227.125,
+      "window_duration_sec": 31.0417,
+      "raw_spoken_duration_sec": 29.4794,
+      "paced_spoken_duration_sec": 29.7372,
+      "added_internal_pause_ms": 257.9,
+      "post_transition_ms": 1304.4,
+      "word_count": 70,
+      "paced_segment_wpm": 141.2,
+      "preserved_claims": [
+        "CLM_15",
+        "CLM_16"
+      ],
+      "shot_ids": [
+        "07A",
+        "07B"
+      ]
+    },
+    {
+      "index": 9,
+      "segment_id": "seg_08",
+      "chapter_title": "The 1963 Chicken Investigation",
+      "is_chapter_start": true,
+      "chapter_timestamp_mmss": "03:47",
+      "reused_v72_video_segment": true,
+      "start_frame": 5451,
+      "end_frame": 6259,
+      "frame_count": 808,
+      "window_start_sec": 227.125,
+      "speech_start_sec": 227.125,
+      "speech_end_sec": 259.528,
+      "window_end_sec": 260.7917,
+      "window_duration_sec": 33.6667,
+      "raw_spoken_duration_sec": 32.005,
+      "paced_spoken_duration_sec": 32.403,
+      "added_internal_pause_ms": 398.0,
+      "post_transition_ms": 1263.7,
+      "word_count": 74,
+      "paced_segment_wpm": 137.0,
+      "preserved_claims": [
+        "CLM_17",
+        "CLM_18",
+        "CLM_19"
+      ],
+      "shot_ids": [
+        "08A",
+        "08B"
+      ]
+    },
+    {
+      "index": 10,
+      "segment_id": "seg_09",
+      "chapter_title": "Mind Your Head",
+      "is_chapter_start": true,
+      "chapter_timestamp_mmss": "04:21",
+      "reused_v72_video_segment": true,
+      "start_frame": 6259,
+      "end_frame": 6857,
+      "frame_count": 598,
+      "window_start_sec": 260.7917,
+      "speech_start_sec": 260.7917,
+      "speech_end_sec": 284.5812,
+      "window_end_sec": 285.7083,
+      "window_duration_sec": 24.9167,
+      "raw_spoken_duration_sec": 23.59,
+      "paced_spoken_duration_sec": 23.7895,
+      "added_internal_pause_ms": 199.5,
+      "post_transition_ms": 1127.2,
+      "word_count": 57,
+      "paced_segment_wpm": 143.8,
+      "preserved_claims": [
+        "CLM_20",
+        "CLM_21",
+        "CLM_22"
+      ],
+      "shot_ids": [
+        "09A",
+        "09B"
+      ]
+    },
+    {
+      "index": 11,
+      "segment_id": "seg_10",
+      "chapter_title": "Reluctant Admiration",
+      "is_chapter_start": true,
+      "chapter_timestamp_mmss": "04:46",
+      "reused_v72_video_segment": false,
+      "start_frame": 6857,
+      "end_frame": 7459,
+      "frame_count": 602,
+      "window_start_sec": 285.7083,
+      "speech_start_sec": 285.7083,
+      "speech_end_sec": 309.5989,
+      "window_end_sec": 310.7917,
+      "window_duration_sec": 25.0833,
+      "raw_spoken_duration_sec": 22.2662,
+      "paced_spoken_duration_sec": 23.8906,
+      "added_internal_pause_ms": 1624.4,
+      "post_transition_ms": 1192.8,
+      "word_count": 52,
+      "paced_segment_wpm": 130.6,
+      "preserved_claims": [
+        "CLM_23"
+      ],
+      "shot_ids": [
+        "10A",
+        "10B"
+      ]
+    },
+    {
+      "index": 12,
+      "segment_id": "seg_outro",
+      "chapter_title": "End of Archive Entry",
+      "is_chapter_start": false,
+      "chapter_timestamp_mmss": "05:11",
+      "reused_v72_video_segment": false,
+      "start_frame": 7459,
+      "end_frame": 7759,
+      "frame_count": 300,
+      "window_start_sec": 310.7917,
+      "speech_start_sec": 311.2117,
+      "speech_end_sec": 316.2367,
+      "window_end_sec": 323.2917,
+      "window_duration_sec": 12.5,
+      "raw_spoken_duration_sec": 5.025,
+      "paced_spoken_duration_sec": 5.025,
+      "added_internal_pause_ms": 0.0,
+      "post_transition_ms": 7055.0,
+      "word_count": 8,
+      "paced_segment_wpm": 95.5,
+      "preserved_claims": [],
+      "shot_ids": [
+        "OUTRO"
+      ]
+    }
+  ],
+  "boundary_inspections": [
+    {
+      "segment_id": "seg_intro_perm",
+      "boundary_index": 0,
+      "boundary_type": "ordinary_sentence",
+      "target_range_ms": [
+        350,
+        550
+      ],
+      "selected_target_ms": 417.5,
+      "measured_existing_ms": 591.6,
+      "added_ms": 0.0,
+      "final_pause_ms": 591.6,
+      "extended": false,
+      "insertion_orig_sec": 2.4628,
+      "prev_excerpt": "Welcome to Humans, Apparently.",
+      "next_excerpt": "An archive of human history, ingenuity, and q"
+    },
+    {
+      "segment_id": "seg_01_cold",
+      "boundary_index": 0,
+      "boundary_type": "ordinary_sentence",
+      "target_range_ms": [
+        350,
+        550
+      ],
+      "selected_target_ms": 517.7,
+      "measured_existing_ms": 385.0,
+      "added_ms": 0.0,
+      "final_pause_ms": 385.0,
+      "extended": false,
+      "insertion_orig_sec": 7.2661,
+      "prev_excerpt": "and the ceiling rarely weighs a million tons.",
+      "next_excerpt": "In central Turkey, the residents of Derinkuyu"
+    },
+    {
+      "segment_id": "seg_01_body",
+      "boundary_index": 0,
+      "boundary_type": "ordinary_sentence",
+      "target_range_ms": [
+        350,
+        550
+      ],
+      "selected_target_ms": 461.3,
+      "measured_existing_ms": 400.0,
+      "added_ms": 0.0,
+      "final_pause_ms": 400.0,
+      "extended": false,
+      "insertion_orig_sec": 8.221,
+      "prev_excerpt": "teep staircases, narrow corridors, and wells.",
+      "next_excerpt": "Turkish heritage authorities put the deepest "
+    },
+    {
+      "segment_id": "seg_01_body",
+      "boundary_index": 1,
+      "boundary_type": "pre_punchline",
+      "target_range_ms": [
+        400,
+        700
+      ],
+      "selected_target_ms": 604.4,
+      "measured_existing_ms": 780.0,
+      "added_ms": 0.0,
+      "final_pause_ms": 780.0,
+      "extended": false,
+      "insertion_orig_sec": 20.0887,
+      "prev_excerpt": "avated floors reaching forty to fifty meters.",
+      "next_excerpt": "That is twenty-five stories of basement, and "
+    },
+    {
+      "segment_id": "seg_01_body",
+      "boundary_index": 2,
+      "boundary_type": "pre_punchline",
+      "target_range_ms": [
+        400,
+        700
+      ],
+      "selected_target_ms": 483.0,
+      "measured_existing_ms": 325.0,
+      "added_ms": 158.0,
+      "final_pause_ms": 483.0,
+      "extended": true,
+      "insertion_orig_sec": 22.6706,
+      "prev_excerpt": "ers. That is twenty-five stories of basement,",
+      "next_excerpt": "and every single window faces solid rock."
+    },
+    {
+      "segment_id": "seg_02",
+      "boundary_index": 0,
+      "boundary_type": "distinct_thought",
+      "target_range_ms": [
+        600,
+        850
+      ],
+      "selected_target_ms": 782.9,
+      "measured_existing_ms": 276.2,
+      "added_ms": 506.7,
+      "final_pause_ms": 782.9,
+      "extended": true,
+      "insertion_orig_sec": 13.5105,
+      "prev_excerpt": "urdy enough not to collapse on the furniture.",
+      "next_excerpt": "Generation after generation chipped out extra"
+    },
+    {
+      "segment_id": "seg_02",
+      "boundary_index": 1,
+      "boundary_type": "ordinary_sentence",
+      "target_range_ms": [
+        350,
+        550
+      ],
+      "selected_target_ms": 422.4,
+      "measured_existing_ms": 276.3,
+      "added_ms": 146.1,
+      "final_pause_ms": 422.4,
+      "extended": true,
+      "insertion_orig_sec": 19.3251,
+      "prev_excerpt": "a rooms whenever the neighborhood grew tense.",
+      "next_excerpt": "As for who threw the first swing, nobody actu"
+    },
+    {
+      "segment_id": "seg_02",
+      "boundary_index": 2,
+      "boundary_type": "ordinary_sentence",
+      "target_range_ms": [
+        350,
+        550
+      ],
+      "selected_target_ms": 443.0,
+      "measured_existing_ms": 700.0,
+      "added_ms": 0.0,
+      "final_pause_ms": 700.0,
+      "extended": false,
+      "insertion_orig_sec": 23.4812,
+      "prev_excerpt": "threw the first swing, nobody actually knows.",
+      "next_excerpt": "Popular accounts credit Hittites or Phrygians"
+    },
+    {
+      "segment_id": "seg_02",
+      "boundary_index": 3,
+      "boundary_type": "pre_punchline",
+      "target_range_ms": [
+        400,
+        700
+      ],
+      "selected_target_ms": 500.3,
+      "measured_existing_ms": 140.0,
+      "added_ms": 360.3,
+      "final_pause_ms": 500.3,
+      "extended": true,
+      "insertion_orig_sec": 33.8002,
+      "prev_excerpt": "ies expanding the network into a vast refuge.",
+      "next_excerpt": "Whoever started it neglected to sign their wo"
+    },
+    {
+      "segment_id": "seg_02",
+      "boundary_index": 4,
+      "boundary_type": "pre_punchline",
+      "target_range_ms": [
+        400,
+        700
+      ],
+      "selected_target_ms": 573.1,
+      "measured_existing_ms": 285.0,
+      "added_ms": 288.1,
+      "final_pause_ms": 573.1,
+      "extended": true,
+      "insertion_orig_sec": 36.9681,
+      "prev_excerpt": "ever started it neglected to sign their work,",
+      "next_excerpt": "which is typical of ancient contractors."
+    },
+    {
+      "segment_id": "seg_03",
+      "boundary_index": 0,
+      "boundary_type": "ordinary_sentence",
+      "target_range_ms": [
+        350,
+        550
+      ],
+      "selected_target_ms": 392.0,
+      "measured_existing_ms": 785.0,
+      "added_ms": 0.0,
+      "final_pause_ms": 785.0,
+      "extended": false,
+      "insertion_orig_sec": 2.9322,
+      "prev_excerpt": "motivation, at least, is easy to reconstruct.",
+      "next_excerpt": "Whenever raiders appeared on the horizon, who"
+    },
+    {
+      "segment_id": "seg_03",
+      "boundary_index": 1,
+      "boundary_type": "post_punchline",
+      "target_range_ms": [
+        800,
+        1200
+      ],
+      "selected_target_ms": 1140.0,
+      "measured_existing_ms": 1430.0,
+      "added_ms": 0.0,
+      "final_pause_ms": 1430.0,
+      "extended": false,
+      "insertion_orig_sec": 16.677,
+      "prev_excerpt": "uctant livestock down the stairs behind them.",
+      "next_excerpt": "Hiding underground solves the immediate probl"
+    },
+    {
+      "segment_id": "seg_03",
+      "boundary_index": 2,
+      "boundary_type": "pre_punchline",
+      "target_range_ms": [
+        400,
+        700
+      ],
+      "selected_target_ms": 582.4,
+      "measured_existing_ms": 147.9,
+      "added_ms": 434.5,
+      "final_pause_ms": 582.4,
+      "extended": true,
+      "insertion_orig_sec": 21.0574,
+      "prev_excerpt": "ves the immediate problem of men with swords,",
+      "next_excerpt": "right up until everyone remembers they still "
+    },
+    {
+      "segment_id": "seg_04",
+      "boundary_index": 0,
+      "boundary_type": "ordinary_sentence",
+      "target_range_ms": [
+        350,
+        550
+      ],
+      "selected_target_ms": 375.2,
+      "measured_existing_ms": 965.0,
+      "added_ms": 0.0,
+      "final_pause_ms": 965.0,
+      "extended": false,
+      "insertion_orig_sec": 4.7851,
+      "prev_excerpt": " cut vertical air shafts straight to the sky.",
+      "next_excerpt": "One major shaft described by Turkish authorit"
+    },
+    {
+      "segment_id": "seg_04",
+      "boundary_index": 1,
+      "boundary_type": "distinct_thought",
+      "target_range_ms": [
+        600,
+        850
+      ],
+      "selected_target_ms": 695.2,
+      "measured_existing_ms": 280.0,
+      "added_ms": 415.2,
+      "final_pause_ms": 695.2,
+      "extended": true,
+      "insertion_orig_sec": 12.165,
+      "prev_excerpt": "ifty-five meters and doubled as a water well.",
+      "next_excerpt": "Cleverer still, several deeper wells stopped "
+    },
+    {
+      "segment_id": "seg_04",
+      "boundary_index": 2,
+      "boundary_type": "pre_punchline",
+      "target_range_ms": [
+        400,
+        700
+      ],
+      "selected_target_ms": 555.7,
+      "measured_existing_ms": 1250.0,
+      "added_ms": 0.0,
+      "final_pause_ms": 1250.0,
+      "extended": false,
+      "insertion_orig_sec": 16.762,
+      "prev_excerpt": "ells stopped short of the surface altogether.",
+      "next_excerpt": "Anyone camping angrily overhead could neither"
+    },
+    {
+      "segment_id": "seg_05",
+      "boundary_index": 0,
+      "boundary_type": "ordinary_sentence",
+      "target_range_ms": [
+        350,
+        550
+      ],
+      "selected_target_ms": 365.7,
+      "measured_existing_ms": 399.5,
+      "added_ms": 0.0,
+      "final_pause_ms": 399.5,
+      "extended": false,
+      "insertion_orig_sec": 4.3364,
+      "prev_excerpt": "Suppose an army actually found the entrance.",
+      "next_excerpt": "To get inside, they had to stoop single-file "
+    },
+    {
+      "segment_id": "seg_05",
+      "boundary_index": 1,
+      "boundary_type": "ordinary_sentence",
+      "target_range_ms": [
+        350,
+        550
+      ],
+      "selected_target_ms": 491.2,
+      "measured_existing_ms": 1115.0,
+      "added_ms": 0.0,
+      "final_pause_ms": 1115.0,
+      "extended": false,
+      "insertion_orig_sec": 13.4326,
+      "prev_excerpt": "cular stone wheel the size of a dining table.",
+      "next_excerpt": "One defender on the inside could roll it shut"
+    },
+    {
+      "segment_id": "seg_05",
+      "boundary_index": 2,
+      "boundary_type": "ordinary_sentence",
+      "target_range_ms": [
+        350,
+        550
+      ],
+      "selected_target_ms": 382.9,
+      "measured_existing_ms": 135.0,
+      "added_ms": 247.9,
+      "final_pause_ms": 382.9,
+      "extended": true,
+      "insertion_orig_sec": 16.7779,
+      "prev_excerpt": " inside could roll it shut across the tunnel.",
+      "next_excerpt": "Very effective security, though hopeless if a"
+    },
+    {
+      "segment_id": "seg_05",
+      "boundary_index": 3,
+      "boundary_type": "pre_punchline",
+      "target_range_ms": [
+        400,
+        700
+      ],
+      "selected_target_ms": 481.9,
+      "measured_existing_ms": 585.0,
+      "added_ms": 0.0,
+      "final_pause_ms": 585.0,
+      "extended": false,
+      "insertion_orig_sec": 18.3267,
+      "prev_excerpt": "Very effective security,",
+      "next_excerpt": "though hopeless if anyone was expecting a par"
+    },
+    {
+      "segment_id": "seg_06",
+      "boundary_index": 0,
+      "boundary_type": "pre_punchline",
+      "target_range_ms": [
+        400,
+        700
+      ],
+      "selected_target_ms": 546.9,
+      "measured_existing_ms": 365.0,
+      "added_ms": 181.9,
+      "final_pause_ms": 546.9,
+      "extended": true,
+      "insertion_orig_sec": 9.739,
+      "prev_excerpt": "ed church, and built full-scale wine presses.",
+      "next_excerpt": "Several floors of solid rock overhead, an inv"
+    },
+    {
+      "segment_id": "seg_06",
+      "boundary_index": 1,
+      "boundary_type": "pre_punchline",
+      "target_range_ms": [
+        400,
+        700
+      ],
+      "selected_target_ms": 454.2,
+      "measured_existing_ms": 500.0,
+      "added_ms": 0.0,
+      "final_pause_ms": 500.0,
+      "extended": false,
+      "insertion_orig_sec": 14.4231,
+      "prev_excerpt": "lid rock overhead, an invading army upstairs,",
+      "next_excerpt": "and someone still checked on the vintage."
+    },
+    {
+      "segment_id": "seg_07",
+      "boundary_index": 0,
+      "boundary_type": "ordinary_sentence",
+      "target_range_ms": [
+        350,
+        550
+      ],
+      "selected_target_ms": 492.9,
+      "measured_existing_ms": 235.0,
+      "added_ms": 257.9,
+      "final_pause_ms": 492.9,
+      "extended": true,
+      "insertion_orig_sec": 4.2593,
+      "prev_excerpt": "he city's capacity at twenty thousand people.",
+      "next_excerpt": "Archaeologist Davide Tanasi points out that n"
+    },
+    {
+      "segment_id": "seg_07",
+      "boundary_index": 1,
+      "boundary_type": "ordinary_sentence",
+      "target_range_ms": [
+        350,
+        550
+      ],
+      "selected_target_ms": 385.2,
+      "measured_existing_ms": 810.0,
+      "added_ms": 0.0,
+      "final_pause_ms": 810.0,
+      "extended": false,
+      "insertion_orig_sec": 9.874,
+      "prev_excerpt": "obody seems to have shown their calculations.",
+      "next_excerpt": "Counting the rooms gives an estimate closer t"
+    },
+    {
+      "segment_id": "seg_07",
+      "boundary_index": 2,
+      "boundary_type": "pre_punchline",
+      "target_range_ms": [
+        400,
+        700
+      ],
+      "selected_target_ms": 437.4,
+      "measured_existing_ms": 700.0,
+      "added_ms": 0.0,
+      "final_pause_ms": 700.0,
+      "extended": false,
+      "insertion_orig_sec": 14.3342,
+      "prev_excerpt": "oms gives an estimate closer to two thousand.",
+      "next_excerpt": "A rather generous rounding error."
+    },
+    {
+      "segment_id": "seg_07",
+      "boundary_index": 3,
+      "boundary_type": "post_punchline",
+      "target_range_ms": [
+        800,
+        1200
+      ],
+      "selected_target_ms": 919.3,
+      "measured_existing_ms": 820.0,
+      "added_ms": 0.0,
+      "final_pause_ms": 820.0,
+      "extended": false,
+      "insertion_orig_sec": 17.1411,
+      "prev_excerpt": "A rather generous rounding error.",
+      "next_excerpt": "The true capacity remains uncertain, as does "
+    },
+    {
+      "segment_id": "seg_07",
+      "boundary_index": 4,
+      "boundary_type": "pre_punchline",
+      "target_range_ms": [
+        400,
+        700
+      ],
+      "selected_target_ms": 456.3,
+      "measured_existing_ms": 513.4,
+      "added_ms": 0.0,
+      "final_pause_ms": 513.4,
+      "extended": false,
+      "insertion_orig_sec": 22.4956,
+      "prev_excerpt": " does how long people could stay underground.",
+      "next_excerpt": "Either way, after a few weeks in there, I ima"
+    },
+    {
+      "segment_id": "seg_08",
+      "boundary_index": 0,
+      "boundary_type": "ordinary_sentence",
+      "target_range_ms": [
+        350,
+        550
+      ],
+      "selected_target_ms": 443.3,
+      "measured_existing_ms": 785.0,
+      "added_ms": 0.0,
+      "final_pause_ms": 785.0,
+      "extended": false,
+      "insertion_orig_sec": 7.7572,
+      "prev_excerpt": "rned to wider notice in nineteen sixty-three.",
+      "next_excerpt": "According to a popular local story—which I ca"
+    },
+    {
+      "segment_id": "seg_08",
+      "boundary_index": 1,
+      "boundary_type": "post_punchline",
+      "target_range_ms": [
+        800,
+        1200
+      ],
+      "selected_target_ms": 1193.0,
+      "measured_existing_ms": 795.0,
+      "added_ms": 398.0,
+      "final_pause_ms": 1193.0,
+      "extended": true,
+      "insertion_orig_sec": 19.0954,
+      "prev_excerpt": "ng his chickens through a crack in the stone.",
+      "next_excerpt": "He went looking for missing poultry and found"
+    },
+    {
+      "segment_id": "seg_08",
+      "boundary_index": 2,
+      "boundary_type": "pre_punchline",
+      "target_range_ms": [
+        400,
+        700
+      ],
+      "selected_target_ms": 510.2,
+      "measured_existing_ms": 1045.0,
+      "added_ms": 0.0,
+      "final_pause_ms": 1045.0,
+      "extended": false,
+      "insertion_orig_sec": 24.5531,
+      "prev_excerpt": "an ancient staircase vanishing into the dark.",
+      "next_excerpt": "Assuming the tale is even half true, those we"
+    },
+    {
+      "segment_id": "seg_09",
+      "boundary_index": 0,
+      "boundary_type": "distinct_thought",
+      "target_range_ms": [
+        600,
+        850
+      ],
+      "selected_target_ms": 774.5,
+      "measured_existing_ms": 575.0,
+      "added_ms": 199.5,
+      "final_pause_ms": 774.5,
+      "extended": true,
+      "insertion_orig_sec": 9.867,
+      "prev_excerpt": "out ten percent of the complex is open today.",
+      "next_excerpt": "Even with electric lights and handrails, mode"
+    },
+    {
+      "segment_id": "seg_09",
+      "boundary_index": 1,
+      "boundary_type": "pre_punchline",
+      "target_range_ms": [
+        400,
+        700
+      ],
+      "selected_target_ms": 610.6,
+      "measured_existing_ms": 585.0,
+      "added_ms": 0.0,
+      "final_pause_ms": 585.0,
+      "extended": false,
+      "insertion_orig_sec": 20.0852,
+      "prev_excerpt": "egree angle shuffling past giant stone doors.",
+      "next_excerpt": "Comfort was never high on the medieval priori"
+    },
+    {
+      "segment_id": "seg_10",
+      "boundary_index": 0,
+      "boundary_type": "ordinary_sentence",
+      "target_range_ms": [
+        350,
+        550
+      ],
+      "selected_target_ms": 415.3,
+      "measured_existing_ms": 320.0,
+      "added_ms": 95.3,
+      "final_pause_ms": 415.3,
+      "extended": true,
+      "insertion_orig_sec": 3.9683,
+      "prev_excerpt": "e architects and no blueprints in an archive.",
+      "next_excerpt": "Yet armed with hand tools and soft volcanic r"
+    },
+    {
+      "segment_id": "seg_10",
+      "boundary_index": 1,
+      "boundary_type": "distinct_thought",
+      "target_range_ms": [
+        600,
+        850
+      ],
+      "selected_target_ms": 774.5,
+      "measured_existing_ms": 225.0,
+      "added_ms": 549.5,
+      "final_pause_ms": 774.5,
+      "extended": true,
+      "insertion_orig_sec": 16.444,
+      "prev_excerpt": "penetrable refuge beneath their own kitchens.",
+      "next_excerpt": "For an improvised species, that is genuinely "
+    },
+    {
+      "segment_id": "seg_10",
+      "boundary_index": 2,
+      "boundary_type": "pre_punchline",
+      "target_range_ms": [
+        400,
+        700
+      ],
+      "selected_target_ms": 575.9,
+      "measured_existing_ms": 500.0,
+      "added_ms": 0.0,
+      "final_pause_ms": 500.0,
+      "extended": false,
+      "insertion_orig_sec": 18.4507,
+      "prev_excerpt": "heir own kitchens. For an improvised species,",
+      "next_excerpt": "that is genuinely impressive work. just keep "
+    },
+    {
+      "segment_id": "seg_10",
+      "boundary_index": 3,
+      "boundary_type": "post_punchline",
+      "target_range_ms": [
+        800,
+        1200
+      ],
+      "selected_target_ms": 999.1,
+      "measured_existing_ms": 19.5,
+      "added_ms": 979.6,
+      "final_pause_ms": 999.1,
+      "extended": true,
+      "insertion_orig_sec": 20.8621,
+      "prev_excerpt": "d species, that is genuinely impressive work.",
+      "next_excerpt": "Just keep that between us."
+    },
+    {
+      "segment_id": "seg_outro",
+      "boundary_index": 0,
+      "boundary_type": "pre_punchline",
+      "target_range_ms": [
+        400,
+        700
+      ],
+      "selected_target_ms": 507.9,
+      "measured_existing_ms": 890.0,
+      "added_ms": 0.0,
+      "final_pause_ms": 890.0,
+      "extended": false,
+      "insertion_orig_sec": 2.0131,
+      "prev_excerpt": "End of archive entry.",
+      "next_excerpt": "Humanity remains under observation."
+    }
+  ]
+}

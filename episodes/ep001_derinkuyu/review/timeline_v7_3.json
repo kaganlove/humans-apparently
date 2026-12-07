@@ -1,0 +1,812 @@
+{
+  "episode_id": "ep001_derinkuyu",
+  "title": "The City Humans Built Beneath Their Own City",
+  "visual_revision": "v7_3_final_editorial_polish_and_channel_branding",
+  "generated_at": "2026-12-07T04:31:25.405541+00:00",
+  "fps": 24,
+  "resolution": [
+    1920,
+    1080
+  ],
+  "optical_flow_interpolation": false,
+  "total_frames": 7759,
+  "total_duration_sec": 323.2917,
+  "total_duration_mmss": "05:23",
+  "cold_open_duration_sec": 14.2917,
+  "branded_intro_duration_sec": 12.4167,
+  "branded_outro_duration_sec": 12.5,
+  "approved_narrator": {
+    "reference_id": "E6",
+    "voice_id": "UBLHUGM5TXUP5zyPBpdS",
+    "settings": {
+      "stability": 0.38,
+      "similarity_boost": 0.85,
+      "style": 0.24,
+      "use_speaker_boost": true,
+      "speed": 1.0
+    },
+    "total_words": 683,
+    "intra_sentence_wpm": 149.5,
+    "paced_overall_wpm": 126.8,
+    "isolated_loudness": {
+      "integrated_lufs": -16.13,
+      "true_peak_dbtp": -3.24,
+      "lra": 4.3
+    },
+    "episode_mix_loudness": {
+      "integrated_lufs": -16.14,
+      "true_peak_dbtp": -3.24,
+      "lra": 4.3
+    },
+    "elevenlabs_incremental_credits_v7_3": 886.0,
+    "elevenlabs_remaining_account_credits": 121624
+  },
+  "audio_processing_elapsed_sec": 184.545,
+  "chapters": [
+    {
+      "timestamp": "00:00",
+      "start_sec": 0.0,
+      "segment_id": "seg_01_cold",
+      "title": "Downstairs from Derinkuyu"
+    },
+    {
+      "timestamp": "00:54",
+      "start_sec": 53.875,
+      "segment_id": "seg_02",
+      "title": "Soft Rock, Missing Paperwork"
+    },
+    {
+      "timestamp": "01:36",
+      "start_sec": 95.875,
+      "segment_id": "seg_03",
+      "title": "Retreating with the Goat"
+    },
+    {
+      "timestamp": "02:05",
+      "start_sec": 125.167,
+      "segment_id": "seg_04",
+      "title": "Breathing and Untrusted Neighbors"
+    },
+    {
+      "timestamp": "02:33",
+      "start_sec": 153.417,
+      "segment_id": "seg_05",
+      "title": "The One-Person Reception"
+    },
+    {
+      "timestamp": "02:58",
+      "start_sec": 177.583,
+      "segment_id": "seg_06",
+      "title": "Pressing Wine Under Siege"
+    },
+    {
+      "timestamp": "03:16",
+      "start_sec": 196.083,
+      "segment_id": "seg_07",
+      "title": "A Generous Rounding Error"
+    },
+    {
+      "timestamp": "03:47",
+      "start_sec": 227.125,
+      "segment_id": "seg_08",
+      "title": "The 1963 Chicken Investigation"
+    },
+    {
+      "timestamp": "04:21",
+      "start_sec": 260.792,
+      "segment_id": "seg_09",
+      "title": "Mind Your Head"
+    },
+    {
+      "timestamp": "04:46",
+      "start_sec": 285.708,
+      "segment_id": "seg_10",
+      "title": "Reluctant Admiration"
+    }
+  ],
+  "subtitles": {
+    "cue_count": 67,
+    "srt": "episodes/ep001_derinkuyu/exports/subtitles_v7_3.srt",
+    "vtt": "episodes/ep001_derinkuyu/exports/subtitles_v7_3.vtt"
+  },
+  "foley_cue_count": 33,
+  "segments": [
+    {
+      "index": 0,
+      "segment_id": "seg_01_cold",
+      "chapter_title": "Cold Open: Downstairs from Derinkuyu",
+      "is_chapter_start": true,
+      "chapter_timestamp_mmss": "00:00",
+      "reused_v72_video_segment": false,
+      "start_frame": 0,
+      "end_frame": 343,
+      "frame_count": 343,
+      "window_start_sec": 0.0,
+      "speech_start_sec": 1.1,
+      "speech_end_sec": 13.59,
+      "window_end_sec": 14.2917,
+      "window_duration_sec": 14.2917,
+      "raw_spoken_duration_sec": 12.49,
+      "paced_spoken_duration_sec": 12.49,
+      "added_internal_pause_ms": 0.0,
+      "post_transition_ms": 701.7,
+      "word_count": 34,
+      "paced_segment_wpm": 163.3,
+      "preserved_claims": [
+        "CLM_01"
+      ],
+      "shot_ids": [
+        "01A"
+      ]
+    },
+    {
+      "index": 1,
+      "segment_id": "seg_intro",
+      "chapter_title": "Archive Entry 001: Derinkuyu",
+      "is_chapter_start": false,
+      "chapter_timestamp_mmss": "00:14",
+      "reused_v72_video_segment": false,
+      "start_frame": 343,
+      "end_frame": 641,
+      "frame_count": 298,
+      "window_start_sec": 14.2917,
+      "speech_start_sec": 14.6717,
+      "speech_end_sec": 26.0565,
+      "window_end_sec": 26.7083,
+      "window_duration_sec": 12.4167,
+      "raw_spoken_duration_sec": 10.8649,
+      "paced_spoken_duration_sec": 11.3849,
+      "added_internal_pause_ms": 0,
+      "post_transition_ms": 651.8,
+      "word_count": 17,
+      "paced_segment_wpm": 89.6,
+      "preserved_claims": [],
+      "shot_ids": [
+        "INTRO"
+      ]
+    },
+    {
+      "index": 2,
+      "segment_id": "seg_01_body",
+      "chapter_title": "Twenty-Five Stories of Basement",
+      "is_chapter_start": false,
+      "chapter_timestamp_mmss": "00:27",
+      "reused_v72_video_segment": false,
+      "start_frame": 641,
+      "end_frame": 1293,
+      "frame_count": 652,
+      "window_start_sec": 26.7083,
+      "speech_start_sec": 26.7083,
+      "speech_end_sec": 52.7113,
+      "window_end_sec": 53.875,
+      "window_duration_sec": 27.1667,
+      "raw_spoken_duration_sec": 25.845,
+      "paced_spoken_duration_sec": 26.003,
+      "added_internal_pause_ms": 158.0,
+      "post_transition_ms": 1163.7,
+      "word_count": 61,
+      "paced_segment_wpm": 140.8,
+      "preserved_claims": [
+        "CLM_02",
+        "CLM_03",
+        "CLM_04",
+        "CLM_05"
+      ],
+      "shot_ids": [
+        "01B",
+        "01C"
+      ]
+    },
+    {
+      "index": 3,
+      "segment_id": "seg_02",
+      "chapter_title": "Soft Rock, Missing Paperwork",
+      "is_chapter_start": true,
+      "chapter_timestamp_mmss": "00:54",
+      "reused_v72_video_segment": true,
+      "start_frame": 1293,
+      "end_frame": 2301,
+      "frame_count": 1008,
+      "window_start_sec": 53.875,
+      "speech_start_sec": 53.875,
+      "speech_end_sec": 94.6062,
+      "window_end_sec": 95.875,
+      "window_duration_sec": 42.0,
+      "raw_spoken_duration_sec": 39.43,
+      "paced_spoken_duration_sec": 40.7312,
+      "added_internal_pause_ms": 1301.2,
+      "post_transition_ms": 1268.8,
+      "word_count": 91,
+      "paced_segment_wpm": 134.0,
+      "preserved_claims": [
+        "CLM_06",
+        "CLM_07",
+        "CLM_08"
+      ],
+      "shot_ids": [
+        "02A",
+        "02B"
+      ]
+    },
+    {
+      "index": 4,
+      "segment_id": "seg_03",
+      "chapter_title": "Retreating with the Goat",
+      "is_chapter_start": true,
+      "chapter_timestamp_mmss": "01:36",
+      "reused_v72_video_segment": true,
+      "start_frame": 2301,
+      "end_frame": 3004,
+      "frame_count": 703,
+      "window_start_sec": 95.875,
+      "speech_start_sec": 95.875,
+      "speech_end_sec": 123.9377,
+      "window_end_sec": 125.1667,
+      "window_duration_sec": 29.2917,
+      "raw_spoken_duration_sec": 27.6282,
+      "paced_spoken_duration_sec": 28.0627,
+      "added_internal_pause_ms": 434.5,
+      "post_transition_ms": 1229.0,
+      "word_count": 62,
+      "paced_segment_wpm": 132.6,
+      "preserved_claims": [
+        "CLM_09"
+      ],
+      "shot_ids": [
+        "03A",
+        "03B"
+      ]
+    },
+    {
+      "index": 5,
+      "segment_id": "seg_04",
+      "chapter_title": "Breathing and Untrusted Neighbors",
+      "is_chapter_start": true,
+      "chapter_timestamp_mmss": "02:05",
+      "reused_v72_video_segment": true,
+      "start_frame": 3004,
+      "end_frame": 3682,
+      "frame_count": 678,
+      "window_start_sec": 125.1667,
+      "speech_start_sec": 125.1667,
+      "speech_end_sec": 152.2119,
+      "window_end_sec": 153.4167,
+      "window_duration_sec": 28.25,
+      "raw_spoken_duration_sec": 26.63,
+      "paced_spoken_duration_sec": 27.0452,
+      "added_internal_pause_ms": 415.2,
+      "post_transition_ms": 1204.8,
+      "word_count": 63,
+      "paced_segment_wpm": 139.8,
+      "preserved_claims": [
+        "CLM_10",
+        "CLM_11"
+      ],
+      "shot_ids": [
+        "04A",
+        "04B"
+      ]
+    },
+    {
+      "index": 6,
+      "segment_id": "seg_05",
+      "chapter_title": "The One-Person Reception",
+      "is_chapter_start": true,
+      "chapter_timestamp_mmss": "02:33",
+      "reused_v72_video_segment": true,
+      "start_frame": 3682,
+      "end_frame": 4262,
+      "frame_count": 580,
+      "window_start_sec": 153.4167,
+      "speech_start_sec": 153.4167,
+      "speech_end_sec": 176.2846,
+      "window_end_sec": 177.5833,
+      "window_duration_sec": 24.1667,
+      "raw_spoken_duration_sec": 22.62,
+      "paced_spoken_duration_sec": 22.8679,
+      "added_internal_pause_ms": 247.9,
+      "post_transition_ms": 1298.8,
+      "word_count": 58,
+      "paced_segment_wpm": 152.2,
+      "preserved_claims": [
+        "CLM_12",
+        "CLM_13"
+      ],
+      "shot_ids": [
+        "05A",
+        "05B",
+        "05C"
+      ]
+    },
+    {
+      "index": 7,
+      "segment_id": "seg_06",
+      "chapter_title": "Pressing Wine Under Siege",
+      "is_chapter_start": true,
+      "chapter_timestamp_mmss": "02:58",
+      "reused_v72_video_segment": false,
+      "start_frame": 4262,
+      "end_frame": 4706,
+      "frame_count": 444,
+      "window_start_sec": 177.5833,
+      "speech_start_sec": 177.5833,
+      "speech_end_sec": 194.908,
+      "window_end_sec": 196.0833,
+      "window_duration_sec": 18.5,
+      "raw_spoken_duration_sec": 17.1428,
+      "paced_spoken_duration_sec": 17.3247,
+      "added_internal_pause_ms": 181.9,
+      "post_transition_ms": 1175.3,
+      "word_count": 36,
+      "paced_segment_wpm": 124.7,
+      "preserved_claims": [
+        "CLM_14"
+      ],
+      "shot_ids": [
+        "06A",
+        "06B"
+      ]
+    },
+    {
+      "index": 8,
+      "segment_id": "seg_07",
+      "chapter_title": "A Generous Rounding Error",
+      "is_chapter_start": true,
+      "chapter_timestamp_mmss": "03:16",
+      "reused_v72_video_segment": false,
+      "start_frame": 4706,
+      "end_frame": 5451,
+      "frame_count": 745,
+      "window_start_sec": 196.0833,
+      "speech_start_sec": 196.0833,
+      "speech_end_sec": 225.8206,
+      "window_end_sec": 227.125,
+      "window_duration_sec": 31.0417,
+      "raw_spoken_duration_sec": 29.4794,
+      "paced_spoken_duration_sec": 29.7372,
+      "added_internal_pause_ms": 257.9,
+      "post_transition_ms": 1304.4,
+      "word_count": 70,
+      "paced_segment_wpm": 141.2,
+      "preserved_claims": [
+        "CLM_15",
+        "CLM_16"
+      ],
+      "shot_ids": [
+        "07A",
+        "07B"
+      ]
+    },
+    {
+      "index": 9,
+      "segment_id": "seg_08",
+      "chapter_title": "The 1963 Chicken Investigation",
+      "is_chapter_start": true,
+      "chapter_timestamp_mmss": "03:47",
+      "reused_v72_video_segment": true,
+      "start_frame": 5451,
+      "end_frame": 6259,
+      "frame_count": 808,
+      "window_start_sec": 227.125,
+      "speech_start_sec": 227.125,
+      "speech_end_sec": 259.528,
+      "window_end_sec": 260.7917,
+      "window_duration_sec": 33.6667,
+      "raw_spoken_duration_sec": 32.005,
+      "paced_spoken_duration_sec": 32.403,
+      "added_internal_pause_ms": 398.0,
+      "post_transition_ms": 1263.7,
+      "word_count": 74,
+      "paced_segment_wpm": 137.0,
+      "preserved_claims": [
+        "CLM_17",
+        "CLM_18",
+        "CLM_19"
+      ],
+      "shot_ids": [
+        "08A",
+        "08B"
+      ]
+    },
+    {
+      "index": 10,
+      "segment_id": "seg_09",
+      "chapter_title": "Mind Your Head",
+      "is_chapter_start": true,
+      "chapter_timestamp_mmss": "04:21",
+      "reused_v72_video_segment": true,
+      "start_frame": 6259,
+      "end_frame": 6857,
+      "frame_count": 598,
+      "window_start_sec": 260.7917,
+      "speech_start_sec": 260.7917,
+      "speech_end_sec": 284.5812,
+      "window_end_sec": 285.7083,
+      "window_duration_sec": 24.9167,
+      "raw_spoken_duration_sec": 23.59,
+      "paced_spoken_duration_sec": 23.7895,
+      "added_internal_pause_ms": 199.5,
+      "post_transition_ms": 1127.2,
+      "word_count": 57,
+      "paced_segment_wpm": 143.8,
+      "preserved_claims": [
+        "CLM_20",
+        "CLM_21",
+        "CLM_22"
+      ],
+      "shot_ids": [
+        "09A",
+        "09B"
+      ]
+    },
+    {
+      "index": 11,
+      "segment_id": "seg_10",
+      "chapter_title": "Reluctant Admiration",
+      "is_chapter_start": true,
+      "chapter_timestamp_mmss": "04:46",
+      "reused_v72_video_segment": false,
+      "start_frame": 6857,
+      "end_frame": 7459,
+      "frame_count": 602,
+      "window_start_sec": 285.7083,
+      "speech_start_sec": 285.7083,
+      "speech_end_sec": 309.5989,
+      "window_end_sec": 310.7917,
+      "window_duration_sec": 25.0833,
+      "raw_spoken_duration_sec": 22.2662,
+      "paced_spoken_duration_sec": 23.8906,
+      "added_internal_pause_ms": 1624.4,
+      "post_transition_ms": 1192.8,
+      "word_count": 52,
+      "paced_segment_wpm": 130.6,
+      "preserved_claims": [
+        "CLM_23"
+      ],
+      "shot_ids": [
+        "10A",
+        "10B"
+      ]
+    },
+    {
+      "index": 12,
+      "segment_id": "seg_outro",
+      "chapter_title": "End of Archive Entry",
+      "is_chapter_start": false,
+      "chapter_timestamp_mmss": "05:11",
+      "reused_v72_video_segment": false,
+      "start_frame": 7459,
+      "end_frame": 7759,
+      "frame_count": 300,
+      "window_start_sec": 310.7917,
+      "speech_start_sec": 311.2117,
+      "speech_end_sec": 316.2367,
+      "window_end_sec": 323.2917,
+      "window_duration_sec": 12.5,
+      "raw_spoken_duration_sec": 5.025,
+      "paced_spoken_duration_sec": 5.025,
+      "added_internal_pause_ms": 0.0,
+      "post_transition_ms": 7055.0,
+      "word_count": 8,
+      "paced_segment_wpm": 95.5,
+      "preserved_claims": [],
+      "shot_ids": [
+        "OUTRO"
+      ]
+    }
+  ],
+  "shots": [
+    {
+      "shot_id": "01A",
+      "segment_id": "seg_01_cold",
+      "role": "environmental",
+      "start_frame": 0,
+      "end_frame": 343,
+      "frame_count": 343,
+      "start_sec": 0.0,
+      "end_sec": 14.2917,
+      "duration_sec": 14.2917,
+      "explanatory_words": 0,
+      "description": "Cold Open: Sunlit Cappadocian village lane dropping straight through bedrock into glowing chambers"
+    },
+    {
+      "shot_id": "INTRO",
+      "segment_id": "seg_intro",
+      "role": "channel_branding",
+      "start_frame": 343,
+      "end_frame": 641,
+      "frame_count": 298,
+      "start_sec": 14.2917,
+      "end_sec": 26.7083,
+      "duration_sec": 12.4167,
+      "explanatory_words": 0,
+      "description": "Permanent Paper Archive Dossier Intro: folder opens, specimen plates slide out, ARCHIVE ENTRY 001 · DERINKUYU"
+    },
+    {
+      "shot_id": "01B",
+      "segment_id": "seg_01_body",
+      "role": "animated_cutaway",
+      "start_frame": 641,
+      "end_frame": 980,
+      "frame_count": 339,
+      "start_sec": 26.7083,
+      "end_sec": 40.8333,
+      "duration_sec": 14.125,
+      "explanatory_words": 7,
+      "description": "Multi-tier subterranean profile with Keeper & lantern ('~40–50 m FLOORS · ~85 m WELL DEPTH')"
+    },
+    {
+      "shot_id": "01C",
+      "segment_id": "seg_01_body",
+      "role": "character_comedy",
+      "start_frame": 980,
+      "end_frame": 1293,
+      "frame_count": 313,
+      "start_sec": 40.8333,
+      "end_sec": 53.875,
+      "duration_sec": 13.0417,
+      "explanatory_words": 0,
+      "description": "Resident swings open lower-floor wooden shutters onto solid uncut volcanic rock and gives a dry side-eye"
+    },
+    {
+      "shot_id": "02A",
+      "segment_id": "seg_02",
+      "role": "character_comedy",
+      "start_frame": 1293,
+      "end_frame": 1797,
+      "frame_count": 504,
+      "start_sec": 53.875,
+      "end_sec": 74.875,
+      "duration_sec": 21.0,
+      "explanatory_words": 0,
+      "description": "Anatolian masons carving soft volcanic tuff with hand picks while basket carrier waits"
+    },
+    {
+      "shot_id": "02B",
+      "segment_id": "seg_02",
+      "role": "character_comedy",
+      "start_frame": 1797,
+      "end_frame": 2301,
+      "frame_count": 504,
+      "start_sec": 74.875,
+      "end_sec": 95.875,
+      "duration_sec": 21.0,
+      "explanatory_words": 5,
+      "description": "Generations expand chamber; mason inspects unsigned '?' stone tablet, shrugs, drops it in rubble basket"
+    },
+    {
+      "shot_id": "03A",
+      "segment_id": "seg_03",
+      "role": "character_comedy",
+      "start_frame": 2301,
+      "end_frame": 2681,
+      "frame_count": 380,
+      "start_sec": 95.875,
+      "end_sec": 111.7083,
+      "duration_sec": 15.8333,
+      "explanatory_words": 0,
+      "description": "Horizon dust approaches; residents hurry supplies down hidden stair while stubborn goat braces hooves"
+    },
+    {
+      "shot_id": "03B",
+      "segment_id": "seg_03",
+      "role": "character_comedy",
+      "start_frame": 2681,
+      "end_frame": 3004,
+      "frame_count": 323,
+      "start_sec": 111.7083,
+      "end_sec": 125.1667,
+      "duration_sec": 13.4583,
+      "explanatory_words": 0,
+      "description": "Snug underground chamber with grain jars, sleeping niche & resident relieved beneath fresh air flue"
+    },
+    {
+      "shot_id": "04A",
+      "segment_id": "seg_04",
+      "role": "animated_cutaway",
+      "start_frame": 3004,
+      "end_frame": 3302,
+      "frame_count": 298,
+      "start_sec": 125.1667,
+      "end_sec": 137.5833,
+      "duration_sec": 12.4167,
+      "explanatory_words": 4,
+      "description": "Animated vertical cutaway following fresh air & water down the shaft ('~55 m AIR & WELL SHAFT')"
+    },
+    {
+      "shot_id": "04B",
+      "segment_id": "seg_04",
+      "role": "character_comedy",
+      "start_frame": 3302,
+      "end_frame": 3682,
+      "frame_count": 380,
+      "start_sec": 137.5833,
+      "end_sec": 153.4167,
+      "duration_sec": 15.8333,
+      "explanatory_words": 0,
+      "description": "Resident calmly draws clean water from surface-isolated lower well while baffled raider paces overhead"
+    },
+    {
+      "shot_id": "05A",
+      "segment_id": "seg_05",
+      "role": "character_comedy",
+      "start_frame": 3682,
+      "end_frame": 3879,
+      "frame_count": 197,
+      "start_sec": 153.4167,
+      "end_sec": 161.625,
+      "duration_sec": 8.2083,
+      "explanatory_words": 0,
+      "description": "Eirene carries grapes in background while Nikephoros heaves giant circular stone door shut"
+    },
+    {
+      "shot_id": "05B",
+      "segment_id": "seg_05",
+      "role": "animated_cutaway",
+      "start_frame": 3879,
+      "end_frame": 4018,
+      "frame_count": 139,
+      "start_sec": 161.625,
+      "end_sec": 167.4167,
+      "duration_sec": 5.7917,
+      "explanatory_words": 0,
+      "description": "Stooped intruders shuffle single-file down narrow passage and bump helmets against the stone wheel"
+    },
+    {
+      "shot_id": "05C",
+      "segment_id": "seg_05",
+      "role": "character_comedy",
+      "start_frame": 4018,
+      "end_frame": 4262,
+      "frame_count": 244,
+      "start_sec": 167.4167,
+      "end_sec": 177.5833,
+      "duration_sec": 10.1667,
+      "explanatory_words": 0,
+      "description": "Courier taps stone, watches spy-shutter click shut, sets parcel down & glances sideways"
+    },
+    {
+      "shot_id": "06A",
+      "segment_id": "seg_06",
+      "role": "environmental",
+      "start_frame": 4262,
+      "end_frame": 4457,
+      "frame_count": 195,
+      "start_sec": 177.5833,
+      "end_sec": 185.7083,
+      "duration_sec": 8.125,
+      "explanatory_words": 0,
+      "description": "Upper livestock stable & grain jars stacked above glowing cross-shaped rock-cut church"
+    },
+    {
+      "shot_id": "06B",
+      "segment_id": "seg_06",
+      "role": "character_comedy",
+      "start_frame": 4457,
+      "end_frame": 4706,
+      "frame_count": 249,
+      "start_sec": 185.7083,
+      "end_sec": 196.0833,
+      "duration_sec": 10.375,
+      "explanatory_words": 0,
+      "description": "Exhausted mason hauls heavy load in background, stopping to stare as vintner & Keeper toast the vintage"
+    },
+    {
+      "shot_id": "07A",
+      "segment_id": "seg_07",
+      "role": "character_comedy",
+      "start_frame": 4706,
+      "end_frame": 5123,
+      "frame_count": 417,
+      "start_sec": 196.0833,
+      "end_sec": 213.4583,
+      "duration_sec": 17.375,
+      "explanatory_words": 7,
+      "description": "4 m2 cave packs progressively to 9 grumpy residents + goat ('20,000? UNVERIFIED'), snapping to 2 ('~2,000 ESTIMATE') on 'generous rounding error'"
+    },
+    {
+      "shot_id": "07B",
+      "segment_id": "seg_07",
+      "role": "character_comedy",
+      "start_frame": 5123,
+      "end_frame": 5451,
+      "frame_count": 328,
+      "start_sec": 213.4583,
+      "end_sec": 227.125,
+      "duration_sec": 13.6667,
+      "explanatory_words": 0,
+      "description": "After a few weeks underground: right neighbor chews rhythmically while left neighbor develops strong opinions"
+    },
+    {
+      "shot_id": "08A",
+      "segment_id": "seg_08",
+      "role": "character_comedy",
+      "start_frame": 5451,
+      "end_frame": 5887,
+      "frame_count": 436,
+      "start_sec": 227.125,
+      "end_sec": 245.2917,
+      "duration_sec": 18.1667,
+      "explanatory_words": 4,
+      "description": "1963 moustached homeowner freezes mid-plastering as two cutout hens hop through wall crack ('1963 · UNVERIFIED FOLKLORE')"
+    },
+    {
+      "shot_id": "08B",
+      "segment_id": "seg_08",
+      "role": "character_comedy",
+      "start_frame": 5887,
+      "end_frame": 6259,
+      "frame_count": 372,
+      "start_sec": 245.2917,
+      "end_sec": 260.7917,
+      "duration_sec": 15.5,
+      "explanatory_words": 0,
+      "description": "Homeowner peers through breached wall with lantern at ancient descending stairs while hens perch below"
+    },
+    {
+      "shot_id": "09A",
+      "segment_id": "seg_09",
+      "role": "environmental",
+      "start_frame": 6259,
+      "end_frame": 6486,
+      "frame_count": 227,
+      "start_sec": 260.7917,
+      "end_sec": 270.25,
+      "duration_sec": 9.4583,
+      "explanatory_words": 4,
+      "description": "Warm visitor lighting illuminates the small accessible upper circuit ('~10% OPEN TO VISITORS')"
+    },
+    {
+      "shot_id": "09B",
+      "segment_id": "seg_09",
+      "role": "character_comedy",
+      "start_frame": 6486,
+      "end_frame": 6857,
+      "frame_count": 371,
+      "start_sec": 270.25,
+      "end_sec": 285.7083,
+      "duration_sec": 15.4583,
+      "explanatory_words": 0,
+      "description": "Tall modern tourist folded at 45 degrees shuffles beneath low ceiling past giant circular stone door"
+    },
+    {
+      "shot_id": "10A",
+      "segment_id": "seg_10",
+      "role": "environmental",
+      "start_frame": 6857,
+      "end_frame": 7218,
+      "frame_count": 361,
+      "start_sec": 285.7083,
+      "end_sec": 300.75,
+      "duration_sec": 15.0417,
+      "explanatory_words": 0,
+      "description": "Serene pullback across glowing subterranean chambers where mason, vintner, keeper & goat settle peacefully"
+    },
+    {
+      "shot_id": "10B",
+      "segment_id": "seg_10",
+      "role": "environmental",
+      "start_frame": 7218,
+      "end_frame": 7459,
+      "frame_count": 241,
+      "start_sec": 300.75,
+      "end_sec": 310.7917,
+      "duration_sec": 10.0417,
+      "explanatory_words": 0,
+      "description": "Quiet starlit Cappadocian twilight above warm courtyard windows during reluctant admiration & 'keep that between us'"
+    },
+    {
+      "shot_id": "OUTRO",
+      "segment_id": "seg_outro",
+      "role": "channel_branding",
+      "start_frame": 7459,
+      "end_frame": 7759,
+      "frame_count": 300,
+      "start_sec": 310.7917,
+      "end_sec": 323.2917,
+      "duration_sec": 12.5,
+      "explanatory_words": 0,
+      "description": "Permanent Paper Archive Outro & End Screen: dossier closes, restrained ARCHIVED stamp lands, unobstructed YouTube end-screen mat (~12.5s)"
+    }
+  ]
+}
