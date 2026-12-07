@@ -1,11 +1,17 @@
-# Secrets & local environment (Strict isolation for ElevenLabs & Humans, Apparently YouTube OAuth)
+# Secrets & local environment (Strict isolation from Vector Crash / ChaosEngine & Math Mishaps)
 .env
 .env.*
 !.env.example
 .secrets/
+client_secret.json
 *client_secret*.json
 *youtube_token*.json
 *oauth_token*.json
+data/youtube_token.json
+data/oauth_verifier*.txt
+data/*.db
+data/*.db-journal
+data/*.db-wal
 
 # Python virtual environment & caches
 .venv/

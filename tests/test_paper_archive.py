@@ -95,11 +95,12 @@ def test_v7_full_episode_cast_timeline_and_historical_rules():
     assert render_cutout_chicken(height_px=110).height == 110
     assert render_cutout_goat(height_px=150).height == 150
 
-    # Verify YouTube metadata excludes unreachable S08 and keeps publish_authorized=False
+    # Verify YouTube metadata stages initial upload as unlisted and description excludes unreachable S08
     yt = json.loads((root / "episodes/ep001_derinkuyu/exports/youtube_metadata.json").read_text())
-    assert yt["publish_authorized"] is False
-    assert "S08" not in yt["description"]
-    assert "[S10]" in yt["description"] and "[S11]" in yt["description"]
+    desc_pub = (root / "episodes/ep001_derinkuyu/publication/description.txt").read_text()
+    assert yt["initial_upload_privacy"] == "unlisted"
+    assert "S08" not in desc_pub
+    assert "[S10]" in desc_pub and "[S11]" in desc_pub
 
     # Verify distinct 1080p frames across opening surface, winery, and end card
     f_open = render_ep001_frame(10)
@@ -306,3 +307,61 @@ def test_official_launch_package_and_youtube_destination_guard():
     assert "S08" not in desc
 
 
+def test_chaos_engine_isolated_queue_and_channel_guard(tmp_path):
+    """Verify isolated ChaosEngine-adapted YouTube queue, PKCE parsing, sanitization, and Vector Crash block."""
+    import pytest
+    from distribution.youtube_uploader import (
+        VECTOR_CRASH_CHANNEL_ID,
+        ChannelIsolationError,
+        extract_code_from_input,
+        sanitize_youtube_text,
+        verify_isolated_channel_payload,
+    )
+    from tools.publish_and_sync_queue import verify_queue
+    from tools.schedule_ep001_launch import build_ep001_packages_and_schedule
+
+    # 1. Hard channel isolation against Vector Crash (UCrTBf1fGTLcK3pEQtM7Et1A) & Math Mishaps
+    with pytest.raises(ChannelIsolationError):
+        verify_isolated_channel_payload({
+            "id": VECTOR_CRASH_CHANNEL_ID,
+            "snippet": {"title": "Vector Crash", "customUrl": "@vectorcrashsims"},
+        })
+    with pytest.raises(ChannelIsolationError):
+        verify_isolated_channel_payload({
+            "id": "UC_MATH_MISHAPS_999",
+            "snippet": {"title": "Math Mishaps", "customUrl": "@mathmishaps"},
+        })
+
+    verified = verify_isolated_channel_payload({
+        "id": "UC_HUMANS_APPARENTLY_LIVE",
+        "snippet": {"title": "Humans, Apparently", "customUrl": "@HumansApparently"},
+        "statistics": {"subscriberCount": "0", "videoCount": "0"},
+    })
+    assert verified["title"] == "Humans, Apparently"
+    assert verified["handle"] == "@HumansApparently"
+
+    # 2. Angle-bracket sanitization & mobile Chrome redirect URL extraction
+    assert "<" not in sanitize_youtube_text("Depth <85m> & Room <A>")
+    assert ">" not in sanitize_youtube_text("Depth <85m> & Room <A>")
+    assert (
+        extract_code_from_input("http://localhost:8889/?state=abc123&code=4%2F0AfJohXnTestCode&scope=youtube")
+        == "4/0AfJohXnTestCode"
+    )
+    with pytest.raises(ValueError):
+        extract_code_from_input("https://accounts.google.com/signin/oauth/consent?authuser=0")
+
+    # 3. Isolated SQLite queue staging: EP001 queued (`unlisted`), 3 Shorts held awaiting approval
+    temp_db = tmp_path / "test_humans_apparently.db"
+    res = build_ep001_packages_and_schedule(approve_shorts=False, db_path=temp_db)
+    assert len(res["scheduled_rows"]) == 4
+    v = verify_queue(db_path=temp_db)
+    assert v["verified"] is True
+    assert v["approved_queued_count"] == 1
+    assert v["staged_awaiting_approval_count"] == 3
+
+    # When owner explicitly approves Shorts, all 4 become APPROVED_QUEUED_FOR_UPLOAD
+    build_ep001_packages_and_schedule(approve_shorts=True, db_path=temp_db)
+    v2 = verify_queue(db_path=temp_db)
+    assert v2["verified"] is True
+    assert v2["approved_queued_count"] == 4
+    assert v2["staged_awaiting_approval_count"] == 0

@@ -1,79 +1,72 @@
-# YouTube Channel Setup, Isolated OAuth Connection & Upload Runbook — *Humans, Apparently*
+# Automated YouTube Publishing, Native `publishAt` Scheduling & OAuth2 Runbook — *Humans, Apparently*
 
-> **SAFETY RULE**: *Humans, Apparently* uses **completely separate OAuth credentials and tokens** from *Vector Crash*, *Math Mishaps*, and all other channels. `src/publishing/youtube_publisher.py` hard-verifies `channels.list(mine=True)` before any upload and refuses to proceed unless the authenticated channel is **`Humans, Apparently`**.
-
----
-
-## 1. One-Time Channel & Isolated Google Cloud OAuth Setup
-
-1. **Create the YouTube Channel (Brand Account Recommended)**:
-   - Sign in to YouTube and create the new channel:
-     - **Name**: `Humans, Apparently`
-     - **Handle**: `@HumansApparently`
-   - In **YouTube Studio → Settings → Channel → Feature eligibility**, complete phone verification for **Intermediate features** (required by YouTube for custom thumbnails and videos over 15 minutes).
-2. **Download Isolated Desktop OAuth Client Secrets JSON (`$0` Google Cloud Console)**:
-   - Open [Google Cloud Console](https://console.cloud.google.com/), create (or select) a dedicated project `humans-apparently-youtube`, enable **YouTube Data API v3**, and create an **OAuth 2.0 Client ID** of type **Desktop app** (`Humans Apparently Uploader`).
-   - Add your Google account under **OAuth consent screen → Test users** (if the app is in Testing mode).
-   - Save the downloaded JSON strictly inside this repo's gitignored `.secrets/` folder:
-     ```
-     /home/antigravity/humans-apparently/.secrets/humans_apparently_youtube_client_secret.json
-     ```
-     *(Never commit this file; `.gitignore` and `publish_qa_portal.py` block it automatically.)*
+> **PROJECT & CHANNEL ISOLATION RULE (CRITICAL)**
+> - *Humans, Apparently* (`@HumansApparently`) uses the proven `ChaosEngine` publishing architecture in **100% isolated local state**:
+>   - Database: `data/humans_apparently.db` (`publishing_schedules`)
+>   - OAuth2 Token: `data/youtube_token.json` + `data/oauth_verifier.txt` (+ `.bak` backup)
+>   - Windows Scheduled Task: `HumansApparently_DailyYouTubeQueueSync`
+> - **NEVER** copy or reuse `ChaosEngine\data\chaos_engine.db` or `ChaosEngine\data\youtube_token.json` (which belongs to *Vector Crash* `@vectorcrashsims`, channel ID `UCrTBf1fGTLcK3pEQtM7Et1A`).
+> - Reusing the Google Cloud Desktop OAuth `client_secret.json` **read-only** is safe and supported; `distribution/youtube_uploader.py` hard-verifies `channels().list(mine=True)` == **`Humans, Apparently`** and explicitly blocks `UCrTBf1fGTLcK3pEQtM7Et1A` (*Vector Crash*) and *Math Mishaps* before saving `data/youtube_token.json` or uploading any bytes.
 
 ---
 
-## 2. Authorize & Verify Destination Channel Identity (Desktop or Phone/Remote)
+## 1. Stage & Verify the Launch Queue (`EP001` + 3 Vertical Shorts)
 
-### Option A — Phone / Remote Browser Friendly Flow (Works From Any Device!)
-1. Generate the authorization URL:
+1. Populate `renders/packages/{EP001,EP001_S01,EP001_S02,EP001_S03}_package.json` and `data/humans_apparently.db`:
    ```bash
-   .venv/bin/python scripts/youtube_auth_and_publish.py --auth-url
+   .venv/bin/python tools/schedule_ep001_launch.py
    ```
-2. Open the printed `authorization_url` in your browser. **When Google prompts you to choose an account/channel, explicitly select the `Humans, Apparently` (`@HumansApparently`) channel** (do *not* select *Vector Crash* or *Math Mishaps*).
-3. After clicking **Allow**, your browser will redirect to `http://localhost:8765/?code=...` (even if your phone says "site can't be reached", simply copy the full URL from the address bar!).
-4. Exchange the URL/code and verify the destination channel:
+   - Queues **`EP001`** (*Why Humans Built an Entire City Underground*, V7.3 master) as `APPROVED_QUEUED_FOR_UPLOAD` with `initial_privacy_override="unlisted"`, Thumbnail Option A, English `.srt` captions, and playlist **`The Human Archive`**.
+   - Stages **`EP001_S01..S03`** (3 vertical `1080×1920` Shorts) as `STAGED_AWAITING_OWNER_APPROVAL` (so Shorts never auto-publish until explicitly approved via `--approve-shorts`).
+2. Verify all package manifests and MP4 files on disk:
    ```bash
-   .venv/bin/python scripts/youtube_auth_and_publish.py --exchange-code "PASTE_FULL_REDIRECT_URL_OR_CODE_HERE"
+   .venv/bin/python tools/publish_and_sync_queue.py --verify
    ```
-
-### Option B — Local Desktop Browser Loopback
-```bash
-.venv/bin/python scripts/youtube_auth_and_publish.py --auth-local
-```
-
-### Confirm Destination Verification
-Run:
-```bash
-.venv/bin/python scripts/youtube_auth_and_publish.py --check-status
-```
-Verify the output shows:
-- `"status_code": "VERIFIED_HUMANS_APPARENTLY_READY_TO_UPLOAD"`
-- `"verified_channel_title": "Humans, Apparently"`
-- `"verified_channel_handle": "@humansapparently"`
-- Optional extra lock: copy `"verified_channel_id"` (`UC...`) into `HUMANS_APPARENTLY_YT_EXPECTED_CHANNEL_ID` in `.env` or `pinned_channel_id` in `config/youtube.yaml`.
 
 ---
 
-## 3. Two-Phase Episode 001 Upload Procedure (`Unlisted` → Verify → `Public`)
+## 2. Authenticate *Humans, Apparently* (`@HumansApparently`) — Two Easy Flows
 
-1. **Step 1 — Upload Initially as `Unlisted`**:
+### Flow A — Mobile Phone / Remote Chat Flow (Works From Anywhere)
+1. Place `client_secret.json` in the repo root (or attach it in chat) and generate the PKCE URL (`http://localhost:8889/`):
    ```bash
-   .venv/bin/python scripts/youtube_auth_and_publish.py --episode ep001_derinkuyu --upload-unlisted
+   .venv/bin/python tools/publish_and_sync_queue.py --auth-url
    ```
-   This single idempotent command automatically:
-   - Re-verifies destination channel == `Humans, Apparently` and checks for any existing upload to prevent duplicates on timeout.
-   - Uploads `episodes/ep001_derinkuyu/publication/ep001_derinkuyu_master_1080p24.mp4` as **`unlisted`** with title **`Why Humans Built an Entire City Underground`**, full description, tags, category `Entertainment` (`24`), language `en` / `en-GB`, Standard YouTube License, `selfDeclaredMadeForKids: false`, and `containsSyntheticMedia: true`.
-   - Applies **Thumbnail Option A** (`thumbnail_ep001_derinkuyu.jpg`).
-   - Uploads synchronized **English subtitles** (`subtitles_en.srt`).
-   - Creates/selects playlist **`The Human Archive`** and adds Episode 001.
-   - Waits for YouTube HD processing to succeed and prints the unlisted `https://youtu.be/<VIDEO_ID>` URL.
-
-2. **Step 2 — Quick YouTube Studio Manual Items (Not Exposed by YouTube Data API v3)**:
-   Open `https://studio.youtube.com/video/<VIDEO_ID>/edit` and verify:
-   - **End Screen (`05:11–05:23`)**: Click **End screen**, place a **Video / Playlist** element inside the upper-right archival mat frame (`RECOMMENDED ARCHIVE RECORD`) and a **Subscribe** button inside the lower-right mat frame (`CONTINUING OBSERVATION`).
-   - **Altered / Synthetic Content & Comments**: Confirm YouTube Studio reflects the API's `Altered content: Yes` flag and that **Comments** are set to **On**.
-
-3. **Step 3 — Promote to `Public` After Human Sign-Off**:
+2. Open the printed URL in **full Chrome** (not an in-app WebView) -> sign in -> **select the `Humans, Apparently` (`@HumansApparently`) Brand Account** -> tap **Continue / Allow**.
+3. When Chrome lands on **"This site can't be reached"** (`localhost` refused to connect), tap the address bar, copy the **entire** `http://localhost:8889/?state=...&code=...` URL, and run:
    ```bash
-   .venv/bin/python scripts/youtube_auth_and_publish.py --episode ep001_derinkuyu --make-public --video-id <VIDEO_ID>
+   .venv/bin/python tools/publish_and_sync_queue.py --exchange-code "PASTE_FULL_LOCALHOST_8889_URL_HERE" --run-after-exchange
+   ```
+   This verifies the channel is **`Humans, Apparently`**, writes `data/youtube_token.json`, and immediately uploads **`EP001`** as **`unlisted`**!
+
+### Flow B — Local Windows Workstation (`ChaosEngine` Companion Setup)
+1. Pull the repo on Windows and run the isolated setup & Task Scheduler registration script:
+   ```powershell
+   powershell -ExecutionPolicy Bypass -File scripts\register_windows_youtube_task.ps1
+   ```
+   - Automatically copies `C:\Users\Kagan Love\Documents\Projects\ChaosEngine\client_secret.json` **read-only** into `humans-apparently\client_secret.json` (never touching `ChaosEngine\data\*`).
+   - Registers **`HumansApparently_DailyYouTubeQueueSync`** (`02:30AM`, `12:30PM`, `02:20PM`, `09:05PM`) completely separate from `VectorCrash_DailyYouTubeQueueSync`.
+2. Run the dual-stack (`127.0.0.1:8889` + `[::1]:8889`) loopback authenticator & immediate uploader:
+   ```powershell
+   .venv\Scripts\python.exe tools\publish_and_sync_queue.py --auth-and-run
+   ```
+
+---
+
+## 3. Promote `EP001` to Public, Schedule Shorts & Audit Live Status
+
+1. **Inspect Unlisted `EP001` in YouTube Studio**:
+   - Check `1080p24` HD playback, Thumbnail Option A, English captions, and add End-Screen elements (`05:11–05:23`) in YouTube Studio.
+2. **Promote `EP001` from `unlisted` to `public`**:
+   ```bash
+   .venv/bin/python tools/publish_and_sync_queue.py --promote-public EP001
+   ```
+3. **Approve & Native-Schedule the 3 Vertical Shorts (`private` + `publishAt` ISO-8601 UTC)**:
+   ```bash
+   .venv/bin/python tools/schedule_ep001_launch.py --approve-shorts --shorts-start-utc 2026-12-09T17:00:00Z --execute-live
+   ```
+4. **Cross-Verify Local SQLite Queue Against Live YouTube API & Collect Analytics**:
+   ```bash
+   .venv/bin/python tools/verify_full_live_schedule.py
+   .venv/bin/python analytics/youtube_channel_tracker.py
    ```
