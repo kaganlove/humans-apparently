@@ -1,8 +1,10 @@
-Most sensible animals stay near the surface, where the air is free and the ceiling rarely weighs a million tons.
+Most humans prefer sunlight, fresh air, and relatively little rock between themselves and the sky.
 
-In central Turkey, the residents of Derinkuyu took a different view of home improvement.
+The inhabitants of Derinkuyu made other arrangements.
 
-Welcome to Humans, Apparently—an archive of human history, ingenuity, and questionable decisions. In Archive Entry 001, we descend beneath Derinkuyu to investigate how generations of townspeople carved fifty-five-meter ventilation shafts, surface-isolated water wells, stables, a cross-shaped church, wine presses, and dining-table-sized stone doors out of soft volcanic rock.
+Directly beneath this town in central Türkiye, generations of residents carved a sprawling multi-level refuge out of soft volcanic tuff—complete with fifty-five-meter ventilation shafts, surface-isolated water wells, livestock stables, wine presses, a cross-shaped church, and circular stone doors the size of dining tables. In our opening entry, an artificial archivist examines how ordinary townspeople engineered a city beneath their own kitchens, and separates documented archaeology from popular local folklore.
+
+Archive Entry 001: Derinkuyu.
 
 CHAPTERS
 
@@ -17,13 +19,14 @@ CHAPTERS
 04:21 Mind Your Head
 04:46 Reluctant Admiration
 
-HISTORICAL NOTES & QUALIFICATIONS
+HISTORICAL QUALIFICATIONS & PRODUCTION DISCLOSURE
 
-- Depth: Turkish heritage authorities describe Derinkuyu as extending approximately 85 meters below the surface when including the deep seventh-floor water well shaft, while the eight levels currently open to visitors reach approximately 40–50 meters.
-- Origins & Capacity: Earliest excavation dates remain uncertain (Hittite/Phrygian hypotheses vs. documented Christian/Byzantine-era expansion). Popular accounts frequently claim a capacity of 20,000 people without a documented calculation; a room-counting estimate noted by archaeologist Prof. Davide Tanasi places capacity closer to ~2,000, while true capacity remains uncertain.
-- 1963 Rediscovery Lore: Renewed modern attention in 1963 is confirmed in official Turkish local records; the popular story involving disappearing chickens during a home renovation circulates via oral guide tradition and journalism rather than official archival records.
+• Population Estimate: Popular guidebooks and travel accounts frequently claim Derinkuyu sheltered 20,000 people without providing a documented calculation. Counting the actual excavated rooms yields an alternative estimate closer to 2,000 people, as noted by archaeologist Prof. Davide Tanasi [S10]; true capacity and length of stay remain uncertain.
+• The 1963 Rediscovery Story: Official local records confirm Derinkuyu returned to wider modern notice in 1963 [S07]. However, the popular story of a homeowner discovering the complex after losing his chickens through a crack in a basement wall circulates via oral guide tradition and travel journalism [S11] rather than verified government archives.
+• Depth Measurements: Turkish heritage authorities place Derinkuyu's deepest point at roughly 85 meters when including the deep seventh-floor well shaft, while the main excavated floors currently open to visitors reach approximately 40 to 50 meters (about 10% of the wider complex) [S01, S02, S05].
+• Reconstruction & AI Disclosure: Historical and everyday scenes are illustrated comedic reconstructions rather than literal archival depictions. This production uses AI-assisted voice synthesis for the fictional archivist narrator alongside custom procedural illustration and keyframe animation.
 
-HISTORICAL SOURCES AND FURTHER READING
+HISTORICAL SOURCES
 
 [S01] Ministry of Culture and Tourism, Republic of Türkiye — Derinkuyu Underground City:
 https://www.ktb.gov.tr/EN-113738/derinkuyu-underground-city.html
@@ -37,7 +40,7 @@ https://muze.gov.tr/muze-detay?DistId=DKY&SectionId=DKY01
 [S04] Cappadocia Area Presidency (Kapadokya Alan Başkanlığı) — Derinkuyu Yeraltı Şehri:
 https://kapadokyaalan-arsiv.ktb.gov.tr/TR-288407/derinkuyu-yeralti-sehri.html
 
-[S05] Turkish Museums — Derinkuyu Underground City Archaeological Brochure (PDF; distinguishes ~40m entrance shaft depth from ~85m well depth; sectional map adopted from Ö. Aydan):
+[S05] Turkish Museums — Derinkuyu Underground City Archaeological Brochure (PDF; distinguishes ~40–50 m visitor floor depth from ~85 m well shaft depth; sectional map adopted from Ö. Aydan):
 https://turkishmuseums.com/Uploads/M%C3%BCze/Dosya/1e04aa2a-6080-4aaf-9b8d-3d03ffba26e0.pdf
 
 [S06] Turkish Ministry of Culture and Tourism — Cappadocia Underground Cities Brochure (PDF):
@@ -46,10 +49,10 @@ https://muze.gov.tr/s3/MysFileLibrary/cbd66a65-27a7-4ff1-8a20-fcb3e4a7a650.pdf
 [S07] Derinkuyu District Governor's Office (T.C. Derinkuyu Kaymakamlığı) — Yeraltı Şehrimiz:
 https://derinkuyu.gov.tr/icerik-1
 
-[S09] Kayseri Metropolitan Municipality — Kayseri Yeraltı Yapıları Envanteri 5 (PDF; regional Anatolian pyroclastic tuff geology & domestic basement caves):
+[S09] Kayseri Metropolitan Municipality — Kayseri Yeraltı Yapıları Envanteri 5 (PDF; regional Anatolian pyroclastic tuff geology):
 https://www.kayseri.bel.tr/uploads/pdf/kayseri_yeralti_envanteri_5.pdf
 
-[S10] Architectural Digest — Maya Chawla (2026), "Inside Derinkuyu, Türkiye's Massive Underground City Carved Out of Volcanic Rock" (quoting archaeologist Prof. Davide Tanasi on hand-tool excavation, dating uncertainty, and 20,000 vs. ~2,000 capacity estimates):
+[S10] Architectural Digest — Maya Chawla (2026), "Inside Derinkuyu, Türkiye's Massive Underground City Carved Out of Volcanic Rock" (quoting archaeologist Prof. Davide Tanasi on hand-tool excavation, dating uncertainty, and the ~2,000 room-counting capacity estimate vs. the unsubstantiated 20,000 figure):
 https://www.architecturaldigest.com/story/inside-derinkuyu-t%C3%BCrkiyes-massive-underground-city-carved-out-of-volcanic-rock
 
 [S11] BBC Travel — Geena Truman (11 August 2022), "Turkey's underground city of 20,000 people" (quoting Prof. Andrea De Giorgi on volcanic tuff geology and recording the popular 1963 disappearing-chickens anecdote):
@@ -58,4 +61,4 @@ https://www.bbc.com/travel/article/20220810-derinkuyu-turkeys-underground-city-o
 [S12] Ömer Aydan & Reşat Ulusay (2013), "Geomechanical Evaluation of Derinkuyu Antique Underground City and its Implications in Geoengineering", Rock Mechanics and Rock Engineering 46(4): 731–754:
 https://doi.org/10.1007/s00603-012-0301-7
 
-#History #Derinkuyu #Cappadocia #Documentary #Archaeology #HumansApparently
+Humanity remains under observation.

@@ -1,0 +1,66 @@
+{
+  "episode_id": "ep001_derinkuyu",
+  "master_duration_sec": 323.292,
+  "chapters": [
+    {
+      "timestamp": "00:00",
+      "start_sec": 0.0,
+      "segment_id": "seg_01_cold",
+      "title": "Downstairs from Derinkuyu"
+    },
+    {
+      "timestamp": "00:54",
+      "start_sec": 53.875,
+      "segment_id": "seg_02",
+      "title": "Soft Rock, Missing Paperwork"
+    },
+    {
+      "timestamp": "01:36",
+      "start_sec": 95.875,
+      "segment_id": "seg_03",
+      "title": "Retreating with the Goat"
+    },
+    {
+      "timestamp": "02:05",
+      "start_sec": 125.167,
+      "segment_id": "seg_04",
+      "title": "Breathing and Untrusted Neighbors"
+    },
+    {
+      "timestamp": "02:33",
+      "start_sec": 153.417,
+      "segment_id": "seg_05",
+      "title": "The One-Person Reception"
+    },
+    {
+      "timestamp": "02:58",
+      "start_sec": 177.583,
+      "segment_id": "seg_06",
+      "title": "Pressing Wine Under Siege"
+    },
+    {
+      "timestamp": "03:16",
+      "start_sec": 196.083,
+      "segment_id": "seg_07",
+      "title": "A Generous Rounding Error"
+    },
+    {
+      "timestamp": "03:47",
+      "start_sec": 227.125,
+      "segment_id": "seg_08",
+      "title": "The 1963 Chicken Investigation"
+    },
+    {
+      "timestamp": "04:21",
+      "start_sec": 260.792,
+      "segment_id": "seg_09",
+      "title": "Mind Your Head"
+    },
+    {
+      "timestamp": "04:46",
+      "start_sec": 285.708,
+      "segment_id": "seg_10",
+      "title": "Reluctant Admiration"
+    }
+  ]
+}

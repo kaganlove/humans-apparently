@@ -1,0 +1,15 @@
+{
+  "checked_at": "2026-12-07T19:40:11.136167+00:00",
+  "required_destination_channel": "Humans, Apparently",
+  "preferred_handle": "@HumansApparently",
+  "client_secrets_configured": false,
+  "oauth_token_present": false,
+  "connected": false,
+  "destination_verified": false,
+  "verified_channel_id": null,
+  "verified_channel_title": null,
+  "verified_channel_handle": null,
+  "upload_ready": false,
+  "status_code": "AWAITING_YOUTUBE_CHANNEL_AND_OAUTH_CLIENT_SECRET",
+  "message": "Awaiting manual YouTube channel creation ('Humans, Apparently' / @HumansApparently) and placement of isolated OAuth Desktop client secrets JSON at .secrets/humans_apparently_youtube_client_secret.json."
+}

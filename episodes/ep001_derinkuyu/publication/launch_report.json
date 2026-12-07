@@ -1,0 +1,38 @@
+{
+  "channel": "Humans, Apparently",
+  "preferred_handle": "@HumansApparently",
+  "tagline": "Documenting humanity. With reservations.",
+  "signature_closing": "Humanity remains under observation.",
+  "category": "Entertainment",
+  "playlist": "The Human Archive",
+  "episode_id": "ep001_derinkuyu",
+  "archive_entry": "001",
+  "approved_title": "Why Humans Built an Entire City Underground",
+  "approved_master_version": "v7_3_final_release_candidate",
+  "approved_master_sha256": "4a3a5d83b05e9c58b877c326df9292a2c94987d564cce0bd1ee493c0e2875197",
+  "publication_readiness_status": "APPROVED_AND_READY_FOR_UNLISTED_UPLOAD",
+  "prepublication_checks_passed": "13/13",
+  "overall_qa_score_100": 96.05,
+  "channel_connection_status": "AWAITING_YOUTUBE_CHANNEL_AND_OAUTH_CLIENT_SECRET",
+  "verified_destination_channel_id": null,
+  "upload_status": "STAGED_READY_AWAITING_CHANNEL_OAUTH",
+  "youtube_video_url": null,
+  "promotional_shorts_count": 3,
+  "actual_production_costs": {
+    "additional_paid_visual_video_or_publishing_apis_usd": 0.0,
+    "youtube_data_api_v3_cost_usd": 0.0,
+    "elevenlabs_subscription_used": "Existing Creator Tier (no additional subscription added)",
+    "elevenlabs_credits_v7_3_incremental": 886.0,
+    "elevenlabs_credits_shorts_and_launch": 0.0,
+    "elevenlabs_credits_cumulative_project": 8727.0,
+    "elevenlabs_credits_remaining": 121624,
+    "antigravity_quota_status": "Host-managed session quota is not exposed inside the sandboxed Linux VM environment; conserved via deterministic local Python/FFmpeg batch processing and zero subagent fan-out."
+  },
+  "total_production_time_minutes": {
+    "v7_2_full_episode_build_min": 36.8,
+    "v7_3_editorial_and_branding_pass_min": 20.12,
+    "launch_packaging_and_3_vertical_shorts_min": 10.3,
+    "total_end_to_end_production_min": 67.22
+  },
+  "generated_at": "2026-12-07 19:54 UTC"
+}

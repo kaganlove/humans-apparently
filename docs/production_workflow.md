@@ -1,39 +1,31 @@
-# Production Workflow & Approval Gates
+# Repeatable Episode Production & Publication Workflow (Permanent V7.3+ Standard)
 
-## Resumable Six-Stage Pipeline
+> Prototype look-dev and voice audition stages are retired. Every new episode (`ep002_*`, `ep003_*`, ...) follows this streamlined, deterministic 5-step pipeline inheriting the locked **Paper Archive** engine, **`E6` narrator**, **intelligent pacing**, and **recurring channel branding**.
 
-All stages save deterministic state to `episodes/<episode_id>/review/production_state.json` and `PROJECT_STATUS.md`.
+---
 
-### Stage 0 — Setup & Preflight
-1. Verify Python `.venv`, Blender 4.0.2 background execution, FFmpeg/FFprobe 6.1.1, fonts, and available compute devices (`python scripts/doctor.py`).
-2. Validate ElevenLabs configuration and budget guardrails (`python scripts/generate_audio.py --mode validate`).
-3. Validate historical sources and claim coverage (`python scripts/run_qa.py --stage 0`).
-4. Produce preflight cost report.
+## Step 1 — Historical Research, Source Validation & Entertainment-First Script
+1. Research primary museum/government archives, peer-reviewed studies, and archaeological journalism; verify every URL returns `HTTP 200` and record claims in `episodes/<ep>/sources.md` and `fact_check.json` (`VERIFIED`, `OFFICIAL ESTIMATE`, `DISPUTED`, `HYPOTHESIS`, `UNVERIFIED ANECDOTE`).
+2. Author `episodes/<ep>/narration_segments.json` following [`docs/editorial_bible.md`](editorial_bible.md):
+   - **`seg_01_cold` (`8–15s`)**: Immediate *in media res* hook (zero overlap with the channel intro).
+   - **`seg_intro`**: Reuse cached permanent `E6` intro (`assets/channel_branding/audio/intro_permanent_e6_48k.wav`, `0` credits) + synthesize only `"Archive entry <word>: <Subject>."` (`~30` credits).
+   - **Body Segments**: Entertainment-first human situations, dry setups/payoffs, explicit spoken qualification of uncertain numbers or folklore, zero textbook transitions.
+   - **Closing & `seg_outro` (`10–15s` end screen)**: Episode-specific closing joke followed by cached permanent `E6` signature (`assets/channel_branding/audio/outro_permanent_e6_48k.wav`, `0` credits).
 
-### Stage 1 — Auditions & Visual Look-Dev (**STOP FOR HUMAN APPROVAL**)
-1. Generate 3 narrator voice audition candidates (A, B, C) using the identical 499-character audition excerpt normalized to `-16 LUFS` (`python scripts/generate_audio.py --mode audition`). If `ELEVENLABS_API_KEY` is not yet configured, run `--mode dry-run` and prepare exact commands + deterministic acoustic timing placeholders without incurring charges.
-2. Render 3 representative 1920×1080 Cycles stills (`python scripts/render_scene.py --episode ep001_derinkuyu --mode audition-stills`):
-   - **Still 1**: Atmospheric underground chamber (excavated volcanic tuff, storage amphorae, quiet amber lamplight).
-   - **Still 2**: Architectural underground cutaway (surface village above multi-level chambers, 55 m ventilation/water shaft, deeper ~85 m well extent clearly distinguished, muted teal annotations).
-   - **Still 3**: Historical inhabitant beside circular rolling stone door (earth-toned silhouette for human scale, carved corridor, tiny parcel visual gag).
-3. Build the static HTML review dashboard (`python scripts/build_review.py --episode ep001_derinkuyu`) and pause for user sign-off.
+## Step 2 — Timestamp-Aligned `E6` Synthesis, Intelligent Pacing & Repetition Audit
+1. Synthesize new episode segments via `ElevenLabsManager.synthesize_segment_with_timestamps` using locked `config/voice.yaml` `E6` settings (`stability=0.38, style=0.24, similarity_boost=0.85, speed=1.0`).
+2. Run `src/audio/pacing.py` (`apply_intelligent_pacing_to_segment`) to extend **only** insufficient boundaries at minimum-RMS zero-crossings (`0` gaps `< 300 ms`), mix subtle procedural foley (`src/audio/foley.py` + `assets/channel_branding/sfx/`), master to `-16.0 LUFS` / `< -1.0 dBTP`, export `.srt`/`.vtt`, and run the automated `5-gram` zero-repetition audit.
 
-### Stage 2 — Full Narration & Timing Lock
-1. After voice approval, synthesize the 10 narration segments (`python scripts/generate_audio.py --episode ep001_derinkuyu --mode generate-all`) with deterministic SHA-256 content caching.
-2. Convert segments to 48 kHz PCM WAV, measure exact durations via `ffprobe`, assemble `narration.wav` normalized to `-16 LUFS` / `< -1.0 dBTP`, update `timeline.json`, and generate `subtitles.srt` (`python scripts/generate_subtitles.py --episode ep001_derinkuyu`).
+## Step 3 — Native `1080p24` Paper Archive Rendering & Visual Pre-Flight
+1. Configure `ArchiveBrandingConfig` (`src/paper_archive/branding.py`) with the new entry number, subject, title, and episode-specific illustrated specimen artifact.
+2. Render pre-flight stills of new scenes (`~60%` character comedy, `~25%` environment, `~10%` kinetic cutaways, `~5%` minimal text; zero persistent banners) and inspect visually before batch-rendering segments in parallel (`--workers 2` on cloud VM or `--workers 8` locally) at native `1920×1080 @ 24 fps` (`0` optical flow) and losslessly splicing the master MP4.
 
-### Stage 3 — Full-Episode Animatic (**STOP FOR HUMAN APPROVAL**)
-1. Conform all 35 storyboard shots in `shot_list.json` to measured segment durations.
-2. Render low-resolution (960×540, 30 FPS) animatic sequences (`python scripts/render_scene.py --episode ep001_derinkuyu --mode animatic`) and assemble `episode_review.mp4` (`python scripts/assemble_video.py --episode ep001_derinkuyu --mode animatic`).
-3. Pause for pacing, comprehension, and comedic timing approval.
+## Step 4 — Publication Package, 13-Gate Prepublication QA & Intentional `1080×1920` Shorts
+1. Assemble `episodes/<ep>/publication/` (`master MP4`, mobile-verified `1280×720` Paper Archive thumbnail `< 2 MB`, `.srt`, optimized description with explicit qualifications & AI/reconstruction disclosure, chapters, tags, sources, license manifest, and `final_qa_report.json` passing all 13 prepublication gates).
+2. Render 3 vertical `1080×1920 @ 24 fps` promotional Shorts with **intentional vertical reframing** and safe-zone Paper Archive captions, reusing the episode's approved audio (`0` extra credits).
+3. Stage the review & launch dashboard on `humans-apparently-qa` (preserving all prior pages).
 
-### Stage 4 — Final Resumable Rendering
-1. Render 1920×1080 30 FPS PNG frame sequences per shot (`python scripts/render_scene.py --episode ep001_derinkuyu --mode final`). Existing valid frames are automatically skipped on resume.
-
-### Stage 5 — Final Assembly, Thumbnails, Metadata & Automated QA
-1. Mix subtle procedural/CC0 subterranean room tone + gentle air movement beneath narration, master to `-16 LUFS` / `< -1 dBTP`, encode `episode_master.mp4` and `episode_review.mp4` (`python scripts/assemble_video.py --episode ep001_derinkuyu --mode final`).
-2. Render 1280×720 thumbnail candidates A, B, C with and without text (`python scripts/generate_thumbnails.py --episode ep001_derinkuyu`).
-3. Generate `youtube_metadata.json`, `storyboard.jpg`, `contact_sheet.jpg`, `qa_report.json`, and updated `review_portal/index.html`.
-
-### Stage 6 — Final Human Review (**STOP BEFORE PUBLICATION**)
-1. Present completed deliverables, QA findings, pilot scorecard framework, and measured production metrics. Never auto-publish.
+## Step 5 — Channel-Guarded Unlisted Upload & Human Public Sign-Off
+1. Run `scripts/youtube_auth_and_publish.py --check-status` to confirm the authenticated destination channel is **`Humans, Apparently`** (`@HumansApparently`) — hard-blocking any sibling channel.
+2. Run `scripts/youtube_auth_and_publish.py --episode <ep> --upload-unlisted` (duplicate-checked resumable upload -> thumbnail -> English `.srt` -> playlist `The Human Archive` -> HD processing check).
+3. Share the unlisted URL with the user; once confirmed, run `--make-public --video-id <ID>`.

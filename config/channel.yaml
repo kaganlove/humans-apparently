@@ -1,12 +1,19 @@
 channel:
+  official_name: "Humans, Apparently"
   working_name: "Humans, Apparently"
-  working_tagline: "Documenting humanity. With reservations."
-  status: "provisional_unregistered"
+  preferred_handle: "@HumansApparently"
+  tagline: "Documenting humanity. With reservations."
+  signature_closing: "Humanity remains under observation."
+  primary_category: "Entertainment"
+  primary_category_id: "24"
+  default_playlist: "The Human Archive"
+  status: "official_launch_approved"
   narrator_designation: "The Archivist (Locked E6 Reference — Natural Intelligent Pacing)"
-  visual_direction: "V6.1 Paper Archive + V7.1 Entertainment-First + V7.3 Permanent Archive Branding"
+  visual_direction: "The Paper Archive (V6.1 Foundation + V7.1 Entertainment-First + V7.3 Permanent Archive Branding)"
   style_guide_doc: "docs/paper_archive_style_guide.md"
   asset_library_manifest: "assets/paper_archive_library/manifest.json"
   shared_branding_library: "assets/channel_branding/manifest.json"
+  youtube_config: "config/youtube.yaml"
   target_standard_duration_minutes: [10, 15]
   pilot_target_duration_seconds: [280, 360]
 

@@ -1,0 +1,45 @@
+# Official YouTube Publishing Configuration — Humans, Apparently
+# Strictly isolated from Vector Crash, Math Mishaps, and all other channels.
+
+destination_channel:
+  required_channel_name: "Humans, Apparently"
+  preferred_handle: "@HumansApparently"
+  accepted_handles:
+    - "@humansapparently"
+    - "@humans-apparently"
+  # Pin exact UC... Channel ID here (or via HUMANS_APPARENTLY_YT_EXPECTED_CHANNEL_ID) once created
+  pinned_channel_id: null
+  forbidden_channel_names:
+    - "Vector Crash"
+    - "Math Mishaps"
+    - "Math Mayhem"
+    - "Math With Love"
+  forbidden_handles:
+    - "@vectorcrash"
+    - "@mathmishaps"
+    - "@mathmayhem"
+
+oauth:
+  client_secrets_env: "HUMANS_APPARENTLY_YT_CLIENT_SECRETS"
+  default_client_secrets_path: ".secrets/humans_apparently_youtube_client_secret.json"
+  token_env: "HUMANS_APPARENTLY_YT_TOKEN"
+  default_token_path: ".secrets/humans_apparently_youtube_token.json"
+  scopes:
+    - "https://www.googleapis.com/auth/youtube.readonly"
+    - "https://www.googleapis.com/auth/youtube.upload"
+    - "https://www.googleapis.com/auth/youtube"
+    - "https://www.googleapis.com/auth/youtube.force-ssl"
+
+upload_defaults:
+  category_name: "Entertainment"
+  category_id: "24"
+  default_language: "en"
+  default_audio_language: "en-GB"
+  license: "youtube"
+  self_declared_made_for_kids: false
+  contains_synthetic_media: true
+  comments_enabled: true
+  initial_privacy_status: "unlisted"
+  post_verification_privacy_status: "public"
+  default_playlist_title: "The Human Archive"
+  default_playlist_description: "Chronological archive entries investigating human history, engineering ingenuity, and questionable decisions. Humanity remains under observation."

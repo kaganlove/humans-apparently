@@ -1,12 +1,93 @@
 {
   "episode_id": "ep001_derinkuyu",
-  "revision": "v7_3_final_release_candidate",
-  "generated_at": "2026-12-07T04:50:23.466689+00:00",
-  "scoring_system": "Permanent Entertainment-First Weighted Rubric (30/20/20/15/10/5)",
-  "overall_quality_score_100": 96.05,
-  "critical_defects_count": 0,
-  "publish_authorized": false,
-  "awaiting_human_publication_approval": true,
+  "approved_version": "v7_3_final_release_candidate",
+  "publication_ready": true,
+  "Blocking_defects_count": 0,
+  "overall_weighted_score_100": 96.05,
+  "verified_at": "2026-12-07T19:40:11.131038+00:00",
+  "master_sha256": "4a3a5d83b05e9c58b877c326df9292a2c94987d564cce0bd1ee493c0e2875197",
+  "prepublication_checks_passed": 13,
+  "prepublication_checks_total": 13,
+  "prepublication_checks": [
+    {
+      "id": "PREPUB_01_VIDEO_SPECS",
+      "item": "Correct video duration, resolution & frame rate",
+      "passed": true,
+      "evidence": "Verified V7.3 master SHA-256 4a3a5d83b05e: 1920x1080 @ 24/1 fps, 323.292s (05:23), 7,759 native frames."
+    },
+    {
+      "id": "PREPUB_02_NO_DUPLICATED_NARRATION",
+      "item": "No unintended duplicated narration",
+      "passed": true,
+      "evidence": "0 repeated 5-grams across all 45 spoken sentences; Cold Open vs Intro overlap = 0 facts."
+    },
+    {
+      "id": "PREPUB_03_NO_MISSING_NARRATION",
+      "item": "No missing narration",
+      "passed": true,
+      "evidence": "All 13 canonical V7.3 segments (Cold Open, Branded Intro, Seg 01 Body..Seg 10, Branded Outro) verified present and complete."
+    },
+    {
+      "id": "PREPUB_04_AUDIO_PURITY",
+      "item": "No clipping or audible audio-processing defects",
+      "passed": true,
+      "evidence": "Integrated -16.14 LUFS, true peak -3.24 dBTP (< -1.0 dBTP), max sample step 0.1974."
+    },
+    {
+      "id": "PREPUB_05_NATURAL_PACING",
+      "item": "Natural sentence and comedic pauses",
+      "passed": true,
+      "evidence": "0 rushed gaps <300ms; intra-sentence speed 149.5 WPM; sentence gaps 382.9–1465.0 ms."
+    },
+    {
+      "id": "PREPUB_06_SUBTITLE_SYNC",
+      "item": "Correct subtitle synchronization",
+      "passed": true,
+      "evidence": "67 monotonic non-overlapping SRT/VTT cues synchronized from character-level alignment (final cue ends at 316.37s <= 323.29s)."
+    },
+    {
+      "id": "PREPUB_07_INTRO_AND_OUTRO",
+      "item": "Correct introduction and outro",
+      "passed": true,
+      "evidence": "Cold Open (14.29s) -> Paper Archive Dossier Intro (12.42s) -> Episode Body -> Stamped End-Screen Outro (12.50s)."
+    },
+    {
+      "id": "PREPUB_08_NO_BLACK_FRAMES",
+      "item": "No black frames or unintended animation artifacts",
+      "passed": true,
+      "evidence": "FFmpeg blackdetect (d=0.10, pix_th=0.05) = 0 black frames; 0 optical-flow interpolation artifacts."
+    },
+    {
+      "id": "PREPUB_09_ACCURATE_CHAPTERS",
+      "item": "Accurate chapter timestamps",
+      "passed": true,
+      "evidence": "10 chapters starting at 00:00 with >=10s spacing, calculated directly from V7.3 segment frame boundaries."
+    },
+    {
+      "id": "PREPUB_10_MOBILE_THUMBNAIL",
+      "item": "Readable thumbnail at mobile size",
+      "passed": true,
+      "evidence": "Thumbnail Option A ('A CITY BENEATH', 1280x720, 174 KB < 2 MB) verified legible at 160x90 (badge contrast std=84.83)."
+    },
+    {
+      "id": "PREPUB_11_SOURCE_ATTRIBUTION",
+      "item": "Correct source attribution & qualifications",
+      "passed": true,
+      "evidence": "11 validated sources [S01–S07, S09–S12] included (Prof. Davide Tanasi [S10] cited for ~2,000 room-count estimate; 1963 chicken story qualified; unreachable S08 excluded)."
+    },
+    {
+      "id": "PREPUB_12_ASSET_LICENSING",
+      "item": "No unlicensed assets",
+      "passed": true,
+      "evidence": "100% first-party Paper Archive procedural artwork/foley + SIL OFL 1.1 IBM Plex fonts + licensed ElevenLabs Creator synthesis."
+    },
+    {
+      "id": "PREPUB_13_SECRET_HYGIENE",
+      "item": "No exposed credentials or private production info",
+      "passed": true,
+      "evidence": "Automated regex scan for ElevenLabs, GitHub, and Google OAuth secrets across publication/ passed with 0 hits."
+    }
+  ],
   "rubric_breakdown": [
     {
       "category": "Entertainment and Storytelling",
@@ -50,128 +131,5 @@
       "weighted_points": 4.9,
       "notes": "Reused 4,375 unaffected V7.2 frames (56.4%) and 8 audio segments; consumed only 886 incremental credits; cached permanent intro/outro for 0-credit reuse."
     }
-  ],
-  "checks": [
-    {
-      "check_id": "QA_01_SEG07_REPETITION_RESOLVED",
-      "category": "Editorial Integrity",
-      "passed": true,
-      "score_100": 98,
-      "detail": "Removed 4.05s unaligned multi-paragraph bleed from Seg 06 and synthesized revised Seg 07 via convert_with_timestamps; automated 5-gram scan across all spoken sentences & SRT cues confirms 0 unintended repetitions."
-    },
-    {
-      "check_id": "QA_02_COLD_OPEN_AND_RECURRING_INTRO",
-      "category": "Channel Branding",
-      "passed": true,
-      "score_100": 96,
-      "detail": "Cold Open (14.29s, target 8–15s) -> Recurring Dossier Intro (12.42s, target 7–10s) -> Seamless cross-dissolve into Episode Body; 0 duplicated facts between cold open and intro."
-    },
-    {
-      "check_id": "QA_03_PERMANENT_OUTRO_AND_ENDSCREEN",
-      "category": "Channel Branding",
-      "passed": true,
-      "score_100": 97,
-      "detail": "Episode-specific reluctant admiration & joke preserved, followed by cached E6 signature closing and 12.50s (target 10–15s) closing dossier + ARCHIVED stamp + unobstructed YouTube end-screen mat (no spoken like/subscribe)."
-    },
-    {
-      "check_id": "QA_04_REUSABLE_INFRASTRUCTURE",
-      "category": "Architecture",
-      "passed": true,
-      "score_100": 98,
-      "detail": "Permanent intro/outro WAVs, alignments, archival SFX, and configurable `ArchiveBrandingConfig` stored in `assets/channel_branding/` and `src/paper_archive/branding.py`."
-    },
-    {
-      "check_id": "QA_05_NATURAL_E6_PACING_PRESERVED",
-      "category": "Audio Quality",
-      "passed": true,
-      "score_100": 96,
-      "detail": "0 rushed gaps <300ms (range 382.9–1430.0 ms), 149.5 WPM intra-sentence speed, -16.14 LUFS."
-    },
-    {
-      "check_id": "QA_06_AV_SYNC_AND_STANDALONE_PREVIEWS",
-      "category": "Technical Hygiene",
-      "passed": true,
-      "score_100": 97,
-      "detail": "Complete episode (05:23, 14.3 ms A/V delta, 0 black frames) + standalone Intro (12.4s) & Outro (12.5s) MP4 previews verified."
-    }
-  ],
-  "repetition_audit": {
-    "root_cause_of_v7_2_seg_07_repetition": "In V7.2, `_cached_e6_audition_slices()` manually sliced `seg_06` out of the unaligned 3-paragraph V7.1 audition WAV (`8b4ffecd..._48k.wav`) at `23.60s..44.25s`. Because ElevenLabs left only a ~170ms gap after 'checked on the vintage.' (`40.18s`) before starting Paragraph 3 ('Guidebooks love claiming twenty thousand people hid down here.', `40.35s..44.20s`), that opening population sentence bled into the tail of `seg_06` (~03:02-03:07) and was then spoken a second time at the start of `seg_07` (~03:08), while `subtitles.srt` omitted the bled tail in `seg_06`.",
-    "v7_3_resolution": "Eliminated manual multi-paragraph slicing on `seg_06` by synthesizing `seg_06` independently via `convert_with_timestamps`, and replaced `seg_07` with the approved tightened non-repetitive passage ('Popular accounts put the city's capacity at twenty thousand people... A rather generous rounding error...'). Verified 100% 1-to-1 correspondence between aligned audio and SRT/VTT.",
-    "total_sentences_audited": 45,
-    "repeated_5_grams_across_episode": [],
-    "unintended_repetition_count": 0,
-    "cold_open_vs_intro_duplicated_content_words": [],
-    "cold_open_intro_duplication_free": true,
-    "subtitle_cue_blocks_count": 67
-  },
-  "narration_pacing_summary": {
-    "intra_sentence_articulation_wpm": 149.5,
-    "raw_unpaced_active_wpm": 138.9,
-    "paced_overall_episode_wpm": 126.8,
-    "sentence_gap_stats_before_ms": {
-      "count": 37,
-      "min_ms": 19.5,
-      "median_ms": 513.4,
-      "mean_ms": 565.8,
-      "max_ms": 1430.0,
-      "rushed_under_300ms_count": 10
-    },
-    "sentence_gap_stats_after_ms": {
-      "count": 37,
-      "min_ms": 382.9,
-      "median_ms": 695.2,
-      "mean_ms": 706.8,
-      "max_ms": 1430.0,
-      "rushed_under_300ms_count": 0
-    },
-    "major_transitions_stats_ms": {
-      "count": 10,
-      "min_ms": 1127.2,
-      "mean_ms": 1222.8,
-      "max_ms": 1304.4
-    },
-    "by_boundary_category": {
-      "ordinary_sentence": {
-        "count": 14,
-        "extended_count": 4,
-        "raw_mean_ms": 564.5,
-        "final_min_ms": 382.9,
-        "final_median_ms": 542.2,
-        "final_mean_ms": 617.8,
-        "final_max_ms": 1115.0
-      },
-      "distinct_thought": {
-        "count": 4,
-        "extended_count": 4,
-        "raw_mean_ms": 339.1,
-        "final_min_ms": 695.2,
-        "final_median_ms": 774.5,
-        "final_mean_ms": 756.8,
-        "final_max_ms": 782.9
-      },
-      "pre_punchline": {
-        "count": 15,
-        "extended_count": 5,
-        "raw_mean_ms": 574.1,
-        "final_min_ms": 483.0,
-        "final_median_ms": 582.4,
-        "final_mean_ms": 668.9,
-        "final_max_ms": 1250.0
-      },
-      "post_punchline": {
-        "count": 4,
-        "extended_count": 2,
-        "raw_mean_ms": 766.1,
-        "final_min_ms": 820.0,
-        "final_median_ms": 1096.0,
-        "final_mean_ms": 1110.5,
-        "final_max_ms": 1430.0
-      }
-    },
-    "total_internal_pause_added_sec": 5.22,
-    "total_major_transition_pause_sec": 12.23,
-    "total_added_pause_duration_sec": 17.45,
-    "final_runtime_sec": 323.292
-  }
+  ]
 }

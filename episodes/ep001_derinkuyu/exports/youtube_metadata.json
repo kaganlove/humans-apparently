@@ -1,33 +1,48 @@
 {
+  "channel_name": "Humans, Apparently",
+  "preferred_handle": "@HumansApparently",
+  "tagline": "Documenting humanity. With reservations.",
+  "signature_closing": "Humanity remains under observation.",
+  "archive_entry": "001",
+  "subject": "Derinkuyu",
   "episode_id": "ep001_derinkuyu",
-  "revision": "v7_3_final_release_candidate",
-  "publish_authorized": false,
-  "publication_gate_note": "Awaiting explicit human publication approval. Automatic YouTube upload is strictly disabled.",
-  "timing_basis": "authoritative_v7_3_e6_branded_323.29s",
-  "primary_title": "The City Humans Built Beneath Their Own City",
+  "approved_production_revision": "v7_3_final_editorial_polish_and_channel_branding",
+  "title": "Why Humans Built an Entire City Underground",
   "alternative_titles": [
-    "Why Humans Carved an 85-Meter City Beneath Their Houses",
-    "Derinkuyu: The Underground City Beneath Central Turkey",
-    "The Subterranean City That Mildly Impressed a Machine"
+    "The City Humans Built Beneath Their Own City",
+    "Derinkuyu: Twenty-Five Stories of Basement Beneath Central Turkey"
   ],
-  "description": "Most sensible animals stay near the surface, where the air is free and the ceiling rarely weighs a million tons.\n\nIn central Turkey, the residents of Derinkuyu took a different view of home improvement.\n\nWelcome to Humans, Apparently—an archive of human history, ingenuity, and questionable decisions. In Archive Entry 001, we descend beneath Derinkuyu to investigate how generations of townspeople carved fifty-five-meter ventilation shafts, surface-isolated water wells, stables, a cross-shaped church, wine presses, and dining-table-sized stone doors out of soft volcanic rock.\n\nCHAPTERS\n\n00:00 Downstairs from Derinkuyu\n00:54 Soft Rock, Missing Paperwork\n01:36 Retreating with the Goat\n02:05 Breathing and Untrusted Neighbors\n02:33 The One-Person Reception\n02:58 Pressing Wine Under Siege\n03:16 A Generous Rounding Error\n03:47 The 1963 Chicken Investigation\n04:21 Mind Your Head\n04:46 Reluctant Admiration\n\nHISTORICAL NOTES & QUALIFICATIONS\n\n- Depth: Turkish heritage authorities describe Derinkuyu as extending approximately 85 meters below the surface when including the deep seventh-floor water well shaft, while the eight levels currently open to visitors reach approximately 40–50 meters.\n- Origins & Capacity: Earliest excavation dates remain uncertain (Hittite/Phrygian hypotheses vs. documented Christian/Byzantine-era expansion). Popular accounts frequently claim a capacity of 20,000 people without a documented calculation; a room-counting estimate noted by archaeologist Prof. Davide Tanasi places capacity closer to ~2,000, while true capacity remains uncertain.\n- 1963 Rediscovery Lore: Renewed modern attention in 1963 is confirmed in official Turkish local records; the popular story involving disappearing chickens during a home renovation circulates via oral guide tradition and journalism rather than official archival records.\n\nHISTORICAL SOURCES AND FURTHER READING\n\n[S01] Ministry of Culture and Tourism, Republic of Türkiye — Derinkuyu Underground City:\nhttps://www.ktb.gov.tr/EN-113738/derinkuyu-underground-city.html\n\n[S02] Turkish Museums (General Directorate for Cultural Assets and Museums) — Nevşehir Derinkuyu Underground City:\nhttps://turkishmuseums.com/museum/detail/2203-nevsehir-derinkuyu-underground-city/2203/4\n\n[S03] Turkish Ministry of Culture and Tourism (Müze.gov.tr) — Derinkuyu Yeraltı Şehri:\nhttps://muze.gov.tr/muze-detay?DistId=DKY&SectionId=DKY01\n\n[S04] Cappadocia Area Presidency (Kapadokya Alan Başkanlığı) — Derinkuyu Yeraltı Şehri:\nhttps://kapadokyaalan-arsiv.ktb.gov.tr/TR-288407/derinkuyu-yeralti-sehri.html\n\n[S05] Turkish Museums — Derinkuyu Underground City Archaeological Brochure (PDF; distinguishes ~40m entrance shaft depth from ~85m well depth; sectional map adopted from Ö. Aydan):\nhttps://turkishmuseums.com/Uploads/M%C3%BCze/Dosya/1e04aa2a-6080-4aaf-9b8d-3d03ffba26e0.pdf\n\n[S06] Turkish Ministry of Culture and Tourism — Cappadocia Underground Cities Brochure (PDF):\nhttps://muze.gov.tr/s3/MysFileLibrary/cbd66a65-27a7-4ff1-8a20-fcb3e4a7a650.pdf\n\n[S07] Derinkuyu District Governor's Office (T.C. Derinkuyu Kaymakamlığı) — Yeraltı Şehrimiz:\nhttps://derinkuyu.gov.tr/icerik-1\n\n[S09] Kayseri Metropolitan Municipality — Kayseri Yeraltı Yapıları Envanteri 5 (PDF; regional Anatolian pyroclastic tuff geology & domestic basement caves):\nhttps://www.kayseri.bel.tr/uploads/pdf/kayseri_yeralti_envanteri_5.pdf\n\n[S10] Architectural Digest — Maya Chawla (2026), \"Inside Derinkuyu, Türkiye's Massive Underground City Carved Out of Volcanic Rock\" (quoting archaeologist Prof. Davide Tanasi on hand-tool excavation, dating uncertainty, and 20,000 vs. ~2,000 capacity estimates):\nhttps://www.architecturaldigest.com/story/inside-derinkuyu-t%C3%BCrkiyes-massive-underground-city-carved-out-of-volcanic-rock\n\n[S11] BBC Travel — Geena Truman (11 August 2022), \"Turkey's underground city of 20,000 people\" (quoting Prof. Andrea De Giorgi on volcanic tuff geology and recording the popular 1963 disappearing-chickens anecdote):\nhttps://www.bbc.com/travel/article/20220810-derinkuyu-turkeys-underground-city-of-20000-people\n\n[S12] Ömer Aydan & Reşat Ulusay (2013), \"Geomechanical Evaluation of Derinkuyu Antique Underground City and its Implications in Geoengineering\", Rock Mechanics and Rock Engineering 46(4): 731–754:\nhttps://doi.org/10.1007/s00603-012-0301-7\n\n#History #Derinkuyu #Cappadocia #Documentary #Archaeology #HumansApparently",
+  "category_name": "Entertainment",
+  "category_id": "24",
+  "playlist_title": "The Human Archive",
+  "default_language": "en",
+  "default_audio_language": "en-GB",
+  "license": "youtube",
+  "self_declared_made_for_kids": false,
+  "contains_synthetic_media": true,
+  "comments_enabled": true,
+  "initial_upload_privacy": "unlisted",
+  "post_confirmation_privacy": "public",
+  "selected_thumbnail_option": "Option A — Underground City Cutaway ('A CITY BENEATH')",
+  "master_sha256": "4a3a5d83b05e9c58b877c326df9292a2c94987d564cce0bd1ee493c0e2875197",
+  "master_duration_sec": 323.2917,
+  "master_duration_mmss": "05:23",
+  "master_resolution": "1920x1080",
+  "master_fps": 24,
   "tags": [
     "Derinkuyu",
-    "underground city",
-    "Cappadocia",
-    "Turkey history",
-    "Türkiye",
-    "ancient history",
-    "historical documentary",
-    "archaeology",
+    "Derinkuyu underground city",
+    "underground city Turkey",
+    "Cappadocia history",
+    "ancient engineering",
+    "subterranean city",
     "Byzantine history",
-    "underground architecture",
-    "engineering history",
+    "archaeology documentary",
+    "animated history documentary",
+    "historical comedy",
     "paper cutout animation",
-    "animated documentary",
-    "dry humor",
-    "educational entertainment",
-    "Humans Apparently"
+    "Humans Apparently",
+    "The Human Archive"
   ],
   "chapters": [
     {
@@ -91,27 +106,19 @@
       "title": "Reluctant Admiration"
     }
   ],
-  "language": "en-GB",
-  "thumbnails": {
-    "aesthetic": "V6.1 Paper Archive (100% Illustrated Cutout — Zero 3D Reuse)",
-    "candidate_a": "episodes/ep001_derinkuyu/exports/thumbnail_a.jpg",
-    "candidate_b": "episodes/ep001_derinkuyu/exports/thumbnail_b.jpg",
-    "candidate_c": "episodes/ep001_derinkuyu/exports/thumbnail_c.jpg"
-  },
-  "validated_sources_included": [
-    "S01",
-    "S02",
-    "S03",
-    "S04",
-    "S05",
-    "S06",
-    "S07",
-    "S09",
-    "S10",
-    "S11",
-    "S12"
-  ],
-  "excluded_unreachable_sources": [
-    "S08"
-  ]
+  "files": {
+    "master_video": "ep001_derinkuyu_master_1080p24.mp4",
+    "thumbnail": "thumbnail_ep001_derinkuyu.jpg",
+    "thumbnail_mobile_proof": "thumbnail_ep001_mobile_160x90.jpg",
+    "subtitles_srt": "subtitles_en.srt",
+    "subtitles_vtt": "subtitles_en.vtt",
+    "description": "description.txt",
+    "tags_json": "tags.json",
+    "tags_txt": "tags.txt",
+    "chapters_json": "chapters.json",
+    "chapters_txt": "chapters.txt",
+    "historical_sources": "historical_sources.md",
+    "final_qa_report": "final_qa_report.json",
+    "asset_license_manifest": "asset_license_manifest.json"
+  }
 }

@@ -22,6 +22,9 @@ SECRET_PATTERNS = [
     (re.compile(r"ELEVENLABS_API_KEY\s*=\s*[^\s\"'<]+"), "Populated ELEVENLABS_API_KEY assignment"),
     (re.compile(r"xi-api-key\s*[:=]\s*[A-Za-z0-9_\-]{12,}", re.I), "xi-api-key header value"),
     (re.compile(r"gh[pousr]_[A-Za-z0-9_]{20,}"), "GitHub personal access token"),
+    (re.compile(r"GOCSPX-[A-Za-z0-9_\-]{16,}"), "Google OAuth client secret"),
+    (re.compile(r"\bya29\.[A-Za-z0-9_\-\.]{20,}\b"), "Google OAuth access token"),
+    (re.compile(r"\"refresh_token\"\s*:\s*\"1//[A-Za-z0-9_\-]{20,}\""), "Google OAuth refresh token"),
 ]
 
 
@@ -102,7 +105,7 @@ def stage_qa_repo(target_dir: Path, push: bool = False) -> dict:
     status = subprocess.check_output(["git", "status", "--porcelain"], cwd=str(target_dir), text=True).strip()
     if status:
         subprocess.run(
-            ["git", "commit", "-m", "Publish V7.3 Final Release Candidate QA portal (v7_3.html + root index.html, standalone intro/outro previews, Seg 07 fix, preserved v7_2..v4)"],
+            ["git", "commit", "-m", "Publish Official Channel Launch & Episode 001 Publication Dashboard (launch.html + index.html, 3 vertical 1080x1920 Shorts, preserved v7_3..v4)"],
             cwd=str(target_dir),
             check=True,
         )

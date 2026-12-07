@@ -1,0 +1,135 @@
+{
+  "episode_id": "ep001_derinkuyu",
+  "approved_version": "v7_3_final_release_candidate",
+  "publication_ready": true,
+  "Blocking_defects_count": 0,
+  "overall_weighted_score_100": 96.05,
+  "verified_at": "2026-12-07T19:40:11.131038+00:00",
+  "master_sha256": "4a3a5d83b05e9c58b877c326df9292a2c94987d564cce0bd1ee493c0e2875197",
+  "prepublication_checks_passed": 13,
+  "prepublication_checks_total": 13,
+  "prepublication_checks": [
+    {
+      "id": "PREPUB_01_VIDEO_SPECS",
+      "item": "Correct video duration, resolution & frame rate",
+      "passed": true,
+      "evidence": "Verified V7.3 master SHA-256 4a3a5d83b05e: 1920x1080 @ 24/1 fps, 323.292s (05:23), 7,759 native frames."
+    },
+    {
+      "id": "PREPUB_02_NO_DUPLICATED_NARRATION",
+      "item": "No unintended duplicated narration",
+      "passed": true,
+      "evidence": "0 repeated 5-grams across all 45 spoken sentences; Cold Open vs Intro overlap = 0 facts."
+    },
+    {
+      "id": "PREPUB_03_NO_MISSING_NARRATION",
+      "item": "No missing narration",
+      "passed": true,
+      "evidence": "All 13 canonical V7.3 segments (Cold Open, Branded Intro, Seg 01 Body..Seg 10, Branded Outro) verified present and complete."
+    },
+    {
+      "id": "PREPUB_04_AUDIO_PURITY",
+      "item": "No clipping or audible audio-processing defects",
+      "passed": true,
+      "evidence": "Integrated -16.14 LUFS, true peak -3.24 dBTP (< -1.0 dBTP), max sample step 0.1974."
+    },
+    {
+      "id": "PREPUB_05_NATURAL_PACING",
+      "item": "Natural sentence and comedic pauses",
+      "passed": true,
+      "evidence": "0 rushed gaps <300ms; intra-sentence speed 149.5 WPM; sentence gaps 382.9–1465.0 ms."
+    },
+    {
+      "id": "PREPUB_06_SUBTITLE_SYNC",
+      "item": "Correct subtitle synchronization",
+      "passed": true,
+      "evidence": "67 monotonic non-overlapping SRT/VTT cues synchronized from character-level alignment (final cue ends at 316.37s <= 323.29s)."
+    },
+    {
+      "id": "PREPUB_07_INTRO_AND_OUTRO",
+      "item": "Correct introduction and outro",
+      "passed": true,
+      "evidence": "Cold Open (14.29s) -> Paper Archive Dossier Intro (12.42s) -> Episode Body -> Stamped End-Screen Outro (12.50s)."
+    },
+    {
+      "id": "PREPUB_08_NO_BLACK_FRAMES",
+      "item": "No black frames or unintended animation artifacts",
+      "passed": true,
+      "evidence": "FFmpeg blackdetect (d=0.10, pix_th=0.05) = 0 black frames; 0 optical-flow interpolation artifacts."
+    },
+    {
+      "id": "PREPUB_09_ACCURATE_CHAPTERS",
+      "item": "Accurate chapter timestamps",
+      "passed": true,
+      "evidence": "10 chapters starting at 00:00 with >=10s spacing, calculated directly from V7.3 segment frame boundaries."
+    },
+    {
+      "id": "PREPUB_10_MOBILE_THUMBNAIL",
+      "item": "Readable thumbnail at mobile size",
+      "passed": true,
+      "evidence": "Thumbnail Option A ('A CITY BENEATH', 1280x720, 174 KB < 2 MB) verified legible at 160x90 (badge contrast std=84.83)."
+    },
+    {
+      "id": "PREPUB_11_SOURCE_ATTRIBUTION",
+      "item": "Correct source attribution & qualifications",
+      "passed": true,
+      "evidence": "11 validated sources [S01–S07, S09–S12] included (Prof. Davide Tanasi [S10] cited for ~2,000 room-count estimate; 1963 chicken story qualified; unreachable S08 excluded)."
+    },
+    {
+      "id": "PREPUB_12_ASSET_LICENSING",
+      "item": "No unlicensed assets",
+      "passed": true,
+      "evidence": "100% first-party Paper Archive procedural artwork/foley + SIL OFL 1.1 IBM Plex fonts + licensed ElevenLabs Creator synthesis."
+    },
+    {
+      "id": "PREPUB_13_SECRET_HYGIENE",
+      "item": "No exposed credentials or private production info",
+      "passed": true,
+      "evidence": "Automated regex scan for ElevenLabs, GitHub, and Google OAuth secrets across publication/ passed with 0 hits."
+    }
+  ],
+  "rubric_breakdown": [
+    {
+      "category": "Entertainment and Storytelling",
+      "weight_pct": 30,
+      "raw_score_100": 96,
+      "weighted_points": 28.8,
+      "notes": "13.8s Cold Open hooks immediately before the 12.4s Paper Archive Dossier Intro; Seg 07 repetition eliminated with crisp 'A rather generous rounding error' payoff; 12.5s stamped outro closes cleanly."
+    },
+    {
+      "category": "Narrator Personality and Delivery",
+      "weight_pct": 20,
+      "raw_score_100": 96,
+      "weighted_points": 19.2,
+      "notes": "Locked E6 reference across all segments (149.5 WPM intra-sentence, 0 rushed gaps <300ms, 0 repeated 5-grams across 45 spoken sentences)."
+    },
+    {
+      "category": "Visual Storytelling and Comedy",
+      "weight_pct": 20,
+      "raw_score_100": 95,
+      "weighted_points": 19.0,
+      "notes": "Tactile opening dossier with illustrated Derinkuyu specimen plates, seamless dissolve into subterranean cutaway, clutter-free character comedy, and restrained ARCHIVED stamp + unobstructed YouTube end-screen mat."
+    },
+    {
+      "category": "Historical Accuracy",
+      "weight_pct": 15,
+      "raw_score_100": 97,
+      "weighted_points": 14.55,
+      "notes": "Revised Seg 07 verified against source ledger [S01, S02, S10, S11]: explicitly distinguishes popular 20,000 claim, Davide Tanasi's ~2,000 room-count estimate, and uncertain true capacity/duration; S08 excluded."
+    },
+    {
+      "category": "Artistic and Technical Quality",
+      "weight_pct": 10,
+      "raw_score_100": 96,
+      "weighted_points": 9.6,
+      "notes": "Native 1920x1080 @ 24fps (7759 frames, 0 black frames, 14.3 ms A/V delta, max sample step 0.1974), -16.14 LUFS / -3.24 dBTP."
+    },
+    {
+      "category": "Production Efficiency",
+      "weight_pct": 5,
+      "raw_score_100": 98,
+      "weighted_points": 4.9,
+      "notes": "Reused 4,375 unaffected V7.2 frames (56.4%) and 8 audio segments; consumed only 886 incremental credits; cached permanent intro/outro for 0-credit reuse."
+    }
+  ]
+}

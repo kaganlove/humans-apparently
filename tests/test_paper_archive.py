@@ -252,3 +252,57 @@ def test_v73_channel_branding_and_zero_repetition():
     f73 = render_ep001_v73_frame(tl73["shots"][1]["start_frame"] + 100)
     assert f73.size == (OUT_W, OUT_H)
 
+
+def test_official_launch_package_and_youtube_destination_guard():
+    import json
+    import pytest
+    from src.publishing.youtube_publisher import (
+        DestinationChannelSafetyError,
+        validate_destination_channel_payload,
+    )
+
+    root = Path(__file__).resolve().parent.parent
+
+    # 1. Verify hard destination safety blocks against Vector Crash, Math Mishaps, and wrong accounts
+    for forbidden_title, forbidden_handle in [
+        ("Vector Crash", "@vectorcrash"),
+        ("Math Mishaps", "@mathmishaps"),
+        ("Math Mayhem", "@mathmayhem"),
+        ("Some Other Channel", "@otherchannel"),
+    ]:
+        with pytest.raises(DestinationChannelSafetyError):
+            validate_destination_channel_payload({
+                "id": "UC_WRONG_12345",
+                "snippet": {"title": forbidden_title, "customUrl": forbidden_handle},
+                "status": {"isLinked": True},
+            })
+
+    # Verify exact official channel ('Humans, Apparently' / '@HumansApparently') passes cleanly
+    ok = validate_destination_channel_payload({
+        "id": "UC_HUMANS_APPARENTLY_001",
+        "snippet": {"title": "Humans, Apparently", "customUrl": "@HumansApparently"},
+        "status": {"isLinked": True, "longUploadsStatus": "allowed"},
+        "contentDetails": {"relatedPlaylists": {"uploads": "UU_HUMANS_APPARENTLY_001"}},
+    })
+    assert ok["verified"] is True
+    assert ok["channel_title"] == "Humans, Apparently"
+
+    # 2. Verify Episode 001 publication package completeness & disclosures
+    pub_dir = root / "episodes/ep001_derinkuyu/publication"
+    meta = json.loads((pub_dir / "publication_metadata.json").read_text())
+    qa = json.loads((pub_dir / "final_qa_report.json").read_text())
+    desc = (pub_dir / "description.txt").read_text()
+
+    assert meta["title"] == "Why Humans Built an Entire City Underground"
+    assert meta["category_name"] == "Entertainment" and meta["category_id"] == "24"
+    assert meta["playlist_title"] == "The Human Archive"
+    assert meta["initial_upload_privacy"] == "unlisted"
+    assert meta["self_declared_made_for_kids"] is False
+    assert meta["contains_synthetic_media"] is True
+    assert qa["prepublication_checks_passed"] == 13
+    assert desc.startswith("Most humans prefer sunlight, fresh air, and relatively little rock between themselves and the sky.\n\nThe inhabitants of Derinkuyu made other arrangements.")
+    assert desc.strip().endswith("Humanity remains under observation.")
+    assert "Davide Tanasi" in desc and "[S10]" in desc
+    assert "S08" not in desc
+
+

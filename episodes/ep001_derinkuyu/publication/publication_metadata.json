@@ -1,0 +1,124 @@
+{
+  "channel_name": "Humans, Apparently",
+  "preferred_handle": "@HumansApparently",
+  "tagline": "Documenting humanity. With reservations.",
+  "signature_closing": "Humanity remains under observation.",
+  "archive_entry": "001",
+  "subject": "Derinkuyu",
+  "episode_id": "ep001_derinkuyu",
+  "approved_production_revision": "v7_3_final_editorial_polish_and_channel_branding",
+  "title": "Why Humans Built an Entire City Underground",
+  "alternative_titles": [
+    "The City Humans Built Beneath Their Own City",
+    "Derinkuyu: Twenty-Five Stories of Basement Beneath Central Turkey"
+  ],
+  "category_name": "Entertainment",
+  "category_id": "24",
+  "playlist_title": "The Human Archive",
+  "default_language": "en",
+  "default_audio_language": "en-GB",
+  "license": "youtube",
+  "self_declared_made_for_kids": false,
+  "contains_synthetic_media": true,
+  "comments_enabled": true,
+  "initial_upload_privacy": "unlisted",
+  "post_confirmation_privacy": "public",
+  "selected_thumbnail_option": "Option A — Underground City Cutaway ('A CITY BENEATH')",
+  "master_sha256": "4a3a5d83b05e9c58b877c326df9292a2c94987d564cce0bd1ee493c0e2875197",
+  "master_duration_sec": 323.2917,
+  "master_duration_mmss": "05:23",
+  "master_resolution": "1920x1080",
+  "master_fps": 24,
+  "tags": [
+    "Derinkuyu",
+    "Derinkuyu underground city",
+    "underground city Turkey",
+    "Cappadocia history",
+    "ancient engineering",
+    "subterranean city",
+    "Byzantine history",
+    "archaeology documentary",
+    "animated history documentary",
+    "historical comedy",
+    "paper cutout animation",
+    "Humans Apparently",
+    "The Human Archive"
+  ],
+  "chapters": [
+    {
+      "timestamp": "00:00",
+      "start_sec": 0.0,
+      "segment_id": "seg_01_cold",
+      "title": "Downstairs from Derinkuyu"
+    },
+    {
+      "timestamp": "00:54",
+      "start_sec": 53.875,
+      "segment_id": "seg_02",
+      "title": "Soft Rock, Missing Paperwork"
+    },
+    {
+      "timestamp": "01:36",
+      "start_sec": 95.875,
+      "segment_id": "seg_03",
+      "title": "Retreating with the Goat"
+    },
+    {
+      "timestamp": "02:05",
+      "start_sec": 125.167,
+      "segment_id": "seg_04",
+      "title": "Breathing and Untrusted Neighbors"
+    },
+    {
+      "timestamp": "02:33",
+      "start_sec": 153.417,
+      "segment_id": "seg_05",
+      "title": "The One-Person Reception"
+    },
+    {
+      "timestamp": "02:58",
+      "start_sec": 177.583,
+      "segment_id": "seg_06",
+      "title": "Pressing Wine Under Siege"
+    },
+    {
+      "timestamp": "03:16",
+      "start_sec": 196.083,
+      "segment_id": "seg_07",
+      "title": "A Generous Rounding Error"
+    },
+    {
+      "timestamp": "03:47",
+      "start_sec": 227.125,
+      "segment_id": "seg_08",
+      "title": "The 1963 Chicken Investigation"
+    },
+    {
+      "timestamp": "04:21",
+      "start_sec": 260.792,
+      "segment_id": "seg_09",
+      "title": "Mind Your Head"
+    },
+    {
+      "timestamp": "04:46",
+      "start_sec": 285.708,
+      "segment_id": "seg_10",
+      "title": "Reluctant Admiration"
+    }
+  ],
+  "files": {
+    "master_video": "ep001_derinkuyu_master_1080p24.mp4",
+    "thumbnail": "thumbnail_ep001_derinkuyu.jpg",
+    "thumbnail_mobile_proof": "thumbnail_ep001_mobile_160x90.jpg",
+    "subtitles_srt": "subtitles_en.srt",
+    "subtitles_vtt": "subtitles_en.vtt",
+    "description": "description.txt",
+    "tags_json": "tags.json",
+    "tags_txt": "tags.txt",
+    "chapters_json": "chapters.json",
+    "chapters_txt": "chapters.txt",
+    "historical_sources": "historical_sources.md",
+    "final_qa_report": "final_qa_report.json",
+    "asset_license_manifest": "asset_license_manifest.json"
+  }
+}

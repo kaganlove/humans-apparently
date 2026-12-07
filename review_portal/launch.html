@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"/>
+  <title>Humans, Apparently (@HumansApparently) — Official Channel Launch &amp; Episode 001 Publication Dashboard</title>
+  <style>
+    :root {
+      --bg: #181C20; --panel: #22272D; --stone: #51463C;
+      --sand: #EDE2CE; --muted: #B8A68E; --amber: #DFB469; --teal: #69A8AE; --terra: #CC694E; --ok: #7AD3A8;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: 'IBM Plex Sans', -apple-system, BlinkMacSystemFont, system-ui, sans-serif; background: var(--bg); color: var(--sand); line-height: 1.55; }
+    header { padding: 1.3rem 4%; border-bottom: 1px solid #323940; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0.75rem; }
+    .eyebrow { font-family: 'IBM Plex Mono', ui-monospace, monospace; color: var(--teal); font-size: 0.76rem; letter-spacing: 0.08em; text-transform: uppercase; }
+    h1 { margin: 0.2rem 0 0; font-size: clamp(1.2rem, 3.5vw, 1.65rem); font-weight: 600; }
+    h2 { font-size: 1.12rem; color: var(--amber); border-bottom: 1px solid #323940; padding-bottom: 0.45rem; margin-top: 2.1rem; }
+    main { max-width: 1320px; margin: 0 auto; padding: 0.9rem 4% 3.5rem; }
+    .rev-nav { display: flex; flex-wrap: wrap; gap: 0.6rem; align-items: center; margin-top: 0.5rem; padding: 0.6rem 0.9rem; background: var(--panel); border: 1px solid #353D45; border-radius: 6px; font-size: 0.82rem; }
+    .gate-banner { margin-top: 0.85rem; padding: 0.9rem 1.15rem; background: rgba(122,211,168,0.12); border: 1px solid var(--ok); border-radius: 8px; font-size: 0.9rem; }
+    .metrics-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(205px, 1fr)); gap: 0.75rem; margin-top: 0.85rem; }
+    .metric { background: var(--panel); border: 1px solid #313840; border-radius: 6px; padding: 0.85rem 1rem; }
+    .metric .val { font-family: 'IBM Plex Mono', ui-monospace, monospace; font-size: 1.12rem; color: var(--amber); font-weight: 600; }
+    .card, .still-card { background: var(--panel); border: 1px solid #313840; border-radius: 8px; overflow: hidden; padding: 1.05rem; }
+    .still-card { padding: 0; }
+    .proposed-border { border-color: var(--teal); box-shadow: 0 0 0 1px rgba(105,168,174,0.28); }
+    .still-card img { width: 100%; display: block; }
+    .still-meta { padding: 0.85rem 1rem; }
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(310px, 1fr)); gap: 1rem; margin-top: 0.8rem; }
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(400px, 1fr)); gap: 1rem; margin-top: 0.8rem; }
+    .asset-hash { font-family: 'IBM Plex Mono', ui-monospace, monospace; font-size: 0.72rem; color: var(--teal); background: rgba(105,168,174,0.10); border: 1px solid rgba(105,168,174,0.28); border-radius: 4px; padding: 0.3rem 0.5rem; margin: 0.45rem 0; word-break: break-all; }
+    .asset-hash code { color: var(--amber); }
+    .badge { display: inline-block; font-family: 'IBM Plex Mono', ui-monospace, monospace; font-size: 0.73rem; padding: 0.18rem 0.55rem; border-radius: 4px; background: rgba(122,211,168,0.16); color: var(--ok); border: 1px solid var(--ok); }
+    .small { font-size: 0.84rem; color: var(--muted); margin: 0.3rem 0; }
+    .mono { font-family: 'IBM Plex Mono', ui-monospace, monospace; font-size: 0.77rem; color: var(--teal); }
+    .dl-link { color: var(--teal); font-family: 'IBM Plex Mono', ui-monospace, monospace; font-size: 0.77rem; text-decoration: none; border-bottom: 1px dotted var(--teal); }
+    video { width: 100%; border-radius: 6px; background: #0D1013; aspect-ratio: 16/9; }
+    .table-wrap { overflow-x: auto; background: var(--panel); border-radius: 8px; border: 1px solid #313840; margin-top: 0.75rem; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.82rem; min-width: 640px; }
+    th, td { text-align: left; padding: 0.55rem 0.72rem; border-bottom: 1px solid #2C333A; vertical-align: top; }
+    th { color: var(--muted); font-family: 'IBM Plex Mono', ui-monospace, monospace; font-size: 0.72rem; text-transform: uppercase; }
+    pre.desc-box { background: #14181C; border: 1px solid #2F3740; padding: 0.9rem; border-radius: 6px; white-space: pre-wrap; font-size: 0.8rem; color: var(--sand); max-height: 360px; overflow-y: auto; }
+  </style>
+</head>
+<body>
+  <header>
+    <div>
+      <div class="eyebrow">Humans, Apparently (@HumansApparently) · Official Launch Dashboard · Built 2026-12-07 19:54 UTC</div>
+      <h1>Archive Entry 001: Why Humans Built an Entire City Underground</h1>
+    </div>
+    <div><span class="badge">APPROVED V7.3 MASTER · 13/13 PREPUB GATES PASSED</span></div>
+  </header>
+
+  <main>
+    <div class="rev-nav">
+      <span class="mono">PORTAL REVISIONS:</span>
+      <a class="dl-link" href="launch.html"><strong>Official Launch Dashboard (Latest)</strong></a> ·
+      <a class="dl-link" href="v7_3.html">Preserved V7.3 Release Candidate</a> ·
+      <a class="dl-link" href="v7_2.html">Preserved V7.2</a> ·
+      <a class="dl-link" href="v7_1.html">Preserved V7.1</a> ·
+      <a class="dl-link" href="v7.html">Preserved V7.0</a> ·
+      <a class="dl-link" href="v6_1.html">Preserved V6.1</a> ·
+      <a class="dl-link" href="v6.html">Preserved V6.0</a> ·
+      <a class="dl-link" href="v5.html">Preserved V5.0</a> ·
+      <a class="dl-link" href="v4.html">Preserved V4.0</a>
+    </div>
+
+    <div class="gate-banner">
+      <strong>PUBLICATION READINESS: APPROVED &amp; TURNKEY FOR INITIAL UNLISTED UPLOAD</strong><br/>
+      Episode 001 V7.3 master (SHA-256 <code>4a3a5d83b05e9c58…</code>), Thumbnail Option A, English <code>.srt</code> captions, metadata, and 3 vertical <code>1080×1920</code> Shorts are verified and staged in <code>episodes/ep001_derinkuyu/publication/</code>. Destination safety guard is active (locked exclusively to <strong>Humans, Apparently</strong> / <code>@HumansApparently</code>; hard-blocks <em>Vector Crash</em> and <em>Math Mishaps</em>).
+    </div>
+
+    <div class="metrics-row">
+      <div class="metric"><div class="small">Readiness Status</div><div class="val" style="color:var(--ok);">13/13 PASSED</div><div class="small">QA Score 96.05/100 · 0 blockers</div></div>
+      <div class="metric"><div class="small">Channel Connection</div><div class="val">AWAITING OAUTH</div><div class="small">Isolated token guard ready</div></div>
+      <div class="metric"><div class="small">Promotional Shorts</div><div class="val">3 × 1080×1920</div><div class="small">Intentional 9:16 reframing · 0 credits</div></div>
+      <div class="metric"><div class="small">Extra Paid API Cost</div><div class="val">$0.00</div><div class="small">121,624 ElevenLabs credits left</div></div>
+      <div class="metric"><div class="small">Total Production Time</div><div class="val">67.22 min</div><div class="small">Full episode + V7.3 branding + 3 Shorts</div></div>
+    </div>
+
+    <h2>1. Channel Connection, Destination Safety Guard &amp; Upload Status</h2>
+    <div class="grid-2">
+      <div class="card proposed-border">
+        <div><strong>YouTube Destination Verification &amp; Upload Telemetry</strong></div>
+        <ul class="small" style="line-height:1.8; margin-top:0.45rem;">
+          <li><strong>Official Channel Name / Handle:</strong> <code>Humans, Apparently</code> (<code>@HumansApparently</code>)</li>
+          <li><strong>Tagline / Signature Closing:</strong> <em>Documenting humanity. With reservations.</em> · <em>Humanity remains under observation.</em></li>
+          <li><strong>Category / Playlist:</strong> <code>Entertainment (ID 24)</code> · Playlist <code>The Human Archive</code></li>
+          <li><strong>Channel Connection Status:</strong> <code>AWAITING_YOUTUBE_CHANNEL_AND_OAUTH_CLIENT_SECRET</code></li>
+          <li><strong>Verified Destination Channel ID:</strong> <code>Pending OAuth verification (locked to &#x27;Humans, Apparently&#x27; / @HumansApparently)</code></li>
+          <li><strong>Current Upload Status:</strong> <code>STAGED_READY_AWAITING_CHANNEL_OAUTH</code> (Initial target: <code>unlisted</code> → user review → <code>public</code>)</li>
+          <li><strong>YouTube Video URL:</strong> <code>Pending initial Unlisted upload (awaiting channel OAuth connection)</code></li>
+        </ul>
+      </div>
+      <div class="card">
+        <div><strong>Remaining Manual Actions Required From User</strong></div>
+        <ol class="small" style="line-height:1.75; margin-top:0.45rem; padding-left:1.2rem;">
+          <li>Finish creating the <strong>Humans, Apparently</strong> (<code>@HumansApparently</code>) YouTube channel and verify phone eligibility for custom thumbnails in YouTube Studio.</li>
+          <li>Place a dedicated Desktop OAuth client JSON at <code>.secrets/humans_apparently_youtube_client_secret.json</code> (separate from Vector Crash / Math Mishaps).</li>
+          <li>Authorize &amp; verify destination channel via <code>scripts/youtube_auth_and_publish.py --auth-url</code> (selecting <strong>Humans, Apparently</strong>), then run <code>--upload-unlisted</code>.</li>
+          <li>Inspect the unlisted HD upload, place YouTube Studio End Screen cards inside the unobstructed right-side archival mat (<code>05:11–05:23</code>), and authorize <code>--make-public</code>.</li>
+        </ol>
+      </div>
+    </div>
+
+    <h2>2. Approved Final V7.3 Master (05:23 @ 1080p24) &amp; Selected Thumbnail Option A</h2>
+    <div class="grid-2">
+      <div class="card proposed-border">
+        <div><strong>Approved Episode 001 Master Preview — Why Humans Built an Entire City Underground</strong></div>
+        <div class="small">Archival Master SHA-256: <code>4a3a5d83b05e9c58b8…</code> (107.04 MB local master · web review stream below)</div>
+        <video controls preload="metadata" poster="assets/thumbnail_ep001_derinkuyu.jpg" style="margin-top:0.5rem;">
+          <source src="assets/ep001_derinkuyu_review_v7_3.mp4" type="video/mp4"/>
+          <track kind="captions" src="assets/subtitles_ep001_en.vtt" srclang="en" label="English"/>
+        </video>
+        <div class="asset-hash">
+          Review Stream SHA-256: <code>d3965c20da69</code> (48.92 MB) ·
+          <a class="dl-link" href="assets/ep001_derinkuyu_review_v7_3.mp4">Download MP4</a> ·
+          <a class="dl-link" href="assets/subtitles_ep001_en.srt">Download Final .SRT</a> ·
+          <a class="dl-link" href="publication_metadata.json" target="_blank">publication_metadata.json</a>
+        </div>
+      </div>
+      <div class="still-card proposed-border">
+        <a href="assets/thumbnail_ep001_derinkuyu.jpg" target="_blank"><img src="assets/thumbnail_ep001_derinkuyu.jpg" alt="Selected Thumbnail Option A"/></a>
+        <div class="still-meta">
+          <strong>Selected Launch Thumbnail — Option A ('A CITY BENEATH' Cutaway)</strong>
+          <div class="asset-hash">1280×720 · SHA-256: <code>47ece9739e1c</code> · 174.8 KB (&lt; 2 MB limit) · <a class="dl-link" href="assets/thumbnail_ep001_derinkuyu.jpg" download>Download JPG</a></div>
+          <div style="display:flex; align-items:center; gap:0.8rem; margin-top:0.45rem;">
+            <img src="assets/thumbnail_ep001_mobile_160x90.jpg" style="width:128px; border:1px solid #454E57; border-radius:4px;" alt="160x90 mobile proof"/>
+            <span class="small">Verified 160×90 mobile feed legibility proof (high-contrast title card + clear multi-level silhouette).</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <h2>3. Promotional Vertical Shorts (3 × Native 1080×1920 With Intentional Reframing · Auto-Publish Disabled)</h2>
+    <div class="grid-3">
+        <div class="card proposed-border">
+          <div class="mono">SHORT_01_UNDERGROUND_SCALE · 1080×1920 (9:16) · 40.75s</div>
+          <div style="margin:0.25rem 0;"><strong>Twenty-Five Stories of Basement (And Every Window Faces Rock)</strong></div>
+          <div class="small">The extraordinary multi-level scale of Derinkuyu (~40–50 m floors, ~85 m well shaft)</div>
+          <video controls preload="metadata" poster="assets/short_01_underground_scale_poster.jpg" style="aspect-ratio:9/16; max-height:540px; width:auto; max-width:100%; display:block; margin:0.6rem auto; border:1px solid #353D45;">
+            <source src="assets/short_01_underground_scale_1080x1920.mp4" type="video/mp4"/>
+          </video>
+          <div class="asset-hash">
+            SHA-256: <code>8d5b203b1c92</code> · 4.55 MB · Auto-Publish: <code>false</code> ·
+            <a class="dl-link" href="assets/short_01_underground_scale_1080x1920.mp4">Download 1080×1920 MP4</a>
+          </div>
+          <div class="small"><strong>Related Video Link:</strong> Why Humans Built an Entire City Underground</div>
+          <pre class="desc-box" style="max-height:130px; margin-top:0.4rem;">Beneath a quiet town in central Türkiye lies an underground refuge plunging roughly 85 meters at its deepest well shaft (with main visitor floors reaching 40–50 meters).
+
+Watch the full investigation — Archive Entry 001: Why Humans Built an Entire City Underground.
+
+Humanity remains under observation.</pre>
+        </div>
+        <div class="card proposed-border">
+          <div class="mono">SHORT_02_STONE_DOOR_PARCEL · 1080×1920 (9:16) · 24.17s</div>
+          <div style="margin:0.25rem 0;"><strong>Medieval Home Security vs. Expecting a Parcel</strong></div>
+          <div class="small">Derinkuyu&#x27;s single-file passages and rolling circular stone doors</div>
+          <video controls preload="metadata" poster="assets/short_02_stone_door_parcel_poster.jpg" style="aspect-ratio:9/16; max-height:540px; width:auto; max-width:100%; display:block; margin:0.6rem auto; border:1px solid #353D45;">
+            <source src="assets/short_02_stone_door_parcel_1080x1920.mp4" type="video/mp4"/>
+          </video>
+          <div class="asset-hash">
+            SHA-256: <code>95c6e5950c1b</code> · 4.72 MB · Auto-Publish: <code>false</code> ·
+            <a class="dl-link" href="assets/short_02_stone_door_parcel_1080x1920.mp4">Download 1080×1920 MP4</a>
+          </div>
+          <div class="small"><strong>Related Video Link:</strong> Why Humans Built an Entire City Underground</div>
+          <pre class="desc-box" style="max-height:130px; margin-top:0.4rem;">Derinkuyu&#x27;s narrow bolt-holes forced intruders single-file toward circular stone wheels the size of dining tables that one defender could roll shut from the inside.
+
+Watch the full documentary — Archive Entry 001: Why Humans Built an Entire City Underground.
+
+Humanity remains under observation.</pre>
+        </div>
+        <div class="card proposed-border">
+          <div class="mono">SHORT_03_1963_CHICKENS · 1080×1920 (9:16) · 33.67s</div>
+          <div style="margin:0.25rem 0;"><strong>The 1963 Disappearing-Chickens Rediscovery Story</strong></div>
+          <div class="small">Qualified local folklore of how missing poultry led back into Derinkuyu in 1963</div>
+          <video controls preload="metadata" poster="assets/short_03_1963_chickens_poster.jpg" style="aspect-ratio:9/16; max-height:540px; width:auto; max-width:100%; display:block; margin:0.6rem auto; border:1px solid #353D45;">
+            <source src="assets/short_03_1963_chickens_1080x1920.mp4" type="video/mp4"/>
+          </video>
+          <div class="asset-hash">
+            SHA-256: <code>de90bc2680d1</code> · 3.57 MB · Auto-Publish: <code>false</code> ·
+            <a class="dl-link" href="assets/short_03_1963_chickens_1080x1920.mp4">Download 1080×1920 MP4</a>
+          </div>
+          <div class="small"><strong>Related Video Link:</strong> Why Humans Built an Entire City Underground</div>
+          <pre class="desc-box" style="max-height:130px; margin-top:0.4rem;">Official records confirm Derinkuyu returned to wider modern notice in 1963. According to a popular (though archivally unverified) local story, it started with chickens vanishing through a basement wall.
+
+Watch the full documentary — Archive Entry 001: Why Humans Built an Entire City Underground.
+
+Humanity remains under observation.</pre>
+        </div></div>
+
+    <h2>4. Complete Copy-Ready Upload Metadata, Chapters &amp; Disclosures</h2>
+    <div class="grid-2">
+      <div class="card">
+        <div><strong>Recommended Title:</strong> <code>Why Humans Built an Entire City Underground</code></div>
+        <div class="small"><strong>Settings:</strong> Category <code>Entertainment</code> · Language <code>en / en-GB</code> · Standard YouTube License · Not Made for Kids · Comments Enabled · Synthetic Media Disclosure <code>true</code> · Playlist <code>The Human Archive</code></div>
+        <div class="small"><strong>Tags:</strong> <code>Derinkuyu, Derinkuyu underground city, underground city Turkey, Cappadocia history, ancient engineering, subterranean city, Byzantine history, archaeology documentary, animated history documentary, historical comedy, paper cutout animation, Humans Apparently, The Human Archive</code></div>
+        <pre class="desc-box">Most humans prefer sunlight, fresh air, and relatively little rock between themselves and the sky.
+
+The inhabitants of Derinkuyu made other arrangements.
+
+Directly beneath this town in central Türkiye, generations of residents carved a sprawling multi-level refuge out of soft volcanic tuff—complete with fifty-five-meter ventilation shafts, surface-isolated water wells, livestock stables, wine presses, a cross-shaped church, and circular stone doors the size of dining tables. In our opening entry, an artificial archivist examines how ordinary townspeople engineered a city beneath their own kitchens, and separates documented archaeology from popular local folklore.
+
+Archive Entry 001: Derinkuyu.
+
+CHAPTERS
+
+00:00 Downstairs from Derinkuyu
+00:54 Soft Rock, Missing Paperwork
+01:36 Retreating with the Goat
+02:05 Breathing and Untrusted Neighbors
+02:33 The One-Person Reception
+02:58 Pressing Wine Under Siege
+03:16 A Generous Rounding Error
+03:47 The 1963 Chicken Investigation
+04:21 Mind Your Head
+04:46 Reluctant Admiration
+
+HISTORICAL QUALIFICATIONS &amp; PRODUCTION DISCLOSURE
+
+• Population Estimate: Popular guidebooks and travel accounts frequently claim Derinkuyu sheltered 20,000 people without providing a documented calculation. Counting the actual excavated rooms yields an alternative estimate closer to 2,000 people, as noted by archaeologist Prof. Davide Tanasi [S10]; true capacity and length of stay remain uncertain.
+• The 1963 Rediscovery Story: Official local records confirm Derinkuyu returned to wider modern notice in 1963 [S07]. However, the popular story of a homeowner discovering the complex after losing his chickens through a crack in a basement wall circulates via oral guide tradition and travel journalism [S11] rather than verified government archives.
+• Depth Measurements: Turkish heritage authorities place Derinkuyu&#x27;s deepest point at roughly 85 meters when including the deep seventh-floor well shaft, while the main excavated floors currently open to visitors reach approximately 40 to 50 meters (about 10% of the wider complex) [S01, S02, S05].
+• Reconstruction &amp; AI Disclosure: Historical and everyday scenes are illustrated comedic reconstructions rather than literal archival depictions. This production uses AI-assisted voice synthesis for the fictional archivist narrator alongside custom procedural illustration and keyframe animation.
+
+HISTORICAL SOURCES
+
+[S01] Ministry of Culture and Tourism, Republic of Türkiye — Derinkuyu Underground City:
+https://www.ktb.gov.tr/EN-113738/derinkuyu-underground-city.html
+
+[S02] Turkish Museums (General Directorate for Cultural Assets and Museums) — Nevşehir Derinkuyu Underground City:
+https://turkishmuseums.com/museum/detail/2203-nevsehir-derinkuyu-underground-city/2203/4
+
+[S03] Turkish Ministry of Culture and Tourism (Müze.gov.tr) — Derinkuyu Yeraltı Şehri:
+https://muze.gov.tr/muze-detay?DistId=DKY&amp;SectionId=DKY01
+
+[S04] Cappadocia Area Presidency (Kapadokya Alan Başkanlığı) — Derinkuyu Yeraltı Şehri:
+https://kapadokyaalan-arsiv.ktb.gov.tr/TR-288407/derinkuyu-yeralti-sehri.html
+
+[S05] Turkish Museums — Derinkuyu Underground City Archaeological Brochure (PDF; distinguishes ~40–50 m visitor floor depth from ~85 m well shaft depth; sectional map adopted from Ö. Aydan):
+https://turkishmuseums.com/Uploads/M%C3%BCze/Dosya/1e04aa2a-6080-4aaf-9b8d-3d03ffba26e0.pdf
+
+[S06] Turkish Ministry of Culture and Tourism — Cappadocia Underground Cities Brochure (PDF):
+https://muze.gov.tr/s3/MysFileLibrary/cbd66a65-27a7-4ff1-8a20-fcb3e4a7a650.pdf
+
+[S07] Derinkuyu District Governor&#x27;s Office (T.C. Derinkuyu Kaymakamlığı) — Yeraltı Şehrimiz:
+https://derinkuyu.gov.tr/icerik-1
+
+[S09] Kayseri Metropolitan Municipality — Kayseri Yeraltı Yapıları Envanteri 5 (PDF; regional Anatolian pyroclastic tuff geology):
+https://www.kayseri.bel.tr/uploads/pdf/kayseri_yeralti_envanteri_5.pdf
+
+[S10] Architectural Digest — Maya Chawla (2026), &quot;Inside Derinkuyu, Türkiye&#x27;s Massive Underground City Carved Out of Volcanic Rock&quot; (quoting archaeologist Prof. Davide Tanasi on hand-tool excavation, dating uncertainty, and the ~2,000 room-counting capacity estimate vs. the unsubstantiated 20,000 figure):
+https://www.architecturaldigest.com/story/inside-derinkuyu-t%C3%BCrkiyes-massive-underground-city-carved-out-of-volcanic-rock
+
+[S11] BBC Travel — Geena Truman (11 August 2022), &quot;Turkey&#x27;s underground city of 20,000 people&quot; (quoting Prof. Andrea De Giorgi on volcanic tuff geology and recording the popular 1963 disappearing-chickens anecdote):
+https://www.bbc.com/travel/article/20220810-derinkuyu-turkeys-underground-city-of-20000-people
+
+[S12] Ömer Aydan &amp; Reşat Ulusay (2013), &quot;Geomechanical Evaluation of Derinkuyu Antique Underground City and its Implications in Geoengineering&quot;, Rock Mechanics and Rock Engineering 46(4): 731–754:
+https://doi.org/10.1007/s00603-012-0301-7
+
+Humanity remains under observation.
+</pre>
+      </div>
+      <div class="table-wrap" style="margin-top:0;">
+        <table>
+          <thead><tr><th>Chapter</th><th>Segment</th><th>Title</th></tr></thead>
+          <tbody><tr><td class='mono'>00:00</td><td class='mono'>seg_01_cold</td><td><strong>Downstairs from Derinkuyu</strong></td></tr><tr><td class='mono'>00:54</td><td class='mono'>seg_02</td><td><strong>Soft Rock, Missing Paperwork</strong></td></tr><tr><td class='mono'>01:36</td><td class='mono'>seg_03</td><td><strong>Retreating with the Goat</strong></td></tr><tr><td class='mono'>02:05</td><td class='mono'>seg_04</td><td><strong>Breathing and Untrusted Neighbors</strong></td></tr><tr><td class='mono'>02:33</td><td class='mono'>seg_05</td><td><strong>The One-Person Reception</strong></td></tr><tr><td class='mono'>02:58</td><td class='mono'>seg_06</td><td><strong>Pressing Wine Under Siege</strong></td></tr><tr><td class='mono'>03:16</td><td class='mono'>seg_07</td><td><strong>A Generous Rounding Error</strong></td></tr><tr><td class='mono'>03:47</td><td class='mono'>seg_08</td><td><strong>The 1963 Chicken Investigation</strong></td></tr><tr><td class='mono'>04:21</td><td class='mono'>seg_09</td><td><strong>Mind Your Head</strong></td></tr><tr><td class='mono'>04:46</td><td class='mono'>seg_10</td><td><strong>Reluctant Admiration</strong></td></tr></tbody>
+        </table>
+      </div>
+    </div>
+
+    <h2>5. All 13 Final Prepublication Checks &amp; Resource / Cost Accounting</h2>
+    <div class="card" style="margin-bottom:0.8rem;">
+      <div class="small">
+        <strong>Actual Production Costs &amp; Resource Summary:</strong>
+        Additional Paid APIs/Services: <code>$0.00</code> ·
+        ElevenLabs Credits: <code>886</code> incremental in V7.3, <code>0</code> in Launch &amp; Shorts, <code>8727.0</code> cumulative across entire project (<code>121,624</code> credits remaining; recurring intro/outro cached for 0-credit future reuse) ·
+        Total Production Time: <code>36.8 min</code> (V7.2 full episode) + <code>20.12 min</code> (V7.3 branding &amp; Seg 07 pass) + <code>10.3 min</code> (publication package &amp; 3 vertical Shorts) = <code>67.22 min</code> ·
+        Antigravity Quota: Host-managed session quota is not exposed via VM API/env; minimized via local deterministic batch rendering.
+      </div>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Gate ID</th><th>Prepublication Verification</th><th>Status</th><th>Measured Evidence</th></tr></thead>
+        <tbody><tr><td class='mono'>PREPUB_01_VIDEO_SPECS</td><td><strong>Correct video duration, resolution &amp; frame rate</strong></td><td class='mono' style='color:#7AD3A8;'>PASS</td><td>Verified V7.3 master SHA-256 4a3a5d83b05e: 1920x1080 @ 24/1 fps, 323.292s (05:23), 7,759 native frames.</td></tr><tr><td class='mono'>PREPUB_02_NO_DUPLICATED_NARRATION</td><td><strong>No unintended duplicated narration</strong></td><td class='mono' style='color:#7AD3A8;'>PASS</td><td>0 repeated 5-grams across all 45 spoken sentences; Cold Open vs Intro overlap = 0 facts.</td></tr><tr><td class='mono'>PREPUB_03_NO_MISSING_NARRATION</td><td><strong>No missing narration</strong></td><td class='mono' style='color:#7AD3A8;'>PASS</td><td>All 13 canonical V7.3 segments (Cold Open, Branded Intro, Seg 01 Body..Seg 10, Branded Outro) verified present and complete.</td></tr><tr><td class='mono'>PREPUB_04_AUDIO_PURITY</td><td><strong>No clipping or audible audio-processing defects</strong></td><td class='mono' style='color:#7AD3A8;'>PASS</td><td>Integrated -16.14 LUFS, true peak -3.24 dBTP (&lt; -1.0 dBTP), max sample step 0.1974.</td></tr><tr><td class='mono'>PREPUB_05_NATURAL_PACING</td><td><strong>Natural sentence and comedic pauses</strong></td><td class='mono' style='color:#7AD3A8;'>PASS</td><td>0 rushed gaps &lt;300ms; intra-sentence speed 149.5 WPM; sentence gaps 382.9–1465.0 ms.</td></tr><tr><td class='mono'>PREPUB_06_SUBTITLE_SYNC</td><td><strong>Correct subtitle synchronization</strong></td><td class='mono' style='color:#7AD3A8;'>PASS</td><td>67 monotonic non-overlapping SRT/VTT cues synchronized from character-level alignment (final cue ends at 316.37s &lt;= 323.29s).</td></tr><tr><td class='mono'>PREPUB_07_INTRO_AND_OUTRO</td><td><strong>Correct introduction and outro</strong></td><td class='mono' style='color:#7AD3A8;'>PASS</td><td>Cold Open (14.29s) -&gt; Paper Archive Dossier Intro (12.42s) -&gt; Episode Body -&gt; Stamped End-Screen Outro (12.50s).</td></tr><tr><td class='mono'>PREPUB_08_NO_BLACK_FRAMES</td><td><strong>No black frames or unintended animation artifacts</strong></td><td class='mono' style='color:#7AD3A8;'>PASS</td><td>FFmpeg blackdetect (d=0.10, pix_th=0.05) = 0 black frames; 0 optical-flow interpolation artifacts.</td></tr><tr><td class='mono'>PREPUB_09_ACCURATE_CHAPTERS</td><td><strong>Accurate chapter timestamps</strong></td><td class='mono' style='color:#7AD3A8;'>PASS</td><td>10 chapters starting at 00:00 with &gt;=10s spacing, calculated directly from V7.3 segment frame boundaries.</td></tr><tr><td class='mono'>PREPUB_10_MOBILE_THUMBNAIL</td><td><strong>Readable thumbnail at mobile size</strong></td><td class='mono' style='color:#7AD3A8;'>PASS</td><td>Thumbnail Option A (&#x27;A CITY BENEATH&#x27;, 1280x720, 174 KB &lt; 2 MB) verified legible at 160x90 (badge contrast std=84.83).</td></tr><tr><td class='mono'>PREPUB_11_SOURCE_ATTRIBUTION</td><td><strong>Correct source attribution &amp; qualifications</strong></td><td class='mono' style='color:#7AD3A8;'>PASS</td><td>11 validated sources [S01–S07, S09–S12] included (Prof. Davide Tanasi [S10] cited for ~2,000 room-count estimate; 1963 chicken story qualified; unreachable S08 excluded).</td></tr><tr><td class='mono'>PREPUB_12_ASSET_LICENSING</td><td><strong>No unlicensed assets</strong></td><td class='mono' style='color:#7AD3A8;'>PASS</td><td>100% first-party Paper Archive procedural artwork/foley + SIL OFL 1.1 IBM Plex fonts + licensed ElevenLabs Creator synthesis.</td></tr><tr><td class='mono'>PREPUB_13_SECRET_HYGIENE</td><td><strong>No exposed credentials or private production info</strong></td><td class='mono' style='color:#7AD3A8;'>PASS</td><td>Automated regex scan for ElevenLabs, GitHub, and Google OAuth secrets across publication/ passed with 0 hits.</td></tr></tbody>
+      </table>
+    </div>
+  </main>
+</body>
+</html>

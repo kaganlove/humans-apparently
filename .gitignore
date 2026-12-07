@@ -1,7 +1,11 @@
-# Secrets & local environment
+# Secrets & local environment (Strict isolation for ElevenLabs & Humans, Apparently YouTube OAuth)
 .env
 .env.*
 !.env.example
+.secrets/
+*client_secret*.json
+*youtube_token*.json
+*oauth_token*.json
 
 # Python virtual environment & caches
 .venv/
@@ -9,7 +13,7 @@ __pycache__/
 *.py[cod]
 .pytest_cache/
 
-# Local production caches, intermediate sequences, and large binaries
+# Local production caches, intermediate sequences, and >100MB archival master binaries
 cache/
 logs/*.log
 logs/*.png
@@ -25,6 +29,7 @@ episodes/*/audio/*.wav
 episodes/*/audio/*.mp3
 episodes/*/exports/*.mp4
 episodes/*/exports/*.wav
+episodes/*/publication/*.mp4
 episodes/*/scene_files/*.blend
 episodes/*/scene_files/*.blend1
 review_portal/latest.mp4
