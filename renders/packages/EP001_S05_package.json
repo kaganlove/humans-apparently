@@ -1,0 +1,36 @@
+{
+  "episode_code": "EP001_S05",
+  "short_id": "short_05_generous_rounding_error",
+  "release_priority_order": 5,
+  "platform": "YOUTUBE_SHORTS",
+  "expected_channel_id": "UCuqaAujB-Rg-5e9X5BhfEGQ",
+  "title": "History's Most Generous Rounding Error",
+  "description": "Popular guidebooks claim 20,000 people lived inside Derinkuyu, whereas archaeologist Davide Tanasi notes room counts point closer to ~2,000 (while true capacity and stay duration remain uncertain). Either way, a rather generous rounding error.\n\nWatch the full documentary \u2014 Archive Entry 001: Why Humans Built an Entire City Underground (https://youtu.be/5J8mSKvTwhs)\n\nHumanity remains under observation.",
+  "youtube_tags": [
+    "Derinkuyu",
+    "underground city",
+    "Cappadocia",
+    "history shorts",
+    "ancient engineering",
+    "historical comedy",
+    "Humans Apparently"
+  ],
+  "master_mp4_path": "episodes/ep001_derinkuyu/publication/shorts/short_05_generous_rounding_error_1080x1920.mp4",
+  "poster_jpg_path": "episodes/ep001_derinkuyu/publication/shorts/short_05_generous_rounding_error_poster.jpg",
+  "duration_seconds": 39.96,
+  "hook_start_sec": 0.12,
+  "experimental_central_slot": "2026-12-11 12:00 PM Central (CST)",
+  "target_publish_time_utc": "2026-12-11T18:00:00Z",
+  "related_video_id": "5J8mSKvTwhs",
+  "related_video_title": "Why Humans Built an Entire City Underground",
+  "related_video_url": "https://youtu.be/5J8mSKvTwhs",
+  "related_video_api_supported": false,
+  "related_video_manual_studio_flag": "ACTION_REQUIRED_IN_YOUTUBE_STUDIO_AFTER_UPLOAD",
+  "related_video_manual_steps": [
+    "1. Open YouTube Studio (https://studio.youtube.com) on channel 'Humans, Apparently' (@humansapparentlyarchive).",
+    "2. Click Content -> Shorts -> click the uploaded/scheduled Short to open Video details.",
+    "3. In the right-hand column under 'Related video', click the pencil icon.",
+    "4. Select 'Why Humans Built an Entire City Underground' (ID: 5J8mSKvTwhs) and click Save."
+  ],
+  "wait_for_hd": false
+}

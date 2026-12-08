@@ -1,18 +1,36 @@
 {
   "episode_code": "EP001_S03",
+  "short_id": "short_03_chickens_discovered_city",
+  "release_priority_order": 2,
   "platform": "YOUTUBE_SHORTS",
-  "title": "The 1963 Disappearing-Chickens Rediscovery Story",
-  "description": "Official records confirm Derinkuyu returned to wider modern notice in 1963. According to a popular (though archivally unverified) local story, it started with chickens vanishing through a basement wall.\n\nWatch the full documentary \u2014 Archive Entry 001: Why Humans Built an Entire City Underground.\n\nHumanity remains under observation.",
+  "expected_channel_id": "UCuqaAujB-Rg-5e9X5BhfEGQ",
+  "title": "The Chickens That Allegedly Discovered a City",
+  "description": "Official records confirm Derinkuyu returned to wider modern notice in 1963. According to a popular\u2014though archivally unverified\u2014local story, it started with a homeowner losing chickens through a crack in his basement wall.\n\nWatch the full documentary \u2014 Archive Entry 001: Why Humans Built an Entire City Underground (https://youtu.be/5J8mSKvTwhs)\n\nHumanity remains under observation.",
   "youtube_tags": [
     "Derinkuyu",
     "underground city",
     "Cappadocia",
     "history shorts",
     "ancient engineering",
+    "historical comedy",
     "Humans Apparently"
   ],
-  "master_mp4_path": "episodes/ep001_derinkuyu/publication/shorts/short_03_1963_chickens_1080x1920.mp4",
-  "duration_seconds": 33.67,
+  "master_mp4_path": "episodes/ep001_derinkuyu/publication/shorts/short_03_chickens_discovered_city_1080x1920.mp4",
+  "poster_jpg_path": "episodes/ep001_derinkuyu/publication/shorts/short_03_chickens_discovered_city_poster.jpg",
+  "duration_seconds": 32.29,
+  "hook_start_sec": 0.12,
+  "experimental_central_slot": "2026-12-09 7:00 PM Central (CST)",
+  "target_publish_time_utc": "2026-12-10T01:00:00Z",
+  "related_video_id": "5J8mSKvTwhs",
   "related_video_title": "Why Humans Built an Entire City Underground",
+  "related_video_url": "https://youtu.be/5J8mSKvTwhs",
+  "related_video_api_supported": false,
+  "related_video_manual_studio_flag": "ACTION_REQUIRED_IN_YOUTUBE_STUDIO_AFTER_UPLOAD",
+  "related_video_manual_steps": [
+    "1. Open YouTube Studio (https://studio.youtube.com) on channel 'Humans, Apparently' (@humansapparentlyarchive).",
+    "2. Click Content -> Shorts -> click the uploaded/scheduled Short to open Video details.",
+    "3. In the right-hand column under 'Related video', click the pencil icon.",
+    "4. Select 'Why Humans Built an Entire City Underground' (ID: 5J8mSKvTwhs) and click Save."
+  ],
   "wait_for_hd": false
 }

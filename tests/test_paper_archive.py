@@ -350,18 +350,35 @@ def test_chaos_engine_isolated_queue_and_channel_guard(tmp_path):
     with pytest.raises(ValueError):
         extract_code_from_input("https://accounts.google.com/signin/oauth/consent?authuser=0")
 
-    # 3. Isolated SQLite queue staging: EP001 queued (`unlisted`), 3 Shorts held awaiting approval
+    # 3. Experimental Central Time (12:00 PM & 7:00 PM Central) slots & 6-Short queue staging
+    from analytics.youtube_channel_tracker import ANTI_CHURN_POLICY, evaluate_reporting_checkpoints
+    from tools.schedule_ep001_launch import compute_experimental_central_slots_utc
+
+    slots = compute_experimental_central_slots_utc("2026-12-09", count=6)
+    assert len(slots) == 6
+    assert slots[0]["utc_iso"] == "2026-12-09T18:00:00Z"  # 12:00 PM CST
+    assert slots[1]["utc_iso"] == "2026-12-10T01:00:00Z"  #  7:00 PM CST
+
     temp_db = tmp_path / "test_humans_apparently.db"
     res = build_ep001_packages_and_schedule(approve_shorts=False, db_path=temp_db)
-    assert len(res["scheduled_rows"]) == 4
+    assert len(res["scheduled_rows"]) == 7
+    # Stone-door (EP001_S02) and Chickens (EP001_S03) must be prioritized in Day 1 batch!
+    assert res["scheduled_rows"][1]["episode_code"] == "EP001_S02"
+    assert res["scheduled_rows"][2]["episode_code"] == "EP001_S03"
+    assert res["scheduled_rows"][1]["related_video_studio_flag"] == "ACTION_REQUIRED_IN_YOUTUBE_STUDIO_AFTER_UPLOAD"
+
     v = verify_queue(db_path=temp_db)
     assert v["verified"] is True
     assert v["approved_queued_count"] == 1
-    assert v["staged_awaiting_approval_count"] == 3
+    assert v["staged_awaiting_approval_count"] == 6
 
-    # When owner explicitly approves Shorts, all 4 become APPROVED_QUEUED_FOR_UPLOAD
+    cps = evaluate_reporting_checkpoints(db_path=temp_db)
+    assert len(cps) == 7
+    assert "NEVER_DELETE_OR_REUPLOAD" in ANTI_CHURN_POLICY or "Never delete" in ANTI_CHURN_POLICY
+
+    # When owner explicitly approves Shorts, all 7 rows (EP001 + 6 Shorts) become APPROVED_QUEUED_FOR_UPLOAD
     build_ep001_packages_and_schedule(approve_shorts=True, db_path=temp_db)
     v2 = verify_queue(db_path=temp_db)
     assert v2["verified"] is True
-    assert v2["approved_queued_count"] == 4
+    assert v2["approved_queued_count"] == 7
     assert v2["staged_awaiting_approval_count"] == 0

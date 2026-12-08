@@ -1,0 +1,36 @@
+{
+  "episode_code": "EP001_S06",
+  "short_id": "short_06_underground_wine",
+  "release_priority_order": 6,
+  "platform": "YOUTUBE_SHORTS",
+  "expected_channel_id": "UCuqaAujB-Rg-5e9X5BhfEGQ",
+  "title": "Even Underground, Humans Needed Wine",
+  "description": "Behind giant rolling stone doors, Derinkuyu's residents carved livestock stables, grain stores, a cross-shaped church, and full-scale wine presses. Several floors of rock overhead, an army upstairs, and someone still checked on the vintage.\n\nWatch the full documentary \u2014 Archive Entry 001: Why Humans Built an Entire City Underground (https://youtu.be/5J8mSKvTwhs)\n\nHumanity remains under observation.",
+  "youtube_tags": [
+    "Derinkuyu",
+    "underground city",
+    "Cappadocia",
+    "history shorts",
+    "ancient engineering",
+    "historical comedy",
+    "Humans Apparently"
+  ],
+  "master_mp4_path": "episodes/ep001_derinkuyu/publication/shorts/short_06_underground_wine_1080x1920.mp4",
+  "poster_jpg_path": "episodes/ep001_derinkuyu/publication/shorts/short_06_underground_wine_poster.jpg",
+  "duration_seconds": 27.33,
+  "hook_start_sec": 0.12,
+  "experimental_central_slot": "2026-12-11 7:00 PM Central (CST)",
+  "target_publish_time_utc": "2026-12-12T01:00:00Z",
+  "related_video_id": "5J8mSKvTwhs",
+  "related_video_title": "Why Humans Built an Entire City Underground",
+  "related_video_url": "https://youtu.be/5J8mSKvTwhs",
+  "related_video_api_supported": false,
+  "related_video_manual_studio_flag": "ACTION_REQUIRED_IN_YOUTUBE_STUDIO_AFTER_UPLOAD",
+  "related_video_manual_steps": [
+    "1. Open YouTube Studio (https://studio.youtube.com) on channel 'Humans, Apparently' (@humansapparentlyarchive).",
+    "2. Click Content -> Shorts -> click the uploaded/scheduled Short to open Video details.",
+    "3. In the right-hand column under 'Related video', click the pencil icon.",
+    "4. Select 'Why Humans Built an Entire City Underground' (ID: 5J8mSKvTwhs) and click Save."
+  ],
+  "wait_for_hd": false
+}

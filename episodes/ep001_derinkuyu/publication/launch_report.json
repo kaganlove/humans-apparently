@@ -1,38 +1,145 @@
 {
   "channel": "Humans, Apparently",
-  "preferred_handle": "@HumansApparently",
-  "tagline": "Documenting humanity. With reservations.",
-  "signature_closing": "Humanity remains under observation.",
-  "category": "Entertainment",
-  "playlist": "The Human Archive",
-  "episode_id": "ep001_derinkuyu",
-  "archive_entry": "001",
-  "approved_title": "Why Humans Built an Entire City Underground",
-  "approved_master_version": "v7_3_final_release_candidate",
-  "approved_master_sha256": "4a3a5d83b05e9c58b877c326df9292a2c94987d564cce0bd1ee493c0e2875197",
-  "publication_readiness_status": "APPROVED_AND_READY_FOR_UNLISTED_UPLOAD",
-  "prepublication_checks_passed": "13/13",
-  "overall_qa_score_100": 96.05,
-  "channel_connection_status": "AWAITING_YOUTUBE_CHANNEL_AND_OAUTH_CLIENT_SECRET",
-  "verified_destination_channel_id": null,
-  "upload_status": "STAGED_READY_AWAITING_CHANNEL_OAUTH",
-  "youtube_video_url": null,
-  "promotional_shorts_count": 3,
+  "live_handle": "@humansapparentlyarchive",
+  "verified_destination_channel_id": "UCuqaAujB-Rg-5e9X5BhfEGQ",
+  "public_playlist_id": "PLfQuJbR85-PE",
+  "episode_001_status": "PUBLISHED_PUBLIC_1080P24_HD",
+  "episode_001_live_url": "https://youtu.be/5J8mSKvTwhs",
+  "episode_001_video_id": "5J8mSKvTwhs",
+  "shorts_batch_count": 6,
+  "shorts_batch_status": "ALL_6_SHORTS_STAGED_FOR_OWNER_REVIEW_BEFORE_PUBLICATION",
+  "experimental_shorts_cadence": "2 Shorts/day at 12:00 PM Central and 7:00 PM Central (Stone-Door & Chickens prioritized Day 1)",
+  "related_video_api_limitation": {
+    "youtube_api_v3_supported": false,
+    "flagged_in_dashboard": true,
+    "target_related_video_id": "5J8mSKvTwhs",
+    "target_related_video_title": "Why Humans Built an Entire City Underground",
+    "manual_studio_steps": [
+      "1. Open YouTube Studio (https://studio.youtube.com) on channel 'Humans, Apparently' (@humansapparentlyarchive).",
+      "2. Click Content -> Shorts -> click the uploaded/scheduled Short to open Video details.",
+      "3. In the right-hand column under 'Related video', click the pencil icon.",
+      "4. Select 'Why Humans Built an Entire City Underground' (ID: 5J8mSKvTwhs) and click Save."
+    ]
+  },
+  "proposed_shorts_release_schedule": [
+    {
+      "release_order": 1,
+      "episode_code": "EP001_S02",
+      "short_id": "short_02_ancient_home_security",
+      "title": "Ancient Home Security Was Brutal",
+      "duration_sec": 30.21,
+      "hook_start_sec": 0.12,
+      "experimental_central_slot": "2026-12-09 12:00 PM Central (CST)",
+      "publish_at_utc": "2026-12-09T18:00:00Z",
+      "status": "STAGED_AWAITING_OWNER_APPROVAL",
+      "related_video_id": "5J8mSKvTwhs",
+      "related_video_manual_studio_flag": "ACTION_REQUIRED_IN_YOUTUBE_STUDIO_AFTER_UPLOAD"
+    },
+    {
+      "release_order": 2,
+      "episode_code": "EP001_S03",
+      "short_id": "short_03_chickens_discovered_city",
+      "title": "The Chickens That Allegedly Discovered a City",
+      "duration_sec": 32.29,
+      "hook_start_sec": 0.12,
+      "experimental_central_slot": "2026-12-09 7:00 PM Central (CST)",
+      "publish_at_utc": "2026-12-10T01:00:00Z",
+      "status": "STAGED_AWAITING_OWNER_APPROVAL",
+      "related_video_id": "5J8mSKvTwhs",
+      "related_video_manual_studio_flag": "ACTION_REQUIRED_IN_YOUTUBE_STUDIO_AFTER_UPLOAD"
+    },
+    {
+      "release_order": 3,
+      "episode_code": "EP001_S01",
+      "short_id": "short_01_city_beneath_feet",
+      "title": "An Entire City Beneath Your Feet",
+      "duration_sec": 40.33,
+      "hook_start_sec": 0.14,
+      "experimental_central_slot": "2026-12-10 12:00 PM Central (CST)",
+      "publish_at_utc": "2026-12-10T18:00:00Z",
+      "status": "STAGED_AWAITING_OWNER_APPROVAL",
+      "related_video_id": "5J8mSKvTwhs",
+      "related_video_manual_studio_flag": "ACTION_REQUIRED_IN_YOUTUBE_STUDIO_AFTER_UPLOAD"
+    },
+    {
+      "release_order": 4,
+      "episode_code": "EP001_S04",
+      "short_id": "short_04_breathe_underground",
+      "title": "How Did Thousands Breathe Underground?",
+      "duration_sec": 36.83,
+      "hook_start_sec": 0.12,
+      "experimental_central_slot": "2026-12-10 7:00 PM Central (CST)",
+      "publish_at_utc": "2026-12-11T01:00:00Z",
+      "status": "STAGED_AWAITING_OWNER_APPROVAL",
+      "related_video_id": "5J8mSKvTwhs",
+      "related_video_manual_studio_flag": "ACTION_REQUIRED_IN_YOUTUBE_STUDIO_AFTER_UPLOAD"
+    },
+    {
+      "release_order": 5,
+      "episode_code": "EP001_S05",
+      "short_id": "short_05_generous_rounding_error",
+      "title": "History's Most Generous Rounding Error",
+      "duration_sec": 39.96,
+      "hook_start_sec": 0.12,
+      "experimental_central_slot": "2026-12-11 12:00 PM Central (CST)",
+      "publish_at_utc": "2026-12-11T18:00:00Z",
+      "status": "STAGED_AWAITING_OWNER_APPROVAL",
+      "related_video_id": "5J8mSKvTwhs",
+      "related_video_manual_studio_flag": "ACTION_REQUIRED_IN_YOUTUBE_STUDIO_AFTER_UPLOAD"
+    },
+    {
+      "release_order": 6,
+      "episode_code": "EP001_S06",
+      "short_id": "short_06_underground_wine",
+      "title": "Even Underground, Humans Needed Wine",
+      "duration_sec": 27.33,
+      "hook_start_sec": 0.12,
+      "experimental_central_slot": "2026-12-11 7:00 PM Central (CST)",
+      "publish_at_utc": "2026-12-12T01:00:00Z",
+      "status": "STAGED_AWAITING_OWNER_APPROVAL",
+      "related_video_id": "5J8mSKvTwhs",
+      "related_video_manual_studio_flag": "ACTION_REQUIRED_IN_YOUTUBE_STUDIO_AFTER_UPLOAD"
+    }
+  ],
+  "analytics_tracking": {
+    "checkpoints": [
+      "24h",
+      "72h",
+      "7d"
+    ],
+    "anti_churn_policy": "NEVER_DELETE_OR_REUPLOAD_UNDERPERFORMING_CONTENT_ON_LOW_INITIAL_VIEWS",
+    "shorts_kpis": [
+      "views",
+      "engaged_views",
+      "shown_in_feed",
+      "stayed_to_watch_vs_swiped_away",
+      "average_view_duration",
+      "average_percentage_viewed",
+      "subscriber_conversion"
+    ],
+    "longform_kpis": [
+      "impressions",
+      "impression_ctr",
+      "average_view_duration",
+      "first_30s_retention",
+      "traffic_sources",
+      "watch_hours",
+      "subscriber_conversion",
+      "traffic_attributable_to_shorts"
+    ]
+  },
+  "future_weekly_cadence": "2 full documentaries/week + 5–7 standalone vertical Shorts per documentary",
   "actual_production_costs": {
-    "additional_paid_visual_video_or_publishing_apis_usd": 0.0,
-    "youtube_data_api_v3_cost_usd": 0.0,
-    "elevenlabs_subscription_used": "Existing Creator Tier (no additional subscription added)",
-    "elevenlabs_credits_v7_3_incremental": 886.0,
-    "elevenlabs_credits_shorts_and_launch": 0.0,
-    "elevenlabs_credits_cumulative_project": 8727.0,
-    "elevenlabs_credits_remaining": 121624,
-    "antigravity_quota_status": "Host-managed session quota is not exposed inside the sandboxed Linux VM environment; conserved via deterministic local Python/FFmpeg batch processing and zero subagent fan-out."
+    "additional_paid_services_usd": 0.0,
+    "elevenlabs_credits_6_shorts_hooks": 546.0,
+    "elevenlabs_credits_cumulative_project": 9288.0,
+    "elevenlabs_credits_remaining_estimate": 121078
   },
   "total_production_time_minutes": {
     "v7_2_full_episode_build_min": 36.8,
     "v7_3_editorial_and_branding_pass_min": 20.12,
-    "launch_packaging_and_3_vertical_shorts_min": 10.3,
-    "total_end_to_end_production_min": 67.22
+    "six_vertical_shorts_render_and_packaging_min": 17.39,
+    "total_end_to_end_production_min": 74.31
   },
-  "generated_at": "2026-12-07 19:54 UTC"
+  "generated_at": "2026-12-08 23:05 UTC"
 }

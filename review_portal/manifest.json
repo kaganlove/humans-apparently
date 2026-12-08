@@ -1,10 +1,13 @@
 {
   "channel": "Humans, Apparently",
-  "preferred_handle": "@HumansApparently",
+  "live_handle": "@humansapparentlyarchive",
+  "verified_channel_id": "UCuqaAujB-Rg-5e9X5BhfEGQ",
   "episode_id": "ep001_derinkuyu",
-  "latest_revision": "launch_v7_3",
-  "latest_page": "launch.html",
+  "episode_001_live_url": "https://youtu.be/5J8mSKvTwhs",
+  "latest_revision": "shorts_discovery_v7_4",
+  "latest_page": "shorts.html",
   "preserved_history": [
+    "launch.html",
     "v7_3.html",
     "v7_2.html",
     "v7_1.html",
@@ -14,8 +17,7 @@
     "v5.html",
     "v4.html"
   ],
-  "generated_at": "2026-12-07 19:54 UTC",
-  "publication_readiness": "APPROVED_READY_FOR_UNLISTED_UPLOAD",
-  "channel_connection_status": "AWAITING_YOUTUBE_CHANNEL_AND_OAUTH_CLIENT_SECRET",
+  "generated_at": "2026-12-08 23:05 UTC",
+  "shorts_staged_for_review": 6,
   "overall_qa_score_100": 96.05
 }

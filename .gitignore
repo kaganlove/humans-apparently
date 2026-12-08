@@ -28,6 +28,7 @@ episodes/*/previews/animatic_v4_clips/
 episodes/*/previews/animatic_v5_shots/
 episodes/*/previews/animatic_v5_clips/
 episodes/*/audio/*.wav
+episodes/*/audio/**/*.wav
 episodes/*/audio/*.mp3
 episodes/*/exports/*.mp4
 episodes/*/exports/*.wav

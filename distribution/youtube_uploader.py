@@ -37,9 +37,11 @@ SCOPES = [
     "https://www.googleapis.com/auth/youtube.upload",
     "https://www.googleapis.com/auth/youtube.force-ssl",
     "https://www.googleapis.com/auth/youtube.readonly",
+    "https://www.googleapis.com/auth/yt-analytics.readonly",
 ]
 
 # Hard channel isolation constants
+OFFICIAL_CHANNEL_ID = "UCuqaAujB-Rg-5e9X5BhfEGQ"
 VECTOR_CRASH_CHANNEL_ID = "UCrTBf1fGTLcK3pEQtM7Et1A"
 MATH_MISHAPS_CHANNEL_ID = "UCWdXSnfg3q3kZF65FmXYWsw"
 FORBIDDEN_CHANNEL_IDS = {VECTOR_CRASH_CHANNEL_ID, MATH_MISHAPS_CHANNEL_ID}
@@ -294,7 +296,14 @@ class YouTubeUploader:
         items = resp.get("items") or []
         if not items:
             raise ChannelIsolationError("No YouTube channel found on authenticated account.")
-        self._verified_channel = verify_isolated_channel_payload(items[0])
+        verified = verify_isolated_channel_payload(items[0])
+        expected_id = os.environ.get("HUMANS_APPARENTLY_YT_EXPECTED_CHANNEL_ID", OFFICIAL_CHANNEL_ID).strip()
+        if expected_id and verified["channel_id"] != expected_id:
+            raise ChannelIsolationError(
+                f"ISOLATION BLOCK: Live channel ID '{verified['channel_id']}' does not match pinned "
+                f"Humans, Apparently channel ID '{expected_id}'!"
+            )
+        self._verified_channel = verified
         return self._verified_channel
 
     def find_existing_video_by_title(self, title: str) -> Optional[str]:

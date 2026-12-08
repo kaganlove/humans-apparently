@@ -1,18 +1,36 @@
 {
   "episode_code": "EP001_S01",
+  "short_id": "short_01_city_beneath_feet",
+  "release_priority_order": 3,
   "platform": "YOUTUBE_SHORTS",
-  "title": "Twenty-Five Stories of Basement (And Every Window Faces Rock)",
-  "description": "Beneath a quiet town in central T\u00fcrkiye lies an underground refuge plunging roughly 85 meters at its deepest well shaft (with main visitor floors reaching 40\u201350 meters).\n\nWatch the full investigation \u2014 Archive Entry 001: Why Humans Built an Entire City Underground.\n\nHumanity remains under observation.",
+  "expected_channel_id": "UCuqaAujB-Rg-5e9X5BhfEGQ",
+  "title": "An Entire City Beneath Your Feet",
+  "description": "Beneath a quiet town in central T\u00fcrkiye lies Derinkuyu\u2014a multi-level subterranean refuge reaching 40\u201350 meters across its main excavated floors and roughly 85 meters at its deepest well shaft.\n\nWatch the full documentary \u2014 Archive Entry 001: Why Humans Built an Entire City Underground (https://youtu.be/5J8mSKvTwhs)\n\nHumanity remains under observation.",
   "youtube_tags": [
     "Derinkuyu",
     "underground city",
     "Cappadocia",
     "history shorts",
     "ancient engineering",
+    "historical comedy",
     "Humans Apparently"
   ],
-  "master_mp4_path": "episodes/ep001_derinkuyu/publication/shorts/short_01_underground_scale_1080x1920.mp4",
-  "duration_seconds": 40.75,
+  "master_mp4_path": "episodes/ep001_derinkuyu/publication/shorts/short_01_city_beneath_feet_1080x1920.mp4",
+  "poster_jpg_path": "episodes/ep001_derinkuyu/publication/shorts/short_01_city_beneath_feet_poster.jpg",
+  "duration_seconds": 40.33,
+  "hook_start_sec": 0.14,
+  "experimental_central_slot": "2026-12-10 12:00 PM Central (CST)",
+  "target_publish_time_utc": "2026-12-10T18:00:00Z",
+  "related_video_id": "5J8mSKvTwhs",
   "related_video_title": "Why Humans Built an Entire City Underground",
+  "related_video_url": "https://youtu.be/5J8mSKvTwhs",
+  "related_video_api_supported": false,
+  "related_video_manual_studio_flag": "ACTION_REQUIRED_IN_YOUTUBE_STUDIO_AFTER_UPLOAD",
+  "related_video_manual_steps": [
+    "1. Open YouTube Studio (https://studio.youtube.com) on channel 'Humans, Apparently' (@humansapparentlyarchive).",
+    "2. Click Content -> Shorts -> click the uploaded/scheduled Short to open Video details.",
+    "3. In the right-hand column under 'Related video', click the pencil icon.",
+    "4. Select 'Why Humans Built an Entire City Underground' (ID: 5J8mSKvTwhs) and click Save."
+  ],
   "wait_for_hd": false
 }
