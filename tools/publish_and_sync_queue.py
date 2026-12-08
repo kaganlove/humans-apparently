@@ -475,16 +475,16 @@ def apply_episode_thumbnail(episode_code: str, db_path: Path = DB_PATH) -> Dict[
 
     conn = get_db(db_path)
     row = conn.execute(
-        "SELECT id, external_video_id, metadata_json FROM publishing_schedules WHERE episode_code = ?",
+        "SELECT id, episode_code, external_video_id, metadata_json FROM publishing_schedules WHERE episode_code = ?",
         (episode_code,),
     ).fetchone()
     if not row or not row["external_video_id"]:
         raise ValueError(f"No uploaded video found in queue for episode_code='{episode_code}'.")
-    pkg = _load_package_for_row(row)
+    pkg = resolve_package_for_row(row)
     t_rel = pkg.get("thumbnail_path")
     if not t_rel:
         raise ValueError(f"No thumbnail_path configured in package for '{episode_code}'.")
-    t_path = _resolve_rel_path(t_rel)
+    t_path = Path(t_rel) if Path(t_rel).is_absolute() else (PROJECT_ROOT / t_rel)
     uploader = YouTubeUploader()
     ch = uploader.verify_channel()
     yt = uploader.get_service()
