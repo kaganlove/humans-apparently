@@ -469,6 +469,34 @@ def promote_episode_public(episode_code: str = "EP001", db_path: Path = DB_PATH)
     }
 
 
+def apply_episode_thumbnail(episode_code: str, db_path: Path = DB_PATH) -> Dict[str, Any]:
+    """Re-apply custom thumbnail (e.g. after completing YouTube Studio Intermediate Features phone verification)."""
+    from googleapiclient.http import MediaFileUpload
+
+    conn = get_db(db_path)
+    row = conn.execute(
+        "SELECT id, external_video_id, metadata_json FROM publishing_schedules WHERE episode_code = ?",
+        (episode_code,),
+    ).fetchone()
+    if not row or not row["external_video_id"]:
+        raise ValueError(f"No uploaded video found in queue for episode_code='{episode_code}'.")
+    pkg = _load_package_for_row(row)
+    t_rel = pkg.get("thumbnail_path")
+    if not t_rel:
+        raise ValueError(f"No thumbnail_path configured in package for '{episode_code}'.")
+    t_path = _resolve_rel_path(t_rel)
+    uploader = YouTubeUploader()
+    ch = uploader.verify_channel()
+    yt = uploader.get_service()
+    vid = str(row["external_video_id"])
+    yt.thumbnails().set(
+        videoId=vid,
+        media_body=MediaFileUpload(str(t_path), mimetype="image/jpeg"),
+    ).execute()
+    conn.close()
+    return {"episode_code": episode_code, "video_id": vid, "thumbnail_applied": True, "channel": ch}
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description="Humans, Apparently — Isolated Queue Publisher & Dual-Stack OAuth2")
     parser.add_argument("--verify", action="store_true", help="Verify queued/staged packages & MP4s on disk")
@@ -477,6 +505,7 @@ def main() -> None:
     parser.add_argument("--exchange-code", type=str, help="Exchange pasted http://localhost:8889/?state=...&code=... URL from mobile Chrome")
     parser.add_argument("--run", action="store_true", help="Run idempotent queue processor (`APPROVED_QUEUED_FOR_UPLOAD`)")
     parser.add_argument("--run-after-exchange", action="store_true", help="Immediately run queue processor after --exchange-code")
+    parser.add_argument("--apply-thumbnail", type=str, metavar="EPISODE_CODE", help="Apply custom thumbnail after Studio phone verification")
     parser.add_argument("--promote-public", type=str, metavar="EPISODE_CODE", help="Promote verified unlisted video (e.g. EP001) to PUBLIC")
     args = parser.parse_args()
 
@@ -503,6 +532,10 @@ def main() -> None:
         ch = run_dual_stack_oauth_listener()
         print(json.dumps({"oauth_connected": True, "verified_channel": ch}, indent=2))
         print(json.dumps(process_queue(), indent=2))
+        return
+
+    if args.apply_thumbnail:
+        print(json.dumps(apply_episode_thumbnail(args.apply_thumbnail), indent=2))
         return
 
     if args.promote_public:

@@ -41,7 +41,8 @@ SCOPES = [
 
 # Hard channel isolation constants
 VECTOR_CRASH_CHANNEL_ID = "UCrTBf1fGTLcK3pEQtM7Et1A"
-FORBIDDEN_CHANNEL_IDS = {VECTOR_CRASH_CHANNEL_ID}
+MATH_MISHAPS_CHANNEL_ID = "UCWdXSnfg3q3kZF65FmXYWsw"
+FORBIDDEN_CHANNEL_IDS = {VECTOR_CRASH_CHANNEL_ID, MATH_MISHAPS_CHANNEL_ID}
 FORBIDDEN_CHANNEL_NAMES = {"vector crash", "math mishaps", "math mayhem", "math with love"}
 FORBIDDEN_HANDLES = {"@vectorcrashsims", "@vectorcrash", "@mathmishaps", "@mathmayhem"}
 REQUIRED_CHANNEL_NAME = "Humans, Apparently"
@@ -109,7 +110,9 @@ def verify_isolated_channel_payload(channel_item: Dict[str, Any]) -> Dict[str, A
             f"and re-authorize selecting '{REQUIRED_CHANNEL_NAME}' (@HumansApparently)."
         )
 
-    if title.lower() != REQUIRED_CHANNEL_NAME.lower():
+    norm_title = " ".join(title.lower().replace(",", " ").split())
+    norm_req = " ".join(REQUIRED_CHANNEL_NAME.lower().replace(",", " ").split())
+    if norm_title != norm_req and handle.lower() != "@humansapparently":
         raise ChannelIsolationError(
             f"ISOLATION BLOCK: Authenticated channel title '{title}' (handle={handle or 'none'}, ID={ch_id}) "
             f"does not match required studio channel '{REQUIRED_CHANNEL_NAME}'."
@@ -168,6 +171,8 @@ def create_pkce_authorization_url(redirect_uri: str = REDIRECT_URI) -> Dict[str,
 
 def extract_code_from_input(code_or_url: str) -> str:
     raw = code_or_url.strip()
+    if raw.startswith("localhost:") or raw.startswith("127.0.0.1:") or raw.startswith("[::1]:"):
+        raw = "http://" + raw
     if raw.startswith("http://") or raw.startswith("https://"):
         parsed = urlparse(raw)
         if "accounts.google.com" in (parsed.netloc or "") and "code=" not in raw:
@@ -193,6 +198,7 @@ def exchange_authorization_code(
     `oauth_verifier.bak.txt` if a second link was generated), immediately verify destination channel ==
     `Humans, Apparently`, and persist `data/youtube_token.json` ONLY if channel isolation passes!
     """
+    os.environ.setdefault("OAUTHLIB_RELAX_TOKEN_SCOPE", "1")
     from google_auth_oauthlib.flow import InstalledAppFlow
     from googleapiclient.discovery import build
 
@@ -268,7 +274,7 @@ class YouTubeUploader:
                     "Run `tools/publish_and_sync_queue.py --auth-url` (or `--auth-and-run`)."
                 )
 
-        creds = Credentials.from_authorized_user_file(str(self.token_path), SCOPES)
+        creds = Credentials.from_authorized_user_file(str(self.token_path))
         if not creds.valid:
             if creds.expired and creds.refresh_token:
                 creds.refresh(Request())
@@ -297,9 +303,12 @@ class YouTubeUploader:
         if not uploads_pl:
             return None
         clean_title = sanitize_youtube_text(title, max_len=100).lower()
-        resp = self.get_service().playlistItems().list(
-            part="snippet,contentDetails", playlistId=uploads_pl, maxResults=25
-        ).execute()
+        try:
+            resp = self.get_service().playlistItems().list(
+                part="snippet,contentDetails", playlistId=uploads_pl, maxResults=25
+            ).execute()
+        except Exception:
+            return None
         for it in resp.get("items") or []:
             t = str((it.get("snippet") or {}).get("title", "")).strip().lower()
             if t == clean_title:
@@ -418,46 +427,60 @@ class YouTubeUploader:
         }
 
         if thumbnail_path and thumbnail_path.exists():
-            yt.thumbnails().set(
-                videoId=video_id,
-                media_body=MediaFileUpload(str(thumbnail_path), mimetype="image/jpeg"),
-            ).execute()
-            result["thumbnail_applied"] = True
+            try:
+                yt.thumbnails().set(
+                    videoId=video_id,
+                    media_body=MediaFileUpload(str(thumbnail_path), mimetype="image/jpeg"),
+                ).execute()
+                result["thumbnail_applied"] = True
+            except Exception as exc:
+                result["thumbnail_applied"] = False
+                result["thumbnail_warning"] = str(exc)[:300]
 
         if subtitles_srt_path and subtitles_srt_path.exists():
-            yt.captions().insert(
-                part="snippet",
-                body={"snippet": {"videoId": video_id, "language": "en", "name": "English", "isDraft": False}},
-                media_body=MediaFileUpload(str(subtitles_srt_path), mimetype="application/x-subrip"),
-            ).execute()
-            result["captions_uploaded"] = True
+            try:
+                yt.captions().insert(
+                    part="snippet",
+                    body={"snippet": {"videoId": video_id, "language": "en", "name": "English", "isDraft": False}},
+                    media_body=MediaFileUpload(str(subtitles_srt_path), mimetype="application/x-subrip"),
+                ).execute()
+                result["captions_uploaded"] = True
+            except Exception as exc:
+                result["captions_uploaded"] = False
+                result["captions_warning"] = str(exc)[:300]
 
         if playlist_title:
-            pl_priv = "public" if status_body["privacyStatus"] == "public" else "unlisted"
-            pl_id = self.ensure_playlist(
-                playlist_title,
-                "Chronological archive entries investigating human history, engineering ingenuity, and questionable decisions. Humanity remains under observation.",
-                privacy_status=pl_priv,
-            )
-            yt.playlistItems().insert(
-                part="snippet",
-                body={"snippet": {"playlistId": pl_id, "resourceId": {"kind": "youtube#video", "videoId": video_id}}},
-            ).execute()
-            result["playlist_id"] = pl_id
+            try:
+                pl_priv = "public" if status_body["privacyStatus"] == "public" else "unlisted"
+                pl_id = self.ensure_playlist(
+                    playlist_title,
+                    "Chronological archive entries investigating human history, engineering ingenuity, and questionable decisions. Humanity remains under observation.",
+                    privacy_status=pl_priv,
+                )
+                yt.playlistItems().insert(
+                    part="snippet",
+                    body={"snippet": {"playlistId": pl_id, "resourceId": {"kind": "youtube#video", "videoId": video_id}}},
+                ).execute()
+                result["playlist_id"] = pl_id
+            except Exception as exc:
+                result["playlist_warning"] = str(exc)[:300]
 
         if wait_for_hd:
-            deadline = time.time() + 480.0
+            deadline = time.time() + 60.0
             while time.time() < deadline:
-                v_info = yt.videos().list(part="status,processingDetails,contentDetails", id=video_id).execute()
-                v_items = v_info.get("items") or []
-                if v_items:
-                    p_stat = (v_items[0].get("processingDetails") or {}).get("processingStatus")
-                    defn = (v_items[0].get("contentDetails") or {}).get("definition")
-                    result["processing_status"] = p_stat
-                    result["video_definition"] = defn
-                    if p_stat == "succeeded" and defn == "hd":
-                        break
-                time.sleep(10.0)
+                try:
+                    v_info = yt.videos().list(part="status,processingDetails,contentDetails", id=video_id).execute()
+                    v_items = v_info.get("items") or []
+                    if v_items:
+                        p_stat = (v_items[0].get("processingDetails") or {}).get("processingStatus")
+                        defn = (v_items[0].get("contentDetails") or {}).get("definition")
+                        result["processing_status"] = p_stat
+                        result["video_definition"] = defn
+                        if p_stat == "succeeded" and defn == "hd":
+                            break
+                except Exception:
+                    break
+                time.sleep(8.0)
 
         return result
 

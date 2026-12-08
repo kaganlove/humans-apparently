@@ -7,11 +7,7 @@ client_secret.json
 *client_secret*.json
 *youtube_token*.json
 *oauth_token*.json
-data/youtube_token.json
-data/oauth_verifier*.txt
-data/*.db
-data/*.db-journal
-data/*.db-wal
+data/
 
 # Python virtual environment & caches
 .venv/
