@@ -45,10 +45,10 @@ RELATED_VIDEO_MANUAL_STEPS = [
 ]
 
 
-def compute_experimental_central_slots_utc(start_date_central: str = "2026-12-09", count: int = 6) -> List[Dict[str, str]]:
-    """Generate 2 experimental slots/day at 12:00 PM Central and 7:00 PM Central in exact UTC Z format."""
+def compute_experimental_central_slots_utc(start_date_central: str = "2026-12-08", count: int = 6) -> List[Dict[str, str]]:
+    """Generate 2 experimental slots/day at 7:00 PM Central and 9:00 PM Central in exact UTC Z format."""
     base_d = date.fromisoformat(start_date_central)
-    daily_times = [(12, 0, "12:00 PM Central"), (19, 0, "7:00 PM Central")]
+    daily_times = [(19, 0, "7:00 PM Central"), (21, 0, "9:00 PM Central")]
     slots: List[Dict[str, str]] = []
     idx = 0
     while len(slots) < count:
@@ -70,7 +70,7 @@ def compute_experimental_central_slots_utc(start_date_central: str = "2026-12-09
 
 def build_ep001_packages_and_schedule(
     approve_shorts: bool = False,
-    shorts_start_date_central: str = "2026-12-09",
+    shorts_start_date_central: str = "2026-12-08",
     db_path: Path = DB_PATH,
 ) -> Dict[str, Any]:
     PACKAGES_DIR.mkdir(parents=True, exist_ok=True)
@@ -238,7 +238,7 @@ def build_ep001_packages_and_schedule(
 def main() -> None:
     parser = argparse.ArgumentParser(description="Stage Episode 001 & 6 Discovery Shorts into isolated SQLite queue")
     parser.add_argument("--approve-shorts", action="store_true", help="Transition EP001_S01..S06 to APPROVED_QUEUED_FOR_UPLOAD")
-    parser.add_argument("--shorts-start-date-central", default="2026-12-09", help="YYYY-MM-DD Central date for Day 1 (12:00 PM & 7:00 PM Central)")
+    parser.add_argument("--shorts-start-date-central", default="2026-12-08", help="YYYY-MM-DD Central date for Day 1 (7:00 PM & 9:00 PM Central)")
     parser.add_argument("--execute-live", action="store_true", help="Immediately run queue uploader after staging")
     args = parser.parse_args()
 

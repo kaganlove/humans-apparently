@@ -36,7 +36,7 @@ def _mb(path: Path) -> str:
     return f"{sz / 1024:.1f} KB"
 
 
-def build_launch_dashboard(episode_id: str = "ep001_derinkuyu", shorts_start_date_central: str = "2026-12-09") -> Dict[str, str]:
+def build_launch_dashboard(episode_id: str = "ep001_derinkuyu", shorts_start_date_central: str = "2026-12-08") -> Dict[str, str]:
     ep_path = episode_dir(episode_id)
     pub_dir = ep_path / "publication"
     shorts_dir = pub_dir / "shorts"
@@ -58,7 +58,14 @@ def build_launch_dashboard(episode_id: str = "ep001_derinkuyu", shorts_start_dat
     bench_v73 = load_json(rev_dir / "v7_3_production_benchmark.json")
     pacing_v73 = load_json(rev_dir / "narration_pacing_report_v7_3.json")
 
-    # Clean superseded 3-short prototype files from review_portal/assets
+    from tools.publish_and_sync_queue import DB_PATH, get_db
+    live_db_rows: Dict[str, Any] = {}
+    if DB_PATH.exists():
+        conn = get_db(DB_PATH)
+        for r in conn.execute("SELECT episode_code, status, external_video_id, target_publish_time FROM publishing_schedules").fetchall():
+            live_db_rows[r["episode_code"]] = dict(r)
+        conn.close()
+
     for old_asset in (
         "short_01_underground_scale_1080x1920.mp4",
         "short_01_underground_scale_poster.jpg",
@@ -96,16 +103,23 @@ def build_launch_dashboard(episode_id: str = "ep001_derinkuyu", shorts_start_dat
         claims = ", ".join(sh.get("verified_claims") or [])
         unc = sh.get("uncertainty_note", "")
 
-        prio_badge = (
-            "<span class='badge' style='background:rgba(223,180,105,0.18);color:#DFB469;border-color:#DFB469;'>PRIORITY DAY 1 BATCH</span>"
-            if prio <= 2 else "<span class='badge'>STAGED FOR REVIEW</span>"
+        db_r = live_db_rows.get(ep_code) or {}
+        live_vid = db_r.get("external_video_id")
+        live_stat = db_r.get("status") or "STAGED_AWAITING_OWNER_APPROVAL"
+        studio_link_html = (
+            f"<a class='dl-link' href='https://studio.youtube.com/video/{html.escape(live_vid)}/edit' target='_blank'>Open Studio ({html.escape(live_vid)}) → Link 5J8mSKvTwhs</a>"
+            if live_vid else "FLAGGED: LINK 5J8mSKvTwhs IN STUDIO"
+        )
+        stat_badge = (
+            f"<span class='badge'>SCHEDULED ({html.escape(live_vid)})</span>"
+            if live_vid else "<span class='badge'>STAGED FOR REVIEW</span>"
         )
 
         shorts_cards_html.append(f"""
         <div class="card proposed-border">
           <div style="display:flex; justify-content:space-between; align-items:center; gap:0.5rem; flex-wrap:wrap;">
             <span class="mono">RELEASE #{prio} · {html.escape(ep_code)} · 1080×1920 (9:16) · {sh['duration_sec']}s</span>
-            {prio_badge}
+            {stat_badge}
           </div>
           <div style="margin:0.35rem 0 0.2rem; font-size:1.02rem;"><strong>{html.escape(sh['title'])}</strong></div>
           <div class="small">{html.escape(sh['subject'])}</div>
@@ -117,9 +131,9 @@ def build_launch_dashboard(episode_id: str = "ep001_derinkuyu", shorts_start_dat
             SHA-256: <code>{_sha12(assets / s_mp4.name)}</code> ({_mb(assets / s_mp4.name)}) ·
             <a class="dl-link" href="assets/{s_mp4.name}">Download MP4</a>
           </div>
-          <div class="small"><strong>Proposed Slot (Experimental):</strong> <code>{html.escape(slot['central_display'])}</code> (<code>{slot['utc_iso']}</code>)</div>
+          <div class="small"><strong>Scheduled Slot:</strong> <code>{html.escape(slot['central_display'])}</code> (<code>{slot['utc_iso']}</code>)</div>
           <div class="small"><strong>Verified Claims ({html.escape(claims)}):</strong> {html.escape(unc)}</div>
-          <div class="small" style="color:#DFB469;"><strong>Flagged Studio Action:</strong> Link Related Video → <code>Why Humans Built an Entire City Underground</code> (<code>5J8mSKvTwhs</code>)</div>
+          <div class="small" style="color:#DFB469;"><strong>Studio Related Video Task:</strong> {studio_link_html}</div>
           <pre class="desc-box" style="max-height:125px; margin-top:0.4rem;">{html.escape(sh['description'])}</pre>
         </div>""")
 
@@ -131,20 +145,22 @@ def build_launch_dashboard(episode_id: str = "ep001_derinkuyu", shorts_start_dat
           <td class="mono">{sh['duration_sec']}s (hook @ {hook_s}s)</td>
           <td class="mono">{html.escape(slot['central_display'])}</td>
           <td class="mono">{html.escape(slot['utc_iso'])}</td>
-          <td class="mono" style="color:#DFB469;">STAGED_AWAITING_APPROVAL</td>
-          <td class="mono" style="color:#CC694E;">FLAGGED: LINK 5J8mSKvTwhs IN STUDIO</td>
+          <td class="mono" style="color:#7AD3A8;">{html.escape(live_stat)}</td>
+          <td class="mono">{studio_link_html}</td>
         </tr>""")
 
         proposed_schedule_json.append({
             "release_order": prio,
             "episode_code": ep_code,
             "short_id": sh["short_id"],
+            "youtube_video_id": live_vid,
+            "youtube_studio_edit_url": f"https://studio.youtube.com/video/{live_vid}/edit" if live_vid else None,
             "title": sh["title"],
             "duration_sec": sh["duration_sec"],
             "hook_start_sec": hook_s,
             "experimental_central_slot": slot["central_display"],
             "publish_at_utc": slot["utc_iso"],
-            "status": "STAGED_AWAITING_OWNER_APPROVAL",
+            "status": live_stat,
             "related_video_id": "5J8mSKvTwhs",
             "related_video_manual_studio_flag": "ACTION_REQUIRED_IN_YOUTUBE_STUDIO_AFTER_UPLOAD",
         })

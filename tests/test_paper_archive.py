@@ -350,14 +350,14 @@ def test_chaos_engine_isolated_queue_and_channel_guard(tmp_path):
     with pytest.raises(ValueError):
         extract_code_from_input("https://accounts.google.com/signin/oauth/consent?authuser=0")
 
-    # 3. Experimental Central Time (12:00 PM & 7:00 PM Central) slots & 6-Short queue staging
+    # 3. Experimental Central Time (7:00 PM & 9:00 PM Central) slots & 6-Short queue staging
     from analytics.youtube_channel_tracker import ANTI_CHURN_POLICY, evaluate_reporting_checkpoints
     from tools.schedule_ep001_launch import compute_experimental_central_slots_utc
 
-    slots = compute_experimental_central_slots_utc("2026-12-09", count=6)
+    slots = compute_experimental_central_slots_utc("2026-12-08", count=6)
     assert len(slots) == 6
-    assert slots[0]["utc_iso"] == "2026-12-09T18:00:00Z"  # 12:00 PM CST
-    assert slots[1]["utc_iso"] == "2026-12-10T01:00:00Z"  #  7:00 PM CST
+    assert slots[0]["utc_iso"] == "2026-12-09T01:00:00Z"  # 7:00 PM CST
+    assert slots[1]["utc_iso"] == "2026-12-09T03:00:00Z"  # 9:00 PM CST
 
     temp_db = tmp_path / "test_humans_apparently.db"
     res = build_ep001_packages_and_schedule(approve_shorts=False, db_path=temp_db)
