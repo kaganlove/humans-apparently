@@ -1,31 +1,36 @@
 # PROJECT_STATUS.md — Humans, Apparently
 
-**Last Updated**: `2026-12-08T23:06:00Z`  
+**Last Updated**: `2026-12-10T17:50:00Z`  
 **Official Channel**: `Humans, Apparently` (`@humansapparentlyarchive` · Channel ID: `UCuqaAujB-Rg-5e9X5BhfEGQ` · Category: `Entertainment` · Public Playlist: `The Human Archive` `PLfQuJbR85-PE`)  
-**Active Episode**: `ep001_derinkuyu` — **Why Humans Built an Entire City Underground** (*Archive Entry 001: Derinkuyu* · Live Public URL: `https://youtu.be/5J8mSKvTwhs`)  
-**Current Pipeline State**: **EPISODE 001 LIVE PUBLIC (`1080p24 HD`) + 6-SHORT DISCOVERY & GROWTH BATCH (`EP001_S01..S06`, `1080×1920 @ 24 fps`, `27.3s–40.3s`, `<0.15s` HOOKS) RENDERED, PUBLISHED TO QA PORTAL (`shorts.html`), AND STAGED IN `data/humans_apparently.db` (`STAGED_AWAITING_OWNER_APPROVAL`) FOR EXPERIMENTAL `12:00 PM` & `7:00 PM CENTRAL` RELEASE**
+**Live Published Archive**:
+- **Archive Entry 001 (`ep001_derinkuyu`)**: *Why Humans Built an Entire City Underground* — **LIVE PUBLIC** (`https://youtu.be/5J8mSKvTwhs`, `1080p24 HD`) + **6 Discovery Shorts (`EP001_S01..S06`)** native-scheduled on YouTube (`7:00 PM` & `9:00 PM Central`).
+- **Archive Entry 002 (`ep002_great_emu_war`)**: *Australia Went to War With Birds. It Didn't Go Well.* (*The Great Emu War of 1932*, `13:45` runtime, `19,823` frames @ `1080p24`, `97` storyboard beats, `66.04%` character-driven) + **8 Native Vertical `1080×1920 @ 24 fps` Promotional Shorts (`EP002_S01..S08`, `21.4s–29.6s`)** — **COMPLETE, QA-AUDITED (`94.0/100`, `0` CRITICAL DEFECTS), PUBLISHED TO QA PORTAL (`ep002.html` & `index.html`), AND STAGED IN `STAGED_AWAITING_OWNER_APPROVAL` (AWAITING FINAL HUMAN PUBLICATION APPROVAL)**.
 
 ---
 
-## 1. Completed Deliverables
+## 1. Archive Entry 002 — Completed Deliverables (`episodes/ep002_great_emu_war/`)
 
-- [x] **Episode 001 Published Live on YouTube (`https://youtu.be/5J8mSKvTwhs`)**:
-  - Public `1080p24` HD (`processing_status: succeeded`), Thumbnail Option A applied (`thumbnail_applied: true`), English `.srt` captions live, and public playlist **`The Human Archive`** (`PLfQuJbR85-PE`) active on **`Humans, Apparently`** (`UCuqaAujB-Rg-5e9X5BhfEGQ`).
-- [x] **Initial 6-Short Discovery Batch (`episodes/ep001_derinkuyu/publication/shorts/` & `shorts.html`)**:
-  1. `EP001_S02` (*Priority #1 · Day 1 12:00 PM CT*): **Ancient Home Security Was Brutal** (`30.21s`, hook @ `0.12s`, `CLM_12–13`)
-  2. `EP001_S03` (*Priority #2 · Day 1 7:00 PM CT*): **The Chickens That Allegedly Discovered a City** (`32.29s`, hook @ `0.12s`, `CLM_17–19`, explicitly qualified as archivally unverified folklore)
-  3. `EP001_S01` (*Priority #3 · Day 2 12:00 PM CT*): **An Entire City Beneath Your Feet** (`40.33s`, hook @ `0.14s`, `CLM_01–05`, `~40–50 m` floors vs `~85 m` well shaft)
-  4. `EP001_S04` (*Priority #4 · Day 2 7:00 PM CT*): **How Did Thousands Breathe Underground?** (`36.83s`, hook @ `0.12s`, `CLM_10–11`, `~55 m` shaft & surface-isolated lower wells)
-  5. `EP001_S05` (*Priority #5 · Day 3 12:00 PM CT*): **History's Most Generous Rounding Error** (`39.96s`, hook @ `0.12s`, `CLM_15–16`, `20,000` popular claim vs Davide Tanasi `[S10]` `~2,000` room estimate, true capacity uncertain)
-  6. `EP001_S06` (*Priority #6 · Day 3 7:00 PM CT*): **Even Underground, Humans Needed Wine** (`27.33s`, hook @ `0.12s`, `CLM_14`, siege winery & cruciform church)
-- [x] **Shorts + Long-Form Attribution Analytics & `24h / 72h / 7d` Checkpoints (`analytics/youtube_channel_tracker.py`)**:
-  - Tracks Shorts feed KPIs, Long-Form CTR / 30s retention / watch hours / Shorts-attributed traffic, automatic `24h / 72h / 7d` windows, Studio CSV importer (`--import-studio-csv`), and strict anti-churn rule (*never delete or reupload underperforming content on low initial views*).
-- [x] **Sustainable `2 Documentaries / Week + 5–7 Shorts / Documentary` Workflow (`docs/shorts_and_growth_playbook.md`, `docs/production_workflow.md`, `AGENTS.md`)**.
+- [x] **1080p24 Master & Review Streams**: `episode_master.mp4` (`1920×1080 @ 24 fps`, `13:45` / `825.96s`, `0` optical flow, `-16.09 LUFS` / `-1.72 dBTP`) & `episode_review.mp4` (`35.34 MB` web-streamable review master).
+- [x] **Isolated E6 Narration & Intelligent Pacing**: `narration.wav` (`-16.13 LUFS` / `-2.98 dBTP`, `100%` canonical word match, `0` duplicate sentences, `0` spoken production notes, reused cached permanent channel intro & outro WAVs), `narration_manifest.json`, `narration_pacing_report.json`.
+- [x] **Synchronized Captions & 10-Chapter Timeline**: `subtitles.srt`, `subtitles.vtt`, `timeline.json`, `canonical_script.md`.
+- [x] **Visual Sheets & Three 1280×720 Thumbnails (+ 160×90 Mobile Proofs)**:
+  - `storyboard.jpg` (24 representative key beats across all 10 chapters + intro/outro) & `contact_sheet.jpg` (30 uniform samples).
+  - `thumbnail_a.jpg` (**Primary Recommended**: `"THE EMUS WON?"`), `thumbnail_b.jpg` (`"AUSTRALIA VS BIRDS"`), `thumbnail_c.jpg` (minimal curiosity portrait of `EMU_01`).
+- [x] **Eight Standalone `1080×1920 @ 24 fps` Promotional Shorts (`episodes/ep002_great_emu_war/shorts/`)**:
+  1. `EP002_S01`: *Australia Actually Went to War With Birds* (`29.58s`)
+  2. `EP002_S02`: *The Emus Brought Uninvited Guests* (`24.21s`)
+  3. `EP002_S03`: *Never Underestimate an Emu* (`23.54s`)
+  4. `EP002_S04`: *Australia's Most Unusual Government Decision* (`21.42s`)
+  5. `EP002_S05`: *Did Australia Really Lose the Emu War?* (`27.58s`)
+  6. `EP002_S06`: *Australia Eventually Tried a Fence* (`28.79s`)
+  7. `EP002_S07`: *The Surprisingly Wholesome Side of Emus* (`24.67s`)
+  8. `EP002_S08`: *Australia's Most Inconvenient National Symbol* (`25.50s`)
+- [x] **Historical, Licensing, Metadata & QA Reports**: `sources.md` (`S01–S08`), `fact_check.json` (`15/15` claims verified), `youtube_metadata.json`, `description.txt`, `production_metrics.json`, `asset_licenses.json`, `qa_report.json`.
 
 ---
 
 ## 2. Cumulative Resource & Cost Ledger
 
-- **Additional Paid Third-Party Services**: `\$0.00` (100% open-source Python/Pillow/CairoSVG/NumPy/FFmpeg + Google YouTube Data API v3).
-- **ElevenLabs Credits**: `546` incremental characters for the 5 single-sentence `<2s` Short hooks (permanently cached; `~121,078` credits remaining out of `131,000` Creator tier).
-- **Next Immediate Step**: Owner review of the 6 Shorts on `https://kaganlove.github.io/humans-apparently-qa/shorts.html` -> run `.venv/bin/python tools/schedule_ep001_launch.py --approve-shorts --execute-live` -> link `5J8mSKvTwhs` under **YouTube Studio → Shorts → Related video**.
+- **Additional Paid Third-Party Services**: `\$0.00` (100% first-party open-source Python/Pillow/CairoSVG/NumPy/FFmpeg + Google YouTube Data API v3).
+- **ElevenLabs Creator Credits**: `115,682` credits remaining on account (`161` recurring intro/outro characters reused at `0` credit cost).
+- **Next Immediate Step**: Owner review of `https://kaganlove.github.io/humans-apparently-qa/ep002.html` and explicit authorization to upload Archive Entry 002 (initially `unlisted` -> `public`) and schedule the 8 Promotional Shorts (`2/day` at `7:00 PM` & `9:00 PM Central`).

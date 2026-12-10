@@ -33,6 +33,10 @@ episodes/*/audio/*.mp3
 episodes/*/exports/*.mp4
 episodes/*/exports/*.wav
 episodes/*/publication/*.mp4
+episodes/*/episode_master.mp4
+episodes/*/episode_review.mp4
+episodes/*/narration.wav
+episodes/*/shorts/*.mp4
 episodes/*/scene_files/*.blend
 episodes/*/scene_files/*.blend1
 review_portal/latest.mp4

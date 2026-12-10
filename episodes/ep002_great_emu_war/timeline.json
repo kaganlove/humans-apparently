@@ -1,0 +1,2268 @@
+{
+  "episode_id": "ep002_great_emu_war",
+  "archive_entry": "002",
+  "subject": "The Great Emu War",
+  "primary_title": "Australia Went to War With Birds. It Didn't Go Well.",
+  "visual_revision": "v7_3_paper_archive_ep002",
+  "generated_at": "2026-12-10T16:54:07.208034+00:00",
+  "fps": 24,
+  "resolution": [
+    1920,
+    1080
+  ],
+  "optical_flow_interpolation": false,
+  "total_frames": 19823,
+  "total_duration_sec": 825.9583,
+  "total_duration_mmss": "13:45",
+  "character_driven_storytelling_pct": 66.04,
+  "non_subtitle_explanatory_word_count": 36,
+  "approved_narrator": {
+    "reference_id": "E6",
+    "voice_id": "UBLHUGM5TXUP5zyPBpdS",
+    "settings": {
+      "stability": 0.38,
+      "similarity_boost": 0.85,
+      "style": 0.24,
+      "use_speaker_boost": true,
+      "speed": 1.0
+    },
+    "total_words": 1739,
+    "intra_sentence_wpm": 136.6,
+    "paced_overall_wpm": 129.5,
+    "isolated_loudness": {
+      "input_i_lufs": -16.13,
+      "input_tp_dbtp": -2.98,
+      "input_lra": 4.2,
+      "input_thresh": -26.68,
+      "target_offset": 0.08
+    },
+    "episode_mix_loudness": {
+      "input_i_lufs": -16.09,
+      "input_tp_dbtp": -1.72,
+      "input_lra": 4.3,
+      "input_thresh": -26.75,
+      "target_offset": 0.08
+    },
+    "elevenlabs_credits_consumed_ep002_and_8_shorts": 2413.0,
+    "elevenlabs_remaining_account_credits": 115682
+  },
+  "stage_timings_sec": {
+    "stage_a_preflight_sec": 0.006,
+    "stage_b_audio_synthesis_and_pacing_sec": 171.609
+  },
+  "chapters": [
+    {
+      "timestamp": "00:00",
+      "start_sec": 0.0,
+      "segment_id": "seg_01_cold",
+      "title": "An Agricultural Dispute"
+    },
+    {
+      "timestamp": "00:56",
+      "start_sec": 56.4583,
+      "segment_id": "seg_02",
+      "title": "The Farmer's Problem"
+    },
+    {
+      "timestamp": "02:29",
+      "start_sec": 149.4583,
+      "segment_id": "seg_03",
+      "title": "An Uninvited Customer"
+    },
+    {
+      "timestamp": "03:49",
+      "start_sec": 229.4167,
+      "segment_id": "seg_04",
+      "title": "The Government Receives a Request"
+    },
+    {
+      "timestamp": "05:13",
+      "start_sec": 313.7917,
+      "segment_id": "seg_05",
+      "title": "The Birds Are Inconvenient"
+    },
+    {
+      "timestamp": "06:42",
+      "start_sec": 402.4583,
+      "segment_id": "seg_06",
+      "title": "A Public Relations Problem"
+    },
+    {
+      "timestamp": "08:05",
+      "start_sec": 485.7083,
+      "segment_id": "seg_07",
+      "title": "The Humans Disagree"
+    },
+    {
+      "timestamp": "09:22",
+      "start_sec": 562.125,
+      "segment_id": "seg_08",
+      "title": "An Unusual Defeat"
+    },
+    {
+      "timestamp": "10:40",
+      "start_sec": 640.875,
+      "segment_id": "seg_09",
+      "title": "The Fence"
+    },
+    {
+      "timestamp": "12:12",
+      "start_sec": 732.1667,
+      "segment_id": "seg_10",
+      "title": "The Emu Continues"
+    }
+  ],
+  "segments": [
+    {
+      "index": 0,
+      "segment_id": "seg_01_cold",
+      "chapter_title": "An Agricultural Dispute",
+      "is_chapter_start": true,
+      "start_frame": 0,
+      "end_frame": 1023,
+      "frame_count": 1023,
+      "window_start_sec": 0.0,
+      "speech_start_sec": 0.35,
+      "speech_end_sec": 41.9224,
+      "window_end_sec": 42.625,
+      "window_duration_sec": 42.625,
+      "raw_spoken_duration_sec": 39.056,
+      "paced_spoken_duration_sec": 41.5724,
+      "added_internal_pause_ms": 2516.4,
+      "word_count": 88,
+      "paced_segment_wpm": 127.0,
+      "sources": [
+        "S01",
+        "S02",
+        "S03"
+      ],
+      "shot_ids": [
+        "01A",
+        "01B",
+        "01C",
+        "01D",
+        "01E",
+        "01F"
+      ]
+    },
+    {
+      "index": 1,
+      "segment_id": "seg_intro",
+      "chapter_title": "Archive Entry 002: The Great Emu War",
+      "is_chapter_start": false,
+      "start_frame": 1023,
+      "end_frame": 1355,
+      "frame_count": 332,
+      "window_start_sec": 42.625,
+      "speech_start_sec": 42.945,
+      "speech_end_sec": 55.6862,
+      "window_end_sec": 56.4583,
+      "window_duration_sec": 13.8333,
+      "raw_spoken_duration_sec": 12.2012,
+      "paced_spoken_duration_sec": 12.7412,
+      "added_internal_pause_ms": 540.0,
+      "word_count": 20,
+      "paced_segment_wpm": 94.2,
+      "sources": [],
+      "shot_ids": [
+        "01G",
+        "01H"
+      ]
+    },
+    {
+      "index": 2,
+      "segment_id": "seg_02",
+      "chapter_title": "The Farmer's Problem",
+      "is_chapter_start": true,
+      "start_frame": 1355,
+      "end_frame": 3587,
+      "frame_count": 2232,
+      "window_start_sec": 56.4583,
+      "speech_start_sec": 56.5583,
+      "speech_end_sec": 148.307,
+      "window_end_sec": 149.4583,
+      "window_duration_sec": 93.0,
+      "raw_spoken_duration_sec": 87.5398,
+      "paced_spoken_duration_sec": 91.7487,
+      "added_internal_pause_ms": 4208.9,
+      "word_count": 204,
+      "paced_segment_wpm": 133.4,
+      "sources": [
+        "S01",
+        "S02"
+      ],
+      "shot_ids": [
+        "02A",
+        "02B",
+        "02C",
+        "02D",
+        "02E",
+        "02F",
+        "02G",
+        "02H",
+        "02I",
+        "02J",
+        "02K"
+      ]
+    },
+    {
+      "index": 3,
+      "segment_id": "seg_03",
+      "chapter_title": "An Uninvited Customer",
+      "is_chapter_start": true,
+      "start_frame": 3587,
+      "end_frame": 5506,
+      "frame_count": 1919,
+      "window_start_sec": 149.4583,
+      "speech_start_sec": 149.5583,
+      "speech_end_sec": 228.3233,
+      "window_end_sec": 229.4167,
+      "window_duration_sec": 79.9584,
+      "raw_spoken_duration_sec": 75.8828,
+      "paced_spoken_duration_sec": 78.7649,
+      "added_internal_pause_ms": 2882.1,
+      "word_count": 173,
+      "paced_segment_wpm": 131.8,
+      "sources": [
+        "S01",
+        "S02",
+        "S05",
+        "S06"
+      ],
+      "shot_ids": [
+        "03A",
+        "03B",
+        "03C",
+        "03D",
+        "03E",
+        "03F",
+        "03G",
+        "03H",
+        "03I"
+      ]
+    },
+    {
+      "index": 4,
+      "segment_id": "seg_04",
+      "chapter_title": "The Government Receives a Request",
+      "is_chapter_start": true,
+      "start_frame": 5506,
+      "end_frame": 7531,
+      "frame_count": 2025,
+      "window_start_sec": 229.4167,
+      "speech_start_sec": 229.5167,
+      "speech_end_sec": 312.6611,
+      "window_end_sec": 313.7917,
+      "window_duration_sec": 84.375,
+      "raw_spoken_duration_sec": 78.0969,
+      "paced_spoken_duration_sec": 83.1444,
+      "added_internal_pause_ms": 5047.5,
+      "word_count": 179,
+      "paced_segment_wpm": 129.2,
+      "sources": [
+        "S01",
+        "S02",
+        "S03"
+      ],
+      "shot_ids": [
+        "04A",
+        "04B",
+        "04C",
+        "04D",
+        "04E",
+        "04F",
+        "04G",
+        "04H",
+        "04I",
+        "04J"
+      ]
+    },
+    {
+      "index": 5,
+      "segment_id": "seg_05",
+      "chapter_title": "The Birds Are Inconvenient",
+      "is_chapter_start": true,
+      "start_frame": 7531,
+      "end_frame": 9659,
+      "frame_count": 2128,
+      "window_start_sec": 313.7917,
+      "speech_start_sec": 313.8917,
+      "speech_end_sec": 401.2795,
+      "window_end_sec": 402.4583,
+      "window_duration_sec": 88.6666,
+      "raw_spoken_duration_sec": 81.8193,
+      "paced_spoken_duration_sec": 87.3878,
+      "added_internal_pause_ms": 5568.5,
+      "word_count": 182,
+      "paced_segment_wpm": 125.0,
+      "sources": [
+        "S02",
+        "S03",
+        "S04"
+      ],
+      "shot_ids": [
+        "05A",
+        "05B",
+        "05C",
+        "05D",
+        "05E",
+        "05F",
+        "05G",
+        "05H",
+        "05I",
+        "05J"
+      ]
+    },
+    {
+      "index": 6,
+      "segment_id": "seg_06",
+      "chapter_title": "A Public Relations Problem",
+      "is_chapter_start": true,
+      "start_frame": 9659,
+      "end_frame": 11657,
+      "frame_count": 1998,
+      "window_start_sec": 402.4583,
+      "speech_start_sec": 402.5583,
+      "speech_end_sec": 484.5671,
+      "window_end_sec": 485.7083,
+      "window_duration_sec": 83.25,
+      "raw_spoken_duration_sec": 78.2977,
+      "paced_spoken_duration_sec": 82.0088,
+      "added_internal_pause_ms": 3711.1,
+      "word_count": 174,
+      "paced_segment_wpm": 127.3,
+      "sources": [
+        "S02",
+        "S03",
+        "S04",
+        "S07"
+      ],
+      "shot_ids": [
+        "06A",
+        "06B",
+        "06C",
+        "06D",
+        "06E",
+        "06F",
+        "06G",
+        "06H",
+        "06I",
+        "06J"
+      ]
+    },
+    {
+      "index": 7,
+      "segment_id": "seg_07",
+      "chapter_title": "The Humans Disagree",
+      "is_chapter_start": true,
+      "start_frame": 11657,
+      "end_frame": 13491,
+      "frame_count": 1834,
+      "window_start_sec": 485.7083,
+      "speech_start_sec": 485.8083,
+      "speech_end_sec": 560.9769,
+      "window_end_sec": 562.125,
+      "window_duration_sec": 76.4167,
+      "raw_spoken_duration_sec": 71.1846,
+      "paced_spoken_duration_sec": 75.1685,
+      "added_internal_pause_ms": 3983.9,
+      "word_count": 171,
+      "paced_segment_wpm": 136.5,
+      "sources": [
+        "S01",
+        "S02",
+        "S03",
+        "S04"
+      ],
+      "shot_ids": [
+        "07A",
+        "07B",
+        "07C",
+        "07D",
+        "07E",
+        "07F",
+        "07G",
+        "07H",
+        "07I"
+      ]
+    },
+    {
+      "index": 8,
+      "segment_id": "seg_08",
+      "chapter_title": "An Unusual Defeat",
+      "is_chapter_start": true,
+      "start_frame": 13491,
+      "end_frame": 15381,
+      "frame_count": 1890,
+      "window_start_sec": 562.125,
+      "speech_start_sec": 562.225,
+      "speech_end_sec": 639.7224,
+      "window_end_sec": 640.875,
+      "window_duration_sec": 78.75,
+      "raw_spoken_duration_sec": 73.2822,
+      "paced_spoken_duration_sec": 77.4974,
+      "added_internal_pause_ms": 4215.2,
+      "word_count": 172,
+      "paced_segment_wpm": 133.2,
+      "sources": [
+        "S01",
+        "S02",
+        "S04"
+      ],
+      "shot_ids": [
+        "08A",
+        "08B",
+        "08C",
+        "08D",
+        "08E",
+        "08F",
+        "08G",
+        "08H",
+        "08I"
+      ]
+    },
+    {
+      "index": 9,
+      "segment_id": "seg_09",
+      "chapter_title": "The Fence",
+      "is_chapter_start": true,
+      "start_frame": 15381,
+      "end_frame": 17572,
+      "frame_count": 2191,
+      "window_start_sec": 640.875,
+      "speech_start_sec": 640.975,
+      "speech_end_sec": 731.0976,
+      "window_end_sec": 732.1667,
+      "window_duration_sec": 91.2917,
+      "raw_spoken_duration_sec": 85.2776,
+      "paced_spoken_duration_sec": 90.1226,
+      "added_internal_pause_ms": 4845.1,
+      "word_count": 199,
+      "paced_segment_wpm": 132.5,
+      "sources": [
+        "S01",
+        "S02",
+        "S05"
+      ],
+      "shot_ids": [
+        "09A",
+        "09B",
+        "09C",
+        "09D",
+        "09E",
+        "09F",
+        "09G",
+        "09H",
+        "09I",
+        "09J"
+      ]
+    },
+    {
+      "index": 10,
+      "segment_id": "seg_10",
+      "chapter_title": "The Emu Continues",
+      "is_chapter_start": true,
+      "start_frame": 17572,
+      "end_frame": 19523,
+      "frame_count": 1951,
+      "window_start_sec": 732.1667,
+      "speech_start_sec": 732.2667,
+      "speech_end_sec": 812.3907,
+      "window_end_sec": 813.4583,
+      "window_duration_sec": 81.2916,
+      "raw_spoken_duration_sec": 75.7729,
+      "paced_spoken_duration_sec": 80.124,
+      "added_internal_pause_ms": 4351.1,
+      "word_count": 169,
+      "paced_segment_wpm": 126.6,
+      "sources": [
+        "S05",
+        "S06"
+      ],
+      "shot_ids": [
+        "10A",
+        "10B",
+        "10C",
+        "10D",
+        "10E",
+        "10F",
+        "10G",
+        "10H"
+      ]
+    },
+    {
+      "index": 11,
+      "segment_id": "seg_outro",
+      "chapter_title": "End of Archive Entry",
+      "is_chapter_start": false,
+      "start_frame": 19523,
+      "end_frame": 19823,
+      "frame_count": 300,
+      "window_start_sec": 813.4583,
+      "speech_start_sec": 813.9083,
+      "speech_end_sec": 819.0988,
+      "window_end_sec": 825.9583,
+      "window_duration_sec": 12.5,
+      "raw_spoken_duration_sec": 5.1905,
+      "paced_spoken_duration_sec": 5.1905,
+      "added_internal_pause_ms": 0.0,
+      "word_count": 8,
+      "paced_segment_wpm": 92.5,
+      "sources": [],
+      "shot_ids": [
+        "10I",
+        "10J",
+        "10K"
+      ]
+    }
+  ],
+  "shots": [
+    {
+      "shot_id": "01A",
+      "segment_id": "seg_01_cold",
+      "role": "wide_environmental",
+      "start_frame": 0,
+      "end_frame": 171,
+      "frame_count": 171,
+      "start_sec": 0.0,
+      "end_sec": 7.125,
+      "duration_sec": 7.125,
+      "explanatory_words": 0,
+      "description": "Expansive golden Wheatbelt field; farmer in broad-brimmed hat examines wheat crop"
+    },
+    {
+      "shot_id": "01B",
+      "segment_id": "seg_01_cold",
+      "role": "character_comedy",
+      "start_frame": 171,
+      "end_frame": 342,
+      "frame_count": 171,
+      "start_sec": 7.125,
+      "end_sec": 14.25,
+      "duration_sec": 7.125,
+      "explanatory_words": 0,
+      "description": "A single shaggy emu head (EMU_01 with asymmetrical tuft) rises silently above the wheat"
+    },
+    {
+      "shot_id": "01C",
+      "segment_id": "seg_01_cold",
+      "role": "character_comedy",
+      "start_frame": 342,
+      "end_frame": 513,
+      "frame_count": 171,
+      "start_sec": 14.25,
+      "end_sec": 21.375,
+      "duration_sec": 7.125,
+      "explanatory_words": 0,
+      "description": "Several more emu heads pop up across the golden field at staggered intervals"
+    },
+    {
+      "shot_id": "01D",
+      "segment_id": "seg_01_cold",
+      "role": "character_comedy",
+      "start_frame": 513,
+      "end_frame": 683,
+      "frame_count": 170,
+      "start_sec": 21.375,
+      "end_sec": 28.4583,
+      "duration_sec": 7.0833,
+      "explanatory_words": 0,
+      "description": "Medium close-up of farmer's tired, increasingly concerned expression and furrowed brows"
+    },
+    {
+      "shot_id": "01E",
+      "segment_id": "seg_01_cold",
+      "role": "character_comedy",
+      "start_frame": 683,
+      "end_frame": 853,
+      "frame_count": 170,
+      "start_sec": 28.4583,
+      "end_sec": 35.5417,
+      "duration_sec": 7.0833,
+      "explanatory_words": 0,
+      "description": "Government office: bespectacled official studies illustrated report and adds it to growing stack"
+    },
+    {
+      "shot_id": "01F",
+      "segment_id": "seg_01_cold",
+      "role": "character_comedy",
+      "start_frame": 853,
+      "end_frame": 1023,
+      "frame_count": 170,
+      "start_sec": 35.5417,
+      "end_sec": 42.625,
+      "duration_sec": 7.0833,
+      "explanatory_words": 0,
+      "description": "Close-up of EMU_01 casually pecking wheat on 'lunch', completely unbothered"
+    },
+    {
+      "shot_id": "01G",
+      "segment_id": "seg_intro",
+      "role": "channel_branding",
+      "start_frame": 1023,
+      "end_frame": 1189,
+      "frame_count": 166,
+      "start_sec": 42.625,
+      "end_sec": 49.5417,
+      "duration_sec": 6.9167,
+      "explanatory_words": 0,
+      "description": "Paper Archive dossier opens on archivist's desk revealing Dromaius plume & ledger plates"
+    },
+    {
+      "shot_id": "01H",
+      "segment_id": "seg_intro",
+      "role": "channel_branding",
+      "start_frame": 1189,
+      "end_frame": 1355,
+      "frame_count": 166,
+      "start_sec": 49.5417,
+      "end_sec": 56.4583,
+      "duration_sec": 6.9167,
+      "explanatory_words": 6,
+      "description": "Subject card settles displaying ONLY 'ARCHIVE ENTRY 002' and 'THE GREAT EMU WAR'"
+    },
+    {
+      "shot_id": "02A",
+      "segment_id": "seg_02",
+      "role": "character_story",
+      "start_frame": 1355,
+      "end_frame": 1558,
+      "frame_count": 203,
+      "start_sec": 56.4583,
+      "end_sec": 64.9167,
+      "duration_sec": 8.4583,
+      "explanatory_words": 3,
+      "description": "Returning veteran arrives at dry Western Australian rural property carrying battered suitcase ('WESTERN AUSTRALIA')"
+    },
+    {
+      "shot_id": "02B",
+      "segment_id": "seg_02",
+      "role": "character_story",
+      "start_frame": 1558,
+      "end_frame": 1761,
+      "frame_count": 203,
+      "start_sec": 64.9167,
+      "end_sec": 73.375,
+      "duration_sec": 8.4583,
+      "explanatory_words": 0,
+      "description": "Seasonal transition: clearing scrub, sowing seed, and tending young green-gold wheat stalks"
+    },
+    {
+      "shot_id": "02C",
+      "segment_id": "seg_02",
+      "role": "character_story",
+      "start_frame": 1761,
+      "end_frame": 1964,
+      "frame_count": 203,
+      "start_sec": 73.375,
+      "end_sec": 81.8333,
+      "duration_sec": 8.4583,
+      "explanatory_words": 0,
+      "description": "Physical labor sequence: farmer hauling water bucket & driving wooden post under hot sun"
+    },
+    {
+      "shot_id": "02D",
+      "segment_id": "seg_02",
+      "role": "wide_environmental",
+      "start_frame": 1964,
+      "end_frame": 2167,
+      "frame_count": 203,
+      "start_sec": 81.8333,
+      "end_sec": 90.2917,
+      "duration_sec": 8.4583,
+      "explanatory_words": 0,
+      "description": "Parched dry-season sky: solitary cloud drifts past dry eucalyptus ridge without dropping rain"
+    },
+    {
+      "shot_id": "02E",
+      "segment_id": "seg_02",
+      "role": "character_story",
+      "start_frame": 2167,
+      "end_frame": 2370,
+      "frame_count": 203,
+      "start_sec": 90.2917,
+      "end_sec": 98.75,
+      "duration_sec": 8.4583,
+      "explanatory_words": 0,
+      "description": "Kitchen table evening: farmer opens his small farm account book, studies expenses, and sighs"
+    },
+    {
+      "shot_id": "02F",
+      "segment_id": "seg_02",
+      "role": "character_story",
+      "start_frame": 2370,
+      "end_frame": 2573,
+      "frame_count": 203,
+      "start_sec": 98.75,
+      "end_sec": 107.2083,
+      "duration_sec": 8.4583,
+      "explanatory_words": 0,
+      "description": "His partner quietly places a warm plate beside him as he closes the account book"
+    },
+    {
+      "shot_id": "02G",
+      "segment_id": "seg_02",
+      "role": "wide_environmental",
+      "start_frame": 2573,
+      "end_frame": 2776,
+      "frame_count": 203,
+      "start_sec": 107.2083,
+      "end_sec": 115.6667,
+      "duration_sec": 8.4583,
+      "explanatory_words": 0,
+      "description": "Wide shot of neighboring abandoned weatherboard farmhouse with crooked gate and dry weeds"
+    },
+    {
+      "shot_id": "02H",
+      "segment_id": "seg_02",
+      "role": "character_story",
+      "start_frame": 2776,
+      "end_frame": 2979,
+      "frame_count": 203,
+      "start_sec": 115.6667,
+      "end_sec": 124.125,
+      "duration_sec": 8.4583,
+      "explanatory_words": 0,
+      "description": "Farmer walks beside tall ripened golden wheat with cautious optimism"
+    },
+    {
+      "shot_id": "02I",
+      "segment_id": "seg_02",
+      "role": "character_comedy",
+      "start_frame": 2979,
+      "end_frame": 3182,
+      "frame_count": 203,
+      "start_sec": 124.125,
+      "end_sec": 132.5833,
+      "duration_sec": 8.4583,
+      "explanatory_words": 0,
+      "description": "EMU_01 silhouette appears calmly on the distant red-earth rise"
+    },
+    {
+      "shot_id": "02J",
+      "segment_id": "seg_02",
+      "role": "character_comedy",
+      "start_frame": 3182,
+      "end_frame": 3385,
+      "frame_count": 203,
+      "start_sec": 132.5833,
+      "end_sec": 141.0417,
+      "duration_sec": 8.4583,
+      "explanatory_words": 0,
+      "description": "Shot-reverse-shot within split framing: EMU_01 looks at the wheat; farmer stares at EMU_01"
+    },
+    {
+      "shot_id": "02K",
+      "segment_id": "seg_02",
+      "role": "character_comedy",
+      "start_frame": 3385,
+      "end_frame": 3587,
+      "frame_count": 202,
+      "start_sec": 141.0417,
+      "end_sec": 149.4583,
+      "duration_sec": 8.4167,
+      "explanatory_words": 0,
+      "description": "EMU_01 lowers its long neck and begins casually eating the farmer's wheat"
+    },
+    {
+      "shot_id": "03A",
+      "segment_id": "seg_03",
+      "role": "character_comedy",
+      "start_frame": 3587,
+      "end_frame": 3801,
+      "frame_count": 214,
+      "start_sec": 149.4583,
+      "end_sec": 158.375,
+      "duration_sec": 8.9167,
+      "explanatory_words": 0,
+      "description": "Full-body emu profile beside the farmer establishing ~2 m height & 3-toed legs"
+    },
+    {
+      "shot_id": "03B",
+      "segment_id": "seg_03",
+      "role": "character_comedy",
+      "start_frame": 3801,
+      "end_frame": 4015,
+      "frame_count": 214,
+      "start_sec": 158.375,
+      "end_sec": 167.2917,
+      "duration_sec": 8.9167,
+      "explanatory_words": 4,
+      "description": "Humorous smooth 50 km/h · 31 mph running stride across open scrub ('50 km/h · 31 mph')"
+    },
+    {
+      "shot_id": "03C",
+      "segment_id": "seg_03",
+      "role": "wide_environmental",
+      "start_frame": 4015,
+      "end_frame": 4228,
+      "frame_count": 213,
+      "start_sec": 167.2917,
+      "end_sec": 176.1667,
+      "duration_sec": 8.875,
+      "explanatory_words": 1,
+      "description": "Brief Western Australia map/terrain transition from dry inland scrub to Campion farmland ('CAMPION')"
+    },
+    {
+      "shot_id": "03D",
+      "segment_id": "seg_03",
+      "role": "wide_environmental",
+      "start_frame": 4228,
+      "end_frame": 4441,
+      "frame_count": 213,
+      "start_sec": 176.1667,
+      "end_sec": 185.0417,
+      "duration_sec": 8.875,
+      "explanatory_words": 0,
+      "description": "Varied emu group enters the golden wheat paddock with unsynchronized natural gaits"
+    },
+    {
+      "shot_id": "03E",
+      "segment_id": "seg_03",
+      "role": "wide_environmental",
+      "start_frame": 4441,
+      "end_frame": 4654,
+      "frame_count": 213,
+      "start_sec": 185.0417,
+      "end_sec": 193.9167,
+      "duration_sec": 8.875,
+      "explanatory_words": 0,
+      "description": "Trampled wheat stalks and a sagging broken wire fence gap"
+    },
+    {
+      "shot_id": "03F",
+      "segment_id": "seg_03",
+      "role": "character_comedy",
+      "start_frame": 4654,
+      "end_frame": 4867,
+      "frame_count": 213,
+      "start_sec": 193.9167,
+      "end_sec": 202.7917,
+      "duration_sec": 8.875,
+      "explanatory_words": 0,
+      "description": "A small rabbit pauses at the broken fence gap, twitches ears, looks left/right, and hops in"
+    },
+    {
+      "shot_id": "03G",
+      "segment_id": "seg_03",
+      "role": "character_comedy",
+      "start_frame": 4867,
+      "end_frame": 5080,
+      "frame_count": 213,
+      "start_sec": 202.7917,
+      "end_sec": 211.6667,
+      "duration_sec": 8.875,
+      "explanatory_words": 0,
+      "description": "A second rabbit promptly follows through the newly available entrance"
+    },
+    {
+      "shot_id": "03H",
+      "segment_id": "seg_03",
+      "role": "character_comedy",
+      "start_frame": 5080,
+      "end_frame": 5293,
+      "frame_count": 213,
+      "start_sec": 211.6667,
+      "end_sec": 220.5417,
+      "duration_sec": 8.875,
+      "explanatory_words": 0,
+      "description": "Farmer arrives carrying mallet & fencing coil, freezes at the sight, checks account book"
+    },
+    {
+      "shot_id": "03I",
+      "segment_id": "seg_03",
+      "role": "character_comedy",
+      "start_frame": 5293,
+      "end_frame": 5506,
+      "frame_count": 213,
+      "start_sec": 220.5417,
+      "end_sec": 229.4167,
+      "duration_sec": 8.875,
+      "explanatory_words": 0,
+      "description": "EMU_01 watches him repair the wire from the opposite side with an unimpressed slow blink"
+    },
+    {
+      "shot_id": "04A",
+      "segment_id": "seg_04",
+      "role": "character_story",
+      "start_frame": 5506,
+      "end_frame": 5709,
+      "frame_count": 203,
+      "start_sec": 229.4167,
+      "end_sec": 237.875,
+      "duration_sec": 8.4583,
+      "explanatory_words": 0,
+      "description": "Settler farmers gather outside weatherboard hall discussing crop losses"
+    },
+    {
+      "shot_id": "04B",
+      "segment_id": "seg_04",
+      "role": "character_story",
+      "start_frame": 5709,
+      "end_frame": 5912,
+      "frame_count": 203,
+      "start_sec": 237.875,
+      "end_sec": 246.3333,
+      "duration_sec": 8.4583,
+      "explanatory_words": 0,
+      "description": "Lead farmer gestures toward flattened wheat field while holding account book"
+    },
+    {
+      "shot_id": "04C",
+      "segment_id": "seg_04",
+      "role": "animated_cutaway",
+      "start_frame": 5912,
+      "end_frame": 6115,
+      "frame_count": 203,
+      "start_sec": 246.3333,
+      "end_sec": 254.7917,
+      "duration_sec": 8.4583,
+      "explanatory_words": 0,
+      "description": "Illustrated petition envelope travels along dotted railway/postal line across Australia map"
+    },
+    {
+      "shot_id": "04D",
+      "segment_id": "seg_04",
+      "role": "character_comedy",
+      "start_frame": 6115,
+      "end_frame": 6318,
+      "frame_count": 203,
+      "start_sec": 254.7917,
+      "end_sec": 263.25,
+      "duration_sec": 8.4583,
+      "explanatory_words": 0,
+      "description": "Government official in round spectacles reads the settlers' request at organized desk"
+    },
+    {
+      "shot_id": "04E",
+      "segment_id": "seg_04",
+      "role": "character_comedy",
+      "start_frame": 6318,
+      "end_frame": 6521,
+      "frame_count": 203,
+      "start_sec": 263.25,
+      "end_sec": 271.7083,
+      "duration_sec": 8.4583,
+      "explanatory_words": 0,
+      "description": "Close-up: official's fountain pen hesitates thoughtfully above the document"
+    },
+    {
+      "shot_id": "04F",
+      "segment_id": "seg_04",
+      "role": "character_comedy",
+      "start_frame": 6521,
+      "end_frame": 6723,
+      "frame_count": 202,
+      "start_sec": 271.7083,
+      "end_sec": 280.125,
+      "duration_sec": 8.4167,
+      "explanatory_words": 0,
+      "description": "Official presses approval stamp onto the folder; tidy paperwork cooperates"
+    },
+    {
+      "shot_id": "04G",
+      "segment_id": "seg_04",
+      "role": "wide_environmental",
+      "start_frame": 6723,
+      "end_frame": 6925,
+      "frame_count": 202,
+      "start_sec": 280.125,
+      "end_sec": 288.5417,
+      "duration_sec": 8.4167,
+      "explanatory_words": 3,
+      "description": "1932 steam train pulls into Campion rural timber platform ('CAMPION, NOV 1932')"
+    },
+    {
+      "shot_id": "04H",
+      "segment_id": "seg_04",
+      "role": "character_story",
+      "start_frame": 6925,
+      "end_frame": 7127,
+      "frame_count": 202,
+      "start_sec": 288.5417,
+      "end_sec": 296.9583,
+      "duration_sec": 8.4167,
+      "explanatory_words": 0,
+      "description": "Major Meredith (upright bearing, clipboard) & perplexed Junior Soldier step onto platform"
+    },
+    {
+      "shot_id": "04I",
+      "segment_id": "seg_04",
+      "role": "character_story",
+      "start_frame": 7127,
+      "end_frame": 7329,
+      "frame_count": 202,
+      "start_sec": 296.9583,
+      "end_sec": 305.375,
+      "duration_sec": 8.4167,
+      "explanatory_words": 0,
+      "description": "Farmer greets Meredith on the platform with visible relief"
+    },
+    {
+      "shot_id": "04J",
+      "segment_id": "seg_04",
+      "role": "character_comedy",
+      "start_frame": 7329,
+      "end_frame": 7531,
+      "frame_count": 202,
+      "start_sec": 305.375,
+      "end_sec": 313.7917,
+      "duration_sec": 8.4167,
+      "explanatory_words": 0,
+      "description": "Wide hold: EMU_01 stands silently on the far ridge behind the station"
+    },
+    {
+      "shot_id": "05A",
+      "segment_id": "seg_05",
+      "role": "wide_environmental",
+      "start_frame": 7531,
+      "end_frame": 7744,
+      "frame_count": 213,
+      "start_sec": 313.7917,
+      "end_sec": 322.6667,
+      "duration_sec": 8.875,
+      "explanatory_words": 0,
+      "description": "Vast open Western Australian scrubland emphasizing immense scale of countryside"
+    },
+    {
+      "shot_id": "05B",
+      "segment_id": "seg_05",
+      "role": "character_story",
+      "start_frame": 7744,
+      "end_frame": 7957,
+      "frame_count": 213,
+      "start_sec": 322.6667,
+      "end_sec": 331.5417,
+      "duration_sec": 8.875,
+      "explanatory_words": 0,
+      "description": "Major Meredith studies the horizon calmly with his clipboard while Junior Soldier squints"
+    },
+    {
+      "shot_id": "05C",
+      "segment_id": "seg_05",
+      "role": "character_comedy",
+      "start_frame": 7957,
+      "end_frame": 8170,
+      "frame_count": 213,
+      "start_sec": 331.5417,
+      "end_sec": 340.4167,
+      "duration_sec": 8.875,
+      "explanatory_words": 0,
+      "description": "EMU_01 notices distant movement, lifts its head sharply above saltbush, and tilts head"
+    },
+    {
+      "shot_id": "05D",
+      "segment_id": "seg_05",
+      "role": "wide_environmental",
+      "start_frame": 8170,
+      "end_frame": 8383,
+      "frame_count": 213,
+      "start_sec": 340.4167,
+      "end_sec": 349.2917,
+      "duration_sec": 8.875,
+      "explanatory_words": 0,
+      "description": "Emus scatter naturally in varied directions across the plain — non-tactical wildlife motion"
+    },
+    {
+      "shot_id": "05E",
+      "segment_id": "seg_05",
+      "role": "character_comedy",
+      "start_frame": 8383,
+      "end_frame": 8596,
+      "frame_count": 213,
+      "start_sec": 349.2917,
+      "end_sec": 358.1667,
+      "duration_sec": 8.875,
+      "explanatory_words": 0,
+      "description": "Junior Soldier stares at the completely empty paddock and shoots a sideways glance at Meredith"
+    },
+    {
+      "shot_id": "05F",
+      "segment_id": "seg_05",
+      "role": "character_comedy",
+      "start_frame": 8596,
+      "end_frame": 8809,
+      "frame_count": 213,
+      "start_sec": 358.1667,
+      "end_sec": 367.0417,
+      "duration_sec": 8.875,
+      "explanatory_words": 0,
+      "description": "Period truck silhouette bounces awkwardly over uneven rutted dirt track while soldiers steady gear"
+    },
+    {
+      "shot_id": "05G",
+      "segment_id": "seg_05",
+      "role": "wide_environmental",
+      "start_frame": 8809,
+      "end_frame": 9022,
+      "frame_count": 213,
+      "start_sec": 367.0417,
+      "end_sec": 375.9167,
+      "duration_sec": 8.875,
+      "explanatory_words": 0,
+      "description": "Cut to an emu gliding effortlessly across the same rough scrub at high speed"
+    },
+    {
+      "shot_id": "05H",
+      "segment_id": "seg_05",
+      "role": "object_story",
+      "start_frame": 9022,
+      "end_frame": 9235,
+      "frame_count": 213,
+      "start_sec": 375.9167,
+      "end_sec": 384.7917,
+      "duration_sec": 8.875,
+      "explanatory_words": 0,
+      "description": "Neutral illustrated 1932 broadsheet pages stack up on a newspaper editor's desk"
+    },
+    {
+      "shot_id": "05I",
+      "segment_id": "seg_05",
+      "role": "character_comedy",
+      "start_frame": 9235,
+      "end_frame": 9447,
+      "frame_count": 212,
+      "start_sec": 384.7917,
+      "end_sec": 393.625,
+      "duration_sec": 8.8333,
+      "explanatory_words": 0,
+      "description": "On 'Continue being an emu': EMU_01 calmly pecks grass and blinks slowly"
+    },
+    {
+      "shot_id": "05J",
+      "segment_id": "seg_05",
+      "role": "character_comedy",
+      "start_frame": 9447,
+      "end_frame": 9659,
+      "frame_count": 212,
+      "start_sec": 393.625,
+      "end_sec": 402.4583,
+      "duration_sec": 8.8333,
+      "explanatory_words": 0,
+      "description": "On 'arrived with legs': close-up of EMU_01's three-toed feet stepping off, then wide walk-away"
+    },
+    {
+      "shot_id": "06A",
+      "segment_id": "seg_06",
+      "role": "character_comedy",
+      "start_frame": 9659,
+      "end_frame": 9859,
+      "frame_count": 200,
+      "start_sec": 402.4583,
+      "end_sec": 410.7917,
+      "duration_sec": 8.3333,
+      "explanatory_words": 0,
+      "description": "1930s newspaper editor at desk receives dispatch folder"
+    },
+    {
+      "shot_id": "06B",
+      "segment_id": "seg_06",
+      "role": "character_comedy",
+      "start_frame": 9859,
+      "end_frame": 10059,
+      "frame_count": 200,
+      "start_sec": 410.7917,
+      "end_sec": 419.125,
+      "duration_sec": 8.3333,
+      "explanatory_words": 0,
+      "description": "Editor raises one eyebrow and hands dispatch to an amused colleague"
+    },
+    {
+      "shot_id": "06C",
+      "segment_id": "seg_06",
+      "role": "object_story",
+      "start_frame": 10059,
+      "end_frame": 10259,
+      "frame_count": 200,
+      "start_sec": 419.125,
+      "end_sec": 427.4583,
+      "duration_sec": 8.3333,
+      "explanatory_words": 0,
+      "description": "Mechanical rotary printing press rollers spin fresh illustrated newsprint"
+    },
+    {
+      "shot_id": "06D",
+      "segment_id": "seg_06",
+      "role": "wide_environmental",
+      "start_frame": 10259,
+      "end_frame": 10459,
+      "frame_count": 200,
+      "start_sec": 427.4583,
+      "end_sec": 435.7917,
+      "duration_sec": 8.3333,
+      "explanatory_words": 0,
+      "description": "City street corner newsstand with passersby reading neutral 'WESTERN AUSTRALIA DISPATCH' sheets"
+    },
+    {
+      "shot_id": "06E",
+      "segment_id": "seg_06",
+      "role": "character_story",
+      "start_frame": 10459,
+      "end_frame": 10659,
+      "frame_count": 200,
+      "start_sec": 435.7917,
+      "end_sec": 444.125,
+      "duration_sec": 8.3333,
+      "explanatory_words": 0,
+      "description": "Illustrative 1932 hand-cranked tripod cinema camera panning toward empty dust cloud"
+    },
+    {
+      "shot_id": "06F",
+      "segment_id": "seg_06",
+      "role": "character_comedy",
+      "start_frame": 10659,
+      "end_frame": 10859,
+      "frame_count": 200,
+      "start_sec": 444.125,
+      "end_sec": 452.4583,
+      "duration_sec": 8.3333,
+      "explanatory_words": 0,
+      "description": "Parliamentary chamber benches with restrained smirks and raised eyebrows across the aisle"
+    },
+    {
+      "shot_id": "06G",
+      "segment_id": "seg_06",
+      "role": "animated_cutaway",
+      "start_frame": 10859,
+      "end_frame": 11059,
+      "frame_count": 200,
+      "start_sec": 452.4583,
+      "end_sec": 460.7917,
+      "duration_sec": 8.3333,
+      "explanatory_words": 2,
+      "description": "Clearly framed satirical editorial cartoon sketch on cream paper ('EDITORIAL CARTOON') of an emu beside a ribbon"
+    },
+    {
+      "shot_id": "06H",
+      "segment_id": "seg_06",
+      "role": "wide_environmental",
+      "start_frame": 11059,
+      "end_frame": 11259,
+      "frame_count": 200,
+      "start_sec": 460.7917,
+      "end_sec": 469.125,
+      "duration_sec": 8.3333,
+      "explanatory_words": 0,
+      "description": "Archival page turns cleanly back into warm Wheatbelt daylight reconstruction"
+    },
+    {
+      "shot_id": "06I",
+      "segment_id": "seg_06",
+      "role": "character_comedy",
+      "start_frame": 11259,
+      "end_frame": 11458,
+      "frame_count": 199,
+      "start_sec": 469.125,
+      "end_sec": 477.4167,
+      "duration_sec": 8.2917,
+      "explanatory_words": 0,
+      "description": "Actual EMU_01 stands in open paddock chewing grass, utterly indifferent to national fame"
+    },
+    {
+      "shot_id": "06J",
+      "segment_id": "seg_06",
+      "role": "character_story",
+      "start_frame": 11458,
+      "end_frame": 11657,
+      "frame_count": 199,
+      "start_sec": 477.4167,
+      "end_sec": 485.7083,
+      "duration_sec": 8.2917,
+      "explanatory_words": 0,
+      "description": "Farmer stands beside flattened wheat, opens account book, sighs, and closes it"
+    },
+    {
+      "shot_id": "07A",
+      "segment_id": "seg_07",
+      "role": "character_story",
+      "start_frame": 11657,
+      "end_frame": 11861,
+      "frame_count": 204,
+      "start_sec": 485.7083,
+      "end_sec": 494.2083,
+      "duration_sec": 8.5,
+      "explanatory_words": 0,
+      "description": "Concerned citizen in study reads broadsheet coverage with a serious expression"
+    },
+    {
+      "shot_id": "07B",
+      "segment_id": "seg_07",
+      "role": "object_story",
+      "start_frame": 11861,
+      "end_frame": 12065,
+      "frame_count": 204,
+      "start_sec": 494.2083,
+      "end_sec": 502.7083,
+      "duration_sec": 8.5,
+      "explanatory_words": 0,
+      "description": "Hand writing a formal letter of protest in fountain pen on cream stationery"
+    },
+    {
+      "shot_id": "07C",
+      "segment_id": "seg_07",
+      "role": "character_story",
+      "start_frame": 12065,
+      "end_frame": 12269,
+      "frame_count": 204,
+      "start_sec": 502.7083,
+      "end_sec": 511.2083,
+      "duration_sec": 8.5,
+      "explanatory_words": 0,
+      "description": "Farmer and partner stand sympathetically together inspecting damaged wheat rows"
+    },
+    {
+      "shot_id": "07D",
+      "segment_id": "seg_07",
+      "role": "character_comedy",
+      "start_frame": 12269,
+      "end_frame": 12473,
+      "frame_count": 204,
+      "start_sec": 511.2083,
+      "end_sec": 519.7083,
+      "duration_sec": 8.5,
+      "explanatory_words": 0,
+      "description": "Government official receives competing stacks of letters from left and right"
+    },
+    {
+      "shot_id": "07E",
+      "segment_id": "seg_07",
+      "role": "object_story",
+      "start_frame": 12473,
+      "end_frame": 12677,
+      "frame_count": 204,
+      "start_sec": 519.7083,
+      "end_sec": 528.2083,
+      "duration_sec": 8.5,
+      "explanatory_words": 0,
+      "description": "Folders and correspondence pile higher across the official's formerly tidy desk"
+    },
+    {
+      "shot_id": "07F",
+      "segment_id": "seg_07",
+      "role": "object_story",
+      "start_frame": 12677,
+      "end_frame": 12881,
+      "frame_count": 204,
+      "start_sec": 528.2083,
+      "end_sec": 536.7083,
+      "duration_sec": 8.5,
+      "explanatory_words": 2,
+      "description": "1932 wall calendar leaf turns cleanly from 'NOVEMBER' to 'DECEMBER'"
+    },
+    {
+      "shot_id": "07G",
+      "segment_id": "seg_07",
+      "role": "wide_environmental",
+      "start_frame": 12881,
+      "end_frame": 13085,
+      "frame_count": 204,
+      "start_sec": 536.7083,
+      "end_sec": 545.2083,
+      "duration_sec": 8.5,
+      "explanatory_words": 0,
+      "description": "Wide golden-brown paddock with distant emus still moving freely along horizon"
+    },
+    {
+      "shot_id": "07H",
+      "segment_id": "seg_07",
+      "role": "character_comedy",
+      "start_frame": 13085,
+      "end_frame": 13288,
+      "frame_count": 203,
+      "start_sec": 545.2083,
+      "end_sec": 553.6667,
+      "duration_sec": 8.4583,
+      "explanatory_words": 0,
+      "description": "Official adjusts round spectacles over an unfinished report folder"
+    },
+    {
+      "shot_id": "07I",
+      "segment_id": "seg_07",
+      "role": "character_story",
+      "start_frame": 13288,
+      "end_frame": 13491,
+      "frame_count": 203,
+      "start_sec": 553.6667,
+      "end_sec": 562.125,
+      "duration_sec": 8.4583,
+      "explanatory_words": 0,
+      "description": "Farmer quietly closes his small brown account book at dusk"
+    },
+    {
+      "shot_id": "08A",
+      "segment_id": "seg_08",
+      "role": "object_story",
+      "start_frame": 13491,
+      "end_frame": 13701,
+      "frame_count": 210,
+      "start_sec": 562.125,
+      "end_sec": 570.875,
+      "duration_sec": 8.75,
+      "explanatory_words": 2,
+      "description": "Wall calendar showing 'DECEMBER 1932' in restrained charcoal ink"
+    },
+    {
+      "shot_id": "08B",
+      "segment_id": "seg_08",
+      "role": "character_story",
+      "start_frame": 13701,
+      "end_frame": 13911,
+      "frame_count": 210,
+      "start_sec": 570.875,
+      "end_sec": 579.625,
+      "duration_sec": 8.75,
+      "explanatory_words": 0,
+      "description": "Major Meredith neatly closes his field notebook with composed military bearing"
+    },
+    {
+      "shot_id": "08C",
+      "segment_id": "seg_08",
+      "role": "wide_environmental",
+      "start_frame": 13911,
+      "end_frame": 14121,
+      "frame_count": 210,
+      "start_sec": 579.625,
+      "end_sec": 588.375,
+      "duration_sec": 8.75,
+      "explanatory_words": 0,
+      "description": "Military personnel board departing train/truck silhouette along Campion road"
+    },
+    {
+      "shot_id": "08D",
+      "segment_id": "seg_08",
+      "role": "character_story",
+      "start_frame": 14121,
+      "end_frame": 14331,
+      "frame_count": 210,
+      "start_sec": 588.375,
+      "end_sec": 597.125,
+      "duration_sec": 8.75,
+      "explanatory_words": 0,
+      "description": "Farmer watches distant emus still grazing across the horizon"
+    },
+    {
+      "shot_id": "08E",
+      "segment_id": "seg_08",
+      "role": "animated_cutaway",
+      "start_frame": 14331,
+      "end_frame": 14541,
+      "frame_count": 210,
+      "start_sec": 597.125,
+      "end_sec": 605.875,
+      "duration_sec": 8.75,
+      "explanatory_words": 2,
+      "description": "Clearly stylized sepia archival vignette ('IMAGINED METAPHOR'): long polished negotiating table"
+    },
+    {
+      "shot_id": "08F",
+      "segment_id": "seg_08",
+      "role": "character_comedy",
+      "start_frame": 14541,
+      "end_frame": 14751,
+      "frame_count": 210,
+      "start_sec": 605.875,
+      "end_sec": 614.625,
+      "duration_sec": 8.75,
+      "explanatory_words": 0,
+      "description": "Government official sits waiting patiently with treaty folder and fountain pen"
+    },
+    {
+      "shot_id": "08G",
+      "segment_id": "seg_08",
+      "role": "character_comedy",
+      "start_frame": 14751,
+      "end_frame": 14961,
+      "frame_count": 210,
+      "start_sec": 614.625,
+      "end_sec": 623.375,
+      "duration_sec": 8.75,
+      "explanatory_words": 0,
+      "description": "Cut to the completely empty wooden chair opposite him; clock ticks quietly"
+    },
+    {
+      "shot_id": "08H",
+      "segment_id": "seg_08",
+      "role": "character_comedy",
+      "start_frame": 14961,
+      "end_frame": 15171,
+      "frame_count": 210,
+      "start_sec": 623.375,
+      "end_sec": 632.125,
+      "duration_sec": 8.75,
+      "explanatory_words": 0,
+      "description": "Cut to open countryside: EMU_01 casually pecking seeds off dry red earth"
+    },
+    {
+      "shot_id": "08I",
+      "segment_id": "seg_08",
+      "role": "object_story",
+      "start_frame": 15171,
+      "end_frame": 15381,
+      "frame_count": 210,
+      "start_sec": 632.125,
+      "end_sec": 640.875,
+      "duration_sec": 8.75,
+      "explanatory_words": 4,
+      "description": "Cream archive folder on desk labeled 'THE GREAT EMU WAR'"
+    },
+    {
+      "shot_id": "09A",
+      "segment_id": "seg_09",
+      "role": "character_comedy",
+      "start_frame": 15381,
+      "end_frame": 15601,
+      "frame_count": 220,
+      "start_sec": 640.875,
+      "end_sec": 650.0417,
+      "duration_sec": 9.1667,
+      "explanatory_words": 0,
+      "description": "Government official's desk receives three successive request folders"
+    },
+    {
+      "shot_id": "09B",
+      "segment_id": "seg_09",
+      "role": "object_story",
+      "start_frame": 15601,
+      "end_frame": 15820,
+      "frame_count": 219,
+      "start_sec": 650.0417,
+      "end_sec": 659.1667,
+      "duration_sec": 9.125,
+      "explanatory_words": 3,
+      "description": "Three restrained archival date tabs appear sequentially: '1934 · 1943 · 1948'"
+    },
+    {
+      "shot_id": "09C",
+      "segment_id": "seg_09",
+      "role": "character_comedy",
+      "start_frame": 15820,
+      "end_frame": 16039,
+      "frame_count": 219,
+      "start_sec": 659.1667,
+      "end_sec": 668.2917,
+      "duration_sec": 9.125,
+      "explanatory_words": 0,
+      "description": "Official stamps each folder declined and sets it neatly aside"
+    },
+    {
+      "shot_id": "09D",
+      "segment_id": "seg_09",
+      "role": "character_story",
+      "start_frame": 16039,
+      "end_frame": 16258,
+      "frame_count": 219,
+      "start_sec": 668.2917,
+      "end_sec": 677.4167,
+      "duration_sec": 9.125,
+      "explanatory_words": 0,
+      "description": "Farmer setting sturdy taller jarrah posts and tensioned wire mesh along paddock boundary"
+    },
+    {
+      "shot_id": "09E",
+      "segment_id": "seg_09",
+      "role": "character_story",
+      "start_frame": 16258,
+      "end_frame": 16477,
+      "frame_count": 219,
+      "start_sec": 677.4167,
+      "end_sec": 686.5417,
+      "duration_sec": 9.125,
+      "explanatory_words": 0,
+      "description": "Close medium action: driving post & straining wire withplanted boot contact"
+    },
+    {
+      "shot_id": "09F",
+      "segment_id": "seg_09",
+      "role": "wide_environmental",
+      "start_frame": 16477,
+      "end_frame": 16696,
+      "frame_count": 219,
+      "start_sec": 686.5417,
+      "end_sec": 695.6667,
+      "duration_sec": 9.125,
+      "explanatory_words": 0,
+      "description": "Expansive wide view of the long fence line dividing golden wheat from eucalyptus bushland"
+    },
+    {
+      "shot_id": "09G",
+      "segment_id": "seg_09",
+      "role": "character_story",
+      "start_frame": 16696,
+      "end_frame": 16915,
+      "frame_count": 219,
+      "start_sec": 695.6667,
+      "end_sec": 704.7917,
+      "duration_sec": 9.125,
+      "explanatory_words": 0,
+      "description": "Farmer finishes tying off wire, lifts hat brim, and wipes his forehead"
+    },
+    {
+      "shot_id": "09H",
+      "segment_id": "seg_09",
+      "role": "character_comedy",
+      "start_frame": 16915,
+      "end_frame": 17134,
+      "frame_count": 219,
+      "start_sec": 704.7917,
+      "end_sec": 713.9167,
+      "duration_sec": 9.125,
+      "explanatory_words": 0,
+      "description": "EMU_01 strolls up calmly on the bushland side of the new fence"
+    },
+    {
+      "shot_id": "09I",
+      "segment_id": "seg_09",
+      "role": "character_comedy",
+      "start_frame": 17134,
+      "end_frame": 17353,
+      "frame_count": 219,
+      "start_sec": 713.9167,
+      "end_sec": 723.0417,
+      "duration_sec": 9.125,
+      "explanatory_words": 0,
+      "description": "Balanced two-shot across the fence: farmer eyes EMU_01; EMU_01 tilts head & blinks"
+    },
+    {
+      "shot_id": "09J",
+      "segment_id": "seg_09",
+      "role": "character_comedy",
+      "start_frame": 17353,
+      "end_frame": 17572,
+      "frame_count": 219,
+      "start_sec": 723.0417,
+      "end_sec": 732.1667,
+      "duration_sec": 9.125,
+      "explanatory_words": 0,
+      "description": "Still comedic hold across the fence as the 'treaty' line lands"
+    },
+    {
+      "shot_id": "10A",
+      "segment_id": "seg_10",
+      "role": "wide_environmental",
+      "start_frame": 17572,
+      "end_frame": 17816,
+      "frame_count": 244,
+      "start_sec": 732.1667,
+      "end_sec": 742.3333,
+      "duration_sec": 10.1667,
+      "explanatory_words": 0,
+      "description": "Emu standing dignified in warm open Australian eucalyptus bushland"
+    },
+    {
+      "shot_id": "10B",
+      "segment_id": "seg_10",
+      "role": "object_story",
+      "start_frame": 17816,
+      "end_frame": 18060,
+      "frame_count": 244,
+      "start_sec": 742.3333,
+      "end_sec": 752.5,
+      "duration_sec": 10.1667,
+      "explanatory_words": 0,
+      "description": "Accurate engraved archival illustration of the Australian coat of arms (kangaroo & emu flanking shield)"
+    },
+    {
+      "shot_id": "10C",
+      "segment_id": "seg_10",
+      "role": "character_story",
+      "start_frame": 18060,
+      "end_frame": 18304,
+      "frame_count": 244,
+      "start_sec": 752.5,
+      "end_sec": 762.6667,
+      "duration_sec": 10.1667,
+      "explanatory_words": 0,
+      "description": "Male emu settled patiently over dark green-teal eggs in a shallow ground nest"
+    },
+    {
+      "shot_id": "10D",
+      "segment_id": "seg_10",
+      "role": "character_story",
+      "start_frame": 18304,
+      "end_frame": 18548,
+      "frame_count": 244,
+      "start_sec": 762.6667,
+      "end_sec": 772.8333,
+      "duration_sec": 10.1667,
+      "explanatory_words": 0,
+      "description": "Small cream-and-brown longitudinally striped emu chicks pecking beside the nest"
+    },
+    {
+      "shot_id": "10E",
+      "segment_id": "seg_10",
+      "role": "wide_environmental",
+      "start_frame": 18548,
+      "end_frame": 18792,
+      "frame_count": 244,
+      "start_sec": 772.8333,
+      "end_sec": 783.0,
+      "duration_sec": 10.1667,
+      "explanatory_words": 0,
+      "description": "Father emu walking calmly across dry grass with three striped chicks trotting behind"
+    },
+    {
+      "shot_id": "10F",
+      "segment_id": "seg_10",
+      "role": "character_story",
+      "start_frame": 18792,
+      "end_frame": 19036,
+      "frame_count": 244,
+      "start_sec": 783.0,
+      "end_sec": 793.1667,
+      "duration_sec": 10.1667,
+      "explanatory_words": 0,
+      "description": "Fictional farmer standing beside his intact fence holding his closed account book"
+    },
+    {
+      "shot_id": "10G",
+      "segment_id": "seg_10",
+      "role": "character_comedy",
+      "start_frame": 19036,
+      "end_frame": 19280,
+      "frame_count": 244,
+      "start_sec": 793.1667,
+      "end_sec": 803.3333,
+      "duration_sec": 10.1667,
+      "explanatory_words": 0,
+      "description": "EMU_01 (recognizable asymmetrical head tuft) strolls peacefully past in background bush"
+    },
+    {
+      "shot_id": "10H",
+      "segment_id": "seg_10",
+      "role": "character_comedy",
+      "start_frame": 19280,
+      "end_frame": 19523,
+      "frame_count": 243,
+      "start_sec": 803.3333,
+      "end_sec": 813.4583,
+      "duration_sec": 10.125,
+      "explanatory_words": 0,
+      "description": "Farmer notices EMU_01, checks the sturdy fence wire, nods once, and returns to work"
+    },
+    {
+      "shot_id": "10I",
+      "segment_id": "seg_outro",
+      "role": "channel_branding",
+      "start_frame": 19523,
+      "end_frame": 19623,
+      "frame_count": 100,
+      "start_sec": 813.4583,
+      "end_sec": 817.625,
+      "duration_sec": 4.1667,
+      "explanatory_words": 0,
+      "description": "Fade into Paper Archive desk as Archive Entry 002 dossier closes"
+    },
+    {
+      "shot_id": "10J",
+      "segment_id": "seg_outro",
+      "role": "channel_branding",
+      "start_frame": 19623,
+      "end_frame": 19723,
+      "frame_count": 100,
+      "start_sec": 817.625,
+      "end_sec": 821.7917,
+      "duration_sec": 4.1667,
+      "explanatory_words": 4,
+      "description": "Restrained terracotta 'ARCHIVED' stamp lands on Archive Entry 002: The Great Emu War"
+    },
+    {
+      "shot_id": "10K",
+      "segment_id": "seg_outro",
+      "role": "channel_branding",
+      "start_frame": 19723,
+      "end_frame": 19823,
+      "frame_count": 100,
+      "start_sec": 821.7917,
+      "end_sec": 825.9583,
+      "duration_sec": 4.1667,
+      "explanatory_words": 0,
+      "description": "Unobstructed right-hand YouTube end-screen mounting mat held for Episode 001 link"
+    }
+  ],
+  "foley_cue_count": 42,
+  "shorts_audio": [
+    {
+      "episode_code": "EP002_S01",
+      "short_id": "short_01_war_with_birds",
+      "title": "Australia Actually Went to War With Birds",
+      "wav_path": "episodes/ep002_great_emu_war/audio/shorts/short_01_war_with_birds_48k.wav",
+      "frame_count": 710,
+      "duration_sec": 29.58,
+      "hook_start_sec": 0.16,
+      "word_count": 57,
+      "billable_characters": 397,
+      "loudness": {
+        "integrated_lufs": -16.12,
+        "true_peak_dbtp": -3.76,
+        "lra": 5.9
+      },
+      "cues": [
+        {
+          "start": 0.16,
+          "end": 3.478,
+          "text": "In nineteen thirty-two, Australia deployed members of its"
+        },
+        {
+          "start": 3.498,
+          "end": 6.836,
+          "text": "military to deal with approximately twenty thousand emus."
+        },
+        {
+          "start": 7.602,
+          "end": 11.062,
+          "text": "The birds had been damaging farmland in Western Australia."
+        },
+        {
+          "start": 11.577,
+          "end": 13.852,
+          "text": "The operation was unsuccessful."
+        },
+        {
+          "start": 14.444,
+          "end": 17.631,
+          "text": "The emus had no formal military training, no"
+        },
+        {
+          "start": 17.651,
+          "end": 21.259,
+          "text": "command structure, and no apparent understanding of the situation."
+        },
+        {
+          "start": 21.921,
+          "end": 24.803,
+          "text": "They did, however, have legs."
+        },
+        {
+          "start": 25.602,
+          "end": 28.4,
+          "text": "An advantage that proved remarkably useful."
+        }
+      ],
+      "visuals_summary": "Farmer discovers emus in golden wheat. Military personnel arrive at Campion. EMU_01 looks toward them, then casually walks away on long three-toed legs.",
+      "verified_claims": [
+        "CLM_01",
+        "CLM_02",
+        "CLM_07",
+        "CLM_10"
+      ]
+    },
+    {
+      "episode_code": "EP002_S02",
+      "short_id": "short_02_worst_customer",
+      "title": "The Emus Brought Uninvited Guests",
+      "wav_path": "episodes/ep002_great_emu_war/audio/shorts/short_02_worst_customer_48k.wav",
+      "frame_count": 581,
+      "duration_sec": 24.21,
+      "hook_start_sec": 0.16,
+      "word_count": 46,
+      "billable_characters": 325,
+      "loudness": {
+        "integrated_lufs": -16.25,
+        "true_peak_dbtp": -3.84,
+        "lra": 6.7
+      },
+      "cues": [
+        {
+          "start": 0.16,
+          "end": 3.004,
+          "text": "Imagine spending months growing wheat."
+        },
+        {
+          "start": 3.446,
+          "end": 5.202,
+          "text": "Then a large Australian bird"
+        },
+        {
+          "start": 5.222,
+          "end": 6.998,
+          "text": "arrives and begins eating it."
+        },
+        {
+          "start": 7.601,
+          "end": 10.902,
+          "text": "Unfortunately, the emus also damaged fences, creating"
+        },
+        {
+          "start": 10.922,
+          "end": 14.242,
+          "text": "openings through which rabbits could enter farmland."
+        },
+        {
+          "start": 14.938,
+          "end": 19.025,
+          "text": "The birds had inadvertently established a customer referral program."
+        },
+        {
+          "start": 19.977,
+          "end": 23.066,
+          "text": "The farmer had not authorized any such program."
+        }
+      ],
+      "visuals_summary": "Farmer admires ripened wheat. EMU_01 eats crop. Rabbit pauses and hops through broken fence wire; second rabbit follows. Farmer opens account book and quietly closes it.",
+      "verified_claims": [
+        "CLM_03",
+        "CLM_05"
+      ]
+    },
+    {
+      "episode_code": "EP002_S03",
+      "short_id": "short_03_unfair_advantage",
+      "title": "Never Underestimate an Emu",
+      "wav_path": "episodes/ep002_great_emu_war/audio/shorts/short_03_unfair_advantage_48k.wav",
+      "frame_count": 565,
+      "duration_sec": 23.54,
+      "hook_start_sec": 0.16,
+      "word_count": 47,
+      "billable_characters": 327,
+      "loudness": {
+        "integrated_lufs": -16.17,
+        "true_peak_dbtp": -3.74,
+        "lra": 7.3
+      },
+      "cues": [
+        {
+          "start": 0.16,
+          "end": 1.799,
+          "text": "Emus cannot fly."
+        },
+        {
+          "start": 1.833,
+          "end": 3.782,
+          "text": "They can, however, run at"
+        },
+        {
+          "start": 3.802,
+          "end": 5.771,
+          "text": "around fifty kilometres per hour."
+        },
+        {
+          "start": 6.578,
+          "end": 9.364,
+          "text": "That is approximately thirty-one miles per hour."
+        },
+        {
+          "start": 9.699,
+          "end": 12.437,
+          "text": "A surprisingly inconvenient speed for something resembling"
+        },
+        {
+          "start": 12.457,
+          "end": 15.608,
+          "text": "a feather duster mounted on two walking sticks."
+        },
+        {
+          "start": 16.723,
+          "end": 19.68,
+          "text": "In nineteen thirty-two, Australia discovered that"
+        },
+        {
+          "start": 19.7,
+          "end": 22.677,
+          "text": "those walking sticks were rather useful."
+        }
+      ],
+      "visuals_summary": "Full-body emu profile beside farmer, brief '50 km/h · 31 mph' gauge, smooth 24 fps running stride across scrub, farmer watching it disappear.",
+      "verified_claims": [
+        "CLM_04"
+      ]
+    },
+    {
+      "episode_code": "EP002_S04",
+      "short_id": "short_04_governments_solution",
+      "title": "Australia's Most Unusual Government Decision",
+      "wav_path": "episodes/ep002_great_emu_war/audio/shorts/short_04_governments_solution_48k.wav",
+      "frame_count": 514,
+      "duration_sec": 21.42,
+      "hook_start_sec": 0.16,
+      "word_count": 39,
+      "billable_characters": 294,
+      "loudness": {
+        "integrated_lufs": -16.13,
+        "true_peak_dbtp": -2.79,
+        "lra": 5.7
+      },
+      "cues": [
+        {
+          "start": 0.16,
+          "end": 3.642,
+          "text": "In nineteen thirty-two, Australian farmers were struggling with"
+        },
+        {
+          "start": 3.662,
+          "end": 7.602,
+          "text": "drought, low wheat prices, and emus damaging their crops."
+        },
+        {
+          "start": 8.206,
+          "end": 10.261,
+          "text": "They requested military assistance."
+        },
+        {
+          "start": 10.739,
+          "end": 12.213,
+          "text": "The government approved it."
+        },
+        {
+          "start": 13.008,
+          "end": 15.4,
+          "text": "The paperwork was presumably straightforward."
+        },
+        {
+          "start": 15.962,
+          "end": 20.297,
+          "text": "The paperwork, unlike the emus, was prepared to cooperate."
+        }
+      ],
+      "visuals_summary": "Farmer's account book at kitchen table. Government official hesitating then stamping approval on paperwork. EMU_01 calmly pecking wheat.",
+      "verified_claims": [
+        "CLM_03",
+        "CLM_06"
+      ]
+    },
+    {
+      "episode_code": "EP002_S05",
+      "short_id": "short_05_did_australia_lose",
+      "title": "Did Australia Really Lose the Emu War?",
+      "wav_path": "episodes/ep002_great_emu_war/audio/shorts/short_05_did_australia_lose_48k.wav",
+      "frame_count": 662,
+      "duration_sec": 27.58,
+      "hook_start_sec": 0.16,
+      "word_count": 54,
+      "billable_characters": 378,
+      "loudness": {
+        "integrated_lufs": -16.14,
+        "true_peak_dbtp": -3.47,
+        "lra": 5.4
+      },
+      "cues": [
+        {
+          "start": 0.16,
+          "end": 3.446,
+          "text": "Did Australia actually lose a war against emus?"
+        },
+        {
+          "start": 4.262,
+          "end": 6.653,
+          "text": "Strictly speaking, there was no formal war."
+        },
+        {
+          "start": 6.677,
+          "end": 9.248,
+          "text": "There was an unsuccessful military-assisted"
+        },
+        {
+          "start": 9.268,
+          "end": 12.378,
+          "text": "wildlife control operation in nineteen thirty-two."
+        },
+        {
+          "start": 13.075,
+          "end": 15.092,
+          "text": "The birds did not negotiate"
+        },
+        {
+          "start": 15.112,
+          "end": 17.556,
+          "text": "a settlement or demand territorial concessions."
+        },
+        {
+          "start": 18.671,
+          "end": 22.026,
+          "text": "No emu representative arrived to discuss the terms."
+        },
+        {
+          "start": 22.942,
+          "end": 26.471,
+          "text": "It is a disappointing omission from the historical record."
+        }
+      ],
+      "visuals_summary": "Archive Entry 002 folder. Clearly stylized satirical empty negotiating table with waiting official. Cut to EMU_01 pecking seeds in open paddock.",
+      "verified_claims": [
+        "CLM_10",
+        "CLM_11"
+      ]
+    },
+    {
+      "episode_code": "EP002_S06",
+      "short_id": "short_06_the_fence",
+      "title": "Australia Eventually Tried a Fence",
+      "wav_path": "episodes/ep002_great_emu_war/audio/shorts/short_06_the_fence_48k.wav",
+      "frame_count": 691,
+      "duration_sec": 28.79,
+      "hook_start_sec": 0.16,
+      "word_count": 49,
+      "billable_characters": 391,
+      "loudness": {
+        "integrated_lufs": -16.16,
+        "true_peak_dbtp": -2.92,
+        "lra": 3.5
+      },
+      "cues": [
+        {
+          "start": 0.16,
+          "end": 5.385,
+          "text": "After Australia's unusual military operation against emus, farmers requested further"
+        },
+        {
+          "start": 5.405,
+          "end": 10.649,
+          "text": "military assistance in nineteen thirty-four, nineteen forty-three, and nineteen forty-eight."
+        },
+        {
+          "start": 11.252,
+          "end": 12.692,
+          "text": "The government declined."
+        },
+        {
+          "start": 13.505,
+          "end": 17.557,
+          "text": "Improved fencing became an important alternative."
+        },
+        {
+          "start": 18.509,
+          "end": 20.707,
+          "text": "A fence has the advantage of"
+        },
+        {
+          "start": 20.727,
+          "end": 22.944,
+          "text": "not requiring the bird to cooperate."
+        },
+        {
+          "start": 23.732,
+          "end": 27.621,
+          "text": "It also generates considerably less embarrassing newspaper coverage."
+        }
+      ],
+      "visuals_summary": "Three dated requests (1934, 1943, 1948) declined at official's desk. Farmer builds sturdy fence. EMU_01 watches calmly from opposite side.",
+      "verified_claims": [
+        "CLM_12"
+      ]
+    },
+    {
+      "episode_code": "EP002_S07",
+      "short_id": "short_07_father_of_the_year",
+      "title": "The Surprisingly Wholesome Side of Emus",
+      "wav_path": "episodes/ep002_great_emu_war/audio/shorts/short_07_father_of_the_year_48k.wav",
+      "frame_count": 592,
+      "duration_sec": 24.67,
+      "hook_start_sec": 0.16,
+      "word_count": 53,
+      "billable_characters": 355,
+      "loudness": {
+        "integrated_lufs": -16.15,
+        "true_peak_dbtp": -3.53,
+        "lra": 6.9
+      },
+      "cues": [
+        {
+          "start": 0.16,
+          "end": 4.003,
+          "text": "Male emus incubate their eggs for approximately eight weeks."
+        },
+        {
+          "start": 4.607,
+          "end": 6.532,
+          "text": "They then look after their young"
+        },
+        {
+          "start": 6.552,
+          "end": 8.821,
+          "text": "as the chicks begin exploring their surroundings."
+        },
+        {
+          "start": 10.121,
+          "end": 13.211,
+          "text": "The bird famous for frustrating an Australian"
+        },
+        {
+          "start": 13.231,
+          "end": 16.786,
+          "text": "military operation is also a remarkably dedicated father."
+        },
+        {
+          "start": 17.529,
+          "end": 19.861,
+          "text": "I find this rather endearing."
+        },
+        {
+          "start": 19.884,
+          "end": 21.489,
+          "text": "The farmers of Western Australia"
+        },
+        {
+          "start": 21.509,
+          "end": 23.46,
+          "text": "may have reached a different assessment."
+        }
+      ],
+      "visuals_summary": "Male emu incubating dark green eggs on ground nest, striped chicks emerging, father walking with chicks, farmer's restrained side-eye by fence.",
+      "verified_claims": [
+        "CLM_14"
+      ]
+    },
+    {
+      "episode_code": "EP002_S08",
+      "short_id": "short_08_national_reputation",
+      "title": "Australia's Most Inconvenient National Symbol",
+      "wav_path": "episodes/ep002_great_emu_war/audio/shorts/short_08_national_reputation_48k.wav",
+      "frame_count": 612,
+      "duration_sec": 25.5,
+      "hook_start_sec": 0.16,
+      "word_count": 47,
+      "billable_characters": 343,
+      "loudness": {
+        "integrated_lufs": -16.15,
+        "true_peak_dbtp": -3.51,
+        "lra": 5.9
+      },
+      "cues": [
+        {
+          "start": 0.16,
+          "end": 2.038,
+          "text": "Australia's coat of arms features"
+        },
+        {
+          "start": 2.058,
+          "end": 3.956,
+          "text": "a kangaroo and an emu."
+        },
+        {
+          "start": 4.56,
+          "end": 7.546,
+          "text": "In nineteen thirty-two, the government authorized"
+        },
+        {
+          "start": 7.566,
+          "end": 11.073,
+          "text": "military assistance to control emus damaging farmland."
+        },
+        {
+          "start": 12.188,
+          "end": 14.324,
+          "text": "The operation was unsuccessful."
+        },
+        {
+          "start": 14.928,
+          "end": 17.412,
+          "text": "The emu remains a national symbol."
+        },
+        {
+          "start": 18.235,
+          "end": 21.269,
+          "text": "A rather distinguished position for something that"
+        },
+        {
+          "start": 21.289,
+          "end": 24.342,
+          "text": "caused the government so much administrative inconvenience."
+        }
+      ],
+      "visuals_summary": "Engraved Australian coat of arms illustration, government paperwork stack, natural non-anthropomorphic emu standing tall in Wheatbelt landscape.",
+      "verified_claims": [
+        "CLM_10",
+        "CLM_13"
+      ]
+    }
+  ]
+}

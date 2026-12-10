@@ -81,6 +81,37 @@ def _build_specimen_cards(artifact_id: str) -> Tuple[Image.Image, Image.Image]:
           <line x1="14" y1="182" x2="336" y2="182" stroke="{ink}" stroke-width="2.6"/>
         </svg>"""
         cap_a = "PLATE I · STONE BOLT-HOLE"
+    elif artifact_id == "emu_feather_and_ledger":
+        svg_a = f"""<svg xmlns="http://www.w3.org/2000/svg" width="350" height="240" viewBox="0 0 350 240">
+          {svg_shared_defs("cutout")}
+          <rect x="4" y="4" width="342" height="232" rx="4" fill="{PALETTE['parchment_ivory']}" stroke="{ink}" stroke-width="3.0"/>
+          <rect x="14" y="14" width="322" height="178" fill="{PALETTE['parchment_warm']}" stroke="{teal}" stroke-width="1.6"/>
+          <!-- Shaggy paired emu plume specimen + three-toed footprint -->
+          <path d="M 68 168 Q 112 96, 178 46" fill="none" stroke="#62594D" stroke-width="4.2" stroke-linecap="round"/>
+          {"".join(f'<path d="M {76 + k*9} {158 - k*10} Q {60 + k*8} {132 - k*9}, {84 + k*10} {116 - k*9}" fill="none" stroke="#62594D" stroke-width="2.2"/>' for k in range(10))}
+          {"".join(f'<path d="M {78 + k*9} {156 - k*10} Q {102 + k*9} {154 - k*9}, {116 + k*9} {136 - k*9}" fill="none" stroke="#77734E" stroke-width="2.2"/>' for k in range(10))}
+          <!-- Three forward-facing emu toes track -->
+          <path d="M 255 154 L 230 96 M 255 154 L 258 84 M 255 154 L 288 98" fill="none" stroke="{ink}" stroke-width="6.5" stroke-linecap="round"/>
+          <circle cx="255" cy="156" r="9" fill="{ink}"/>
+        </svg>"""
+        cap_a = "SPECIMEN · DROMAIUS PLUME"
+        svg_b = f"""<svg xmlns="http://www.w3.org/2000/svg" width="320" height="215" viewBox="0 0 320 215">
+          {svg_shared_defs("cutout")}
+          <rect x="4" y="4" width="312" height="207" rx="4" fill="{PALETTE['parchment_ivory']}" stroke="{ink}" stroke-width="3.0"/>
+          <rect x="14" y="14" width="292" height="154" fill="{PALETTE['parchment_light']}" stroke="{ink}" stroke-width="1.5"/>
+          <!-- Wheat stalk + farm account ledger + bent fence wire -->
+          <rect x="46" y="44" width="112" height="106" rx="4" fill="#B66D49" stroke="{ink}" stroke-width="2.8"/>
+          <line x1="62" y1="44" x2="62" y2="150" stroke="{ink}" stroke-width="2.4"/>
+          <rect x="76" y="66" width="66" height="26" fill="{PALETTE['parchment_ivory']}" stroke="{ink}" stroke-width="1.8"/>
+          <path d="M 212 152 Q 226 96, 248 42" fill="none" stroke="#C5A15A" stroke-width="4.0" stroke-linecap="round"/>
+          {"".join(f'<ellipse cx="{220 + j*4}" cy="{128 - j*13}" rx="9" ry="5" transform="rotate(-28 {220 + j*4} {128 - j*13})" fill="#C5A15A" stroke="{ink}" stroke-width="1.6"/>' for j in range(6))}
+        </svg>"""
+        cap_b = "CAMPION · WHEAT & LEDGER"
+        im_a = apply_paper_stock_grain(svg_to_rgba(svg_a, 350, 240), strength=11.0, seed=7312, laid_lines=True)
+        ImageDraw.Draw(im_a).text((22, 202), cap_a, fill=hex_to_rgb(ink), font=load_archive_font("mono_medium", 16))
+        im_b = apply_paper_stock_grain(svg_to_rgba(svg_b, 320, 215), strength=11.0, seed=7313, laid_lines=True)
+        ImageDraw.Draw(im_b).text((22, 178), cap_b, fill=hex_to_rgb(ink), font=load_archive_font("mono_medium", 15))
+        return im_a, im_b
     else:
         svg_a = f"""<svg xmlns="http://www.w3.org/2000/svg" width="350" height="240" viewBox="0 0 350 240">
           {svg_shared_defs("cutout")}
@@ -212,9 +243,10 @@ def render_archive_intro_frame(
         di = ImageDraw.Draw(id_card, "RGBA")
         di.rectangle([0, 0, ix1 - ix0 - 1, iy1 - iy0 - 1], outline=(*ink, alpha_id), width=3)
         di.rectangle([8, 8, ix1 - ix0 - 9, iy1 - iy0 - 9], outline=(*terra, alpha_id), width=2)
-        di.text((28, 24), f"ARCHIVE ENTRY {config.entry_code}", fill=(*teal, alpha_id), font=load_archive_font("mono_medium", 22))
-        di.text((28, 60), config.historical_subject.upper(), fill=(*ink, alpha_id), font=load_archive_font("sans_bold", 44))
-        di.text((30, 120), config.episode_title, fill=(*terra, alpha_id), font=load_archive_font("sans_medium", 21))
+        di.text((28, 28 if not config.episode_title else 24), f"ARCHIVE ENTRY {config.entry_code}", fill=(*teal, alpha_id), font=load_archive_font("mono_medium", 22))
+        di.text((28, 72 if not config.episode_title else 60), config.historical_subject.upper(), fill=(*ink, alpha_id), font=load_archive_font("sans_bold", 44))
+        if config.episode_title:
+            di.text((30, 120), config.episode_title, fill=(*terra, alpha_id), font=load_archive_font("sans_medium", 21))
         if u_id > 0.65:
             _draw_wax_seal(di, ix1 - ix0 - 78, (iy1 - iy0) // 2, 46, config.entry_code)
         canvas.alpha_composite(id_card, (ix0, iy0))
@@ -337,8 +369,16 @@ def render_archive_outro_frame(
         dc.text((52, 68), "HUMANS, APPARENTLY", fill=(*ink, t_alpha), font=load_archive_font("sans_bold", 34))
         dc.line([(52, 118), (cov_w - 52, 118)], fill=(*ink, t_alpha), width=3)
         dc.text((52, 136), f"ARCHIVE ENTRY {config.entry_code}", fill=(*teal, t_alpha), font=load_archive_font("mono_medium", 23))
-        dc.text((52, 174), config.historical_subject.upper(), fill=(*ink, t_alpha), font=load_archive_font("sans_bold", 40))
-        dc.text((52, 232), config.episode_title, fill=(*ink, int(t_alpha * 0.85)), font=load_archive_font("sans_medium", 17))
+        subj_up = config.historical_subject.upper()
+        f_subj = load_archive_font("sans_bold", 40)
+        for cand_pt in (40, 36, 32, 28):
+            f_try = load_archive_font("sans_bold", cand_pt)
+            if dc.textbbox((0, 0), subj_up, font=f_try)[2] <= max(200, cov_w - 104):
+                f_subj = f_try
+                break
+        dc.text((52, 174), subj_up, fill=(*ink, t_alpha), font=f_subj)
+        if config.episode_title:
+            dc.text((52, 232), config.episode_title, fill=(*ink, int(t_alpha * 0.85)), font=load_archive_font("sans_medium", 17))
         _draw_wax_seal(dc, cov_w // 2, 430, 54, config.entry_code)
         dc.text((52, dy1 - dy0 - 82), "HUMANITY REMAINS UNDER OBSERVATION", fill=(*teal, t_alpha), font=load_archive_font("mono_medium", 16))
 

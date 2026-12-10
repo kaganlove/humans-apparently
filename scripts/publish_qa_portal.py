@@ -44,7 +44,11 @@ def scan_directory_for_secrets(portal_dir: Path) -> list[str]:
     return hits
 
 
-def stage_qa_repo(target_dir: Path, push: bool = False) -> dict:
+def stage_qa_repo(
+    target_dir: Path,
+    push: bool = False,
+    commit_message: str = "Publish Archive Entry 002: The Great Emu War QA Dashboard (ep002.html + index.html, 8 vertical 1080x1920 Shorts, preserved Ep001 pages)",
+) -> dict:
     portal_dir = PROJECT_ROOT / "review_portal"
     if not (portal_dir / "index.html").exists():
         raise RuntimeError("review_portal/index.html missing; run build_review.py first.")
@@ -101,11 +105,24 @@ def stage_qa_repo(target_dir: Path, push: bool = False) -> dict:
         else:
             shutil.copy2(item, dst)
 
+    pushed, push_note = _commit_and_push_qa(target_dir, push=push, commit_message=commit_message)
+    return {
+        "secret_scan_passed": True,
+        "staged_repo_path": str(target_dir),
+        "remote_url": QA_REPO_URL,
+        "expected_pages_url": QA_PUBLIC_URL,
+        "stable_endpoints_verified": stable_endpoints,
+        "pushed": pushed,
+        "note": push_note,
+    }
+
+
+def _commit_and_push_qa(target_dir: Path, push: bool, commit_message: str) -> tuple[bool, str]:
     subprocess.run(["git", "add", "."], cwd=str(target_dir), check=True)
     status = subprocess.check_output(["git", "status", "--porcelain"], cwd=str(target_dir), text=True).strip()
     if status:
         subprocess.run(
-            ["git", "commit", "-m", "Publish Official Channel Launch & Episode 001 Publication Dashboard (launch.html + index.html, 3 vertical 1080x1920 Shorts, preserved v7_3..v4)"],
+            ["git", "commit", "-m", commit_message],
             cwd=str(target_dir),
             check=True,
         )
@@ -119,28 +136,23 @@ def stage_qa_repo(target_dir: Path, push: bool = False) -> dict:
             push_note = f"Pushed to {QA_REPO_URL} -> {QA_PUBLIC_URL}"
         else:
             push_note = f"Push blocked pending GitHub auth/repo creation: {proc.stderr.strip()[:200]}"
-
-    return {
-        "secret_scan_passed": True,
-        "staged_repo_path": str(target_dir),
-        "remote_url": QA_REPO_URL,
-        "expected_pages_url": QA_PUBLIC_URL,
-        "stable_endpoints_verified": stable_endpoints,
-        "pushed": pushed,
-        "note": push_note,
-    }
+    return pushed, push_note
 
 
 def main() -> int:
     sibling_qa = PROJECT_ROOT.parent / "humans-apparently-qa"
     default_qa = str(sibling_qa)
     parser = argparse.ArgumentParser(description="Secret-scan and stage/publish humans-apparently-qa GitHub Pages repo.")
-    parser.add_argument("--episode", default="ep001_derinkuyu")
+    parser.add_argument("--episode", default="ep002_great_emu_war")
     parser.add_argument("--target-dir", default=default_qa)
     parser.add_argument("--push", action="store_true")
+    parser.add_argument(
+        "--message",
+        default="Publish Archive Entry 002: The Great Emu War QA Dashboard (ep002.html + index.html, 8 vertical 1080x1920 Shorts, preserved Ep001 pages)",
+    )
     args = parser.parse_args()
 
-    res = stage_qa_repo(Path(args.target_dir), push=args.push)
+    res = stage_qa_repo(Path(args.target_dir), push=args.push, commit_message=args.message)
     import json
     print(json.dumps(res, indent=2))
     return 0

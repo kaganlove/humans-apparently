@@ -382,3 +382,71 @@ def test_chaos_engine_isolated_queue_and_channel_guard(tmp_path):
     assert v2["verified"] is True
     assert v2["approved_queued_count"] == 7
     assert v2["staged_awaiting_approval_count"] == 0
+
+
+def test_ep002_great_emu_war_assets_foley_and_deliverables():
+    """Verify Archive Entry 002 Paper Archive character/emu rigs, procedural Wheatbelt foley, and deliverables."""
+    import json
+    import numpy as np
+    from src.audio.ep002_foley import mix_ep002_foley_cues, synth_emu_low_drum_boom
+    from src.paper_archive.branding import ArchiveBrandingConfig, render_archive_intro_frame
+    from src.paper_archive.ep002_assets import (
+        EP002_PALETTE,
+        build_ep002_environment,
+        render_australian_coat_of_arms,
+        render_emu,
+        render_emu_chick,
+        render_ep002_human,
+        render_rabbit,
+    )
+
+    root = Path(__file__).resolve().parent.parent
+
+    # 1. Verify Episode 002 palette & non-anthropomorphic EMU_01 vs regular flock emu distinction
+    for key in ("wheat_gold", "australian_earth", "dry_eucalyptus", "dusty_olive", "emu_plumage", "parchment", "archive_teal", "charcoal"):
+        assert EP002_PALETTE[key].startswith("#") and len(EP002_PALETTE[key]) == 7
+
+    emu01 = render_emu(height_px=280, facing=1, is_emu01=True, pose_mode="stand")
+    emu_flock = render_emu(height_px=280, facing=1, is_emu01=False, pose_mode="stand")
+    assert emu01.mode == "RGBA" and emu01.height == 280
+    assert emu01.tobytes() != emu_flock.tobytes()  # Asymmetrical crown tuft distinguishes EMU_01
+
+    for role in ("farmer", "farmer_partner", "major_meredith", "junior_soldier", "gov_official"):
+        spr = render_ep002_human(role=role, height_px=260, prop="account_book_open" if role == "farmer" else "none")
+        assert spr.mode == "RGBA" and spr.height == 260
+
+    assert render_emu_chick(height_px=95).height == 95
+    assert render_rabbit(height_px=85).height == 85
+    assert render_australian_coat_of_arms(width_px=420).width == 420
+    assert build_ep002_environment("wheatfield_golden").size == (2240, 1260)
+
+    # 2. Verify 01H intro card omits extra title line when episode_title=""
+    cfg002 = ArchiveBrandingConfig(
+        entry_number=2,
+        entry_code="002",
+        entry_spoken_word="two",
+        episode_title="",
+        historical_subject="THE GREAT EMU WAR",
+        artifact_id="emu_feather_and_ledger",
+    )
+    f_intro = render_archive_intro_frame(0.75, cfg002)
+    assert f_intro.size == (1920, 1080)
+
+    # 3. Verify NaN-free procedural Wheatbelt & low-drum emu foley
+    boom = synth_emu_low_drum_boom("double_drum")
+    assert boom.shape[1] == 2 and not np.isnan(boom).any()
+    bed, log = mix_ep002_foley_cues(4.0, [
+        (0.5, "emu_boom", {"seed": 1}),
+        (1.2, "printing_press", {"dur": 1.2, "seed": 2}),
+        (2.6, "fence_tap", {"seed": 3}),
+    ])
+    assert bed.shape[1] == 2 and not np.isnan(bed).any() and len(log) == 3
+
+    # 4. If full Episode 002 timeline & QA report have been generated, verify invariants
+    ep2_dir = root / "episodes" / "ep002_great_emu_war"
+    if (ep2_dir / "qa_report.json").exists():
+        qa = json.loads((ep2_dir / "qa_report.json").read_text())
+        assert qa["overall_quality_score"] >= 85.0
+        assert qa["critical_defect_count"] == 0
+        assert qa["publication_ready"] is True
+        assert qa["auto_published_to_youtube"] is False

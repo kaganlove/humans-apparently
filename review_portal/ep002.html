@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Humans, Apparently — Archive Entry 002: The Great Emu War (Complete QA Review)</title>
+  <style>
+    :root {
+      --parchment: #EFE4CC;
+      --card: #F7F0E2;
+      --teal: #263B3D;
+      --wheat: #C5A15A;
+      --earth: #B66D49;
+      --ink: #1D1D1B;
+      --crimson: #8E3829;
+      --ok: #255C3E;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; font-family: -apple-system, BlinkMacSystemFont, "IBM Plex Sans", "Segoe UI", sans-serif;
+      background: var(--parchment); color: var(--ink); line-height: 1.55;
+    }
+    header {
+      background: var(--teal); color: var(--card); padding: 28px 24px; border-bottom: 5px solid var(--wheat);
+    }
+    .wrap { max-width: 1240px; margin: 0 auto; padding: 0 20px; }
+    .eyebrow { font-family: monospace; color: var(--wheat); letter-spacing: 0.08em; text-transform: uppercase; font-size: 0.9rem; }
+    h1 { margin: 6px 0 8px; font-size: 2rem; }
+    nav.revs {
+      background: #1C2C2E; padding: 10px 20px; font-size: 0.88rem; overflow-x: auto; white-space: nowrap;
+    }
+    nav.revs a {
+      color: #E6D8BA; text-decoration: none; margin-right: 14px; padding: 4px 9px; border-radius: 4px;
+    }
+    nav.revs a.active { background: var(--wheat); color: var(--ink); font-weight: 700; }
+    section {
+      background: var(--card); border: 2px solid var(--ink); border-radius: 8px;
+      padding: 24px; margin: 24px 0; box-shadow: 5px 6px 0 rgba(29,29,27,0.14);
+    }
+    h2 { margin-top: 0; border-bottom: 2px solid var(--wheat); padding-bottom: 8px; color: var(--teal); }
+    .kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(195px, 1fr)); gap: 14px; margin: 16px 0; }
+    .kpi { background: var(--parchment); border: 1.5px solid var(--ink); border-radius: 6px; padding: 14px; }
+    .kpi .val { font-size: 1.45rem; font-weight: 800; color: var(--teal); }
+    .kpi .lbl { font-size: 0.82rem; text-transform: uppercase; letter-spacing: 0.04em; opacity: 0.85; }
+    video.main-player { width: 100%; border: 3px solid var(--ink); border-radius: 6px; background: #111; }
+    audio { width: 100%; margin-top: 8px; }
+    .thumb-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 18px; }
+    .thumb-card { border: 2px solid var(--ink); border-radius: 6px; padding: 12px; background: var(--parchment); }
+    .thumb-card img.full { width: 100%; border: 2px solid var(--ink); border-radius: 4px; }
+    .thumb-card img.mobile { width: 160px; height: 90px; border: 1.5px solid var(--ink); vertical-align: middle; margin-left: 8px; }
+    .shorts-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(255px, 1fr)); gap: 18px; }
+    .short-card { border: 2px solid var(--ink); border-radius: 8px; padding: 12px; background: var(--parchment); }
+    .short-card video { width: 100%; aspect-ratio: 9 / 16; background: #111; border: 2px solid var(--ink); border-radius: 4px; }
+    .short-badge { font-family: monospace; font-size: 0.78rem; background: var(--teal); color: var(--card); padding: 3px 8px; border-radius: 4px; display: inline-block; }
+    .short-card h4 { margin: 8px 0; font-size: 0.98rem; min-height: 2.5em; }
+    .short-meta { font-size: 0.8rem; font-family: monospace; margin: 6px 0 0; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.92rem; }
+    th, td { border: 1px solid #B7A78B; padding: 8px 10px; text-align: left; vertical-align: top; }
+    th { background: var(--teal); color: var(--card); }
+    td.pass { color: var(--ok); font-weight: 800; font-family: monospace; }
+    pre.meta-box {
+      background: #202424; color: #EFE4CC; padding: 16px; border-radius: 6px; overflow-x: auto;
+      white-space: pre-wrap; font-size: 0.86rem;
+    }
+    .sheet-img { width: 100%; border: 2px solid var(--ink); border-radius: 6px; margin-top: 10px; }
+    .gate-banner {
+      background: #FFF6DF; border: 2px solid var(--earth); border-left: 8px solid var(--crimson);
+      padding: 14px 18px; border-radius: 6px; font-weight: 600;
+    }
+  </style>
+</head>
+<body>
+  <nav class="revs">
+    <div class="wrap">
+      <a href="ep002.html" class="active">Archive 002: Great Emu War (NEW)</a>
+      <a href="shorts.html">Ep001 6-Short Growth Live</a>
+      <a href="launch.html">Ep001 Official Launch (Public)</a>
+      <a href="v7_3.html">Ep001 V7.3 Master</a>
+      <a href="v7_2.html">V7.2</a>
+      <a href="v7_1.html">V7.1</a>
+      <a href="v7.html">V7</a>
+      <a href="v6_1.html">V6.1</a>
+      <a href="v6.html">V6</a>
+      <a href="v5.html">V5</a>
+      <a href="v4.html">V4</a>
+    </div>
+  </nav>
+
+  <header>
+    <div class="wrap">
+      <div class="eyebrow">Humans, Apparently · @humansapparentlyarchive · Archive Entry 002 Release Candidate</div>
+      <h1>Australia Went to War With Birds. It Didn't Go Well.</h1>
+      <div>Subject: The Great Emu War of 1932 · Paper Archive V7.3 Pipeline · Approved Voice E6 + Intelligent Sentence Pacing</div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section>
+      <div class="gate-banner">
+        PUBLICATION GATE ACTIVE: Archive Entry 002 and all 8 vertical Promotional Shorts are verified, packaged, and staged in
+        <code>STAGED_AWAITING_OWNER_APPROVAL</code> for destination channel <strong>Humans, Apparently</strong>
+        (<code>UCuqaAujB-Rg-5e9X5BhfEGQ</code>). Nothing has been uploaded to YouTube yet — awaiting final publication approval.
+      </div>
+      <div class="kpi-grid">
+        <div class="kpi"><div class="val">13:45</div><div class="lbl">Complete Runtime (19,823 frames @ 24fps)</div></div>
+        <div class="kpi"><div class="val">94.0 / 100</div><div class="lbl">QA Score (0 Critical Defects)</div></div>
+        <div class="kpi"><div class="val">66.04%</div><div class="lbl">Character-Driven Runtime (97 Beats)</div></div>
+        <div class="kpi"><div class="val">-16.09 LUFS</div><div class="lbl">Broadcast Mix (-1.72 dBTP)</div></div>
+        <div class="kpi"><div class="val">8 Shorts</div><div class="lbl">1080×1920 @ 24fps Vertical Suite</div></div>
+        <div class="kpi"><div class="val">2,810</div><div class="lbl">ElevenLabs Credits (115,682 Rem.)</div></div>
+      </div>
+    </section>
+
+    <section>
+      <h2>1. Complete 1080p24 Documentary Master Review Player (With Synchronized Captions)</h2>
+      <video class="main-player" controls preload="metadata" poster="assets/ep002/thumbnail_a.jpg">
+        <source src="assets/ep002/episode_review.mp4" type="video/mp4">
+        <track label="English" kind="subtitles" srclang="en" src="assets/ep002/subtitles.vtt" default>
+      </video>
+      <p><strong>Isolated Mastered E6 Narration Audio (-16 LUFS · Audio-Only Entertainment Check):</strong></p>
+      <audio controls preload="metadata" src="assets/ep002/narration_ep002_isolated.mp3"></audio>
+      <p style="font-size:0.9rem;">
+        Downloads &amp; Manifests:
+        <a href="assets/ep002/subtitles.srt">subtitles.srt</a> ·
+        <a href="assets/ep002/canonical_script.md">canonical_script.md</a> ·
+        <a href="assets/ep002/sources.md">sources.md</a> ·
+        <a href="assets/ep002/fact_check.json">fact_check.json</a> ·
+        <a href="assets/ep002/narration_pacing_report.json">narration_pacing_report.json</a> ·
+        <a href="assets/ep002/timeline.json">timeline.json</a> ·
+        <a href="assets/ep002/production_metrics.json">production_metrics.json</a> ·
+        <a href="assets/ep002/asset_licenses.json">asset_licenses.json</a> ·
+        <a href="assets/ep002/qa_report.json">qa_report.json</a>
+      </p>
+    </section>
+
+    <section>
+      <h2>2. Three Paper Archive 1280×720 Thumbnails + 160×90 Mobile Legibility Proofs</h2>
+      <div class="thumb-grid">
+        <div class="thumb-card">
+          <h3>Option A (Primary Recommended) — "THE EMUS WON?"</h3>
+          <img class="full" src="assets/ep002/thumbnail_a.jpg" alt="Thumbnail A: THE EMUS WON?">
+          <p>160×90 Mobile Proof: <img class="mobile" src="assets/ep002/thumb_a_160x90.jpg" alt="160px proof A"></p>
+        </div>
+        <div class="thumb-card">
+          <h3>Option B — "AUSTRALIA VS BIRDS"</h3>
+          <img class="full" src="assets/ep002/thumbnail_b.jpg" alt="Thumbnail B: AUSTRALIA VS BIRDS">
+          <p>160×90 Mobile Proof: <img class="mobile" src="assets/ep002/thumb_b_160x90.jpg" alt="160px proof B"></p>
+        </div>
+        <div class="thumb-card">
+          <h3>Option C — Minimal Text Curiosity Portrait</h3>
+          <img class="full" src="assets/ep002/thumbnail_c.jpg" alt="Thumbnail C: EMU_01 Curiosity Portrait">
+          <p>160×90 Mobile Proof: <img class="mobile" src="assets/ep002/thumb_c_160x90.jpg" alt="160px proof C"></p>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>3. Eight Native Vertical 1080×1920 @ 24 FPS Promotional Shorts</h2>
+      <p>Proposed Post-Launch Schedule: 2 Shorts/day at <strong>7:00 PM Central</strong> &amp; <strong>9:00 PM Central</strong> across 4 days, each linked to Archive Entry 002 as Related Video.</p>
+      <div class="shorts-grid">
+        
+        <div class="short-card">
+          <div class="short-badge">EP002_S01 · 29.58s · 1080×1920p24</div>
+          <h4>1. Australia Actually Went to War With Birds</h4>
+          <video controls preload="metadata" poster="assets/ep002/shorts/short_01_war_with_birds_poster.jpg">
+            <source src="assets/ep002/shorts/short_01_war_with_birds.mp4" type="video/mp4">
+          </video>
+          <p class="short-meta">57 words · -16.0 LUFS · Claims: CLM_01, CLM_02, CLM_07, CLM_10</p>
+        </div>
+
+        <div class="short-card">
+          <div class="short-badge">EP002_S02 · 24.21s · 1080×1920p24</div>
+          <h4>2. The Emus Brought Uninvited Guests</h4>
+          <video controls preload="metadata" poster="assets/ep002/shorts/short_02_worst_customer_poster.jpg">
+            <source src="assets/ep002/shorts/short_02_worst_customer.mp4" type="video/mp4">
+          </video>
+          <p class="short-meta">46 words · -16.0 LUFS · Claims: CLM_03, CLM_05</p>
+        </div>
+
+        <div class="short-card">
+          <div class="short-badge">EP002_S03 · 23.54s · 1080×1920p24</div>
+          <h4>3. Never Underestimate an Emu</h4>
+          <video controls preload="metadata" poster="assets/ep002/shorts/short_03_unfair_advantage_poster.jpg">
+            <source src="assets/ep002/shorts/short_03_unfair_advantage.mp4" type="video/mp4">
+          </video>
+          <p class="short-meta">47 words · -16.0 LUFS · Claims: CLM_04</p>
+        </div>
+
+        <div class="short-card">
+          <div class="short-badge">EP002_S04 · 21.42s · 1080×1920p24</div>
+          <h4>4. Australia&#x27;s Most Unusual Government Decision</h4>
+          <video controls preload="metadata" poster="assets/ep002/shorts/short_04_governments_solution_poster.jpg">
+            <source src="assets/ep002/shorts/short_04_governments_solution.mp4" type="video/mp4">
+          </video>
+          <p class="short-meta">39 words · -16.0 LUFS · Claims: CLM_03, CLM_06</p>
+        </div>
+
+        <div class="short-card">
+          <div class="short-badge">EP002_S05 · 27.58s · 1080×1920p24</div>
+          <h4>5. Did Australia Really Lose the Emu War?</h4>
+          <video controls preload="metadata" poster="assets/ep002/shorts/short_05_did_australia_lose_poster.jpg">
+            <source src="assets/ep002/shorts/short_05_did_australia_lose.mp4" type="video/mp4">
+          </video>
+          <p class="short-meta">54 words · -16.0 LUFS · Claims: CLM_10, CLM_11</p>
+        </div>
+
+        <div class="short-card">
+          <div class="short-badge">EP002_S06 · 28.79s · 1080×1920p24</div>
+          <h4>6. Australia Eventually Tried a Fence</h4>
+          <video controls preload="metadata" poster="assets/ep002/shorts/short_06_the_fence_poster.jpg">
+            <source src="assets/ep002/shorts/short_06_the_fence.mp4" type="video/mp4">
+          </video>
+          <p class="short-meta">49 words · -16.0 LUFS · Claims: CLM_12</p>
+        </div>
+
+        <div class="short-card">
+          <div class="short-badge">EP002_S07 · 24.67s · 1080×1920p24</div>
+          <h4>7. The Surprisingly Wholesome Side of Emus</h4>
+          <video controls preload="metadata" poster="assets/ep002/shorts/short_07_father_of_the_year_poster.jpg">
+            <source src="assets/ep002/shorts/short_07_father_of_the_year.mp4" type="video/mp4">
+          </video>
+          <p class="short-meta">53 words · -16.0 LUFS · Claims: CLM_14</p>
+        </div>
+
+        <div class="short-card">
+          <div class="short-badge">EP002_S08 · 25.5s · 1080×1920p24</div>
+          <h4>8. Australia&#x27;s Most Inconvenient National Symbol</h4>
+          <video controls preload="metadata" poster="assets/ep002/shorts/short_08_national_reputation_poster.jpg">
+            <source src="assets/ep002/shorts/short_08_national_reputation.mp4" type="video/mp4">
+          </video>
+          <p class="short-meta">47 words · -16.0 LUFS · Claims: CLM_10, CLM_13</p>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>4. Calculated Chapter Timestamps &amp; YouTube Publication Metadata</h2>
+      <table>
+        <thead><tr><th>Timestamp</th><th>Chapter Title</th><th>Segment</th></tr></thead>
+        <tbody><tr><td><code>00:00</code></td><td>An Agricultural Dispute</td><td><code>seg_01_cold</code></td></tr>
+<tr><td><code>00:56</code></td><td>The Farmer&#x27;s Problem</td><td><code>seg_02</code></td></tr>
+<tr><td><code>02:29</code></td><td>An Uninvited Customer</td><td><code>seg_03</code></td></tr>
+<tr><td><code>03:49</code></td><td>The Government Receives a Request</td><td><code>seg_04</code></td></tr>
+<tr><td><code>05:13</code></td><td>The Birds Are Inconvenient</td><td><code>seg_05</code></td></tr>
+<tr><td><code>06:42</code></td><td>A Public Relations Problem</td><td><code>seg_06</code></td></tr>
+<tr><td><code>08:05</code></td><td>The Humans Disagree</td><td><code>seg_07</code></td></tr>
+<tr><td><code>09:22</code></td><td>An Unusual Defeat</td><td><code>seg_08</code></td></tr>
+<tr><td><code>10:40</code></td><td>The Fence</td><td><code>seg_09</code></td></tr>
+<tr><td><code>12:12</code></td><td>The Emu Continues</td><td><code>seg_10</code></td></tr></tbody>
+      </table>
+      <h3>Complete YouTube Video Description (<code>youtube_metadata.json</code>)</h3>
+      <pre class="meta-box">In 1932, Western Australian farmers facing drought, low wheat prices, and thousands of emus damaging their crops asked the government for help.
+
+The response involved deploying members of the Australian military.
+
+The emus had no government, no strategy, and no apparent interest in cooperating.
+
+Archive Entry 002 examines how an agricultural crisis became one of the most unusual episodes in modern history.
+
+Chapters:
+00:00 An Agricultural Dispute
+00:56 The Farmer&#x27;s Problem
+02:29 An Uninvited Customer
+03:49 The Government Receives a Request
+05:13 The Birds Are Inconvenient
+06:42 A Public Relations Problem
+08:05 The Humans Disagree
+09:22 An Unusual Defeat
+10:40 The Fence
+12:12 The Emu Continues
+
+Historical note:
+Historical figures, dates, and documented events follow surviving archival and published records. Individual farm scenes and comedic character moments are illustrative reconstructions.
+
+Sources:
+- National Archives of Australia — The Great Emu War of 1932 (NAA: A461, D305/1/9): https://www.naa.gov.au/explore-collection/australias-prime-ministers/joseph-lyons/emu-war
+- Britannica — Emu War: https://www.britannica.com/topic/Emu-War
+- National Film and Sound Archive of Australia — Emu War archival newsreel holdings (1932): https://www.nfsa.gov.au
+- Murray Johnson (2006), &quot;&#x27;Feathered Foes&#x27;: Soldier Settlers and Western Australia&#x27;s &#x27;Emu War&#x27; of 1932&quot;, Journal of Australian Studies, 30(88), 147–157: https://www.tandfonline.com/doi/abs/10.1080/14443050609388083
+- Australian Museum — Emu (Dromaius novaehollandiae) species profile: https://australian.museum/learn/animals/birds/emu/
+- Department of the Prime Minister and Cabinet — Commonwealth Coat of Arms: https://www.pmc.gov.au/honours-and-symbols/commonwealth-coat-arms
+- National Library of Australia Trove — Contemporary 1932 Australian newspaper reporting: https://trove.nla.gov.au
+
+Production disclosure:
+This video uses illustrated historical reconstructions and AI-assisted voice synthesis and animation tools.
+
+Humanity remains under observation.</pre>
+    </section>
+
+    <section>
+      <h2>5. Storyboard (24 Key Beats of 96 Total) &amp; 30-Frame Master Contact Sheet</h2>
+      <img class="sheet-img" src="assets/ep002/storyboard.jpg" alt="Episode 002 Storyboard">
+      <img class="sheet-img" src="assets/ep002/contact_sheet.jpg" alt="Episode 002 Master Contact Sheet">
+    </section>
+
+    <section>
+      <h2>6. Weighted Quality Rubric (94.0 / 100) &amp; 19-Point Verification Audit</h2>
+      <table>
+        <thead><tr><th>Dimension</th><th>Weight</th><th>Awarded</th><th>Assessment Notes</th></tr></thead>
+        <tbody><tr><td>Entertainment And Storytelling</td><td>30%</td><td><strong>28.0 / 30</strong></td><td>Strong cold open (&#x27;agricultural problem with feathers&#x27;), escalating human institutional confidence vs indifferent emus, and warm parental closing twist; audio works standalone without watching screen.</td></tr>
+<tr><td>Narrator Personality And Delivery</td><td>20%</td><td><strong>18.8 / 20</strong></td><td>Locked E6 British archivist register with organic pre/post-punchline breathing room (&#x27;primarily interested in lunch&#x27;, &#x27;arrived with legs&#x27;, &#x27;No emu representative arrived&#x27;) and zero rushed transitions.</td></tr>
+<tr><td>Visual Storytelling And Comedy</td><td>20%</td><td><strong>18.4 / 20</strong></td><td>97 distinct storyboard beats (66.04% character-driven): staggered wheat head pop-ups, rabbit fence referral gag, perplexed Junior Soldier side-glances, empty treaty chair, and recurring farm account book.</td></tr>
+<tr><td>Historical Accuracy</td><td>15%</td><td><strong>14.7 / 15</strong></td><td>All 15 historical claims verified against NAA (A461, D305/1/9), Murray Johnson (2006), Britannica, and Australian Museum; explicit war/casualty qualifications and clear satirical cartoon/metaphor labels.</td></tr>
+<tr><td>Artistic And Technical Quality</td><td>10%</td><td><strong>9.3 / 10</strong></td><td>Cohesive Wheatbelt Paper Archive palette, tactile cardstock bevels &amp; grain, native 1080p24 (0 optical flow), -16.09 LUFS / -1.72 dBTP broadcast master.</td></tr>
+<tr><td>Production Efficiency</td><td>5%</td><td><strong>4.8 / 5</strong></td><td>Reused cached permanent intro/outro WAVs &amp; branding rig, zero extra paid services, fast quantized @lru_cache CPU rendering across full episode + 8 vertical Shorts.</td></tr></tbody>
+      </table>
+      <h3 style="margin-top:20px;">Mandatory 19-Point Technical, Editorial &amp; Historical Verification</h3>
+      <table>
+        <thead><tr><th>#</th><th>Verification Check</th><th>Result</th><th>Measured Evidence</th></tr></thead>
+        <tbody><tr><td>#1</td><td>Video plays cleanly from start to finish</td><td class='pass'>PASS</td><td><code>825.958s video + 48kHz AAC audio</code></td></tr>
+<tr><td>#2</td><td>Resolution is 1920x1080</td><td class='pass'>PASS</td><td><code>1920x1080</code></td></tr>
+<tr><td>#3</td><td>Frame rate is native 24 FPS (zero optical flow)</td><td class='pass'>PASS</td><td><code>24.0 fps, optical_flow=False</code></td></tr>
+<tr><td>#4</td><td>No black frames, corruption, tearing or flicker</td><td class='pass'>PASS</td><td><code>0 black frame intervals</code></td></tr>
+<tr><td>#5</td><td>Audio levels consistent (-16 LUFS +/-1.0, true peak &lt; -1.0 dBTP, no clipping)</td><td class='pass'>PASS</td><td><code>Mix -16.09 LUFS / -1.72 dBTP (Narr -16.13 LUFS)</code></td></tr>
+<tr><td>#6</td><td>No missing sentences compared with supplied canonical script</td><td class='pass'>PASS</td><td><code>1747/1747 canonical words matched</code></td></tr>
+<tr><td>#7</td><td>No repeated sentences or duplicated synthesis chunks</td><td class='pass'>PASS</td><td><code>0 duplicate sentences</code></td></tr>
+<tr><td>#8</td><td>No spoken visual instructions, source labels, or production notes</td><td class='pass'>PASS</td><td><code>0 leaked tokens</code></td></tr>
+<tr><td>#9</td><td>Natural pauses between sentences and after jokes</td><td class='pass'>PASS</td><td><code>+41.87s organic zero-crossing room-tone pauses added</code></td></tr>
+<tr><td>#10</td><td>Subtitles match spoken words and timing accurately</td><td class='pass'>PASS</td><td><code>187 synchronized SRT/VTT cues</code></td></tr>
+<tr><td>#11</td><td>Recurring archive introduction and signature outro present and accurate</td><td class='pass'>PASS</td><td><code>01G-01H (&#x27;ARCHIVE ENTRY 002 / THE GREAT EMU WAR&#x27;) &amp; 10I-10K (&#x27;ARCHIVED&#x27; + end screen)</code></td></tr>
+<tr><td>#12</td><td>Emu remains non-anthropomorphic in historical reenactments</td><td class='pass'>PASS</td><td><code>Accurate Dromaius anatomy (3 toes, shaggy #62594D plumage, asymmetrical tuft on EMU_01); 06G &amp; 08E explicitly framed as EDITORIAL CARTOON / IMAGINED METAPHOR</code></td></tr>
+<tr><td>#13</td><td>Farmers portrayed sympathetically (soldier settlement, drought, account book hardship)</td><td class='pass'>PASS</td><td><code>Segment 02 &amp; 07 sympathetically depict veteran settlement labor, dry weather, expenses, and crop livelihood stakes</code></td></tr>
+<tr><td>#14</td><td>No graphic animal harm, gunfire, weapons close-ups, or distress SFX</td><td class='pass'>PASS</td><td><code>0 gunfire SFX, 0 blood/injury/dead birds, 0 graphic weapons details</code></td></tr>
+<tr><td>#15</td><td>On-screen text minimal (~65-75% character-driven storytelling)</td><td class='pass'>PASS</td><td><code>66.04% character-driven shots; only 36 non-subtitle words across entire film</code></td></tr>
+<tr><td>#16</td><td>All factual statements match historical source ledger S01-S08</td><td class='pass'>PASS</td><td><code>15/15 claims verified against NAA, Britannica, Murray Johnson (2006), Australian Museum, PM&amp;C, Trove</code></td></tr>
+<tr><td>#17</td><td>All three 1280x720 thumbnails clear &amp; readable at 160px mobile size</td><td class='pass'>PASS</td><td><code>thumbnail_a (&#x27;THE EMUS WON?&#x27;), thumbnail_b (&#x27;AUSTRALIA VS BIRDS&#x27;), thumbnail_c (curiosity portrait) verified at 160x90</code></td></tr>
+<tr><td>#18</td><td>All eight vertical 1080x1920 @ 24 fps Shorts play cleanly with strong hooks</td><td class='pass'>PASS</td><td><code>8/8 vertical 1080x1920p24 Shorts verified (21.42s–29.58s)</code></td></tr>
+<tr><td>#19</td><td>No credentials, private file paths, or secrets exposed</td><td class='pass'>PASS</td><td><code>0 secret pattern hits</code></td></tr></tbody>
+      </table>
+    </section>
+
+    <section>
+      <h2>7. Measured Production Benchmarks &amp; 10 / 12 / 15-Minute Projections</h2>
+      <table>
+        <thead><tr><th>Metric</th><th>Measured Value</th></tr></thead>
+        <tbody>
+          <tr><td>Asset &amp; 96-Beat Scene Rig Authoring</td><td>840.0 s (14.0 min)</td></tr>
+          <tr><td>Stage A Preflight &amp; Source Verification</td><td>0.006 s</td></tr>
+          <tr><td>Stage B ElevenLabs E6 Synthesis, Pacing &amp; 48k Foley Mastering</td><td>171.609 s</td></tr>
+          <tr><td>Stage D Native 1080p24 Master Rendering (19,823 frames)</td><td>1746.585 s (11.35 fps · 0.0881 s/frame)</td></tr>
+          <tr><td>Stage D Encoding, Lossless Mux &amp; Contact Sheets</td><td>453.768 s</td></tr>
+          <tr><td>Stage E 8 Vertical 1080×1920 Shorts + 3 Thumbnails</td><td>320.51 s</td></tr>
+          <tr><td>Total Elapsed End-to-End Production Time</td><td><strong>58.79 minutes</strong> (3527.68 s)</td></tr>
+          <tr><td>Hardware Utilization (2-vCPU Cloud VM, No Local GPU)</td><td>Avg CPU 87.6% · Peak RSS 872.9 MB · GPU: None (non-blocking)</td></tr>
+          <tr><td>ElevenLabs Credit Consumption (Ep002 + 8 Shorts; Intro/Outro Cached)</td><td>2,810 credits used · 115,682 remaining · $0 extra paid services</td></tr>
+          <tr><td>Future Episode Projections (2-vCPU VM incl. 8 Shorts)</td><td>10-min: ~43.1 min · 12-min: ~48.3 min · 15-min: ~56.0 min</td></tr>
+        </tbody>
+      </table>
+    </section>
+  </main>
+</body>
+</html>

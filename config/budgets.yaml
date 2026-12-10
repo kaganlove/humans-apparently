@@ -1,13 +1,13 @@
 elevenlabs:
-  intended_plan: "Starter ($6/mo standard, $1 first-month promo; 30,000 shared credits/mo, commercial license included)"
+  intended_plan: "Creator Tier (131,000 included monthly credits, commercial license active; zero overage or extra paid services allowed)"
   credits_per_char_multilingual_v2: 1.0
   credits_per_char_flash_v2_5: 0.5
   api_list_price_per_1k_chars_usd: 0.08
-  max_pilot_credits: 15000
+  max_pilot_credits: 60000
   allocations:
     auditions_max_credits: 5000
-    full_narration_target_credits: 5000
-    revisions_contingency_credits: 5000
+    full_narration_target_credits: 45000
+    revisions_contingency_credits: 10000
   hard_stop_on_budget_exceed: true
   max_retries_paid_request: 2
   backoff_seconds: [1.5, 4.0]

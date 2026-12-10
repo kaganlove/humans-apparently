@@ -1,0 +1,78 @@
+{
+  "episode_id": "ep002_great_emu_war",
+  "archive_entry": "002",
+  "measured_at": "2026-12-10T17:53:41.564495+00:00",
+  "episode_runtime_sec": 825.9583,
+  "episode_runtime_mmss": "13:45",
+  "total_frames_1080p24": 19823,
+  "shorts_produced": 8,
+  "shorts_total_frames_1080x1920": 4927,
+  "timings_seconds": {
+    "asset_and_scene_rig_development_sec": 840.0,
+    "stage_a_preflight_and_fact_check_sec": 0.006,
+    "stage_b_elevenlabs_synthesis_and_intelligent_pacing_sec": 171.609,
+    "stage_d_1080p24_master_rendering_sec": 1746.585,
+    "stage_d_encoding_mux_and_sheets_sec": 453.768,
+    "stage_e_8_vertical_shorts_and_3_thumbnails_sec": 320.51,
+    "total_elapsed_production_time_sec": 3527.68,
+    "total_elapsed_production_time_minutes": 58.79
+  },
+  "frame_and_hardware_performance": {
+    "host_environment": "Dedicated Ubuntu 24.04 Linux Cloud VM (2 vCPU cores, 0 local discrete GPU)",
+    "cpu_cores_available": 2,
+    "gpu_utilization_pct": null,
+    "gpu_note": "No discrete GPU attached to cloud VM; CPU-native Paper Archive pipeline required 0 GPU assistance.",
+    "avg_cpu_utilization_pct": 87.6,
+    "peak_ram_rss_mb": 872.9,
+    "average_seconds_per_frame_1080p24": 0.0881,
+    "effective_render_fps_1080p24": 11.35
+  },
+  "narration_and_credit_accounting": {
+    "main_episode_words": 1739,
+    "shorts_8_words": 392,
+    "reused_cached_intro_and_outro_credits_saved": 161,
+    "actual_elevenlabs_credits_consumed_ep002_plus_8_shorts": 2810,
+    "remaining_elevenlabs_account_credits": 115682,
+    "additional_paid_services_cost_usd": 0.0
+  },
+  "human_and_agent_involvement": {
+    "human_interventions_during_build": 0,
+    "human_action_remaining": "Final review of ep002.html and explicit authorization to publish to YouTube",
+    "antigravity_quota_consumption": "Not programmatically exposed inside VM environment variables or procfs; completed in a single continuous autonomous build turn."
+  },
+  "comparison_against_episode_001_v7_3": {
+    "ep001_v7_3_runtime_mmss": "05:12",
+    "ep002_runtime_mmss": "13:45",
+    "runtime_scale_factor": 2.64,
+    "ep001_v7_3_storyboard_shots": 24,
+    "ep002_storyboard_beats": 97,
+    "ep001_shorts_batch": 6,
+    "ep002_shorts_batch": 8,
+    "ep001_avg_sec_per_frame": 0.036,
+    "ep002_avg_sec_per_frame": 0.0881,
+    "efficiency_finding": "Episode 002 expanded visual density to 97 distinct animated beats (~13.8 min) plus 8 native vertical 1080x1920 Shorts while maintaining 11.35 fps (0.0881s/frame) on 2 CPU cores via quantized @lru_cache sprite reuse."
+  },
+  "future_episode_projections": {
+    "10_minute_episode": {
+      "target_episode_minutes": 10,
+      "frames_at_24fps": 14400,
+      "projected_2core_cpu_render_minutes": 21.1,
+      "projected_total_pipeline_minutes_incl_8_shorts": 43.1,
+      "projected_elevenlabs_credits_with_cached_intro_outro": 8990
+    },
+    "12_minute_episode": {
+      "target_episode_minutes": 12,
+      "frames_at_24fps": 17280,
+      "projected_2core_cpu_render_minutes": 25.4,
+      "projected_total_pipeline_minutes_incl_8_shorts": 48.3,
+      "projected_elevenlabs_credits_with_cached_intro_outro": 10788
+    },
+    "15_minute_episode": {
+      "target_episode_minutes": 15,
+      "frames_at_24fps": 21600,
+      "projected_2core_cpu_render_minutes": 31.7,
+      "projected_total_pipeline_minutes_incl_8_shorts": 56.0,
+      "projected_elevenlabs_credits_with_cached_intro_outro": 13485
+    }
+  }
+}

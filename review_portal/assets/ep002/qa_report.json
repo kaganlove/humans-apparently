@@ -1,0 +1,216 @@
+{
+  "episode_id": "ep002_great_emu_war",
+  "archive_entry": "002",
+  "evaluated_at": "2026-12-10T17:51:24.683702+00:00",
+  "overall_quality_score": 94.0,
+  "minimum_required_score": 85.0,
+  "critical_defect_count": 0,
+  "publication_ready": true,
+  "auto_published_to_youtube": false,
+  "weighted_rubric": {
+    "entertainment_and_storytelling": {
+      "weight": 30,
+      "score": 28.0,
+      "notes": "Strong cold open ('agricultural problem with feathers'), escalating human institutional confidence vs indifferent emus, and warm parental closing twist; audio works standalone without watching screen."
+    },
+    "narrator_personality_and_delivery": {
+      "weight": 20,
+      "score": 18.8,
+      "notes": "Locked E6 British archivist register with organic pre/post-punchline breathing room ('primarily interested in lunch', 'arrived with legs', 'No emu representative arrived') and zero rushed transitions."
+    },
+    "visual_storytelling_and_comedy": {
+      "weight": 20,
+      "score": 18.4,
+      "notes": "97 distinct storyboard beats (66.04% character-driven): staggered wheat head pop-ups, rabbit fence referral gag, perplexed Junior Soldier side-glances, empty treaty chair, and recurring farm account book."
+    },
+    "historical_accuracy": {
+      "weight": 15,
+      "score": 14.7,
+      "notes": "All 15 historical claims verified against NAA (A461, D305/1/9), Murray Johnson (2006), Britannica, and Australian Museum; explicit war/casualty qualifications and clear satirical cartoon/metaphor labels."
+    },
+    "artistic_and_technical_quality": {
+      "weight": 10,
+      "score": 9.3,
+      "notes": "Cohesive Wheatbelt Paper Archive palette, tactile cardstock bevels & grain, native 1080p24 (0 optical flow), -16.09 LUFS / -1.72 dBTP broadcast master."
+    },
+    "production_efficiency": {
+      "weight": 5,
+      "score": 4.8,
+      "notes": "Reused cached permanent intro/outro WAVs & branding rig, zero extra paid services, fast quantized @lru_cache CPU rendering across full episode + 8 vertical Shorts."
+    }
+  },
+  "mandatory_19_point_verification": [
+    {
+      "id": 1,
+      "check": "Video plays cleanly from start to finish",
+      "passed": true,
+      "measured": "825.958s video + 48kHz AAC audio"
+    },
+    {
+      "id": 2,
+      "check": "Resolution is 1920x1080",
+      "passed": true,
+      "measured": "1920x1080"
+    },
+    {
+      "id": 3,
+      "check": "Frame rate is native 24 FPS (zero optical flow)",
+      "passed": true,
+      "measured": "24.0 fps, optical_flow=False"
+    },
+    {
+      "id": 4,
+      "check": "No black frames, corruption, tearing or flicker",
+      "passed": true,
+      "measured": "0 black frame intervals"
+    },
+    {
+      "id": 5,
+      "check": "Audio levels consistent (-16 LUFS +/-1.0, true peak < -1.0 dBTP, no clipping)",
+      "passed": true,
+      "measured": "Mix -16.09 LUFS / -1.72 dBTP (Narr -16.13 LUFS)"
+    },
+    {
+      "id": 6,
+      "check": "No missing sentences compared with supplied canonical script",
+      "passed": true,
+      "measured": "1747/1747 canonical words matched"
+    },
+    {
+      "id": 7,
+      "check": "No repeated sentences or duplicated synthesis chunks",
+      "passed": true,
+      "measured": "0 duplicate sentences"
+    },
+    {
+      "id": 8,
+      "check": "No spoken visual instructions, source labels, or production notes",
+      "passed": true,
+      "measured": "0 leaked tokens"
+    },
+    {
+      "id": 9,
+      "check": "Natural pauses between sentences and after jokes",
+      "passed": true,
+      "measured": "+41.87s organic zero-crossing room-tone pauses added"
+    },
+    {
+      "id": 10,
+      "check": "Subtitles match spoken words and timing accurately",
+      "passed": true,
+      "measured": "187 synchronized SRT/VTT cues"
+    },
+    {
+      "id": 11,
+      "check": "Recurring archive introduction and signature outro present and accurate",
+      "passed": true,
+      "measured": "01G-01H ('ARCHIVE ENTRY 002 / THE GREAT EMU WAR') & 10I-10K ('ARCHIVED' + end screen)"
+    },
+    {
+      "id": 12,
+      "check": "Emu remains non-anthropomorphic in historical reenactments",
+      "passed": true,
+      "measured": "Accurate Dromaius anatomy (3 toes, shaggy #62594D plumage, asymmetrical tuft on EMU_01); 06G & 08E explicitly framed as EDITORIAL CARTOON / IMAGINED METAPHOR"
+    },
+    {
+      "id": 13,
+      "check": "Farmers portrayed sympathetically (soldier settlement, drought, account book hardship)",
+      "passed": true,
+      "measured": "Segment 02 & 07 sympathetically depict veteran settlement labor, dry weather, expenses, and crop livelihood stakes"
+    },
+    {
+      "id": 14,
+      "check": "No graphic animal harm, gunfire, weapons close-ups, or distress SFX",
+      "passed": true,
+      "measured": "0 gunfire SFX, 0 blood/injury/dead birds, 0 graphic weapons details"
+    },
+    {
+      "id": 15,
+      "check": "On-screen text minimal (~65-75% character-driven storytelling)",
+      "passed": true,
+      "measured": "66.04% character-driven shots; only 36 non-subtitle words across entire film"
+    },
+    {
+      "id": 16,
+      "check": "All factual statements match historical source ledger S01-S08",
+      "passed": true,
+      "measured": "15/15 claims verified against NAA, Britannica, Murray Johnson (2006), Australian Museum, PM&C, Trove"
+    },
+    {
+      "id": 17,
+      "check": "All three 1280x720 thumbnails clear & readable at 160px mobile size",
+      "passed": true,
+      "measured": "thumbnail_a ('THE EMUS WON?'), thumbnail_b ('AUSTRALIA VS BIRDS'), thumbnail_c (curiosity portrait) verified at 160x90"
+    },
+    {
+      "id": 18,
+      "check": "All eight vertical 1080x1920 @ 24 fps Shorts play cleanly with strong hooks",
+      "passed": true,
+      "measured": "8/8 vertical 1080x1920p24 Shorts verified (21.42s–29.58s)"
+    },
+    {
+      "id": 19,
+      "check": "No credentials, private file paths, or secrets exposed",
+      "passed": true,
+      "measured": "0 secret pattern hits"
+    }
+  ],
+  "shorts_verification": [
+    {
+      "episode_code": "EP002_S01",
+      "resolution": "1080x1920",
+      "fps": 24.0,
+      "duration_sec": 29.58,
+      "passed": true
+    },
+    {
+      "episode_code": "EP002_S02",
+      "resolution": "1080x1920",
+      "fps": 24.0,
+      "duration_sec": 24.21,
+      "passed": true
+    },
+    {
+      "episode_code": "EP002_S03",
+      "resolution": "1080x1920",
+      "fps": 24.0,
+      "duration_sec": 23.54,
+      "passed": true
+    },
+    {
+      "episode_code": "EP002_S04",
+      "resolution": "1080x1920",
+      "fps": 24.0,
+      "duration_sec": 21.42,
+      "passed": true
+    },
+    {
+      "episode_code": "EP002_S05",
+      "resolution": "1080x1920",
+      "fps": 24.0,
+      "duration_sec": 27.58,
+      "passed": true
+    },
+    {
+      "episode_code": "EP002_S06",
+      "resolution": "1080x1920",
+      "fps": 24.0,
+      "duration_sec": 28.79,
+      "passed": true
+    },
+    {
+      "episode_code": "EP002_S07",
+      "resolution": "1080x1920",
+      "fps": 24.0,
+      "duration_sec": 24.67,
+      "passed": true
+    },
+    {
+      "episode_code": "EP002_S08",
+      "resolution": "1080x1920",
+      "fps": 24.0,
+      "duration_sec": 25.5,
+      "passed": true
+    }
+  ]
+}

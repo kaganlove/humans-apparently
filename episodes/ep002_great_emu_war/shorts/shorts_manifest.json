@@ -1,0 +1,249 @@
+{
+  "episode_id": "ep002_great_emu_war",
+  "archive_entry": "002",
+  "generated_at": "2026-12-10T17:46:52.253912+00:00",
+  "count": 8,
+  "recommended_cadence": "2 Shorts per day over 4 days (7:00 PM Central & 9:00 PM Central) following Episode 002 public release",
+  "related_video_action": "Attach Episode 002 ('Australia Went to War With Birds. It Didn't Go Well.') as Related Video in YouTube Studio",
+  "shorts": [
+    {
+      "episode_code": "EP002_S01",
+      "short_id": "short_01_war_with_birds",
+      "title": "Australia Actually Went to War With Birds",
+      "description": "Australia Actually Went to War With Birds\n\nFrom Archive Entry 002: The Great Emu War — watch the full animated historical comedy documentary ('Australia Went to War With Birds. It Didn't Go Well.') on @humansapparentlyarchive.\n\nIllustrated historical reconstruction · AI-assisted narration & animation.\nHumanity remains under observation.",
+      "mp4_path": "episodes/ep002_great_emu_war/shorts/short_01_war_with_birds.mp4",
+      "poster_path": "episodes/ep002_great_emu_war/shorts/short_01_war_with_birds_poster.jpg",
+      "wav_path": "episodes/ep002_great_emu_war/audio/shorts/short_01_war_with_birds_48k.wav",
+      "resolution": [
+        1080,
+        1920
+      ],
+      "fps": 24,
+      "frame_count": 710,
+      "duration_sec": 29.58,
+      "hook_start_sec": 0.16,
+      "word_count": 57,
+      "loudness": {
+        "integrated_lufs": -16.12,
+        "true_peak_dbtp": -3.76,
+        "lra": 5.9
+      },
+      "verified_claims": [
+        "CLM_01",
+        "CLM_02",
+        "CLM_07",
+        "CLM_10"
+      ],
+      "related_episode": "Archive Entry 002 — Australia Went to War With Birds. It Didn't Go Well.",
+      "render_wall_sec": 47.44,
+      "file_size_mb": 4.83
+    },
+    {
+      "episode_code": "EP002_S02",
+      "short_id": "short_02_worst_customer",
+      "title": "The Emus Brought Uninvited Guests",
+      "description": "The Emus Brought Uninvited Guests\n\nFrom Archive Entry 002: The Great Emu War — watch the full animated historical comedy documentary ('Australia Went to War With Birds. It Didn't Go Well.') on @humansapparentlyarchive.\n\nIllustrated historical reconstruction · AI-assisted narration & animation.\nHumanity remains under observation.",
+      "mp4_path": "episodes/ep002_great_emu_war/shorts/short_02_worst_customer.mp4",
+      "poster_path": "episodes/ep002_great_emu_war/shorts/short_02_worst_customer_poster.jpg",
+      "wav_path": "episodes/ep002_great_emu_war/audio/shorts/short_02_worst_customer_48k.wav",
+      "resolution": [
+        1080,
+        1920
+      ],
+      "fps": 24,
+      "frame_count": 581,
+      "duration_sec": 24.21,
+      "hook_start_sec": 0.16,
+      "word_count": 46,
+      "loudness": {
+        "integrated_lufs": -16.25,
+        "true_peak_dbtp": -3.84,
+        "lra": 6.7
+      },
+      "verified_claims": [
+        "CLM_03",
+        "CLM_05"
+      ],
+      "related_episode": "Archive Entry 002 — Australia Went to War With Birds. It Didn't Go Well.",
+      "render_wall_sec": 44.93,
+      "file_size_mb": 4.02
+    },
+    {
+      "episode_code": "EP002_S03",
+      "short_id": "short_03_unfair_advantage",
+      "title": "Never Underestimate an Emu",
+      "description": "Never Underestimate an Emu\n\nFrom Archive Entry 002: The Great Emu War — watch the full animated historical comedy documentary ('Australia Went to War With Birds. It Didn't Go Well.') on @humansapparentlyarchive.\n\nIllustrated historical reconstruction · AI-assisted narration & animation.\nHumanity remains under observation.",
+      "mp4_path": "episodes/ep002_great_emu_war/shorts/short_03_unfair_advantage.mp4",
+      "poster_path": "episodes/ep002_great_emu_war/shorts/short_03_unfair_advantage_poster.jpg",
+      "wav_path": "episodes/ep002_great_emu_war/audio/shorts/short_03_unfair_advantage_48k.wav",
+      "resolution": [
+        1080,
+        1920
+      ],
+      "fps": 24,
+      "frame_count": 565,
+      "duration_sec": 23.54,
+      "hook_start_sec": 0.16,
+      "word_count": 47,
+      "loudness": {
+        "integrated_lufs": -16.17,
+        "true_peak_dbtp": -3.74,
+        "lra": 7.3
+      },
+      "verified_claims": [
+        "CLM_04"
+      ],
+      "related_episode": "Archive Entry 002 — Australia Went to War With Birds. It Didn't Go Well.",
+      "render_wall_sec": 30.7,
+      "file_size_mb": 3.81
+    },
+    {
+      "episode_code": "EP002_S04",
+      "short_id": "short_04_governments_solution",
+      "title": "Australia's Most Unusual Government Decision",
+      "description": "Australia's Most Unusual Government Decision\n\nFrom Archive Entry 002: The Great Emu War — watch the full animated historical comedy documentary ('Australia Went to War With Birds. It Didn't Go Well.') on @humansapparentlyarchive.\n\nIllustrated historical reconstruction · AI-assisted narration & animation.\nHumanity remains under observation.",
+      "mp4_path": "episodes/ep002_great_emu_war/shorts/short_04_governments_solution.mp4",
+      "poster_path": "episodes/ep002_great_emu_war/shorts/short_04_governments_solution_poster.jpg",
+      "wav_path": "episodes/ep002_great_emu_war/audio/shorts/short_04_governments_solution_48k.wav",
+      "resolution": [
+        1080,
+        1920
+      ],
+      "fps": 24,
+      "frame_count": 514,
+      "duration_sec": 21.42,
+      "hook_start_sec": 0.16,
+      "word_count": 39,
+      "loudness": {
+        "integrated_lufs": -16.13,
+        "true_peak_dbtp": -2.79,
+        "lra": 5.7
+      },
+      "verified_claims": [
+        "CLM_03",
+        "CLM_06"
+      ],
+      "related_episode": "Archive Entry 002 — Australia Went to War With Birds. It Didn't Go Well.",
+      "render_wall_sec": 37.27,
+      "file_size_mb": 3.34
+    },
+    {
+      "episode_code": "EP002_S05",
+      "short_id": "short_05_did_australia_lose",
+      "title": "Did Australia Really Lose the Emu War?",
+      "description": "Did Australia Really Lose the Emu War?\n\nFrom Archive Entry 002: The Great Emu War — watch the full animated historical comedy documentary ('Australia Went to War With Birds. It Didn't Go Well.') on @humansapparentlyarchive.\n\nIllustrated historical reconstruction · AI-assisted narration & animation.\nHumanity remains under observation.",
+      "mp4_path": "episodes/ep002_great_emu_war/shorts/short_05_did_australia_lose.mp4",
+      "poster_path": "episodes/ep002_great_emu_war/shorts/short_05_did_australia_lose_poster.jpg",
+      "wav_path": "episodes/ep002_great_emu_war/audio/shorts/short_05_did_australia_lose_48k.wav",
+      "resolution": [
+        1080,
+        1920
+      ],
+      "fps": 24,
+      "frame_count": 662,
+      "duration_sec": 27.58,
+      "hook_start_sec": 0.16,
+      "word_count": 54,
+      "loudness": {
+        "integrated_lufs": -16.14,
+        "true_peak_dbtp": -3.47,
+        "lra": 5.4
+      },
+      "verified_claims": [
+        "CLM_10",
+        "CLM_11"
+      ],
+      "related_episode": "Archive Entry 002 — Australia Went to War With Birds. It Didn't Go Well.",
+      "render_wall_sec": 40.08,
+      "file_size_mb": 4.09
+    },
+    {
+      "episode_code": "EP002_S06",
+      "short_id": "short_06_the_fence",
+      "title": "Australia Eventually Tried a Fence",
+      "description": "Australia Eventually Tried a Fence\n\nFrom Archive Entry 002: The Great Emu War — watch the full animated historical comedy documentary ('Australia Went to War With Birds. It Didn't Go Well.') on @humansapparentlyarchive.\n\nIllustrated historical reconstruction · AI-assisted narration & animation.\nHumanity remains under observation.",
+      "mp4_path": "episodes/ep002_great_emu_war/shorts/short_06_the_fence.mp4",
+      "poster_path": "episodes/ep002_great_emu_war/shorts/short_06_the_fence_poster.jpg",
+      "wav_path": "episodes/ep002_great_emu_war/audio/shorts/short_06_the_fence_48k.wav",
+      "resolution": [
+        1080,
+        1920
+      ],
+      "fps": 24,
+      "frame_count": 691,
+      "duration_sec": 28.79,
+      "hook_start_sec": 0.16,
+      "word_count": 49,
+      "loudness": {
+        "integrated_lufs": -16.16,
+        "true_peak_dbtp": -2.92,
+        "lra": 3.5
+      },
+      "verified_claims": [
+        "CLM_12"
+      ],
+      "related_episode": "Archive Entry 002 — Australia Went to War With Birds. It Didn't Go Well.",
+      "render_wall_sec": 40.49,
+      "file_size_mb": 4.54
+    },
+    {
+      "episode_code": "EP002_S07",
+      "short_id": "short_07_father_of_the_year",
+      "title": "The Surprisingly Wholesome Side of Emus",
+      "description": "The Surprisingly Wholesome Side of Emus\n\nFrom Archive Entry 002: The Great Emu War — watch the full animated historical comedy documentary ('Australia Went to War With Birds. It Didn't Go Well.') on @humansapparentlyarchive.\n\nIllustrated historical reconstruction · AI-assisted narration & animation.\nHumanity remains under observation.",
+      "mp4_path": "episodes/ep002_great_emu_war/shorts/short_07_father_of_the_year.mp4",
+      "poster_path": "episodes/ep002_great_emu_war/shorts/short_07_father_of_the_year_poster.jpg",
+      "wav_path": "episodes/ep002_great_emu_war/audio/shorts/short_07_father_of_the_year_48k.wav",
+      "resolution": [
+        1080,
+        1920
+      ],
+      "fps": 24,
+      "frame_count": 592,
+      "duration_sec": 24.67,
+      "hook_start_sec": 0.16,
+      "word_count": 53,
+      "loudness": {
+        "integrated_lufs": -16.15,
+        "true_peak_dbtp": -3.53,
+        "lra": 6.9
+      },
+      "verified_claims": [
+        "CLM_14"
+      ],
+      "related_episode": "Archive Entry 002 — Australia Went to War With Birds. It Didn't Go Well.",
+      "render_wall_sec": 41.53,
+      "file_size_mb": 4.15
+    },
+    {
+      "episode_code": "EP002_S08",
+      "short_id": "short_08_national_reputation",
+      "title": "Australia's Most Inconvenient National Symbol",
+      "description": "Australia's Most Inconvenient National Symbol\n\nFrom Archive Entry 002: The Great Emu War — watch the full animated historical comedy documentary ('Australia Went to War With Birds. It Didn't Go Well.') on @humansapparentlyarchive.\n\nIllustrated historical reconstruction · AI-assisted narration & animation.\nHumanity remains under observation.",
+      "mp4_path": "episodes/ep002_great_emu_war/shorts/short_08_national_reputation.mp4",
+      "poster_path": "episodes/ep002_great_emu_war/shorts/short_08_national_reputation_poster.jpg",
+      "wav_path": "episodes/ep002_great_emu_war/audio/shorts/short_08_national_reputation_48k.wav",
+      "resolution": [
+        1080,
+        1920
+      ],
+      "fps": 24,
+      "frame_count": 612,
+      "duration_sec": 25.5,
+      "hook_start_sec": 0.16,
+      "word_count": 47,
+      "loudness": {
+        "integrated_lufs": -16.15,
+        "true_peak_dbtp": -3.51,
+        "lra": 5.9
+      },
+      "verified_claims": [
+        "CLM_10",
+        "CLM_13"
+      ],
+      "related_episode": "Archive Entry 002 — Australia Went to War With Birds. It Didn't Go Well.",
+      "render_wall_sec": 33.27,
+      "file_size_mb": 3.75
+    }
+  ]
+}

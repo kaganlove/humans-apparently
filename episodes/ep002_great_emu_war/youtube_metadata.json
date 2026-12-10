@@ -1,0 +1,120 @@
+{
+  "episode_code": "EP002",
+  "episode_id": "ep002_great_emu_war",
+  "archive_entry": "002",
+  "channel_name": "Humans, Apparently",
+  "channel_handle": "@humansapparentlyarchive",
+  "verified_destination_channel_id": "UCuqaAujB-Rg-5e9X5BhfEGQ",
+  "primary_title": "Australia Went to War With Birds. It Didn't Go Well.",
+  "alternative_titles": [
+    "The Great Emu War, Explained Properly",
+    "Why Australia Deployed Soldiers Against Emus",
+    "How 20,000 Birds Frustrated a Government",
+    "Australia's Most Embarrassing Wildlife Problem"
+  ],
+  "description": "In 1932, Western Australian farmers facing drought, low wheat prices, and thousands of emus damaging their crops asked the government for help.\n\nThe response involved deploying members of the Australian military.\n\nThe emus had no government, no strategy, and no apparent interest in cooperating.\n\nArchive Entry 002 examines how an agricultural crisis became one of the most unusual episodes in modern history.\n\nChapters:\n00:00 An Agricultural Dispute\n00:56 The Farmer's Problem\n02:29 An Uninvited Customer\n03:49 The Government Receives a Request\n05:13 The Birds Are Inconvenient\n06:42 A Public Relations Problem\n08:05 The Humans Disagree\n09:22 An Unusual Defeat\n10:40 The Fence\n12:12 The Emu Continues\n\nHistorical note:\nHistorical figures, dates, and documented events follow surviving archival and published records. Individual farm scenes and comedic character moments are illustrative reconstructions.\n\nSources:\n- National Archives of Australia — The Great Emu War of 1932 (NAA: A461, D305/1/9): https://www.naa.gov.au/explore-collection/australias-prime-ministers/joseph-lyons/emu-war\n- Britannica — Emu War: https://www.britannica.com/topic/Emu-War\n- National Film and Sound Archive of Australia — Emu War archival newsreel holdings (1932): https://www.nfsa.gov.au\n- Murray Johnson (2006), \"'Feathered Foes': Soldier Settlers and Western Australia's 'Emu War' of 1932\", Journal of Australian Studies, 30(88), 147–157: https://www.tandfonline.com/doi/abs/10.1080/14443050609388083\n- Australian Museum — Emu (Dromaius novaehollandiae) species profile: https://australian.museum/learn/animals/birds/emu/\n- Department of the Prime Minister and Cabinet — Commonwealth Coat of Arms: https://www.pmc.gov.au/honours-and-symbols/commonwealth-coat-arms\n- National Library of Australia Trove — Contemporary 1932 Australian newspaper reporting: https://trove.nla.gov.au\n\nProduction disclosure:\nThis video uses illustrated historical reconstructions and AI-assisted voice synthesis and animation tools.\n\nHumanity remains under observation.",
+  "tags": [
+    "Great Emu War",
+    "Emu War 1932",
+    "Australian history",
+    "weird history",
+    "historical comedy",
+    "animated documentary",
+    "Humans Apparently",
+    "Western Australia",
+    "Major Meredith",
+    "Dromaius novaehollandiae",
+    "history documentary",
+    "absurd history"
+  ],
+  "chapters": [
+    {
+      "timestamp": "00:00",
+      "start_sec": 0.0,
+      "segment_id": "seg_01_cold",
+      "title": "An Agricultural Dispute"
+    },
+    {
+      "timestamp": "00:56",
+      "start_sec": 56.4583,
+      "segment_id": "seg_02",
+      "title": "The Farmer's Problem"
+    },
+    {
+      "timestamp": "02:29",
+      "start_sec": 149.4583,
+      "segment_id": "seg_03",
+      "title": "An Uninvited Customer"
+    },
+    {
+      "timestamp": "03:49",
+      "start_sec": 229.4167,
+      "segment_id": "seg_04",
+      "title": "The Government Receives a Request"
+    },
+    {
+      "timestamp": "05:13",
+      "start_sec": 313.7917,
+      "segment_id": "seg_05",
+      "title": "The Birds Are Inconvenient"
+    },
+    {
+      "timestamp": "06:42",
+      "start_sec": 402.4583,
+      "segment_id": "seg_06",
+      "title": "A Public Relations Problem"
+    },
+    {
+      "timestamp": "08:05",
+      "start_sec": 485.7083,
+      "segment_id": "seg_07",
+      "title": "The Humans Disagree"
+    },
+    {
+      "timestamp": "09:22",
+      "start_sec": 562.125,
+      "segment_id": "seg_08",
+      "title": "An Unusual Defeat"
+    },
+    {
+      "timestamp": "10:40",
+      "start_sec": 640.875,
+      "segment_id": "seg_09",
+      "title": "The Fence"
+    },
+    {
+      "timestamp": "12:12",
+      "start_sec": 732.1667,
+      "segment_id": "seg_10",
+      "title": "The Emu Continues"
+    }
+  ],
+  "category": "Entertainment",
+  "category_id": "24",
+  "language": "en",
+  "license": "youtube",
+  "self_declared_made_for_kids": false,
+  "playlist_title": "The Human Archive",
+  "playlist_id": "PLfQuJbR85-PE",
+  "recommended_primary_thumbnail": "episodes/ep002_great_emu_war/thumbnail_a.jpg",
+  "alternative_thumbnails": [
+    "episodes/ep002_great_emu_war/thumbnail_b.jpg",
+    "episodes/ep002_great_emu_war/thumbnail_c.jpg"
+  ],
+  "subtitles_srt": "episodes/ep002_great_emu_war/subtitles.srt",
+  "end_screen_recommendation": {
+    "target_episode": "Archive Entry 001 — Why Humans Built an Entire City Underground",
+    "target_video_id": "5J8mSKvTwhs",
+    "target_url": "https://youtu.be/5J8mSKvTwhs",
+    "placement": "Right-hand Paper Archive mounting mat during final 12.5 seconds (10I–10K)"
+  },
+  "synthetic_media_disclosure": {
+    "altered_or_synthetic_content": false,
+    "description_disclosure_included": true,
+    "rationale": "Stylized Paper Archive illustration with explicit historical-reconstruction & AI-assisted narration disclosure."
+  },
+  "publication_gate": {
+    "auto_publish_prohibited": true,
+    "status": "STAGED_AWAITING_FINAL_USER_PUBLICATION_APPROVAL"
+  }
+}

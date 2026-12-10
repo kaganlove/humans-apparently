@@ -1,0 +1,29 @@
+{
+  "episode_code": "EP002_S01",
+  "archive_entry": "002",
+  "platform": "YOUTUBE_SHORTS",
+  "expected_channel_id": "UCuqaAujB-Rg-5e9X5BhfEGQ",
+  "expected_channel_title": "Humans, Apparently",
+  "title": "Australia Actually Went to War With Birds",
+  "description": "Australia Actually Went to War With Birds\n\nFrom Archive Entry 002: The Great Emu War — watch the full animated historical comedy documentary ('Australia Went to War With Birds. It Didn't Go Well.') on @humansapparentlyarchive.\n\nIllustrated historical reconstruction · AI-assisted narration & animation.\nHumanity remains under observation.",
+  "youtube_tags": [
+    "Great Emu War",
+    "Emu War 1932",
+    "Australian history",
+    "weird history",
+    "historical comedy",
+    "animated documentary",
+    "Humans Apparently",
+    "Western Australia",
+    "Major Meredith",
+    "Dromaius novaehollandiae",
+    "Shorts"
+  ],
+  "category_id": "24",
+  "default_language": "en",
+  "self_declared_made_for_kids": false,
+  "master_mp4_path": "episodes/ep002_great_emu_war/shorts/short_01_war_with_birds.mp4",
+  "poster_jpg_path": "episodes/ep002_great_emu_war/shorts/short_01_war_with_birds_poster.jpg",
+  "duration_seconds": 29.58,
+  "related_longform_episode_code": "EP002"
+}

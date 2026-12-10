@@ -1,9 +1,9 @@
 # AGENTS.md — Permanent Operating & Production Standards for *Humans, Apparently*
 
-**Official Channel Name**: `Humans, Apparently` (`@HumansApparently`)  
+**Official Channel Name**: `Humans, Apparently` (`@humansapparentlyarchive` · `UCuqaAujB-Rg-5e9X5BhfEGQ`)  
 **Tagline**: *Documenting humanity. With reservations.*  
 **Signature Closing**: *Humanity remains under observation.*  
-**Primary Category**: `Entertainment` (`categoryId = 24`) · **Default Playlist**: `The Human Archive`
+**Primary Category**: `Entertainment` (`categoryId = 24`) · **Default Playlist**: `The Human Archive` (`PLfQuJbR85-PE`)
 
 > **CRITICAL DIRECTIVE FOR EPISODE 002+**: Prototype and look-development phases are **permanently complete** (locked at V7.3). Do **not** restart voice auditions, visual style prototypes, 3D human experiments, or artistic redesigns for future episodes. Every subsequent episode inherits the locked creative, technical, and publishing pipeline below automatically.
 

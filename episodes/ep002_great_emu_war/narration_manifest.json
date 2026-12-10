@@ -1,0 +1,300 @@
+{
+  "episode_id": "ep002_great_emu_war",
+  "voice_id": "UBLHUGM5TXUP5zyPBpdS",
+  "reference_variant": "E6",
+  "settings": {
+    "stability": 0.38,
+    "similarity_boost": 0.85,
+    "style": 0.24,
+    "use_speaker_boost": true,
+    "speed": 1.0
+  },
+  "reused_cached_intro_wav": "assets/channel_branding/audio/intro_permanent_e6_48k.wav",
+  "reused_cached_outro_wav": "assets/channel_branding/audio/outro_permanent_e6_48k.wav",
+  "preflight_counts": {
+    "main_word_count": 1739,
+    "main_billable_characters": 11892,
+    "shorts_word_count": 392,
+    "shorts_billable_characters": 2810,
+    "total_billable_characters_estimate": 14702
+  },
+  "actual_elevenlabs_credits_consumed": 2413.0,
+  "elevenlabs_remaining_account_credits": 115682,
+  "isolated_narration_loudness": {
+    "input_i_lufs": -16.13,
+    "input_tp_dbtp": -2.98,
+    "input_lra": 4.2,
+    "input_thresh": -26.68,
+    "target_offset": 0.08
+  },
+  "episode_mix_loudness": {
+    "input_i_lufs": -16.09,
+    "input_tp_dbtp": -1.72,
+    "input_lra": 4.3,
+    "input_thresh": -26.75,
+    "target_offset": 0.08
+  },
+  "script_and_duplicate_audit": {
+    "canonical_word_count": 1747,
+    "assembled_spoken_word_count": 1747,
+    "word_match_exact": true,
+    "missing_word_count": 0,
+    "spoken_production_instructions_found": [],
+    "duplicate_sentences_found": []
+  },
+  "segments": [
+    {
+      "segment_id": "seg_01_cold",
+      "word_count": 88,
+      "billable_characters": 630,
+      "reused_from_cache": false,
+      "duration_sec": 42.625
+    },
+    {
+      "segment_id": "seg_intro",
+      "word_count": 20,
+      "billable_characters": 37,
+      "reused_from_cache": true,
+      "duration_sec": 13.833
+    },
+    {
+      "segment_id": "seg_02",
+      "word_count": 204,
+      "billable_characters": 1376,
+      "reused_from_cache": false,
+      "duration_sec": 93.0
+    },
+    {
+      "segment_id": "seg_03",
+      "word_count": 173,
+      "billable_characters": 1181,
+      "reused_from_cache": false,
+      "duration_sec": 79.958
+    },
+    {
+      "segment_id": "seg_04",
+      "word_count": 179,
+      "billable_characters": 1249,
+      "reused_from_cache": false,
+      "duration_sec": 84.375
+    },
+    {
+      "segment_id": "seg_05",
+      "word_count": 182,
+      "billable_characters": 1278,
+      "reused_from_cache": false,
+      "duration_sec": 88.667
+    },
+    {
+      "segment_id": "seg_06",
+      "word_count": 174,
+      "billable_characters": 1257,
+      "reused_from_cache": false,
+      "duration_sec": 83.25
+    },
+    {
+      "segment_id": "seg_07",
+      "word_count": 171,
+      "billable_characters": 1204,
+      "reused_from_cache": false,
+      "duration_sec": 76.417
+    },
+    {
+      "segment_id": "seg_08",
+      "word_count": 172,
+      "billable_characters": 1140,
+      "reused_from_cache": false,
+      "duration_sec": 78.75
+    },
+    {
+      "segment_id": "seg_09",
+      "word_count": 199,
+      "billable_characters": 1382,
+      "reused_from_cache": false,
+      "duration_sec": 91.292
+    },
+    {
+      "segment_id": "seg_10",
+      "word_count": 169,
+      "billable_characters": 1158,
+      "reused_from_cache": false,
+      "duration_sec": 81.292
+    },
+    {
+      "segment_id": "seg_outro",
+      "word_count": 8,
+      "billable_characters": 0,
+      "reused_from_cache": true,
+      "duration_sec": 12.5
+    }
+  ],
+  "shorts": [
+    {
+      "episode_code": "EP002_S01",
+      "short_id": "short_01_war_with_birds",
+      "title": "Australia Actually Went to War With Birds",
+      "wav_path": "episodes/ep002_great_emu_war/audio/shorts/short_01_war_with_birds_48k.wav",
+      "frame_count": 710,
+      "duration_sec": 29.58,
+      "hook_start_sec": 0.16,
+      "word_count": 57,
+      "billable_characters": 397,
+      "loudness": {
+        "integrated_lufs": -16.12,
+        "true_peak_dbtp": -3.76,
+        "lra": 5.9
+      },
+      "visuals_summary": "Farmer discovers emus in golden wheat. Military personnel arrive at Campion. EMU_01 looks toward them, then casually walks away on long three-toed legs.",
+      "verified_claims": [
+        "CLM_01",
+        "CLM_02",
+        "CLM_07",
+        "CLM_10"
+      ]
+    },
+    {
+      "episode_code": "EP002_S02",
+      "short_id": "short_02_worst_customer",
+      "title": "The Emus Brought Uninvited Guests",
+      "wav_path": "episodes/ep002_great_emu_war/audio/shorts/short_02_worst_customer_48k.wav",
+      "frame_count": 581,
+      "duration_sec": 24.21,
+      "hook_start_sec": 0.16,
+      "word_count": 46,
+      "billable_characters": 325,
+      "loudness": {
+        "integrated_lufs": -16.25,
+        "true_peak_dbtp": -3.84,
+        "lra": 6.7
+      },
+      "visuals_summary": "Farmer admires ripened wheat. EMU_01 eats crop. Rabbit pauses and hops through broken fence wire; second rabbit follows. Farmer opens account book and quietly closes it.",
+      "verified_claims": [
+        "CLM_03",
+        "CLM_05"
+      ]
+    },
+    {
+      "episode_code": "EP002_S03",
+      "short_id": "short_03_unfair_advantage",
+      "title": "Never Underestimate an Emu",
+      "wav_path": "episodes/ep002_great_emu_war/audio/shorts/short_03_unfair_advantage_48k.wav",
+      "frame_count": 565,
+      "duration_sec": 23.54,
+      "hook_start_sec": 0.16,
+      "word_count": 47,
+      "billable_characters": 327,
+      "loudness": {
+        "integrated_lufs": -16.17,
+        "true_peak_dbtp": -3.74,
+        "lra": 7.3
+      },
+      "visuals_summary": "Full-body emu profile beside farmer, brief '50 km/h · 31 mph' gauge, smooth 24 fps running stride across scrub, farmer watching it disappear.",
+      "verified_claims": [
+        "CLM_04"
+      ]
+    },
+    {
+      "episode_code": "EP002_S04",
+      "short_id": "short_04_governments_solution",
+      "title": "Australia's Most Unusual Government Decision",
+      "wav_path": "episodes/ep002_great_emu_war/audio/shorts/short_04_governments_solution_48k.wav",
+      "frame_count": 514,
+      "duration_sec": 21.42,
+      "hook_start_sec": 0.16,
+      "word_count": 39,
+      "billable_characters": 294,
+      "loudness": {
+        "integrated_lufs": -16.13,
+        "true_peak_dbtp": -2.79,
+        "lra": 5.7
+      },
+      "visuals_summary": "Farmer's account book at kitchen table. Government official hesitating then stamping approval on paperwork. EMU_01 calmly pecking wheat.",
+      "verified_claims": [
+        "CLM_03",
+        "CLM_06"
+      ]
+    },
+    {
+      "episode_code": "EP002_S05",
+      "short_id": "short_05_did_australia_lose",
+      "title": "Did Australia Really Lose the Emu War?",
+      "wav_path": "episodes/ep002_great_emu_war/audio/shorts/short_05_did_australia_lose_48k.wav",
+      "frame_count": 662,
+      "duration_sec": 27.58,
+      "hook_start_sec": 0.16,
+      "word_count": 54,
+      "billable_characters": 378,
+      "loudness": {
+        "integrated_lufs": -16.14,
+        "true_peak_dbtp": -3.47,
+        "lra": 5.4
+      },
+      "visuals_summary": "Archive Entry 002 folder. Clearly stylized satirical empty negotiating table with waiting official. Cut to EMU_01 pecking seeds in open paddock.",
+      "verified_claims": [
+        "CLM_10",
+        "CLM_11"
+      ]
+    },
+    {
+      "episode_code": "EP002_S06",
+      "short_id": "short_06_the_fence",
+      "title": "Australia Eventually Tried a Fence",
+      "wav_path": "episodes/ep002_great_emu_war/audio/shorts/short_06_the_fence_48k.wav",
+      "frame_count": 691,
+      "duration_sec": 28.79,
+      "hook_start_sec": 0.16,
+      "word_count": 49,
+      "billable_characters": 391,
+      "loudness": {
+        "integrated_lufs": -16.16,
+        "true_peak_dbtp": -2.92,
+        "lra": 3.5
+      },
+      "visuals_summary": "Three dated requests (1934, 1943, 1948) declined at official's desk. Farmer builds sturdy fence. EMU_01 watches calmly from opposite side.",
+      "verified_claims": [
+        "CLM_12"
+      ]
+    },
+    {
+      "episode_code": "EP002_S07",
+      "short_id": "short_07_father_of_the_year",
+      "title": "The Surprisingly Wholesome Side of Emus",
+      "wav_path": "episodes/ep002_great_emu_war/audio/shorts/short_07_father_of_the_year_48k.wav",
+      "frame_count": 592,
+      "duration_sec": 24.67,
+      "hook_start_sec": 0.16,
+      "word_count": 53,
+      "billable_characters": 355,
+      "loudness": {
+        "integrated_lufs": -16.15,
+        "true_peak_dbtp": -3.53,
+        "lra": 6.9
+      },
+      "visuals_summary": "Male emu incubating dark green eggs on ground nest, striped chicks emerging, father walking with chicks, farmer's restrained side-eye by fence.",
+      "verified_claims": [
+        "CLM_14"
+      ]
+    },
+    {
+      "episode_code": "EP002_S08",
+      "short_id": "short_08_national_reputation",
+      "title": "Australia's Most Inconvenient National Symbol",
+      "wav_path": "episodes/ep002_great_emu_war/audio/shorts/short_08_national_reputation_48k.wav",
+      "frame_count": 612,
+      "duration_sec": 25.5,
+      "hook_start_sec": 0.16,
+      "word_count": 47,
+      "billable_characters": 343,
+      "loudness": {
+        "integrated_lufs": -16.15,
+        "true_peak_dbtp": -3.51,
+        "lra": 5.9
+      },
+      "visuals_summary": "Engraved Australian coat of arms illustration, government paperwork stack, natural non-anthropomorphic emu standing tall in Wheatbelt landscape.",
+      "verified_claims": [
+        "CLM_10",
+        "CLM_13"
+      ]
+    }
+  ]
+}

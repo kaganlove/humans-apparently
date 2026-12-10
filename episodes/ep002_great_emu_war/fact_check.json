@@ -1,0 +1,154 @@
+{
+  "episode_id": "ep002_great_emu_war",
+  "archive_entry": "002",
+  "subject": "The Great Emu War of 1932",
+  "script_alterations_needed": 0,
+  "verified_claims_count": 14,
+  "prohibited_claims_audit": {
+    "formal_declaration_of_war_claimed": false,
+    "emu_treaty_or_surrender_presented_as_fact": false,
+    "zero_birds_killed_claimed": false,
+    "conscious_emu_military_strategy_claimed": false,
+    "fictional_emu_or_farmer_presented_as_historical_individuals": false,
+    "copyrighted_slwa_footage_incorporated": false,
+    "graphic_animal_suffering_depicted": false
+  },
+  "claims": [
+    {
+      "claim_id": "CLM_01",
+      "status": "VERIFIED",
+      "sources": [
+        "S01",
+        "S02",
+        "S03"
+      ],
+      "claim": "1932 Australian government involvement in military-assisted wildlife control operation in Western Australia."
+    },
+    {
+      "claim_id": "CLM_02",
+      "status": "OFFICIAL_ESTIMATE",
+      "sources": [
+        "S02",
+        "S03",
+        "S08"
+      ],
+      "claim": "Approximately 20,000 emus entered cultivated Western Australian districts (explicitly qualified as 'approximately')."
+    },
+    {
+      "claim_id": "CLM_03",
+      "status": "VERIFIED",
+      "sources": [
+        "S01",
+        "S02"
+      ],
+      "claim": "Post-WWI soldier settlement farms in WA faced marginal land, drought, Great Depression low wheat prices, and some farm abandonments."
+    },
+    {
+      "claim_id": "CLM_04",
+      "status": "VERIFIED",
+      "sources": [
+        "S05",
+        "S06"
+      ],
+      "claim": "Emus are flightless, approach 2 m in height, and can run at around 50 km/h (~31 mph)."
+    },
+    {
+      "claim_id": "CLM_05",
+      "status": "VERIFIED",
+      "sources": [
+        "S01",
+        "S02",
+        "S05"
+      ],
+      "claim": "Resource-driven emu movement into Campion district damaged crops and fences, creating gaps through which rabbits entered farmland."
+    },
+    {
+      "claim_id": "CLM_06",
+      "status": "VERIFIED",
+      "sources": [
+        "S01",
+        "S02",
+        "S03"
+      ],
+      "claim": "Veteran settlers approached Minister for Defence George Pearce; Royal Australian Artillery personnel led by Major Gwynydd Meredith arrived in Campion in November 1932."
+    },
+    {
+      "claim_id": "CLM_07",
+      "status": "VERIFIED",
+      "sources": [
+        "S02",
+        "S03",
+        "S04"
+      ],
+      "claim": "Operation began in early November 1932; emus scattered across difficult terrain, frustrating military efforts without possessing any command structure."
+    },
+    {
+      "claim_id": "CLM_08",
+      "status": "VERIFIED",
+      "sources": [
+        "S02",
+        "S03",
+        "S04",
+        "S07"
+      ],
+      "claim": "Operation drew amused press coverage, an accompanying cinematographer (SLWA archival record), and ridicule in Parliament including satirical recognition remarks."
+    },
+    {
+      "claim_id": "CLM_09",
+      "status": "VERIFIED",
+      "sources": [
+        "S01",
+        "S03",
+        "S04"
+      ],
+      "claim": "Animal welfare concerns and criticism arose in Australia and abroad; initial effort was interrupted before continuing into December 1932."
+    },
+    {
+      "claim_id": "CLM_10",
+      "status": "OFFICIAL_ESTIMATE_WITH_UNCERTAINTY",
+      "sources": [
+        "S01",
+        "S02",
+        "S04"
+      ],
+      "claim": "Operation ended December 1932; NAA describes it as unsuccessful and records fewer than 1,000 emus killed, with exact figures uncertain."
+    },
+    {
+      "claim_id": "CLM_11",
+      "status": "VERIFIED_QUALIFICATION",
+      "sources": [
+        "S01",
+        "S02",
+        "S04"
+      ],
+      "claim": "No formal declaration of war, surrender ceremony, or treaty ever occurred; it was an unsuccessful wildlife control operation."
+    },
+    {
+      "claim_id": "CLM_12",
+      "status": "VERIFIED",
+      "sources": [
+        "S01",
+        "S02"
+      ],
+      "claim": "Further requests for military assistance in 1934, 1943, and 1948 were declined by the Commonwealth government; bounty schemes and improved barrier fencing were pursued."
+    },
+    {
+      "claim_id": "CLM_13",
+      "status": "VERIFIED",
+      "sources": [
+        "S05",
+        "S06"
+      ],
+      "claim": "The emu appears alongside the kangaroo on the Australian coat of arms."
+    },
+    {
+      "claim_id": "CLM_14",
+      "status": "VERIFIED",
+      "sources": [
+        "S05",
+        "S06"
+      ],
+      "claim": "Male emus incubate eggs for approximately 8 weeks (~55–56 days) and care for their striped young."
+    }
+  ]
+}
