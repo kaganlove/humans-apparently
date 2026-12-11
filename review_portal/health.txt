@@ -1,1 +1,1 @@
-OK | Archive Entry 002 Staged (13:45, QA 94.0/100, 0 Critical Defects)
+OK | Archive Entry 002 V2 Cinematic Pass Staged (10:29, QA 91.4/100, 15 V1-vs-V2 Comparisons)

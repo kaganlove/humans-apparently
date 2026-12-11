@@ -6,7 +6,7 @@
   "expected_channel_id": "UCuqaAujB-Rg-5e9X5BhfEGQ",
   "expected_channel_title": "Humans, Apparently",
   "title": "Did Australia Really Lose the Emu War?",
-  "description": "Did Australia Really Lose the Emu War?\n\nFrom Archive Entry 002: The Great Emu War — watch the full animated historical comedy documentary ('Australia Went to War With Birds. It Didn't Go Well.') on @humansapparentlyarchive.\n\nIllustrated historical reconstruction · AI-assisted narration & animation.\nHumanity remains under observation.",
+  "description": "Did Australia Really Lose the Emu War?\n\nWatch the full documentary — Archive Entry 002: Australia Went to War With Birds. It Didn't Go Well. (https://youtu.be/Gh5O9cocH_8)\n\nIllustrated historical reconstruction · AI-assisted narration & animation.\nHumanity remains under observation.",
   "youtube_tags": [
     "Great Emu War",
     "Emu War 1932",
@@ -26,5 +26,20 @@
   "master_mp4_path": "episodes/ep002_great_emu_war/shorts/short_05_did_australia_lose.mp4",
   "poster_jpg_path": "episodes/ep002_great_emu_war/shorts/short_05_did_australia_lose_poster.jpg",
   "duration_seconds": 27.58,
-  "related_longform_episode_code": "EP002"
+  "related_longform_episode_code": "EP002",
+  "release_priority_order": 5,
+  "experimental_central_slot": "2026-12-14 7:00 PM Central (CST)",
+  "target_publish_time_utc": "2026-12-15T01:00:00Z",
+  "related_video_id": "Gh5O9cocH_8",
+  "related_video_title": "Australia Went to War With Birds. It Didn't Go Well.",
+  "related_video_url": "https://youtu.be/Gh5O9cocH_8",
+  "related_video_api_supported": false,
+  "related_video_manual_studio_flag": "ACTION_REQUIRED_IN_YOUTUBE_STUDIO_AFTER_UPLOAD",
+  "related_video_manual_steps": [
+    "1. Open YouTube Studio (https://studio.youtube.com) on channel 'Humans, Apparently' (@humansapparentlyarchive).",
+    "2. Click Content -> Shorts -> click the scheduled Short to open Video details.",
+    "3. In the right-hand column under 'Related video', click the pencil icon.",
+    "4. Select 'Australia Went to War With Birds. It Didn't Go Well.' (ID: Gh5O9cocH_8) and click Save."
+  ],
+  "wait_for_hd": false
 }

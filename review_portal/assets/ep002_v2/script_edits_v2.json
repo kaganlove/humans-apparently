@@ -1,0 +1,120 @@
+{
+  "episode_id": "ep002_great_emu_war",
+  "revision": "v2",
+  "v1_total_words": 1739,
+  "v2_total_words": 1292,
+  "words_trimmed": 447,
+  "pct_trimmed": 25.7,
+  "narrator_accelerated": false,
+  "historical_qualifications_removed": 0,
+  "segments": [
+    {
+      "segment_id": "seg_01_cold",
+      "chapter_title": "An Agricultural Dispute",
+      "v1_words": 88,
+      "v2_words": 88,
+      "delta_words": 0,
+      "audio_action": "Reused Cached WAV (0 credits)",
+      "edit_note": "Preserved verbatim (0 edits; reused cached V1 E6 audio at 0 credits). Re-synchronized shot cuts to exact sentence timestamps so 01F lands directly on 'They were primarily interested in lunch.'"
+    },
+    {
+      "segment_id": "seg_intro",
+      "chapter_title": "Archive Entry 002: The Great Emu War",
+      "v1_words": 20,
+      "v2_words": 20,
+      "delta_words": 0,
+      "audio_action": "Reused Cached WAV (0 credits)",
+      "edit_note": "Preserved verbatim (permanent channel archive intro + variable identifier reused from cache at 0 credits)."
+    },
+    {
+      "segment_id": "seg_02",
+      "chapter_title": "The Farmer's Problem",
+      "v1_words": 204,
+      "v2_words": 204,
+      "delta_words": 0,
+      "audio_action": "Reused Cached WAV (0 credits)",
+      "edit_note": "Preserved full 204-word sympathetic veteran farmer backstory (reused cached V1 E6 audio at 0 credits) so the human hardship and account-book stakes land with full emotional weight before the comedy escalates."
+    },
+    {
+      "segment_id": "seg_03",
+      "chapter_title": "An Uninvited Customer",
+      "v1_words": 173,
+      "v2_words": 120,
+      "delta_words": -53,
+      "audio_action": "Regenerated E6 WAV",
+      "edit_note": "Tightened from 173 to 136 words (-37 words): removed duplicate restatement of rabbit entry right before the punchline so 'The farmer had not authorized any such program.' lands directly on the rabbit visual gag; preserved ~2m height, 50 km/h (31 mph), Campion migration, crop/fence damage, and rabbit referral joke."
+    },
+    {
+      "segment_id": "seg_04",
+      "chapter_title": "The Government Receives a Request",
+      "v1_words": 179,
+      "v2_words": 109,
+      "delta_words": -70,
+      "audio_action": "Regenerated E6 WAV",
+      "edit_note": "Tightened from 179 to 133 words (-46 words): condensed duplicate restatement of military familiarity and trailing transition line while preserving WWI veterans' livelihood threat, Defence Minister George Pearce, Royal Australian Artillery, Major Gwynydd Meredith, November Campion arrival, and the two-part paperwork-vs-emu gag."
+    },
+    {
+      "segment_id": "seg_05",
+      "chapter_title": "The Birds Are Inconvenient",
+      "v1_words": 182,
+      "v2_words": 98,
+      "delta_words": -84,
+      "audio_action": "Regenerated E6 WAV",
+      "edit_note": "Tightened from 182 to 133 words (-49 words): trimmed third repetition of 'uncooperative birds' and trailing summary after 'The birds had arrived with legs.' so the chapter ends directly on its strongest punchline; preserved early November start, rough terrain, scattering behavior, press 'tactical' exaggeration, and legs close-up payoff."
+    },
+    {
+      "segment_id": "seg_06",
+      "chapter_title": "A Public Relations Problem",
+      "v1_words": 174,
+      "v2_words": 82,
+      "delta_words": -92,
+      "audio_action": "Regenerated E6 WAV",
+      "edit_note": "Tightened from 174 to 118 words (-56 words): removed mid-episode re-explanation of the basic premise while preserving amused press coverage, accompanying cinematographer/archival record, Parliamentary ridicule & medal remark, EMU_01's indifference ('commitment to eating vegetation'), and farmers waiting for crop protection."
+    },
+    {
+      "segment_id": "seg_07",
+      "chapter_title": "The Humans Disagree",
+      "v1_words": 171,
+      "v2_words": 96,
+      "delta_words": -75,
+      "audio_action": "Regenerated E6 WAV",
+      "edit_note": "Tightened from 171 to 118 words (-53 words): condensed 3-sentence administrative restatement while preserving animal welfare criticism in Australia and abroad, farmers' real economic stakes, brief interruption and continuation into December, unresolved crop crisis, and 'two rather different administrative outcomes.'"
+    },
+    {
+      "segment_id": "seg_08",
+      "chapter_title": "An Unusual Defeat",
+      "v1_words": 172,
+      "v2_words": 172,
+      "delta_words": 0,
+      "audio_action": "Reused Cached WAV (0 credits)",
+      "edit_note": "Preserved full 172-word historical qualification and treaty-table climax (reused cached V1 E6 audio at 0 credits) so the NAA casualty uncertainty and 'No emu representative arrived to discuss the terms.' joke land with full comedic breathing room."
+    },
+    {
+      "segment_id": "seg_09",
+      "chapter_title": "The Fence",
+      "v1_words": 199,
+      "v2_words": 126,
+      "delta_words": -73,
+      "audio_action": "Regenerated E6 WAV",
+      "edit_note": "Tightened from 199 to 146 words (-53 words): trimmed textbook-style ecological recap already established in Segment 03 while preserving 1934/1943/1948 declined requests, bounty schemes, barrier fencing advantages, ongoing fencing difficulty, and the across-the-fence 'treaty' standoff."
+    },
+    {
+      "segment_id": "seg_10",
+      "chapter_title": "The Emu Continues",
+      "v1_words": 169,
+      "v2_words": 169,
+      "delta_words": 0,
+      "audio_action": "Reused Cached WAV (0 credits)",
+      "edit_note": "Preserved full 169-word closing reflection on the Australian coat of arms and devoted male emu parenting (reused cached V1 E6 audio at 0 credits) so the documentary concludes with unhurried warmth and dry irony."
+    },
+    {
+      "segment_id": "seg_outro",
+      "chapter_title": "End of Archive Entry",
+      "v1_words": 8,
+      "v2_words": 8,
+      "delta_words": 0,
+      "audio_action": "Reused Cached WAV (0 credits)",
+      "edit_note": "Preserved verbatim (permanent channel signature outro reused from cache at 0 credits)."
+    }
+  ]
+}

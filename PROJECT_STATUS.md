@@ -34,3 +34,23 @@
 - **Additional Paid Third-Party Services**: `\$0.00` (100% first-party open-source Python/Pillow/CairoSVG/NumPy/FFmpeg + Google YouTube Data API v3).
 - **ElevenLabs Creator Credits**: `111,743` credits remaining on account (`3,939` incremental credits used for V2's 6 tightened middle segments; `6` episode segments + `8` Shorts reused from cache at `0` credits).
 - **Next Immediate Step**: Owner review of `https://kaganlove.github.io/humans-apparently-qa/ep002_v2.html` and explicit authorization to upload Archive Entry 002 V2 (initially `unlisted` -> `public`) and schedule the 8 V2 Promotional Shorts (`2/day` at `7:00 PM` & `9:00 PM Central`).
+
+## Archive Entry 002 — Scheduled on YouTube (2026-12-11)
+
+Owner approved V2. Uploaded to Humans, Apparently (`UCuqaAujB-Rg-5e9X5BhfEGQ`) via native `publishAt`.
+
+| Code | Video ID | Release (Central) | publishAt (UTC) |
+|---|---|---|---|
+| EP002 | Gh5O9cocH_8 | Fri 2026-12-11 7:00 PM | 2026-12-12T01:00:00Z |
+| EP002_S01 | z7290mFaJQ4 | Sat 12-12 7:00 PM | 2026-12-13T01:00:00Z |
+| EP002_S02 | e7bdaSqjp8s | Sat 12-12 9:00 PM | 2026-12-13T03:00:00Z |
+| EP002_S03 | Mo1Y5iaSkd8 | Sun 12-13 7:00 PM | 2026-12-14T01:00:00Z |
+| EP002_S04 | OGnlFfXa6YY | Sun 12-13 9:00 PM | 2026-12-14T03:00:00Z |
+| EP002_S05 | OadzF2p2Rzg | Mon 12-14 7:00 PM | 2026-12-15T01:00:00Z |
+| EP002_S06 | fOaMV063G4Y | Mon 12-14 9:00 PM | 2026-12-15T03:00:00Z |
+| EP002_S07 | m1uK96za2_w | Tue 12-15 7:00 PM | 2026-12-16T01:00:00Z |
+| EP002_S08 | jvMCZPPLFoQ | Tue 12-15 9:00 PM | 2026-12-16T03:00:00Z |
+
+EP002: HD processed, thumbnail_a applied, captions uploaded, playlist The Human Archive. Shorts descriptions link https://youtu.be/Gh5O9cocH_8.
+Manual (no API): set YouTube Studio "Related video" on each Short -> EP002; set EP002 end screen -> EP001 (5J8mSKvTwhs).
+Script: `tools/schedule_ep002_shorts.py`.

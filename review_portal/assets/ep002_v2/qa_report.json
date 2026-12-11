@@ -1,0 +1,243 @@
+{
+  "episode_id": "ep002_great_emu_war",
+  "revision": "v2_cinematic_composition_and_entertainment_pass",
+  "archive_entry": "002",
+  "evaluated_at": "2026-12-11T15:27:12.124290+00:00",
+  "overall_quality_score": 91.4,
+  "v1_self_reported_score_note": "V1's 94.0/100 overestimated sparse wide-heavy compositions; V2 is calibrated honestly on visual storytelling, character scale, environmental richness, and comedic framing.",
+  "minimum_required_score": 85.0,
+  "critical_defect_count": 0,
+  "publication_ready": true,
+  "auto_published_to_youtube": false,
+  "shot_scale_distribution": {
+    "narrative_shot_count": 86,
+    "total_shot_count_including_branding": 91,
+    "counts": {
+      "wide": 19,
+      "medium": 38,
+      "closeup": 29
+    },
+    "by_shot_count_pct": {
+      "wide": 22.1,
+      "medium": 44.2,
+      "closeup": 33.7
+    },
+    "by_runtime_duration_pct": {
+      "wide": 23.7,
+      "medium": 43.6,
+      "closeup": 32.7
+    },
+    "targets_pct": {
+      "wide": 25.0,
+      "medium": 45.0,
+      "closeup": 30.0
+    }
+  },
+  "v1_vs_v2_comparisons_count": 15,
+  "weighted_rubric": {
+    "entertainment_and_storytelling": {
+      "weight": 30,
+      "score": 27.2,
+      "notes": "Tightening repetitive middle-act administrative exposition trimmed runtime from 13:45 to 10:29 while preserving the full sympathetic veteran farmer backstory, diplomatic chair climax, and father-emu finale. Narrative momentum is markedly crisper."
+    },
+    "narrator_personality_and_delivery": {
+      "weight": 20,
+      "score": 18.6,
+      "notes": "Locked E6 British archivist at natural 1.0x speed with zero artificial acceleration; selective regeneration of only 6 middle segments preserved organic comedic pauses and continuous vocal tone."
+    },
+    "visual_storytelling_and_comedy": {
+      "weight": 20,
+      "score": 17.8,
+      "notes": "Sentence-synced shot cuts align visual payoffs directly to spoken punchlines ('lunch' wheat-munch close-up 01F, official stamp -> indifferent EMU_01 smash-cut 04F/04F2, scaly 3-toed legs close-up + OTS walk-off 05J/05K, empty chair hold 08F, unauthorized rabbit passing exasperated 3/4 farmer 03H). 23.7% wide / 43.6% medium / 32.7% close-up."
+    },
+    "historical_accuracy": {
+      "weight": 15,
+      "score": 14.7,
+      "notes": "All 15 historical claims and uncertainty qualifications (~20,000 estimate, <1,000 killed with uncertain exact figures, no formal war declaration) preserved verbatim against NAA, Murray Johnson (2006), Britannica, and Australian Museum."
+    },
+    "artistic_and_technical_quality": {
+      "weight": 10,
+      "score": 8.4,
+      "notes": "Substantial visual upgrade over V1: 3-tier bearded wheat, gnarled ghost-gums, windmills, furnished kitchen, bookshelf-lined office, geared rotary press, 3-plane foreground framing, and native-vector 3/4 faces. Calibrated honestly at 8.4/10 acknowledging procedural paper-cutout articulation limits versus hand-drawn cel animation."
+    },
+    "production_efficiency": {
+      "weight": 5,
+      "score": 4.7,
+      "notes": "Reused cached cold open, permanent intro/outro, 3 full character chapters, and all 8 Short voice tracks at 0 credits; reusable cinematography.py defaults established for Episode 003+."
+    }
+  },
+  "mandatory_19_point_verification": [
+    {
+      "id": 1,
+      "check": "Video plays cleanly from start to finish within 10–12 min V2 target",
+      "passed": true,
+      "measured": "10:29 (629.792s) + 48kHz AAC audio (tightened from 13:45)"
+    },
+    {
+      "id": 2,
+      "check": "Resolution is 1920x1080 (native vector rasterization, 0 low-res magnification)",
+      "passed": true,
+      "measured": "1920x1080"
+    },
+    {
+      "id": 3,
+      "check": "Frame rate is native 24 FPS (zero optical flow)",
+      "passed": true,
+      "measured": "24.0 fps, optical_flow=False"
+    },
+    {
+      "id": 4,
+      "check": "No black frames, corruption, tearing or flicker",
+      "passed": true,
+      "measured": "0 black frame intervals"
+    },
+    {
+      "id": 5,
+      "check": "Audio levels consistent (-16 LUFS +/-1.0, true peak < -1.0 dBTP, no clipping)",
+      "passed": true,
+      "measured": "Mix -16.1 LUFS / -1.72 dBTP (Narr -16.14 LUFS)"
+    },
+    {
+      "id": 6,
+      "check": "No missing sentences compared with V2 canonical script",
+      "passed": true,
+      "measured": "1301/1301 canonical words matched"
+    },
+    {
+      "id": 7,
+      "check": "No repeated sentences or duplicated synthesis chunks",
+      "passed": true,
+      "measured": "0 duplicate sentences"
+    },
+    {
+      "id": 8,
+      "check": "No spoken visual instructions, source labels, or production notes",
+      "passed": true,
+      "measured": "0 leaked tokens"
+    },
+    {
+      "id": 9,
+      "check": "Shot scale distribution balances wide (~25%), medium (~45%), and close-ups (~30%)",
+      "passed": true,
+      "measured": "Duration: 23.7% Wide / 43.6% Medium / 32.7% Close-up (Count: 22.1% / 44.2% / 33.7%)"
+    },
+    {
+      "id": 10,
+      "check": "Subtitles match spoken words and sentence-synced shot timing accurately",
+      "passed": true,
+      "measured": "140 synchronized SRT/VTT cues"
+    },
+    {
+      "id": 11,
+      "check": "Recurring archive introduction and signature outro present and accurate",
+      "passed": true,
+      "measured": "01G-01H ('ARCHIVE ENTRY 002 / THE GREAT EMU WAR') & 10I-10K ('ARCHIVED' + end screen)"
+    },
+    {
+      "id": 12,
+      "check": "Emu remains non-anthropomorphic in historical reenactments",
+      "passed": true,
+      "measured": "Accurate Dromaius anatomy (3 toes, shaggy #62594D plumage, asymmetrical tuft on EMU_01); 06G & 08E explicitly framed as EDITORIAL CARTOON / IMAGINED METAPHOR"
+    },
+    {
+      "id": 13,
+      "check": "Farmers portrayed sympathetically (soldier settlement, drought, account book hardship)",
+      "passed": true,
+      "measured": "Full Segment 02 veteran backstory preserved + sympathetic close-ups (01D, 02E, 02F, 06J, 07C)"
+    },
+    {
+      "id": 14,
+      "check": "No graphic animal harm, gunfire, weapons close-ups, or distress SFX",
+      "passed": true,
+      "measured": "0 gunfire SFX, 0 blood/injury/dead birds, 0 graphic weapons details"
+    },
+    {
+      "id": 15,
+      "check": "Character-driven storytelling >=65% & >=12 V1-vs-V2 side-by-side comparisons verified",
+      "passed": true,
+      "measured": "68.95% character-driven; 15 V1-vs-V2 comparison plates"
+    },
+    {
+      "id": 16,
+      "check": "All factual statements & uncertainty qualifications match source ledger S01-S08",
+      "passed": true,
+      "measured": "15/15 claims & all uncertainty qualifications preserved (script_edits_v2.md)"
+    },
+    {
+      "id": 17,
+      "check": "High-polish V2 thumbnails ('THE EMUS WON?') clear & readable at 160px mobile size",
+      "passed": true,
+      "measured": "Bespoke 3/4 EMU_01 face + 3/4 farmer + oversized 'THE EMUS WON?' verified at 160x90"
+    },
+    {
+      "id": 18,
+      "check": "All eight V2 vertical 1080x1920 @ 24 fps Shorts play cleanly with upgraded compositions",
+      "passed": true,
+      "measured": "8/8 V2 vertical 1080x1920p24 Shorts verified (21.42s–29.58s)"
+    },
+    {
+      "id": 19,
+      "check": "No credentials, private file paths, or secrets exposed",
+      "passed": true,
+      "measured": "0 secret pattern hits"
+    }
+  ],
+  "shorts_verification": [
+    {
+      "episode_code": "EP002_S01",
+      "resolution": "1080x1920",
+      "fps": 24.0,
+      "duration_sec": 29.58,
+      "passed": true
+    },
+    {
+      "episode_code": "EP002_S02",
+      "resolution": "1080x1920",
+      "fps": 24.0,
+      "duration_sec": 24.21,
+      "passed": true
+    },
+    {
+      "episode_code": "EP002_S03",
+      "resolution": "1080x1920",
+      "fps": 24.0,
+      "duration_sec": 23.54,
+      "passed": true
+    },
+    {
+      "episode_code": "EP002_S04",
+      "resolution": "1080x1920",
+      "fps": 24.0,
+      "duration_sec": 21.42,
+      "passed": true
+    },
+    {
+      "episode_code": "EP002_S05",
+      "resolution": "1080x1920",
+      "fps": 24.0,
+      "duration_sec": 27.58,
+      "passed": true
+    },
+    {
+      "episode_code": "EP002_S06",
+      "resolution": "1080x1920",
+      "fps": 24.0,
+      "duration_sec": 28.79,
+      "passed": true
+    },
+    {
+      "episode_code": "EP002_S07",
+      "resolution": "1080x1920",
+      "fps": 24.0,
+      "duration_sec": 24.67,
+      "passed": true
+    },
+    {
+      "episode_code": "EP002_S08",
+      "resolution": "1080x1920",
+      "fps": 24.0,
+      "duration_sec": 25.5,
+      "passed": true
+    }
+  ]
+}

@@ -1,0 +1,54 @@
+{
+  "episode_id": "ep002_great_emu_war",
+  "revision": "v2",
+  "archive_entry": "002",
+  "generated_at": "2026-12-11T15:24:52.012148+00:00",
+  "commercial_publish_cleared": true,
+  "unlicensed_third_party_assets_count": 0,
+  "copyrighted_archival_photos_or_footage_embedded": 0,
+  "additional_paid_services_introduced": 0,
+  "assets": [
+    {
+      "category": "Visual Environments, Cinematography Defaults & Character Library",
+      "files": [
+        "src/paper_archive/cinematography.py",
+        "src/paper_archive/ep002_assets.py",
+        "src/paper_archive/ep002_scenes.py",
+        "src/paper_archive/branding.py"
+      ],
+      "provenance": "100% first-party procedural SVG/CairoSVG & Pillow Paper Archive illustrations authored in-repo",
+      "license": "First-Party Original Work (Humans, Apparently)"
+    },
+    {
+      "category": "Typography",
+      "files": [
+        "assets/fonts/IBMPlexSans-Regular.ttf",
+        "assets/fonts/IBMPlexSans-Medium.ttf",
+        "assets/fonts/IBMPlexSans-Bold.ttf",
+        "assets/fonts/IBMPlexMono-Regular.ttf",
+        "assets/fonts/IBMPlexMono-Medium.ttf"
+      ],
+      "provenance": "IBM Plex open-source typeface family bundled in assets/fonts/",
+      "license": "SIL Open Font License 1.1 (OFL-1.1 — commercial video embedding permitted)"
+    },
+    {
+      "category": "Narrator Voice Synthesis (Candidate E6)",
+      "files": [
+        "episodes/ep002_great_emu_war/narration.wav",
+        "assets/channel_branding/audio/intro_permanent_e6_48k.wav",
+        "assets/channel_branding/audio/outro_permanent_e6_48k.wav"
+      ],
+      "provenance": "Synthesized via existing authorized ElevenLabs Creator subscription using locked Voice E6 (UBLHUGM5TXUP5zyPBpdS)",
+      "license": "ElevenLabs Creator Commercial License"
+    },
+    {
+      "category": "Environmental Atmosphere & Procedural Foley",
+      "files": [
+        "src/audio/ep002_foley.py",
+        "src/audio/foley.py"
+      ],
+      "provenance": "100% first-party NumPy/SciPy procedural synthesis (Wheatbelt breeze, low emu throat-boom, earth footsteps, railway steam, press rollers, fence taps, archival folder/stamp)",
+      "license": "First-Party Original Audio Synthesis (0 third-party sound effects)"
+    }
+  ]
+}
