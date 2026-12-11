@@ -1,15 +1,17 @@
 {
   "episode_id": "ep002_great_emu_war",
+  "revision": "v2",
   "archive_entry": "002",
-  "generated_at": "2026-12-10T17:53:41.564071+00:00",
+  "generated_at": "2026-12-11T15:24:52.012148+00:00",
   "commercial_publish_cleared": true,
   "unlicensed_third_party_assets_count": 0,
   "copyrighted_archival_photos_or_footage_embedded": 0,
   "additional_paid_services_introduced": 0,
   "assets": [
     {
-      "category": "Visual Environments & Character Library",
+      "category": "Visual Environments, Cinematography Defaults & Character Library",
       "files": [
+        "src/paper_archive/cinematography.py",
         "src/paper_archive/ep002_assets.py",
         "src/paper_archive/ep002_scenes.py",
         "src/paper_archive/branding.py"

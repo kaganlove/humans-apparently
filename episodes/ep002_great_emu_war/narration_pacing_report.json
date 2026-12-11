@@ -1,84 +1,85 @@
 {
   "episode_id": "ep002_great_emu_war",
-  "total_duration_sec": 825.9583,
-  "total_duration_mmss": "13:45",
-  "raw_spoken_duration_sec": 763.601,
-  "paced_spoken_duration_sec": 805.471,
-  "total_added_internal_pause_sec": 41.87,
-  "intra_sentence_wpm": 136.6,
-  "paced_overall_wpm": 129.5,
+  "revision": "v2",
+  "total_duration_sec": 629.7917,
+  "total_duration_mmss": "10:29",
+  "raw_spoken_duration_sec": 583.666,
+  "paced_spoken_duration_sec": 609.737,
+  "total_added_internal_pause_sec": 26.071,
+  "intra_sentence_wpm": 132.8,
+  "paced_overall_wpm": 127.1,
   "boundary_summary": {
-    "intra_sentence_articulation_wpm": 150.3,
-    "raw_unpaced_active_wpm": 136.6,
-    "paced_overall_episode_wpm": 126.3,
+    "intra_sentence_articulation_wpm": 146.4,
+    "raw_unpaced_active_wpm": 132.8,
+    "paced_overall_episode_wpm": 123.1,
     "sentence_gap_stats_before_ms": {
-      "count": 147,
-      "min_ms": 19.6,
-      "median_ms": 470.0,
-      "mean_ms": 471.0,
-      "max_ms": 1325.0,
-      "rushed_under_300ms_count": 54
+      "count": 105,
+      "min_ms": 19.5,
+      "median_ms": 512.5,
+      "mean_ms": 516.8,
+      "max_ms": 1320.0,
+      "rushed_under_300ms_count": 32
     },
     "sentence_gap_stats_after_ms": {
-      "count": 147,
-      "min_ms": 357.5,
-      "median_ms": 725.0,
-      "mean_ms": 752.2,
-      "max_ms": 1325.0,
+      "count": 105,
+      "min_ms": 362.3,
+      "median_ms": 723.1,
+      "mean_ms": 759.9,
+      "max_ms": 1320.0,
       "rushed_under_300ms_count": 0
     },
     "major_transitions_stats_ms": {
       "count": 11,
       "min_ms": 680.0,
-      "mean_ms": 1034.1,
-      "max_ms": 1147.6
+      "mean_ms": 992.8,
+      "max_ms": 1127.8
     },
     "by_boundary_category": {
       "ordinary_sentence": {
-        "count": 7,
-        "extended_count": 3,
-        "raw_mean_ms": 418.1,
-        "final_min_ms": 357.5,
-        "final_median_ms": 446.0,
-        "final_mean_ms": 518.6,
+        "count": 6,
+        "extended_count": 4,
+        "raw_mean_ms": 315.9,
+        "final_min_ms": 362.3,
+        "final_median_ms": 401.2,
+        "final_mean_ms": 502.8,
         "final_max_ms": 890.0
       },
       "distinct_thought": {
-        "count": 99,
-        "extended_count": 64,
-        "raw_mean_ms": 513.7,
-        "final_min_ms": 603.0,
-        "final_median_ms": 732.7,
-        "final_mean_ms": 766.0,
-        "final_max_ms": 1325.0
+        "count": 62,
+        "extended_count": 38,
+        "raw_mean_ms": 537.4,
+        "final_min_ms": 603.6,
+        "final_median_ms": 724.2,
+        "final_mean_ms": 771.2,
+        "final_max_ms": 1320.0
       },
       "pre_punchline": {
-        "count": 23,
-        "extended_count": 14,
-        "raw_mean_ms": 318.7,
-        "final_min_ms": 411.8,
-        "final_median_ms": 565.0,
-        "final_mean_ms": 575.5,
-        "final_max_ms": 840.0
+        "count": 21,
+        "extended_count": 10,
+        "raw_mean_ms": 378.5,
+        "final_min_ms": 423.2,
+        "final_median_ms": 559.4,
+        "final_mean_ms": 589.8,
+        "final_max_ms": 1095.0
       },
       "post_punchline": {
-        "count": 18,
-        "extended_count": 17,
-        "raw_mean_ms": 451.6,
-        "final_min_ms": 816.0,
-        "final_median_ms": 991.1,
-        "final_mean_ms": 992.5,
-        "final_max_ms": 1235.0
+        "count": 16,
+        "extended_count": 10,
+        "raw_mean_ms": 693.5,
+        "final_min_ms": 854.8,
+        "final_median_ms": 1023.0,
+        "final_mean_ms": 1035.9,
+        "final_max_ms": 1275.0
       }
     },
-    "total_internal_pause_added_sec": 41.33,
-    "total_major_transition_pause_sec": 11.37,
-    "total_added_pause_duration_sec": 52.7,
-    "final_runtime_sec": 825.958
+    "total_internal_pause_added_sec": 25.53,
+    "total_major_transition_pause_sec": 10.92,
+    "total_added_pause_duration_sec": 36.45,
+    "final_runtime_sec": 629.792
   },
   "duplicate_and_completeness_audit": {
-    "canonical_word_count": 1747,
-    "assembled_spoken_word_count": 1747,
+    "canonical_word_count": 1301,
+    "assembled_spoken_word_count": 1301,
     "word_match_exact": true,
     "missing_word_count": 0,
     "spoken_production_instructions_found": [],
@@ -86,48 +87,48 @@
   },
   "boundaries": [
     {
-      "segment_id": "ep002_seg_01_cold",
+      "segment_id": "ep002_v2_seg_01_cold",
       "boundary_index": 0,
       "boundary_type": "distinct_thought",
       "target_range_ms": [
         600,
         850
       ],
-      "selected_target_ms": 733.2,
+      "selected_target_ms": 697.4,
       "measured_existing_ms": 276.3,
-      "added_ms": 456.9,
-      "final_pause_ms": 733.2,
+      "added_ms": 421.1,
+      "final_pause_ms": 697.4,
       "extended": true,
       "insertion_orig_sec": 6.276,
       "prev_excerpt": " involved in an unusual agricultural dispute.",
       "next_excerpt": "On one side were struggling farmers, governme"
     },
     {
-      "segment_id": "ep002_seg_01_cold",
+      "segment_id": "ep002_v2_seg_01_cold",
       "boundary_index": 1,
       "boundary_type": "distinct_thought",
       "target_range_ms": [
         600,
         850
       ],
-      "selected_target_ms": 737.9,
+      "selected_target_ms": 765.4,
       "measured_existing_ms": 325.6,
-      "added_ms": 412.3,
-      "final_pause_ms": 737.9,
+      "added_ms": 439.8,
+      "final_pause_ms": 765.4,
       "extended": true,
       "insertion_orig_sec": 12.1695,
       "prev_excerpt": "ials, and members of the Australian military.",
       "next_excerpt": "On the other side were approximately twenty t"
     },
     {
-      "segment_id": "ep002_seg_01_cold",
+      "segment_id": "ep002_v2_seg_01_cold",
       "boundary_index": 2,
       "boundary_type": "distinct_thought",
       "target_range_ms": [
         600,
         850
       ],
-      "selected_target_ms": 719.2,
+      "selected_target_ms": 677.5,
       "measured_existing_ms": 1135.0,
       "added_ms": 0.0,
       "final_pause_ms": 1135.0,
@@ -137,48 +138,48 @@
       "next_excerpt": "The emus had no government, no written object"
     },
     {
-      "segment_id": "ep002_seg_01_cold",
+      "segment_id": "ep002_v2_seg_01_cold",
       "boundary_index": 3,
       "boundary_type": "pre_punchline",
       "target_range_ms": [
         400,
         700
       ],
-      "selected_target_ms": 626.0,
+      "selected_target_ms": 563.8,
       "measured_existing_ms": 60.0,
-      "added_ms": 566.0,
-      "final_pause_ms": 626.0,
+      "added_ms": 503.8,
+      "final_pause_ms": 563.8,
       "extended": true,
       "insertion_orig_sec": 22.8185,
       "prev_excerpt": "es, and no apparent interest in negotiations.",
       "next_excerpt": "They were primarily interested in lunch."
     },
     {
-      "segment_id": "ep002_seg_01_cold",
+      "segment_id": "ep002_v2_seg_01_cold",
       "boundary_index": 4,
       "boundary_type": "post_punchline",
       "target_range_ms": [
         800,
         1200
       ],
-      "selected_target_ms": 816.0,
+      "selected_target_ms": 1001.0,
       "measured_existing_ms": 545.0,
-      "added_ms": 271.0,
-      "final_pause_ms": 816.0,
+      "added_ms": 456.0,
+      "final_pause_ms": 1001.0,
       "extended": true,
       "insertion_orig_sec": 25.298,
       "prev_excerpt": "They were primarily interested in lunch.",
       "next_excerpt": "The humans, having considered the situation, "
     },
     {
-      "segment_id": "ep002_seg_01_cold",
+      "segment_id": "ep002_v2_seg_01_cold",
       "boundary_index": 5,
       "boundary_type": "pre_punchline",
       "target_range_ms": [
         400,
         700
       ],
-      "selected_target_ms": 562.6,
+      "selected_target_ms": 604.1,
       "measured_existing_ms": 465.0,
       "added_ms": 0.0,
       "final_pause_ms": 465.0,
@@ -188,17 +189,17 @@
       "next_excerpt": "This was an agricultural problem with feather"
     },
     {
-      "segment_id": "ep002_seg_01_cold",
+      "segment_id": "ep002_v2_seg_01_cold",
       "boundary_index": 6,
       "boundary_type": "post_punchline",
       "target_range_ms": [
         800,
         1200
       ],
-      "selected_target_ms": 830.6,
+      "selected_target_ms": 891.3,
       "measured_existing_ms": 20.4,
-      "added_ms": 810.2,
-      "final_pause_ms": 830.6,
+      "added_ms": 870.9,
+      "final_pause_ms": 891.3,
       "extended": true,
       "insertion_orig_sec": 33.925,
       "prev_excerpt": "is was an agricultural problem with feathers.",
@@ -222,14 +223,14 @@
       "next_excerpt": "An archive of human history, ingenuity, and q"
     },
     {
-      "segment_id": "ep002_seg_02",
+      "segment_id": "ep002_v2_seg_02",
       "boundary_index": 0,
       "boundary_type": "distinct_thought",
       "target_range_ms": [
         600,
         850
       ],
-      "selected_target_ms": 700.5,
+      "selected_target_ms": 786.5,
       "measured_existing_ms": 1320.0,
       "added_ms": 0.0,
       "final_pause_ms": 1320.0,
@@ -239,14 +240,14 @@
       "next_excerpt": "Following the First World War, Western Austra"
     },
     {
-      "segment_id": "ep002_seg_02",
+      "segment_id": "ep002_v2_seg_02",
       "boundary_index": 1,
       "boundary_type": "distinct_thought",
       "target_range_ms": [
         600,
         850
       ],
-      "selected_target_ms": 716.7,
+      "selected_target_ms": 777.3,
       "measured_existing_ms": 1065.0,
       "added_ms": 0.0,
       "final_pause_ms": 1065.0,
@@ -256,31 +257,31 @@
       "next_excerpt": "For many veterans, farming offered the prospe"
     },
     {
-      "segment_id": "ep002_seg_02",
+      "segment_id": "ep002_v2_seg_02",
       "boundary_index": 2,
       "boundary_type": "distinct_thought",
       "target_range_ms": [
         600,
         850
       ],
-      "selected_target_ms": 755.0,
+      "selected_target_ms": 717.6,
       "measured_existing_ms": 585.0,
-      "added_ms": 170.0,
-      "final_pause_ms": 755.0,
+      "added_ms": 132.6,
+      "final_pause_ms": 717.6,
       "extended": true,
       "insertion_orig_sec": 20.0207,
       "prev_excerpt": "ed the prospect of a more peaceful existence.",
       "next_excerpt": "Unfortunately, a number of these settlements "
     },
     {
-      "segment_id": "ep002_seg_02",
+      "segment_id": "ep002_v2_seg_02",
       "boundary_index": 3,
       "boundary_type": "distinct_thought",
       "target_range_ms": [
         600,
         850
       ],
-      "selected_target_ms": 728.7,
+      "selected_target_ms": 698.5,
       "measured_existing_ms": 1190.0,
       "added_ms": 0.0,
       "final_pause_ms": 1190.0,
@@ -290,99 +291,99 @@
       "next_excerpt": "By the early nineteen thirties, drought and t"
     },
     {
-      "segment_id": "ep002_seg_02",
+      "segment_id": "ep002_v2_seg_02",
       "boundary_index": 4,
       "boundary_type": "distinct_thought",
       "target_range_ms": [
         600,
         850
       ],
-      "selected_target_ms": 796.4,
+      "selected_target_ms": 697.6,
       "measured_existing_ms": 560.0,
-      "added_ms": 236.4,
-      "final_pause_ms": 796.4,
+      "added_ms": 137.6,
+      "final_pause_ms": 697.6,
       "extended": true,
       "insertion_orig_sec": 35.4248,
       "prev_excerpt": "eady difficult occupation considerably worse.",
       "next_excerpt": "Wheat prices were low."
     },
     {
-      "segment_id": "ep002_seg_02",
+      "segment_id": "ep002_v2_seg_02",
       "boundary_index": 5,
       "boundary_type": "ordinary_sentence",
       "target_range_ms": [
         350,
         550
       ],
-      "selected_target_ms": 446.0,
+      "selected_target_ms": 362.3,
       "measured_existing_ms": 145.0,
-      "added_ms": 301.0,
-      "final_pause_ms": 446.0,
+      "added_ms": 217.3,
+      "final_pause_ms": 362.3,
       "extended": true,
       "insertion_orig_sec": 37.4311,
       "prev_excerpt": "Wheat prices were low.",
       "next_excerpt": "Maintaining a farm was expensive."
     },
     {
-      "segment_id": "ep002_seg_02",
+      "segment_id": "ep002_v2_seg_02",
       "boundary_index": 6,
       "boundary_type": "ordinary_sentence",
       "target_range_ms": [
         350,
         550
       ],
-      "selected_target_ms": 419.8,
+      "selected_target_ms": 424.0,
       "measured_existing_ms": 140.0,
-      "added_ms": 279.8,
-      "final_pause_ms": 419.8,
+      "added_ms": 284.0,
+      "final_pause_ms": 424.0,
       "extended": true,
       "insertion_orig_sec": 39.5367,
       "prev_excerpt": "Maintaining a farm was expensive.",
       "next_excerpt": "Families were struggling to make their land p"
     },
     {
-      "segment_id": "ep002_seg_02",
+      "segment_id": "ep002_v2_seg_02",
       "boundary_index": 7,
       "boundary_type": "distinct_thought",
       "target_range_ms": [
         600,
         850
       ],
-      "selected_target_ms": 687.0,
+      "selected_target_ms": 682.7,
       "measured_existing_ms": 177.7,
-      "added_ms": 509.3,
-      "final_pause_ms": 687.0,
+      "added_ms": 505.0,
+      "final_pause_ms": 682.7,
       "extended": true,
       "insertion_orig_sec": 43.2595,
       "prev_excerpt": "make their land productive enough to survive.",
       "next_excerpt": "Some settlers had already abandoned their far"
     },
     {
-      "segment_id": "ep002_seg_02",
+      "segment_id": "ep002_v2_seg_02",
       "boundary_index": 8,
       "boundary_type": "distinct_thought",
       "target_range_ms": [
         600,
         850
       ],
-      "selected_target_ms": 743.8,
+      "selected_target_ms": 630.6,
       "measured_existing_ms": 49.3,
-      "added_ms": 694.5,
-      "final_pause_ms": 743.8,
+      "added_ms": 581.3,
+      "final_pause_ms": 630.6,
       "extended": true,
       "insertion_orig_sec": 46.3394,
       "prev_excerpt": "e settlers had already abandoned their farms.",
       "next_excerpt": "Our illustrative farmer here has spent months"
     },
     {
-      "segment_id": "ep002_seg_02",
+      "segment_id": "ep002_v2_seg_02",
       "boundary_index": 9,
       "boundary_type": "distinct_thought",
       "target_range_ms": [
         600,
         850
       ],
-      "selected_target_ms": 723.9,
+      "selected_target_ms": 666.6,
       "measured_existing_ms": 765.0,
       "added_ms": 0.0,
       "final_pause_ms": 765.0,
@@ -392,31 +393,31 @@
       "next_excerpt": "He would quite like to sell it."
     },
     {
-      "segment_id": "ep002_seg_02",
+      "segment_id": "ep002_v2_seg_02",
       "boundary_index": 10,
       "boundary_type": "post_punchline",
       "target_range_ms": [
         800,
         1200
       ],
-      "selected_target_ms": 1015.3,
+      "selected_target_ms": 921.4,
       "measured_existing_ms": 20.0,
-      "added_ms": 995.3,
-      "final_pause_ms": 1015.3,
+      "added_ms": 901.4,
+      "final_pause_ms": 921.4,
       "extended": true,
       "insertion_orig_sec": 52.4307,
       "prev_excerpt": "He would quite like to sell it.",
       "next_excerpt": "He has financial obligations, a household to "
     },
     {
-      "segment_id": "ep002_seg_02",
+      "segment_id": "ep002_v2_seg_02",
       "boundary_index": 11,
       "boundary_type": "distinct_thought",
       "target_range_ms": [
         600,
         850
       ],
-      "selected_target_ms": 797.5,
+      "selected_target_ms": 764.3,
       "measured_existing_ms": 1220.0,
       "added_ms": 0.0,
       "final_pause_ms": 1220.0,
@@ -426,14 +427,14 @@
       "next_excerpt": "His prospects depend rather heavily on the wh"
     },
     {
-      "segment_id": "ep002_seg_02",
+      "segment_id": "ep002_v2_seg_02",
       "boundary_index": 12,
       "boundary_type": "distinct_thought",
       "target_range_ms": [
         600,
         850
       ],
-      "selected_target_ms": 689.7,
+      "selected_target_ms": 744.8,
       "measured_existing_ms": 665.0,
       "added_ms": 0.0,
       "final_pause_ms": 665.0,
@@ -443,14 +444,14 @@
       "next_excerpt": "This brings us to the emu."
     },
     {
-      "segment_id": "ep002_seg_02",
+      "segment_id": "ep002_v2_seg_02",
       "boundary_index": 13,
       "boundary_type": "pre_punchline",
       "target_range_ms": [
         400,
         700
       ],
-      "selected_target_ms": 498.5,
+      "selected_target_ms": 436.1,
       "measured_existing_ms": 691.1,
       "added_ms": 0.0,
       "final_pause_ms": 691.1,
@@ -460,1374 +461,762 @@
       "next_excerpt": "A large native Australian bird, which has abs"
     },
     {
-      "segment_id": "ep002_seg_02",
+      "segment_id": "ep002_v2_seg_02",
       "boundary_index": 14,
       "boundary_type": "pre_punchline",
       "target_range_ms": [
         400,
         700
       ],
-      "selected_target_ms": 562.5,
+      "selected_target_ms": 555.2,
       "measured_existing_ms": 35.0,
-      "added_ms": 527.5,
-      "final_pause_ms": 562.5,
+      "added_ms": 520.2,
+      "final_pause_ms": 555.2,
       "extended": true,
       "insertion_orig_sec": 72.4833,
       "prev_excerpt": "s to the emu. A large native Australian bird,",
       "next_excerpt": "which has absolutely no understanding of agri"
     },
     {
-      "segment_id": "ep002_seg_02",
+      "segment_id": "ep002_v2_seg_02",
       "boundary_index": 15,
       "boundary_type": "distinct_thought",
       "target_range_ms": [
         600,
         850
       ],
-      "selected_target_ms": 658.4,
+      "selected_target_ms": 729.4,
       "measured_existing_ms": 585.0,
-      "added_ms": 73.4,
-      "final_pause_ms": 658.4,
+      "added_ms": 144.4,
+      "final_pause_ms": 729.4,
       "extended": true,
       "insertion_orig_sec": 76.2691,
       "prev_excerpt": "y no understanding of agricultural economics.",
       "next_excerpt": "From the bird's perspective, the humans had g"
     },
     {
-      "segment_id": "ep002_seg_02",
+      "segment_id": "ep002_v2_seg_02",
       "boundary_index": 16,
       "boundary_type": "pre_punchline",
       "target_range_ms": [
         400,
         700
       ],
-      "selected_target_ms": 658.8,
+      "selected_target_ms": 594.8,
       "measured_existing_ms": 237.1,
-      "added_ms": 421.7,
-      "final_pause_ms": 658.8,
+      "added_ms": 357.7,
+      "final_pause_ms": 594.8,
       "extended": true,
       "insertion_orig_sec": 84.0657,
       "prev_excerpt": "h a conveniently concentrated supply of food.",
       "next_excerpt": "An arrangement that was about to prove rather"
     },
     {
-      "segment_id": "ep002_seg_03",
+      "segment_id": "ep002_v2_seg_03",
       "boundary_index": 0,
       "boundary_type": "distinct_thought",
       "target_range_ms": [
         600,
         850
       ],
-      "selected_target_ms": 641.4,
-      "measured_existing_ms": 128.4,
-      "added_ms": 513.0,
-      "final_pause_ms": 641.4,
+      "selected_target_ms": 711.7,
+      "measured_existing_ms": 240.0,
+      "added_ms": 471.7,
+      "final_pause_ms": 711.7,
       "extended": true,
-      "insertion_orig_sec": 3.9321,
+      "insertion_orig_sec": 4.2738,
       "prev_excerpt": "nally well suited to moving around Australia.",
-      "next_excerpt": "They are unable to fly, but they have powerfu"
+      "next_excerpt": "They cannot fly, but they have powerful legs,"
     },
     {
-      "segment_id": "ep002_seg_03",
+      "segment_id": "ep002_v2_seg_03",
       "boundary_index": 1,
       "boundary_type": "distinct_thought",
       "target_range_ms": [
         600,
         850
       ],
-      "selected_target_ms": 799.2,
-      "measured_existing_ms": 765.0,
-      "added_ms": 0.0,
-      "final_pause_ms": 765.0,
-      "extended": false,
-      "insertion_orig_sec": 12.755,
-      "prev_excerpt": " running at around fifty kilometres per hour.",
+      "selected_target_ms": 681.1,
+      "measured_existing_ms": 310.0,
+      "added_ms": 371.1,
+      "final_pause_ms": 681.1,
+      "extended": true,
+      "insertion_orig_sec": 12.6697,
+      "prev_excerpt": " can run at around fifty kilometres per hour.",
       "next_excerpt": "For our American observers, that is roughly t"
     },
     {
-      "segment_id": "ep002_seg_03",
+      "segment_id": "ep002_v2_seg_03",
       "boundary_index": 2,
       "boundary_type": "pre_punchline",
       "target_range_ms": [
         400,
         700
       ],
-      "selected_target_ms": 568.4,
-      "measured_existing_ms": 100.0,
-      "added_ms": 468.4,
-      "final_pause_ms": 568.4,
-      "extended": true,
-      "insertion_orig_sec": 17.2322,
+      "selected_target_ms": 533.0,
+      "measured_existing_ms": 1095.0,
+      "added_ms": 0.0,
+      "final_pause_ms": 1095.0,
+      "extended": false,
+      "insertion_orig_sec": 17.2588,
       "prev_excerpt": "s, that is roughly thirty-one miles per hour.",
       "next_excerpt": "A surprisingly inconvenient speed for somethi"
     },
     {
-      "segment_id": "ep002_seg_03",
+      "segment_id": "ep002_v2_seg_03",
       "boundary_index": 3,
       "boundary_type": "post_punchline",
       "target_range_ms": [
         800,
         1200
       ],
-      "selected_target_ms": 979.4,
-      "measured_existing_ms": 434.4,
-      "added_ms": 545.0,
-      "final_pause_ms": 979.4,
-      "extended": true,
-      "insertion_orig_sec": 23.5896,
+      "selected_target_ms": 957.6,
+      "measured_existing_ms": 1045.0,
+      "added_ms": 0.0,
+      "final_pause_ms": 1045.0,
+      "extended": false,
+      "insertion_orig_sec": 24.7554,
       "prev_excerpt": "feather duster mounted on two walking sticks.",
-      "next_excerpt": "Emus move in response to environmental condit"
+      "next_excerpt": "During dry periods, emus travel long distance"
     },
     {
-      "segment_id": "ep002_seg_03",
+      "segment_id": "ep002_v2_seg_03",
       "boundary_index": 4,
       "boundary_type": "distinct_thought",
       "target_range_ms": [
         600,
         850
       ],
-      "selected_target_ms": 732.7,
-      "measured_existing_ms": 591.6,
-      "added_ms": 141.1,
-      "final_pause_ms": 732.7,
+      "selected_target_ms": 723.5,
+      "measured_existing_ms": 455.0,
+      "added_ms": 268.5,
+      "final_pause_ms": 723.5,
       "extended": true,
-      "insertion_orig_sec": 29.692,
-      "prev_excerpt": "ticularly the availability of food and water.",
-      "next_excerpt": "During periods of scarcity, they may travel c"
+      "insertion_orig_sec": 36.1102,
+      "prev_excerpt": "ers entered farming districts around Campion.",
+      "next_excerpt": "The birds ate crops and pushed gaps through f"
     },
     {
-      "segment_id": "ep002_seg_03",
+      "segment_id": "ep002_v2_seg_03",
       "boundary_index": 5,
       "boundary_type": "distinct_thought",
       "target_range_ms": [
         600,
         850
       ],
-      "selected_target_ms": 649.9,
-      "measured_existing_ms": 1325.0,
+      "selected_target_ms": 671.6,
+      "measured_existing_ms": 705.0,
       "added_ms": 0.0,
-      "final_pause_ms": 1325.0,
+      "final_pause_ms": 705.0,
       "extended": false,
-      "insertion_orig_sec": 35.4049,
-      "prev_excerpt": "city, they may travel considerable distances.",
-      "next_excerpt": "In nineteen thirty-two, large numbers entered"
-    },
-    {
-      "segment_id": "ep002_seg_03",
-      "boundary_index": 6,
-      "boundary_type": "distinct_thought",
-      "target_range_ms": [
-        600,
-        850
-      ],
-      "selected_target_ms": 693.7,
-      "measured_existing_ms": 1140.0,
-      "added_ms": 0.0,
-      "final_pause_ms": 1140.0,
-      "extended": false,
-      "insertion_orig_sec": 42.1909,
-      "prev_excerpt": " agricultural districts in Western Australia.",
-      "next_excerpt": "The Campion area was particularly badly affec"
-    },
-    {
-      "segment_id": "ep002_seg_03",
-      "boundary_index": 7,
-      "boundary_type": "distinct_thought",
-      "target_range_ms": [
-        600,
-        850
-      ],
-      "selected_target_ms": 694.6,
-      "measured_existing_ms": 20.0,
-      "added_ms": 674.6,
-      "final_pause_ms": 694.6,
-      "extended": true,
-      "insertion_orig_sec": 45.2103,
-      "prev_excerpt": "Campion area was particularly badly affected.",
-      "next_excerpt": "The birds ate crops and damaged fences."
-    },
-    {
-      "segment_id": "ep002_seg_03",
-      "boundary_index": 8,
-      "boundary_type": "ordinary_sentence",
-      "target_range_ms": [
-        350,
-        550
-      ],
-      "selected_target_ms": 380.8,
-      "measured_existing_ms": 540.0,
-      "added_ms": 0.0,
-      "final_pause_ms": 540.0,
-      "extended": false,
-      "insertion_orig_sec": 48.2115,
-      "prev_excerpt": "The birds ate crops and damaged fences.",
-      "next_excerpt": "Openings in those fences also created opportu"
-    },
-    {
-      "segment_id": "ep002_seg_03",
-      "boundary_index": 9,
-      "boundary_type": "distinct_thought",
-      "target_range_ms": [
-        600,
-        850
-      ],
-      "selected_target_ms": 719.6,
-      "measured_existing_ms": 690.2,
-      "added_ms": 0.0,
-      "final_pause_ms": 690.2,
-      "extended": false,
-      "insertion_orig_sec": 53.8937,
-      "prev_excerpt": " opportunities for rabbits to enter farmland.",
-      "next_excerpt": "So a farmer could find himself dealing with a"
-    },
-    {
-      "segment_id": "ep002_seg_03",
-      "boundary_index": 10,
-      "boundary_type": "pre_punchline",
-      "target_range_ms": [
-        400,
-        700
-      ],
-      "selected_target_ms": 639.4,
-      "measured_existing_ms": 670.0,
-      "added_ms": 0.0,
-      "final_pause_ms": 670.0,
-      "extended": false,
-      "insertion_orig_sec": 63.5256,
-      "prev_excerpt": "ng advantage of the newly available entrance.",
+      "insertion_orig_sec": 43.6902,
+      "prev_excerpt": "for rabbits to follow them into the farmland.",
       "next_excerpt": "The emus had inadvertently established a rema"
     },
     {
-      "segment_id": "ep002_seg_03",
-      "boundary_index": 11,
+      "segment_id": "ep002_v2_seg_03",
+      "boundary_index": 6,
       "boundary_type": "post_punchline",
       "target_range_ms": [
         800,
         1200
       ],
-      "selected_target_ms": 914.9,
-      "measured_existing_ms": 374.9,
-      "added_ms": 540.0,
-      "final_pause_ms": 914.9,
+      "selected_target_ms": 854.8,
+      "measured_existing_ms": 480.0,
+      "added_ms": 374.8,
+      "final_pause_ms": 854.8,
       "extended": true,
-      "insertion_orig_sec": 70.0863,
+      "insertion_orig_sec": 50.1124,
       "prev_excerpt": "markably efficient customer referral program.",
-      "next_excerpt": "The farmer, who had not authorized any such p"
+      "next_excerpt": "The farmer had not authorized any such progra"
     },
     {
-      "segment_id": "ep002_seg_04",
+      "segment_id": "ep002_v2_seg_04",
       "boundary_index": 0,
       "boundary_type": "distinct_thought",
       "target_range_ms": [
         600,
         850
       ],
-      "selected_target_ms": 732.0,
-      "measured_existing_ms": 900.0,
+      "selected_target_ms": 760.5,
+      "measured_existing_ms": 665.0,
       "added_ms": 0.0,
-      "final_pause_ms": 900.0,
+      "final_pause_ms": 665.0,
       "extended": false,
-      "insertion_orig_sec": 2.6874,
-      "prev_excerpt": "The settlers needed assistance.",
-      "next_excerpt": "Many had military experience from the First W"
+      "insertion_orig_sec": 4.579,
+      "prev_excerpt": "velihoods, the settlers asked for assistance.",
+      "next_excerpt": "Many were First World War veterans, and a del"
     },
     {
-      "segment_id": "ep002_seg_04",
+      "segment_id": "ep002_v2_seg_04",
       "boundary_index": 1,
       "boundary_type": "distinct_thought",
       "target_range_ms": [
         600,
         850
       ],
-      "selected_target_ms": 817.6,
-      "measured_existing_ms": 810.0,
-      "added_ms": 0.0,
-      "final_pause_ms": 810.0,
-      "extended": false,
-      "insertion_orig_sec": 13.0038,
+      "selected_target_ms": 722.6,
+      "measured_existing_ms": 35.0,
+      "added_ms": 687.6,
+      "final_pause_ms": 722.6,
+      "extended": true,
+      "insertion_orig_sec": 13.3631,
       "prev_excerpt": "ng military equipment to deal with the birds.",
       "next_excerpt": "The request was approved."
     },
     {
-      "segment_id": "ep002_seg_04",
+      "segment_id": "ep002_v2_seg_04",
       "boundary_index": 2,
       "boundary_type": "distinct_thought",
       "target_range_ms": [
         600,
         850
       ],
-      "selected_target_ms": 619.5,
-      "measured_existing_ms": 1080.0,
+      "selected_target_ms": 667.8,
+      "measured_existing_ms": 691.1,
       "added_ms": 0.0,
-      "final_pause_ms": 1080.0,
+      "final_pause_ms": 691.1,
       "extended": false,
-      "insertion_orig_sec": 16.0718,
+      "insertion_orig_sec": 15.7883,
       "prev_excerpt": "The request was approved.",
-      "next_excerpt": "It is worth remembering that these farmers we"
+      "next_excerpt": "From the farmers' perspective, turning to fam"
     },
     {
-      "segment_id": "ep002_seg_04",
+      "segment_id": "ep002_v2_seg_04",
       "boundary_index": 3,
       "boundary_type": "distinct_thought",
       "target_range_ms": [
         600,
         850
       ],
-      "selected_target_ms": 745.7,
-      "measured_existing_ms": 155.0,
-      "added_ms": 590.7,
-      "final_pause_ms": 745.7,
-      "extended": true,
-      "insertion_orig_sec": 21.8551,
-      "prev_excerpt": "facing a serious threat to their livelihoods.",
-      "next_excerpt": "They were familiar with military equipment an"
-    },
-    {
-      "segment_id": "ep002_seg_04",
-      "boundary_index": 4,
-      "boundary_type": "distinct_thought",
-      "target_range_ms": [
-        600,
-        850
-      ],
-      "selected_target_ms": 707.1,
-      "measured_existing_ms": 947.8,
+      "selected_target_ms": 756.0,
+      "measured_existing_ms": 790.0,
       "added_ms": 0.0,
-      "final_pause_ms": 947.8,
+      "final_pause_ms": 790.0,
       "extended": false,
-      "insertion_orig_sec": 28.4748,
-      "prev_excerpt": "an effective means of protecting their crops.",
-      "next_excerpt": "From their perspective, the proposal had a ce"
+      "insertion_orig_sec": 21.7615,
+      "prev_excerpt": "liar equipment had a certain practical logic.",
+      "next_excerpt": "Ninety years later, however, the decision sti"
     },
     {
-      "segment_id": "ep002_seg_04",
+      "segment_id": "ep002_v2_seg_04",
+      "boundary_index": 4,
+      "boundary_type": "post_punchline",
+      "target_range_ms": [
+        800,
+        1200
+      ],
+      "selected_target_ms": 936.5,
+      "measured_existing_ms": 415.0,
+      "added_ms": 521.5,
+      "final_pause_ms": 936.5,
+      "extended": true,
+      "insertion_orig_sec": 26.3371,
+      "prev_excerpt": "r, the decision still raises a few questions.",
+      "next_excerpt": "Confronted with wildlife, drought, and damage"
+    },
+    {
+      "segment_id": "ep002_v2_seg_04",
       "boundary_index": 5,
       "boundary_type": "distinct_thought",
       "target_range_ms": [
         600,
         850
       ],
-      "selected_target_ms": 689.9,
-      "measured_existing_ms": 580.0,
-      "added_ms": 109.9,
-      "final_pause_ms": 689.9,
-      "extended": true,
-      "insertion_orig_sec": 32.8499,
-      "prev_excerpt": ", the proposal had a certain practical logic.",
-      "next_excerpt": "From the perspective of an artificial intelli"
-    },
-    {
-      "segment_id": "ep002_seg_04",
-      "boundary_index": 6,
-      "boundary_type": "post_punchline",
-      "target_range_ms": [
-        800,
-        1200
-      ],
-      "selected_target_ms": 943.2,
-      "measured_existing_ms": 45.0,
-      "added_ms": 898.2,
-      "final_pause_ms": 943.2,
-      "extended": true,
-      "insertion_orig_sec": 40.3274,
-      "prev_excerpt": "ty years later, it does raise some questions.",
-      "next_excerpt": "The humans had encountered a problem involvin"
-    },
-    {
-      "segment_id": "ep002_seg_04",
-      "boundary_index": 7,
-      "boundary_type": "pre_punchline",
-      "target_range_ms": [
-        400,
-        700
-      ],
-      "selected_target_ms": 580.2,
-      "measured_existing_ms": 840.0,
+      "selected_target_ms": 681.2,
+      "measured_existing_ms": 1085.0,
       "added_ms": 0.0,
-      "final_pause_ms": 840.0,
+      "final_pause_ms": 1085.0,
       "extended": false,
-      "insertion_orig_sec": 50.1378,
-      "prev_excerpt": "ental conditions, and damaged infrastructure.",
-      "next_excerpt": "Their chosen response involved sending member"
-    },
-    {
-      "segment_id": "ep002_seg_04",
-      "boundary_index": 8,
-      "boundary_type": "distinct_thought",
-      "target_range_ms": [
-        600,
-        850
-      ],
-      "selected_target_ms": 705.6,
-      "measured_existing_ms": 28.9,
-      "added_ms": 676.7,
-      "final_pause_ms": 705.6,
-      "extended": true,
-      "insertion_orig_sec": 55.2079,
-      "prev_excerpt": "ng members of the Royal Australian Artillery.",
-      "next_excerpt": "Major Gwynydd Meredith was placed in charge."
-    },
-    {
-      "segment_id": "ep002_seg_04",
-      "boundary_index": 9,
-      "boundary_type": "distinct_thought",
-      "target_range_ms": [
-        600,
-        850
-      ],
-      "selected_target_ms": 656.2,
-      "measured_existing_ms": 265.0,
-      "added_ms": 391.2,
-      "final_pause_ms": 656.2,
-      "extended": true,
-      "insertion_orig_sec": 58.2852,
-      "prev_excerpt": "Major Gwynydd Meredith was placed in charge.",
+      "insertion_orig_sec": 37.061,
+      "prev_excerpt": "alian Artillery under Major Gwynydd Meredith.",
       "next_excerpt": "I imagine the paperwork was quite straightfor"
     },
     {
-      "segment_id": "ep002_seg_04",
-      "boundary_index": 10,
+      "segment_id": "ep002_v2_seg_04",
+      "boundary_index": 6,
       "boundary_type": "pre_punchline",
       "target_range_ms": [
         400,
         700
       ],
-      "selected_target_ms": 485.2,
-      "measured_existing_ms": 565.0,
-      "added_ms": 0.0,
-      "final_pause_ms": 565.0,
-      "extended": false,
-      "insertion_orig_sec": 61.7528,
+      "selected_target_ms": 460.1,
+      "measured_existing_ms": 40.0,
+      "added_ms": 420.1,
+      "final_pause_ms": 460.1,
+      "extended": true,
+      "insertion_orig_sec": 40.1155,
       "prev_excerpt": "gine the paperwork was quite straightforward.",
       "next_excerpt": "The paperwork, unlike the emus, was presumabl"
     },
     {
-      "segment_id": "ep002_seg_04",
-      "boundary_index": 11,
+      "segment_id": "ep002_v2_seg_04",
+      "boundary_index": 7,
       "boundary_type": "pre_punchline",
       "target_range_ms": [
         400,
         700
       ],
-      "selected_target_ms": 550.0,
-      "measured_existing_ms": 170.0,
-      "added_ms": 380.0,
-      "final_pause_ms": 550.0,
+      "selected_target_ms": 431.5,
+      "measured_existing_ms": 75.0,
+      "added_ms": 356.5,
+      "final_pause_ms": 431.5,
       "extended": true,
-      "insertion_orig_sec": 62.6434,
+      "insertion_orig_sec": 41.0026,
       "prev_excerpt": "ork was quite straightforward. The paperwork,",
       "next_excerpt": "unlike the emus, was presumably prepared to c"
     },
     {
-      "segment_id": "ep002_seg_04",
-      "boundary_index": 12,
+      "segment_id": "ep002_v2_seg_04",
+      "boundary_index": 8,
       "boundary_type": "pre_punchline",
       "target_range_ms": [
         400,
         700
       ],
-      "selected_target_ms": 483.3,
-      "measured_existing_ms": 35.0,
-      "added_ms": 448.3,
-      "final_pause_ms": 483.3,
-      "extended": true,
-      "insertion_orig_sec": 64.1164,
+      "selected_target_ms": 516.5,
+      "measured_existing_ms": 585.0,
+      "added_ms": 0.0,
+      "final_pause_ms": 585.0,
+      "extended": false,
+      "insertion_orig_sec": 42.7801,
       "prev_excerpt": "aightforward. The paperwork, unlike the emus,",
       "next_excerpt": "was presumably prepared to cooperate. in nove"
     },
     {
-      "segment_id": "ep002_seg_04",
-      "boundary_index": 13,
+      "segment_id": "ep002_v2_seg_04",
+      "boundary_index": 9,
       "boundary_type": "post_punchline",
       "target_range_ms": [
         800,
         1200
       ],
-      "selected_target_ms": 1020.4,
-      "measured_existing_ms": 755.0,
-      "added_ms": 265.4,
-      "final_pause_ms": 1020.4,
-      "extended": true,
-      "insertion_orig_sec": 66.5371,
+      "selected_target_ms": 912.3,
+      "measured_existing_ms": 1275.0,
+      "added_ms": 0.0,
+      "final_pause_ms": 1275.0,
+      "extended": false,
+      "insertion_orig_sec": 46.094,
       "prev_excerpt": "e emus, was presumably prepared to cooperate.",
-      "next_excerpt": "In November, the military arrived in the Camp"
+      "next_excerpt": "In November nineteen thirty-two, the detachme"
     },
     {
-      "segment_id": "ep002_seg_04",
-      "boundary_index": 14,
-      "boundary_type": "distinct_thought",
-      "target_range_ms": [
-        600,
-        850
-      ],
-      "selected_target_ms": 673.9,
-      "measured_existing_ms": 98.6,
-      "added_ms": 575.3,
-      "final_pause_ms": 673.9,
-      "extended": true,
-      "insertion_orig_sec": 70.4,
-      "prev_excerpt": "the military arrived in the Campion district.",
-      "next_excerpt": "The farmers had received their requested assi"
-    },
-    {
-      "segment_id": "ep002_seg_04",
-      "boundary_index": 15,
-      "boundary_type": "distinct_thought",
-      "target_range_ms": [
-        600,
-        850
-      ],
-      "selected_target_ms": 731.8,
-      "measured_existing_ms": 20.0,
-      "added_ms": 711.8,
-      "final_pause_ms": 731.8,
-      "extended": true,
-      "insertion_orig_sec": 73.1441,
-      "prev_excerpt": "mers had received their requested assistance.",
-      "next_excerpt": "All that remained was for the birds to behave"
-    },
-    {
-      "segment_id": "ep002_seg_05",
+      "segment_id": "ep002_v2_seg_05",
       "boundary_index": 0,
       "boundary_type": "distinct_thought",
       "target_range_ms": [
         600,
         850
       ],
-      "selected_target_ms": 641.8,
-      "measured_existing_ms": 455.0,
-      "added_ms": 186.8,
-      "final_pause_ms": 641.8,
+      "selected_target_ms": 779.1,
+      "measured_existing_ms": 385.0,
+      "added_ms": 394.1,
+      "final_pause_ms": 779.1,
       "extended": true,
-      "insertion_orig_sec": 2.8597,
-      "prev_excerpt": "The operation began in early November.",
-      "next_excerpt": "It soon became apparent that emus were consid"
+      "insertion_orig_sec": 5.1113,
+      "prev_excerpt": "nd the birds proved immediately inconvenient.",
+      "next_excerpt": "Emus were mobile, wary, and inclined to scatt"
     },
     {
-      "segment_id": "ep002_seg_05",
+      "segment_id": "ep002_v2_seg_05",
       "boundary_index": 1,
       "boundary_type": "distinct_thought",
       "target_range_ms": [
         600,
         850
       ],
-      "selected_target_ms": 634.1,
-      "measured_existing_ms": 155.0,
-      "added_ms": 479.1,
-      "final_pause_ms": 634.1,
-      "extended": true,
-      "insertion_orig_sec": 8.0941,
-      "prev_excerpt": "nsiderably less cooperative than anticipated.",
-      "next_excerpt": "They were mobile, difficult to approach, and "
+      "selected_target_ms": 709.4,
+      "measured_existing_ms": 930.0,
+      "added_ms": 0.0,
+      "final_pause_ms": 930.0,
+      "extended": false,
+      "insertion_orig_sec": 13.7727,
+      "prev_excerpt": "ere trucks and equipment struggled to follow.",
+      "next_excerpt": "Military planning generally assumes an oppone"
     },
     {
-      "segment_id": "ep002_seg_05",
+      "segment_id": "ep002_v2_seg_05",
       "boundary_index": 2,
       "boundary_type": "distinct_thought",
       "target_range_ms": [
         600,
         850
       ],
-      "selected_target_ms": 696.0,
-      "measured_existing_ms": 345.0,
-      "added_ms": 351.0,
-      "final_pause_ms": 696.0,
-      "extended": true,
-      "insertion_orig_sec": 14.0359,
-      "prev_excerpt": "oach, and inclined to scatter when disturbed.",
-      "next_excerpt": "The landscape presented additional difficulti"
+      "selected_target_ms": 758.5,
+      "measured_existing_ms": 625.0,
+      "added_ms": 0.0,
+      "final_pause_ms": 625.0,
+      "extended": false,
+      "insertion_orig_sec": 18.5975,
+      "prev_excerpt": "opponent will occupy a recognizable position.",
+      "next_excerpt": "The emus were under no such obligation."
     },
     {
-      "segment_id": "ep002_seg_05",
+      "segment_id": "ep002_v2_seg_05",
       "boundary_index": 3,
-      "boundary_type": "distinct_thought",
+      "boundary_type": "pre_punchline",
       "target_range_ms": [
-        600,
-        850
+        400,
+        700
       ],
-      "selected_target_ms": 741.1,
-      "measured_existing_ms": 128.3,
-      "added_ms": 612.8,
-      "final_pause_ms": 741.1,
-      "extended": true,
-      "insertion_orig_sec": 16.8814,
-      "prev_excerpt": " landscape presented additional difficulties.",
-      "next_excerpt": "The birds could move rapidly across terrain t"
+      "selected_target_ms": 499.6,
+      "measured_existing_ms": 475.0,
+      "added_ms": 0.0,
+      "final_pause_ms": 475.0,
+      "extended": false,
+      "insertion_orig_sec": 21.9787,
+      "prev_excerpt": "The emus were under no such obligation.",
+      "next_excerpt": "They could simply leave."
     },
     {
-      "segment_id": "ep002_seg_05",
+      "segment_id": "ep002_v2_seg_05",
       "boundary_index": 4,
-      "boundary_type": "distinct_thought",
+      "boundary_type": "post_punchline",
       "target_range_ms": [
-        600,
-        850
+        800,
+        1200
       ],
-      "selected_target_ms": 741.2,
-      "measured_existing_ms": 505.0,
-      "added_ms": 236.2,
-      "final_pause_ms": 741.2,
-      "extended": true,
-      "insertion_orig_sec": 23.1862,
-      "prev_excerpt": "ss convenient for humans and their equipment.",
-      "next_excerpt": "A military operation depends, to some extent,"
+      "selected_target_ms": 1043.7,
+      "measured_existing_ms": 1275.0,
+      "added_ms": 0.0,
+      "final_pause_ms": 1275.0,
+      "extended": false,
+      "insertion_orig_sec": 23.9536,
+      "prev_excerpt": "They could simply leave.",
+      "next_excerpt": "Contemporary press reports attributed almost "
     },
     {
-      "segment_id": "ep002_seg_05",
+      "segment_id": "ep002_v2_seg_05",
       "boundary_index": 5,
       "boundary_type": "distinct_thought",
       "target_range_ms": [
         600,
         850
       ],
-      "selected_target_ms": 693.6,
-      "measured_existing_ms": 520.0,
-      "added_ms": 173.6,
-      "final_pause_ms": 693.6,
+      "selected_target_ms": 802.2,
+      "measured_existing_ms": 300.0,
+      "added_ms": 502.2,
+      "final_pause_ms": 802.2,
       "extended": true,
-      "insertion_orig_sec": 30.0969,
-      "prev_excerpt": "anticipate the behavior of the opposing side.",
-      "next_excerpt": "The emus were under no obligation to remain i"
+      "insertion_orig_sec": 32.7727,
+      "prev_excerpt": " interpretation of an animal avoiding danger.",
+      "next_excerpt": "Their actual requirements were modest."
     },
     {
-      "segment_id": "ep002_seg_05",
+      "segment_id": "ep002_v2_seg_05",
       "boundary_index": 6,
-      "boundary_type": "pre_punchline",
+      "boundary_type": "distinct_thought",
       "target_range_ms": [
-        400,
-        700
+        600,
+        850
       ],
-      "selected_target_ms": 584.9,
-      "measured_existing_ms": 30.0,
-      "added_ms": 554.9,
-      "final_pause_ms": 584.9,
+      "selected_target_ms": 607.5,
+      "measured_existing_ms": 510.0,
+      "added_ms": 97.5,
+      "final_pause_ms": 607.5,
       "extended": true,
-      "insertion_orig_sec": 34.7608,
-      "prev_excerpt": "obligation to remain in convenient locations.",
-      "next_excerpt": "They could simply leave."
-    },
-    {
-      "segment_id": "ep002_seg_05",
-      "boundary_index": 7,
-      "boundary_type": "post_punchline",
-      "target_range_ms": [
-        800,
-        1200
-      ],
-      "selected_target_ms": 1015.3,
-      "measured_existing_ms": 1235.0,
-      "added_ms": 0.0,
-      "final_pause_ms": 1235.0,
-      "extended": false,
-      "insertion_orig_sec": 37.6169,
-      "prev_excerpt": "They could simply leave.",
-      "next_excerpt": "Contemporary reporting described the birds as"
-    },
-    {
-      "segment_id": "ep002_seg_05",
-      "boundary_index": 8,
-      "boundary_type": "distinct_thought",
-      "target_range_ms": [
-        600,
-        850
-      ],
-      "selected_target_ms": 736.2,
-      "measured_existing_ms": 805.0,
-      "added_ms": 0.0,
-      "final_pause_ms": 805.0,
-      "extended": false,
-      "insertion_orig_sec": 43.284,
-      "prev_excerpt": "he birds as surprisingly difficult opponents.",
-      "next_excerpt": "Some accounts attributed almost military qual"
-    },
-    {
-      "segment_id": "ep002_seg_05",
-      "boundary_index": 9,
-      "boundary_type": "distinct_thought",
-      "target_range_ms": [
-        600,
-        850
-      ],
-      "selected_target_ms": 703.0,
-      "measured_existing_ms": 150.0,
-      "added_ms": 553.0,
-      "final_pause_ms": 703.0,
-      "extended": true,
-      "insertion_orig_sec": 47.4501,
-      "prev_excerpt": " almost military qualities to their behavior.",
-      "next_excerpt": "This is a rather generous interpretation of a"
-    },
-    {
-      "segment_id": "ep002_seg_05",
-      "boundary_index": 10,
-      "boundary_type": "distinct_thought",
-      "target_range_ms": [
-        600,
-        850
-      ],
-      "selected_target_ms": 755.3,
-      "measured_existing_ms": 395.0,
-      "added_ms": 360.3,
-      "final_pause_ms": 755.3,
-      "extended": true,
-      "insertion_orig_sec": 52.0484,
-      "prev_excerpt": "tion of an animal attempting to avoid danger.",
-      "next_excerpt": "The emus did not require a command structure,"
-    },
-    {
-      "segment_id": "ep002_seg_05",
-      "boundary_index": 11,
-      "boundary_type": "distinct_thought",
-      "target_range_ms": [
-        600,
-        850
-      ],
-      "selected_target_ms": 722.8,
-      "measured_existing_ms": 615.0,
-      "added_ms": 0.0,
-      "final_pause_ms": 615.0,
-      "extended": false,
-      "insertion_orig_sec": 59.289,
-      "prev_excerpt": ", or a formal understanding of the situation.",
-      "next_excerpt": "Their requirements were relatively modest."
-    },
-    {
-      "segment_id": "ep002_seg_05",
-      "boundary_index": 12,
-      "boundary_type": "distinct_thought",
-      "target_range_ms": [
-        600,
-        850
-      ],
-      "selected_target_ms": 645.0,
-      "measured_existing_ms": 590.0,
-      "added_ms": 55.0,
-      "final_pause_ms": 645.0,
-      "extended": true,
-      "insertion_orig_sec": 62.3491,
-      "prev_excerpt": "Their requirements were relatively modest.",
+      "insertion_orig_sec": 35.3128,
+      "prev_excerpt": "Their actual requirements were modest.",
       "next_excerpt": "Find food."
     },
     {
-      "segment_id": "ep002_seg_05",
-      "boundary_index": 13,
+      "segment_id": "ep002_v2_seg_05",
+      "boundary_index": 7,
       "boundary_type": "ordinary_sentence",
       "target_range_ms": [
         350,
         550
       ],
-      "selected_target_ms": 357.5,
-      "measured_existing_ms": 235.0,
-      "added_ms": 122.5,
-      "final_pause_ms": 357.5,
+      "selected_target_ms": 378.4,
+      "measured_existing_ms": 39.1,
+      "added_ms": 339.3,
+      "final_pause_ms": 378.4,
       "extended": true,
-      "insertion_orig_sec": 63.585,
+      "insertion_orig_sec": 36.2626,
       "prev_excerpt": "Find food.",
       "next_excerpt": "Avoid threats."
     },
     {
-      "segment_id": "ep002_seg_05",
-      "boundary_index": 14,
+      "segment_id": "ep002_v2_seg_05",
+      "boundary_index": 8,
       "boundary_type": "ordinary_sentence",
       "target_range_ms": [
         350,
         550
       ],
-      "selected_target_ms": 437.7,
-      "measured_existing_ms": 385.0,
-      "added_ms": 0.0,
-      "final_pause_ms": 385.0,
-      "extended": false,
-      "insertion_orig_sec": 64.9029,
+      "selected_target_ms": 370.6,
+      "measured_existing_ms": 90.0,
+      "added_ms": 280.6,
+      "final_pause_ms": 370.6,
+      "extended": true,
+      "insertion_orig_sec": 37.2249,
       "prev_excerpt": "Avoid threats.",
       "next_excerpt": "Continue being an emu."
     },
     {
-      "segment_id": "ep002_seg_05",
-      "boundary_index": 15,
+      "segment_id": "ep002_v2_seg_05",
+      "boundary_index": 9,
       "boundary_type": "post_punchline",
       "target_range_ms": [
         800,
         1200
       ],
-      "selected_target_ms": 1019.4,
-      "measured_existing_ms": 325.0,
-      "added_ms": 694.4,
-      "final_pause_ms": 1019.4,
-      "extended": true,
-      "insertion_orig_sec": 66.7976,
+      "selected_target_ms": 851.9,
+      "measured_existing_ms": 1230.0,
+      "added_ms": 0.0,
+      "final_pause_ms": 1230.0,
+      "extended": false,
+      "insertion_orig_sec": 39.5146,
       "prev_excerpt": "Continue being an emu.",
       "next_excerpt": "The humans had arrived with considerable inst"
     },
     {
-      "segment_id": "ep002_seg_05",
-      "boundary_index": 16,
+      "segment_id": "ep002_v2_seg_05",
+      "boundary_index": 10,
       "boundary_type": "pre_punchline",
       "target_range_ms": [
         400,
         700
       ],
-      "selected_target_ms": 462.4,
-      "measured_existing_ms": 40.0,
-      "added_ms": 422.4,
-      "final_pause_ms": 462.4,
-      "extended": true,
-      "insertion_orig_sec": 70.4326,
+      "selected_target_ms": 571.7,
+      "measured_existing_ms": 540.0,
+      "added_ms": 0.0,
+      "final_pause_ms": 540.0,
+      "extended": false,
+      "insertion_orig_sec": 43.7797,
       "prev_excerpt": "d with considerable institutional confidence.",
       "next_excerpt": "The birds had arrived with legs."
     },
     {
-      "segment_id": "ep002_seg_05",
-      "boundary_index": 17,
-      "boundary_type": "post_punchline",
-      "target_range_ms": [
-        800,
-        1200
-      ],
-      "selected_target_ms": 1042.8,
-      "measured_existing_ms": 276.3,
-      "added_ms": 766.5,
-      "final_pause_ms": 1042.8,
-      "extended": true,
-      "insertion_orig_sec": 72.4369,
-      "prev_excerpt": "The birds had arrived with legs.",
-      "next_excerpt": "Both parties were making use of their respect"
-    },
-    {
-      "segment_id": "ep002_seg_05",
-      "boundary_index": 18,
-      "boundary_type": "distinct_thought",
-      "target_range_ms": [
-        600,
-        850
-      ],
-      "selected_target_ms": 727.3,
-      "measured_existing_ms": 1080.0,
-      "added_ms": 0.0,
-      "final_pause_ms": 1080.0,
-      "extended": false,
-      "insertion_orig_sec": 75.7789,
-      "prev_excerpt": "re making use of their respective advantages.",
-      "next_excerpt": "One of those advantages was proving particula"
-    },
-    {
-      "segment_id": "ep002_seg_06",
+      "segment_id": "ep002_v2_seg_06",
       "boundary_index": 0,
       "boundary_type": "distinct_thought",
       "target_range_ms": [
         600,
         850
       ],
-      "selected_target_ms": 654.8,
-      "measured_existing_ms": 591.6,
-      "added_ms": 63.2,
-      "final_pause_ms": 654.8,
+      "selected_target_ms": 737.8,
+      "measured_existing_ms": 495.0,
+      "added_ms": 242.8,
+      "final_pause_ms": 737.8,
       "extended": true,
-      "insertion_orig_sec": 4.232,
-      "prev_excerpt": "tracting attention beyond the affected farms.",
-      "next_excerpt": "Newspapers had discovered a story with consid"
+      "insertion_orig_sec": 5.4883,
+      "prev_excerpt": " a story of irresistible entertainment value.",
+      "next_excerpt": "A cinematographer even accompanied the operat"
     },
     {
-      "segment_id": "ep002_seg_06",
+      "segment_id": "ep002_v2_seg_06",
       "boundary_index": 1,
       "boundary_type": "distinct_thought",
       "target_range_ms": [
         600,
         850
       ],
-      "selected_target_ms": 678.6,
-      "measured_existing_ms": 513.4,
-      "added_ms": 165.2,
-      "final_pause_ms": 678.6,
+      "selected_target_ms": 740.6,
+      "measured_existing_ms": 177.6,
+      "added_ms": 563.0,
+      "final_pause_ms": 740.6,
       "extended": true,
-      "insertion_orig_sec": 9.1308,
-      "prev_excerpt": " story with considerable entertainment value.",
-      "next_excerpt": "A government had authorized military assistan"
+      "insertion_orig_sec": 12.8864,
+      "prev_excerpt": "archival material of the unusual undertaking.",
+      "next_excerpt": "Soon the difficulties reached Parliament, whe"
     },
     {
-      "segment_id": "ep002_seg_06",
+      "segment_id": "ep002_v2_seg_06",
       "boundary_index": 2,
-      "boundary_type": "distinct_thought",
+      "boundary_type": "post_punchline",
       "target_range_ms": [
-        600,
-        850
+        800,
+        1200
       ],
-      "selected_target_ms": 732.0,
-      "measured_existing_ms": 255.0,
-      "added_ms": 477.0,
-      "final_pause_ms": 732.0,
+      "selected_target_ms": 1094.6,
+      "measured_existing_ms": 325.5,
+      "added_ms": 769.1,
+      "final_pause_ms": 1094.6,
       "extended": true,
-      "insertion_orig_sec": 14.7952,
-      "prev_excerpt": "y assistance against a large flightless bird.",
-      "next_excerpt": "The birds were proving difficult to control."
+      "insertion_orig_sec": 21.3307,
+      "prev_excerpt": "gly suggested that the birds deserved medals.",
+      "next_excerpt": "Our emu, naturally, had no knowledge of its n"
     },
     {
-      "segment_id": "ep002_seg_06",
+      "segment_id": "ep002_v2_seg_06",
       "boundary_index": 3,
-      "boundary_type": "distinct_thought",
+      "boundary_type": "pre_punchline",
       "target_range_ms": [
-        600,
-        850
+        400,
+        700
       ],
-      "selected_target_ms": 666.9,
-      "measured_existing_ms": 540.0,
-      "added_ms": 126.9,
-      "final_pause_ms": 666.9,
-      "extended": true,
-      "insertion_orig_sec": 17.7921,
-      "prev_excerpt": "The birds were proving difficult to control.",
-      "next_excerpt": "There was, understandably, a great deal of in"
+      "selected_target_ms": 603.9,
+      "measured_existing_ms": 650.0,
+      "added_ms": 0.0,
+      "final_pause_ms": 650.0,
+      "extended": false,
+      "insertion_orig_sec": 25.6543,
+      "prev_excerpt": ", had no knowledge of its national celebrity.",
+      "next_excerpt": "It had dominated the headlines while maintain"
     },
     {
-      "segment_id": "ep002_seg_06",
+      "segment_id": "ep002_v2_seg_06",
       "boundary_index": 4,
-      "boundary_type": "distinct_thought",
-      "target_range_ms": [
-        600,
-        850
-      ],
-      "selected_target_ms": 692.2,
-      "measured_existing_ms": 809.2,
-      "added_ms": 0.0,
-      "final_pause_ms": 809.2,
-      "extended": false,
-      "insertion_orig_sec": 23.203,
-      "prev_excerpt": "interest in how this situation might develop.",
-      "next_excerpt": "A cinematographer accompanied the operation, "
-    },
-    {
-      "segment_id": "ep002_seg_06",
-      "boundary_index": 5,
-      "boundary_type": "distinct_thought",
-      "target_range_ms": [
-        600,
-        850
-      ],
-      "selected_target_ms": 745.9,
-      "measured_existing_ms": 592.4,
-      "added_ms": 153.5,
-      "final_pause_ms": 745.9,
-      "extended": true,
-      "insertion_orig_sec": 30.8242,
-      "prev_excerpt": "l material documents the unusual undertaking.",
-      "next_excerpt": "The story was discussed in Parliament, where "
-    },
-    {
-      "segment_id": "ep002_seg_06",
-      "boundary_index": 6,
-      "boundary_type": "distinct_thought",
-      "target_range_ms": [
-        600,
-        850
-      ],
-      "selected_target_ms": 754.1,
-      "measured_existing_ms": 433.5,
-      "added_ms": 320.6,
-      "final_pause_ms": 754.1,
-      "extended": true,
-      "insertion_orig_sec": 38.519,
-      "prev_excerpt": "ilitary provided an opportunity for ridicule.",
-      "next_excerpt": "Suggestions were even made that the birds des"
-    },
-    {
-      "segment_id": "ep002_seg_06",
-      "boundary_index": 7,
-      "boundary_type": "distinct_thought",
-      "target_range_ms": [
-        600,
-        850
-      ],
-      "selected_target_ms": 771.1,
-      "measured_existing_ms": 690.2,
-      "added_ms": 0.0,
-      "final_pause_ms": 690.2,
-      "extended": false,
-      "insertion_orig_sec": 43.8014,
-      "prev_excerpt": "s deserved recognition for their performance.",
-      "next_excerpt": "Our emu, naturally, had no knowledge of these"
-    },
-    {
-      "segment_id": "ep002_seg_06",
-      "boundary_index": 8,
-      "boundary_type": "distinct_thought",
-      "target_range_ms": [
-        600,
-        850
-      ],
-      "selected_target_ms": 681.4,
-      "measured_existing_ms": 39.1,
-      "added_ms": 642.3,
-      "final_pause_ms": 681.4,
-      "extended": true,
-      "insertion_orig_sec": 47.8312,
-      "prev_excerpt": "ally, had no knowledge of these developments.",
-      "next_excerpt": "It had become a subject of national discussio"
-    },
-    {
-      "segment_id": "ep002_seg_06",
-      "boundary_index": 9,
-      "boundary_type": "distinct_thought",
-      "target_range_ms": [
-        600,
-        850
-      ],
-      "selected_target_ms": 784.9,
-      "measured_existing_ms": 374.9,
-      "added_ms": 410.0,
-      "final_pause_ms": 784.9,
-      "extended": true,
-      "insertion_orig_sec": 55.017,
-      "prev_excerpt": "n any identifiable public relations activity.",
-      "next_excerpt": "This is quite an achievement."
-    },
-    {
-      "segment_id": "ep002_seg_06",
-      "boundary_index": 10,
       "boundary_type": "post_punchline",
       "target_range_ms": [
         800,
         1200
       ],
-      "selected_target_ms": 919.8,
-      "measured_existing_ms": 513.4,
-      "added_ms": 406.4,
-      "final_pause_ms": 919.8,
-      "extended": true,
-      "insertion_orig_sec": 56.9948,
-      "prev_excerpt": "This is quite an achievement.",
-      "next_excerpt": "Most humans require considerable effort to at"
-    },
-    {
-      "segment_id": "ep002_seg_06",
-      "boundary_index": 11,
-      "boundary_type": "pre_punchline",
-      "target_range_ms": [
-        400,
-        700
-      ],
-      "selected_target_ms": 541.4,
-      "measured_existing_ms": 513.4,
+      "selected_target_ms": 883.4,
+      "measured_existing_ms": 1115.0,
       "added_ms": 0.0,
-      "final_pause_ms": 513.4,
+      "final_pause_ms": 1115.0,
       "extended": false,
-      "insertion_orig_sec": 61.317,
-      "prev_excerpt": "le effort to attract that level of attention.",
-      "next_excerpt": "The emu had accomplished it while maintaining"
-    },
-    {
-      "segment_id": "ep002_seg_06",
-      "boundary_index": 12,
-      "boundary_type": "post_punchline",
-      "target_range_ms": [
-        800,
-        1200
-      ],
-      "selected_target_ms": 1098.2,
-      "measured_existing_ms": 525.0,
-      "added_ms": 573.2,
-      "final_pause_ms": 1098.2,
-      "extended": true,
-      "insertion_orig_sec": 68.3839,
+      "insertion_orig_sec": 32.7303,
       "prev_excerpt": "professional commitment to eating vegetation.",
-      "next_excerpt": "Meanwhile, the farmers were still waiting for"
+      "next_excerpt": "Meanwhile, the farmers of Campion were still "
     },
     {
-      "segment_id": "ep002_seg_06",
-      "boundary_index": 13,
-      "boundary_type": "pre_punchline",
-      "target_range_ms": [
-        400,
-        700
-      ],
-      "selected_target_ms": 580.2,
-      "measured_existing_ms": 207.4,
-      "added_ms": 372.8,
-      "final_pause_ms": 580.2,
-      "extended": true,
-      "insertion_orig_sec": 72.4741,
-      "prev_excerpt": "till waiting for their crops to be protected.",
-      "next_excerpt": "The publicity was proving considerably easier"
-    },
-    {
-      "segment_id": "ep002_seg_07",
+      "segment_id": "ep002_v2_seg_07",
       "boundary_index": 0,
       "boundary_type": "distinct_thought",
       "target_range_ms": [
         600,
         850
       ],
-      "selected_target_ms": 642.5,
-      "measured_existing_ms": 400.0,
-      "added_ms": 242.5,
-      "final_pause_ms": 642.5,
+      "selected_target_ms": 616.5,
+      "measured_existing_ms": 147.9,
+      "added_ms": 468.6,
+      "final_pause_ms": 616.5,
       "extended": true,
-      "insertion_orig_sec": 2.7682,
+      "insertion_orig_sec": 3.0101,
       "prev_excerpt": "Not everyone found the situation amusing.",
-      "next_excerpt": "The operation involved the killing of native "
+      "next_excerpt": "Critics in Australia and abroad raised seriou"
     },
     {
-      "segment_id": "ep002_seg_07",
+      "segment_id": "ep002_v2_seg_07",
       "boundary_index": 1,
       "boundary_type": "distinct_thought",
       "target_range_ms": [
         600,
         850
       ],
-      "selected_target_ms": 675.8,
-      "measured_existing_ms": 780.0,
-      "added_ms": 0.0,
-      "final_pause_ms": 780.0,
-      "extended": false,
-      "insertion_orig_sec": 10.5211,
-      "prev_excerpt": "lfare were raised in Australia and elsewhere.",
-      "next_excerpt": "Critics questioned the methods being used and"
-    },
-    {
-      "segment_id": "ep002_seg_07",
-      "boundary_index": 2,
-      "boundary_type": "distinct_thought",
-      "target_range_ms": [
-        600,
-        850
-      ],
-      "selected_target_ms": 675.8,
-      "measured_existing_ms": 750.0,
-      "added_ms": 0.0,
-      "final_pause_ms": 750.0,
-      "extended": false,
-      "insertion_orig_sec": 15.2294,
-      "prev_excerpt": "eing used and the suffering they could cause.",
-      "next_excerpt": "The farmers, meanwhile, still faced the econo"
-    },
-    {
-      "segment_id": "ep002_seg_07",
-      "boundary_index": 3,
-      "boundary_type": "distinct_thought",
-      "target_range_ms": [
-        600,
-        850
-      ],
-      "selected_target_ms": 674.5,
-      "measured_existing_ms": 206.5,
-      "added_ms": 468.0,
-      "final_pause_ms": 674.5,
+      "selected_target_ms": 697.1,
+      "measured_existing_ms": 276.3,
+      "added_ms": 420.8,
+      "final_pause_ms": 697.1,
       "extended": true,
-      "insertion_orig_sec": 20.0571,
-      "prev_excerpt": "d the economic consequences of damaged crops.",
+      "insertion_orig_sec": 13.4957,
+      "prev_excerpt": "e, while farmers still faced ruined harvests.",
       "next_excerpt": "Both concerns were real."
     },
     {
-      "segment_id": "ep002_seg_07",
-      "boundary_index": 4,
+      "segment_id": "ep002_v2_seg_07",
+      "boundary_index": 2,
       "boundary_type": "post_punchline",
       "target_range_ms": [
         800,
         1200
       ],
-      "selected_target_ms": 965.6,
-      "measured_existing_ms": 530.0,
-      "added_ms": 435.6,
-      "final_pause_ms": 965.6,
-      "extended": true,
-      "insertion_orig_sec": 21.708,
+      "selected_target_ms": 995.9,
+      "measured_existing_ms": 1095.0,
+      "added_ms": 0.0,
+      "final_pause_ms": 1095.0,
+      "extended": false,
+      "insertion_orig_sec": 16.0242,
       "prev_excerpt": "Both concerns were real.",
-      "next_excerpt": "For the government, the problem had become co"
+      "next_excerpt": "Caught between agricultural hardship, public "
     },
     {
-      "segment_id": "ep002_seg_07",
-      "boundary_index": 5,
+      "segment_id": "ep002_v2_seg_07",
+      "boundary_index": 3,
       "boundary_type": "distinct_thought",
       "target_range_ms": [
         600,
         850
       ],
-      "selected_target_ms": 668.6,
-      "measured_existing_ms": 35.0,
-      "added_ms": 633.6,
-      "final_pause_ms": 668.6,
+      "selected_target_ms": 817.9,
+      "measured_existing_ms": 550.0,
+      "added_ms": 267.9,
+      "final_pause_ms": 817.9,
       "extended": true,
-      "insertion_orig_sec": 27.9276,
-      "prev_excerpt": "ted than the original request for assistance.",
-      "next_excerpt": "There was pressure to protect agricultural li"
+      "insertion_orig_sec": 26.6257,
+      "prev_excerpt": "d the effort before continuing into December.",
+      "next_excerpt": "By then, the limitations of the approach were"
     },
     {
-      "segment_id": "ep002_seg_07",
-      "boundary_index": 6,
+      "segment_id": "ep002_v2_seg_07",
+      "boundary_index": 4,
       "boundary_type": "distinct_thought",
       "target_range_ms": [
         600,
         850
       ],
-      "selected_target_ms": 724.8,
-      "measured_existing_ms": 147.9,
-      "added_ms": 576.9,
-      "final_pause_ms": 724.8,
-      "extended": true,
-      "insertion_orig_sec": 31.3683,
-      "prev_excerpt": "pressure to protect agricultural livelihoods.",
-      "next_excerpt": "There was criticism of the methods being empl"
-    },
-    {
-      "segment_id": "ep002_seg_07",
-      "boundary_index": 7,
-      "boundary_type": "distinct_thought",
-      "target_range_ms": [
-        600,
-        850
-      ],
-      "selected_target_ms": 624.6,
-      "measured_existing_ms": 675.0,
+      "selected_target_ms": 672.1,
+      "measured_existing_ms": 835.0,
       "added_ms": 0.0,
-      "final_pause_ms": 675.0,
+      "final_pause_ms": 835.0,
       "extended": false,
-      "insertion_orig_sec": 34.8574,
-      "prev_excerpt": " was criticism of the methods being employed.",
-      "next_excerpt": "And there was a growing collection of newspap"
-    },
-    {
-      "segment_id": "ep002_seg_07",
-      "boundary_index": 8,
-      "boundary_type": "distinct_thought",
-      "target_range_ms": [
-        600,
-        850
-      ],
-      "selected_target_ms": 728.2,
-      "measured_existing_ms": 880.0,
-      "added_ms": 0.0,
-      "final_pause_ms": 880.0,
-      "extended": false,
-      "insertion_orig_sec": 42.1571,
-      "prev_excerpt": " to improve anyone's professional reputation.",
-      "next_excerpt": "The initial military effort was interrupted, "
-    },
-    {
-      "segment_id": "ep002_seg_07",
-      "boundary_index": 9,
-      "boundary_type": "distinct_thought",
-      "target_range_ms": [
-        600,
-        850
-      ],
-      "selected_target_ms": 644.3,
-      "measured_existing_ms": 236.3,
-      "added_ms": 408.0,
-      "final_pause_ms": 644.3,
-      "extended": true,
-      "insertion_orig_sec": 46.5766,
-      "prev_excerpt": "interrupted, but further assistance followed.",
-      "next_excerpt": "The operation continued into December."
-    },
-    {
-      "segment_id": "ep002_seg_07",
-      "boundary_index": 10,
-      "boundary_type": "distinct_thought",
-      "target_range_ms": [
-        600,
-        850
-      ],
-      "selected_target_ms": 739.4,
-      "measured_existing_ms": 750.0,
-      "added_ms": 0.0,
-      "final_pause_ms": 750.0,
-      "extended": false,
-      "insertion_orig_sec": 49.476,
-      "prev_excerpt": "The operation continued into December.",
-      "next_excerpt": "By then, the limitations of the approach had "
-    },
-    {
-      "segment_id": "ep002_seg_07",
-      "boundary_index": 11,
-      "boundary_type": "distinct_thought",
-      "target_range_ms": [
-        600,
-        850
-      ],
-      "selected_target_ms": 666.3,
-      "measured_existing_ms": 610.0,
-      "added_ms": 0.0,
-      "final_pause_ms": 610.0,
-      "extended": false,
-      "insertion_orig_sec": 53.9429,
-      "prev_excerpt": " the approach had become difficult to ignore.",
+      "insertion_orig_sec": 31.195,
+      "prev_excerpt": "ns of the approach were impossible to ignore.",
       "next_excerpt": "A substantial number of birds had been killed"
     },
     {
-      "segment_id": "ep002_seg_07",
-      "boundary_index": 12,
+      "segment_id": "ep002_v2_seg_07",
+      "boundary_index": 5,
       "boundary_type": "pre_punchline",
       "target_range_ms": [
         400,
         700
       ],
-      "selected_target_ms": 600.2,
-      "measured_existing_ms": 340.0,
-      "added_ms": 260.2,
-      "final_pause_ms": 600.2,
-      "extended": true,
-      "insertion_orig_sec": 60.5181,
-      "prev_excerpt": "r agricultural problem had not been resolved.",
-      "next_excerpt": "The humans had discovered that conducting an "
+      "selected_target_ms": 520.7,
+      "measured_existing_ms": 785.0,
+      "added_ms": 0.0,
+      "final_pause_ms": 785.0,
+      "extended": false,
+      "insertion_orig_sec": 37.655,
+      "prev_excerpt": "der agricultural problem remained unresolved.",
+      "next_excerpt": "Conducting an operation and achieving its pur"
     },
     {
-      "segment_id": "ep002_seg_07",
-      "boundary_index": 13,
-      "boundary_type": "post_punchline",
-      "target_range_ms": [
-        800,
-        1200
-      ],
-      "selected_target_ms": 998.2,
-      "measured_existing_ms": 39.1,
-      "added_ms": 959.1,
-      "final_pause_ms": 998.2,
-      "extended": true,
-      "insertion_orig_sec": 68.2391,
-      "prev_excerpt": "two rather different administrative outcomes.",
-      "next_excerpt": "The distinction would have been useful somewh"
-    },
-    {
-      "segment_id": "ep002_seg_08",
+      "segment_id": "ep002_v2_seg_08",
       "boundary_index": 0,
       "boundary_type": "distinct_thought",
       "target_range_ms": [
         600,
         850
       ],
-      "selected_target_ms": 668.2,
+      "selected_target_ms": 632.1,
       "measured_existing_ms": 19.6,
-      "added_ms": 648.6,
-      "final_pause_ms": 668.2,
+      "added_ms": 612.5,
+      "final_pause_ms": 632.1,
       "extended": true,
       "insertion_orig_sec": 3.6981,
       "prev_excerpt": "ration ended in December nineteen thirty-two.",
       "next_excerpt": "It had not achieved the comprehensive solutio"
     },
     {
-      "segment_id": "ep002_seg_08",
+      "segment_id": "ep002_v2_seg_08",
       "boundary_index": 1,
       "boundary_type": "distinct_thought",
       "target_range_ms": [
         600,
         850
       ],
-      "selected_target_ms": 743.8,
+      "selected_target_ms": 765.2,
       "measured_existing_ms": 591.6,
-      "added_ms": 152.2,
-      "final_pause_ms": 743.8,
+      "added_ms": 173.6,
+      "final_pause_ms": 765.2,
       "extended": true,
       "insertion_orig_sec": 7.537,
       "prev_excerpt": "ive solution that the settlers had hoped for.",
       "next_excerpt": "The National Archives of Australia describes "
     },
     {
-      "segment_id": "ep002_seg_08",
+      "segment_id": "ep002_v2_seg_08",
       "boundary_index": 2,
       "boundary_type": "distinct_thought",
       "target_range_ms": [
         600,
         850
       ],
-      "selected_target_ms": 812.8,
+      "selected_target_ms": 780.4,
       "measured_existing_ms": 775.0,
       "added_ms": 0.0,
       "final_pause_ms": 775.0,
@@ -1837,65 +1226,65 @@
       "next_excerpt": "The exact results are subject to some uncerta"
     },
     {
-      "segment_id": "ep002_seg_08",
+      "segment_id": "ep002_v2_seg_08",
       "boundary_index": 3,
       "boundary_type": "distinct_thought",
       "target_range_ms": [
         600,
         850
       ],
-      "selected_target_ms": 705.2,
+      "selected_target_ms": 674.8,
       "measured_existing_ms": 325.6,
-      "added_ms": 379.6,
-      "final_pause_ms": 705.2,
+      "added_ms": 349.2,
+      "final_pause_ms": 674.8,
       "extended": true,
       "insertion_orig_sec": 21.084,
       "prev_excerpt": "xact results are subject to some uncertainty.",
       "next_excerpt": "The episode has since acquired the popular re"
     },
     {
-      "segment_id": "ep002_seg_08",
+      "segment_id": "ep002_v2_seg_08",
       "boundary_index": 4,
       "boundary_type": "distinct_thought",
       "target_range_ms": [
         600,
         850
       ],
-      "selected_target_ms": 706.8,
+      "selected_target_ms": 727.8,
       "measured_existing_ms": 19.6,
-      "added_ms": 687.2,
-      "final_pause_ms": 706.8,
+      "added_ms": 708.2,
+      "final_pause_ms": 727.8,
       "extended": true,
       "insertion_orig_sec": 27.1118,
       "prev_excerpt": "tation of a war that Australia lost to birds.",
       "next_excerpt": "This is a delightful description, although it"
     },
     {
-      "segment_id": "ep002_seg_08",
+      "segment_id": "ep002_v2_seg_08",
       "boundary_index": 5,
       "boundary_type": "distinct_thought",
       "target_range_ms": [
         600,
         850
       ],
-      "selected_target_ms": 755.6,
+      "selected_target_ms": 744.3,
       "measured_existing_ms": 512.6,
-      "added_ms": 243.0,
-      "final_pause_ms": 755.6,
+      "added_ms": 231.7,
+      "final_pause_ms": 744.3,
       "extended": true,
       "insertion_orig_sec": 32.1899,
       "prev_excerpt": "it requires a small historical qualification.",
       "next_excerpt": "There was no formal declaration of war agains"
     },
     {
-      "segment_id": "ep002_seg_08",
+      "segment_id": "ep002_v2_seg_08",
       "boundary_index": 6,
       "boundary_type": "distinct_thought",
       "target_range_ms": [
         600,
         850
       ],
-      "selected_target_ms": 721.5,
+      "selected_target_ms": 776.8,
       "measured_existing_ms": 845.0,
       "added_ms": 0.0,
       "final_pause_ms": 845.0,
@@ -1905,31 +1294,31 @@
       "next_excerpt": "The birds did not establish a government, neg"
     },
     {
-      "segment_id": "ep002_seg_08",
+      "segment_id": "ep002_v2_seg_08",
       "boundary_index": 7,
       "boundary_type": "distinct_thought",
       "target_range_ms": [
         600,
         850
       ],
-      "selected_target_ms": 764.2,
+      "selected_target_ms": 671.2,
       "measured_existing_ms": 25.0,
-      "added_ms": 739.2,
-      "final_pause_ms": 764.2,
+      "added_ms": 646.2,
+      "final_pause_ms": 671.2,
       "extended": true,
       "insertion_orig_sec": 43.6005,
       "prev_excerpt": "ettlement, or demand territorial concessions.",
       "next_excerpt": "There was no surrender ceremony."
     },
     {
-      "segment_id": "ep002_seg_08",
+      "segment_id": "ep002_v2_seg_08",
       "boundary_index": 8,
       "boundary_type": "pre_punchline",
       "target_range_ms": [
         400,
         700
       ],
-      "selected_target_ms": 445.9,
+      "selected_target_ms": 539.4,
       "measured_existing_ms": 445.0,
       "added_ms": 0.0,
       "final_pause_ms": 445.0,
@@ -1939,82 +1328,82 @@
       "next_excerpt": "No emu representative arrived to discuss the "
     },
     {
-      "segment_id": "ep002_seg_08",
+      "segment_id": "ep002_v2_seg_08",
       "boundary_index": 9,
       "boundary_type": "post_punchline",
       "target_range_ms": [
         800,
         1200
       ],
-      "selected_target_ms": 957.1,
+      "selected_target_ms": 962.8,
       "measured_existing_ms": 512.6,
-      "added_ms": 444.5,
-      "final_pause_ms": 957.1,
+      "added_ms": 450.2,
+      "final_pause_ms": 962.8,
       "extended": true,
       "insertion_orig_sec": 48.948,
       "prev_excerpt": " representative arrived to discuss the terms.",
       "next_excerpt": "It was an unsuccessful wildlife control opera"
     },
     {
-      "segment_id": "ep002_seg_08",
+      "segment_id": "ep002_v2_seg_08",
       "boundary_index": 10,
       "boundary_type": "pre_punchline",
       "target_range_ms": [
         400,
         700
       ],
-      "selected_target_ms": 518.1,
+      "selected_target_ms": 624.4,
       "measured_existing_ms": 255.0,
-      "added_ms": 263.1,
-      "final_pause_ms": 518.1,
+      "added_ms": 369.4,
+      "final_pause_ms": 624.4,
       "extended": true,
       "insertion_orig_sec": 56.112,
       "prev_excerpt": "s for its unusual use of military assistance.",
       "next_excerpt": "Admittedly, that description is considerably "
     },
     {
-      "segment_id": "ep002_seg_08",
+      "segment_id": "ep002_v2_seg_08",
       "boundary_index": 11,
       "boundary_type": "pre_punchline",
       "target_range_ms": [
         400,
         700
       ],
-      "selected_target_ms": 411.8,
+      "selected_target_ms": 423.2,
       "measured_existing_ms": 20.4,
-      "added_ms": 391.4,
-      "final_pause_ms": 411.8,
+      "added_ms": 402.8,
+      "final_pause_ms": 423.2,
       "extended": true,
       "insertion_orig_sec": 56.8844,
       "prev_excerpt": "usual use of military assistance. Admittedly,",
       "next_excerpt": "that description is considerably less enterta"
     },
     {
-      "segment_id": "ep002_seg_08",
+      "segment_id": "ep002_v2_seg_08",
       "boundary_index": 12,
       "boundary_type": "distinct_thought",
       "target_range_ms": [
         600,
         850
       ],
-      "selected_target_ms": 761.4,
+      "selected_target_ms": 648.9,
       "measured_existing_ms": 495.0,
-      "added_ms": 266.4,
-      "final_pause_ms": 761.4,
+      "added_ms": 153.9,
+      "final_pause_ms": 648.9,
       "extended": true,
       "insertion_orig_sec": 60.1201,
       "prev_excerpt": "escription is considerably less entertaining.",
       "next_excerpt": "The Great Emu War has a certain elegance to i"
     },
     {
-      "segment_id": "ep002_seg_08",
+      "segment_id": "ep002_v2_seg_08",
       "boundary_index": 13,
       "boundary_type": "distinct_thought",
       "target_range_ms": [
         600,
         850
       ],
-      "selected_target_ms": 766.3,
+      "selected_target_ms": 703.5,
       "measured_existing_ms": 950.0,
       "added_ms": 0.0,
       "final_pause_ms": 950.0,
@@ -2024,320 +1413,218 @@
       "next_excerpt": "And the idea of an entire nation being defeat"
     },
     {
-      "segment_id": "ep002_seg_09",
+      "segment_id": "ep002_v2_seg_09",
       "boundary_index": 0,
       "boundary_type": "distinct_thought",
       "target_range_ms": [
         600,
         850
       ],
-      "selected_target_ms": 650.6,
-      "measured_existing_ms": 180.0,
-      "added_ms": 470.6,
-      "final_pause_ms": 650.6,
+      "selected_target_ms": 713.5,
+      "measured_existing_ms": 276.3,
+      "added_ms": 437.2,
+      "final_pause_ms": 713.5,
       "extended": true,
-      "insertion_orig_sec": 4.3191,
-      "prev_excerpt": "disappear with the departure of the military.",
+      "insertion_orig_sec": 4.4251,
+      "prev_excerpt": "did not disappear when the military departed.",
       "next_excerpt": "Farmers requested further military assistance"
     },
     {
-      "segment_id": "ep002_seg_09",
+      "segment_id": "ep002_v2_seg_09",
       "boundary_index": 1,
       "boundary_type": "distinct_thought",
       "target_range_ms": [
         600,
         850
       ],
-      "selected_target_ms": 715.3,
+      "selected_target_ms": 659.2,
       "measured_existing_ms": 810.0,
       "added_ms": 0.0,
       "final_pause_ms": 810.0,
       "extended": false,
-      "insertion_orig_sec": 11.9355,
+      "insertion_orig_sec": 11.8735,
       "prev_excerpt": "neteen forty-three, and nineteen forty-eight.",
       "next_excerpt": "On each occasion, the Commonwealth government"
     },
     {
-      "segment_id": "ep002_seg_09",
+      "segment_id": "ep002_v2_seg_09",
       "boundary_index": 2,
       "boundary_type": "distinct_thought",
       "target_range_ms": [
         600,
         850
       ],
-      "selected_target_ms": 620.8,
-      "measured_existing_ms": 200.0,
-      "added_ms": 420.8,
-      "final_pause_ms": 620.8,
-      "extended": true,
-      "insertion_orig_sec": 15.2934,
-      "prev_excerpt": "casion, the Commonwealth government declined.",
-      "next_excerpt": "Other approaches to managing the birds were p"
+      "selected_target_ms": 678.4,
+      "measured_existing_ms": 665.0,
+      "added_ms": 0.0,
+      "final_pause_ms": 665.0,
+      "extended": false,
+      "insertion_orig_sec": 19.8245,
+      "prev_excerpt": " bounty schemes and stronger barrier fencing.",
+      "next_excerpt": "A fence has several useful properties."
     },
     {
-      "segment_id": "ep002_seg_09",
+      "segment_id": "ep002_v2_seg_09",
       "boundary_index": 3,
-      "boundary_type": "distinct_thought",
+      "boundary_type": "pre_punchline",
       "target_range_ms": [
-        600,
-        850
+        400,
+        700
       ],
-      "selected_target_ms": 675.1,
-      "measured_existing_ms": 177.6,
-      "added_ms": 497.5,
-      "final_pause_ms": 675.1,
+      "selected_target_ms": 479.5,
+      "measured_existing_ms": 29.8,
+      "added_ms": 449.7,
+      "final_pause_ms": 479.5,
       "extended": true,
-      "insertion_orig_sec": 20.9659,
-      "prev_excerpt": "g bounty schemes and improvements to fencing.",
-      "next_excerpt": "Fences became an important means of protectin"
+      "insertion_orig_sec": 22.527,
+      "prev_excerpt": "A fence has several useful properties.",
+      "next_excerpt": "It does not require the bird to cooperate."
     },
     {
-      "segment_id": "ep002_seg_09",
+      "segment_id": "ep002_v2_seg_09",
       "boundary_index": 4,
       "boundary_type": "distinct_thought",
       "target_range_ms": [
         600,
         850
       ],
-      "selected_target_ms": 766.1,
-      "measured_existing_ms": 820.0,
-      "added_ms": 0.0,
-      "final_pause_ms": 820.0,
-      "extended": false,
-      "insertion_orig_sec": 26.1397,
-      "prev_excerpt": "ortant means of protecting agricultural land.",
-      "next_excerpt": "A fence has several useful properties."
-    },
-    {
-      "segment_id": "ep002_seg_09",
-      "boundary_index": 5,
-      "boundary_type": "pre_punchline",
-      "target_range_ms": [
-        400,
-        700
-      ],
-      "selected_target_ms": 471.3,
-      "measured_existing_ms": 29.8,
-      "added_ms": 441.5,
-      "final_pause_ms": 471.3,
+      "selected_target_ms": 656.0,
+      "measured_existing_ms": 19.5,
+      "added_ms": 636.5,
+      "final_pause_ms": 656.0,
       "extended": true,
-      "insertion_orig_sec": 28.7123,
-      "prev_excerpt": "A fence has several useful properties.",
-      "next_excerpt": "It does not require the bird to cooperate."
+      "insertion_orig_sec": 25.0306,
+      "prev_excerpt": "It does not require the bird to cooperate.",
+      "next_excerpt": "It stays in place while the farmer attends to"
     },
     {
-      "segment_id": "ep002_seg_09",
+      "segment_id": "ep002_v2_seg_09",
+      "boundary_index": 5,
+      "boundary_type": "post_punchline",
+      "target_range_ms": [
+        800,
+        1200
+      ],
+      "selected_target_ms": 901.1,
+      "measured_existing_ms": 555.0,
+      "added_ms": 346.1,
+      "final_pause_ms": 901.1,
+      "extended": true,
+      "insertion_orig_sec": 31.3795,
+      "prev_excerpt": "y generates international newspaper coverage.",
+      "next_excerpt": "Constructing and maintaining miles of fencing"
+    },
+    {
+      "segment_id": "ep002_v2_seg_09",
       "boundary_index": 6,
       "boundary_type": "distinct_thought",
       "target_range_ms": [
         600,
         850
       ],
-      "selected_target_ms": 621.0,
-      "measured_existing_ms": 250.0,
-      "added_ms": 371.0,
-      "final_pause_ms": 621.0,
-      "extended": true,
-      "insertion_orig_sec": 31.0754,
-      "prev_excerpt": "It does not require the bird to cooperate.",
-      "next_excerpt": "It can remain in place while the farmer atten"
+      "selected_target_ms": 721.3,
+      "measured_existing_ms": 885.0,
+      "added_ms": 0.0,
+      "final_pause_ms": 885.0,
+      "extended": false,
+      "insertion_orig_sec": 40.3975,
+      "prev_excerpt": "stantial undertaking, with no effortless fix.",
+      "next_excerpt": "Still, our illustrative farmer has reinforced"
     },
     {
-      "segment_id": "ep002_seg_09",
+      "segment_id": "ep002_v2_seg_09",
       "boundary_index": 7,
       "boundary_type": "distinct_thought",
       "target_range_ms": [
         600,
         850
       ],
-      "selected_target_ms": 775.7,
-      "measured_existing_ms": 660.0,
+      "selected_target_ms": 766.6,
+      "measured_existing_ms": 690.2,
       "added_ms": 0.0,
-      "final_pause_ms": 660.0,
+      "final_pause_ms": 690.2,
       "extended": false,
-      "insertion_orig_sec": 34.9995,
-      "prev_excerpt": "ce while the farmer attends to other matters.",
-      "next_excerpt": "And it has a considerably lower likelihood of"
-    },
-    {
-      "segment_id": "ep002_seg_09",
-      "boundary_index": 8,
-      "boundary_type": "post_punchline",
-      "target_range_ms": [
-        800,
-        1200
-      ],
-      "selected_target_ms": 984.0,
-      "measured_existing_ms": 790.0,
-      "added_ms": 194.0,
-      "final_pause_ms": 984.0,
-      "extended": true,
-      "insertion_orig_sec": 41.6074,
-      "prev_excerpt": " subject of international newspaper coverage.",
-      "next_excerpt": "Of course, constructing and maintaining effec"
-    },
-    {
-      "segment_id": "ep002_seg_09",
-      "boundary_index": 9,
-      "boundary_type": "distinct_thought",
-      "target_range_ms": [
-        600,
-        850
-      ],
-      "selected_target_ms": 657.1,
-      "measured_existing_ms": 525.0,
-      "added_ms": 132.1,
-      "final_pause_ms": 657.1,
-      "extended": true,
-      "insertion_orig_sec": 49.7498,
-      "prev_excerpt": "al areas is itself a substantial undertaking.",
-      "next_excerpt": "There was no simple solution to the underlyin"
-    },
-    {
-      "segment_id": "ep002_seg_09",
-      "boundary_index": 10,
-      "boundary_type": "distinct_thought",
-      "target_range_ms": [
-        600,
-        850
-      ],
-      "selected_target_ms": 729.1,
-      "measured_existing_ms": 835.0,
-      "added_ms": 0.0,
-      "final_pause_ms": 835.0,
-      "extended": false,
-      "insertion_orig_sec": 55.5134,
-      "prev_excerpt": "conflict between farming and native wildlife.",
-      "next_excerpt": "The humans had established extensive agricult"
-    },
-    {
-      "segment_id": "ep002_seg_09",
-      "boundary_index": 11,
-      "boundary_type": "distinct_thought",
-      "target_range_ms": [
-        600,
-        850
-      ],
-      "selected_target_ms": 767.6,
-      "measured_existing_ms": 276.3,
-      "added_ms": 491.3,
-      "final_pause_ms": 767.6,
-      "extended": true,
-      "insertion_orig_sec": 66.3488,
-      "prev_excerpt": "onsiderable distances in search of resources.",
-      "next_excerpt": "Their challenge was to manage the consequence"
-    },
-    {
-      "segment_id": "ep002_seg_09",
-      "boundary_index": 12,
-      "boundary_type": "distinct_thought",
-      "target_range_ms": [
-        600,
-        850
-      ],
-      "selected_target_ms": 761.5,
-      "measured_existing_ms": 276.3,
-      "added_ms": 485.2,
-      "final_pause_ms": 761.5,
-      "extended": true,
-      "insertion_orig_sec": 70.2634,
-      "prev_excerpt": "s to manage the consequences of that overlap.",
-      "next_excerpt": "Our illustrative farmer has now repaired his "
-    },
-    {
-      "segment_id": "ep002_seg_09",
-      "boundary_index": 13,
-      "boundary_type": "distinct_thought",
-      "target_range_ms": [
-        600,
-        850
-      ],
-      "selected_target_ms": 703.7,
-      "measured_existing_ms": 276.3,
-      "added_ms": 427.4,
-      "final_pause_ms": 703.7,
-      "extended": true,
-      "insertion_orig_sec": 73.503,
-      "prev_excerpt": "lustrative farmer has now repaired his fence.",
+      "insertion_orig_sec": 45.0915,
+      "prev_excerpt": "illustrative farmer has reinforced his fence.",
       "next_excerpt": "The emu is examining it."
     },
     {
-      "segment_id": "ep002_seg_09",
-      "boundary_index": 14,
+      "segment_id": "ep002_v2_seg_09",
+      "boundary_index": 8,
       "boundary_type": "distinct_thought",
       "target_range_ms": [
         600,
         850
       ],
-      "selected_target_ms": 603.0,
-      "measured_existing_ms": 190.0,
-      "added_ms": 413.0,
-      "final_pause_ms": 603.0,
+      "selected_target_ms": 603.6,
+      "measured_existing_ms": 545.0,
+      "added_ms": 58.6,
+      "final_pause_ms": 603.6,
       "extended": true,
-      "insertion_orig_sec": 75.7323,
+      "insertion_orig_sec": 47.7516,
       "prev_excerpt": "The emu is examining it.",
       "next_excerpt": "The farmer is examining the emu."
     },
     {
-      "segment_id": "ep002_seg_09",
-      "boundary_index": 15,
-      "boundary_type": "distinct_thought",
-      "target_range_ms": [
-        600,
-        850
-      ],
-      "selected_target_ms": 670.8,
-      "measured_existing_ms": 560.0,
-      "added_ms": 110.8,
-      "final_pause_ms": 670.8,
-      "extended": true,
-      "insertion_orig_sec": 78.1524,
-      "prev_excerpt": "The farmer is examining the emu.",
-      "next_excerpt": "For the moment, both appear to have reached a"
-    },
-    {
-      "segment_id": "ep002_seg_09",
-      "boundary_index": 16,
+      "segment_id": "ep002_v2_seg_09",
+      "boundary_index": 9,
       "boundary_type": "pre_punchline",
       "target_range_ms": [
         400,
         700
       ],
-      "selected_target_ms": 554.9,
-      "measured_existing_ms": 165.0,
-      "added_ms": 389.9,
-      "final_pause_ms": 554.9,
+      "selected_target_ms": 548.6,
+      "measured_existing_ms": 30.0,
+      "added_ms": 518.6,
+      "final_pause_ms": 548.6,
       "extended": true,
-      "insertion_orig_sec": 81.7866,
-      "prev_excerpt": "both appear to have reached an understanding.",
-      "next_excerpt": "Although I would advise against describing it"
+      "insertion_orig_sec": 50.2871,
+      "prev_excerpt": "The farmer is examining the emu.",
+      "next_excerpt": "For the moment, both appear to have reached a"
     },
     {
-      "segment_id": "ep002_seg_10",
+      "segment_id": "ep002_v2_seg_09",
+      "boundary_index": 10,
+      "boundary_type": "pre_punchline",
+      "target_range_ms": [
+        400,
+        700
+      ],
+      "selected_target_ms": 559.4,
+      "measured_existing_ms": 19.5,
+      "added_ms": 539.9,
+      "final_pause_ms": 559.4,
+      "extended": true,
+      "insertion_orig_sec": 53.6141,
+      "prev_excerpt": "both appear to have reached an understanding,",
+      "next_excerpt": "though i would advise against calling it a tr"
+    },
+    {
+      "segment_id": "ep002_v2_seg_10",
       "boundary_index": 0,
       "boundary_type": "distinct_thought",
       "target_range_ms": [
         600,
         850
       ],
-      "selected_target_ms": 625.2,
+      "selected_target_ms": 744.2,
       "measured_existing_ms": 39.1,
-      "added_ms": 586.1,
-      "final_pause_ms": 625.2,
+      "added_ms": 705.1,
+      "final_pause_ms": 744.2,
       "extended": true,
       "insertion_orig_sec": 4.137,
       "prev_excerpt": "one of Australia's most recognizable animals.",
       "next_excerpt": "It even appears on the Australian coat of arm"
     },
     {
-      "segment_id": "ep002_seg_10",
+      "segment_id": "ep002_v2_seg_10",
       "boundary_index": 1,
       "boundary_type": "distinct_thought",
       "target_range_ms": [
         600,
         850
       ],
-      "selected_target_ms": 663.4,
+      "selected_target_ms": 644.0,
       "measured_existing_ms": 725.0,
       "added_ms": 0.0,
       "final_pause_ms": 725.0,
@@ -2347,133 +1634,133 @@
       "next_excerpt": "A rather distinguished position for a species"
     },
     {
-      "segment_id": "ep002_seg_10",
+      "segment_id": "ep002_v2_seg_10",
       "boundary_index": 2,
       "boundary_type": "post_punchline",
       "target_range_ms": [
         800,
         1200
       ],
-      "selected_target_ms": 1052.2,
+      "selected_target_ms": 1060.4,
       "measured_existing_ms": 512.5,
-      "added_ms": 539.7,
-      "final_pause_ms": 1052.2,
+      "added_ms": 547.9,
+      "final_pause_ms": 1060.4,
       "extended": true,
       "insertion_orig_sec": 16.3239,
       "prev_excerpt": "ernment so much administrative inconvenience.",
       "next_excerpt": "There are other interesting aspects of the bi"
     },
     {
-      "segment_id": "ep002_seg_10",
+      "segment_id": "ep002_v2_seg_10",
       "boundary_index": 3,
       "boundary_type": "distinct_thought",
       "target_range_ms": [
         600,
         850
       ],
-      "selected_target_ms": 773.3,
+      "selected_target_ms": 740.5,
       "measured_existing_ms": 147.9,
-      "added_ms": 625.4,
-      "final_pause_ms": 773.3,
+      "added_ms": 592.6,
+      "final_pause_ms": 740.5,
       "extended": true,
       "insertion_orig_sec": 20.1853,
       "prev_excerpt": "r interesting aspects of the bird's behavior.",
       "next_excerpt": "Male emus incubate their eggs and care for th"
     },
     {
-      "segment_id": "ep002_seg_10",
+      "segment_id": "ep002_v2_seg_10",
       "boundary_index": 4,
       "boundary_type": "distinct_thought",
       "target_range_ms": [
         600,
         850
       ],
-      "selected_target_ms": 681.2,
+      "selected_target_ms": 671.4,
       "measured_existing_ms": 335.0,
-      "added_ms": 346.2,
-      "final_pause_ms": 681.2,
+      "added_ms": 336.4,
+      "final_pause_ms": 671.4,
       "extended": true,
       "insertion_orig_sec": 24.319,
       "prev_excerpt": "incubate their eggs and care for their young.",
       "next_excerpt": "The incubation period lasts approximately eig"
     },
     {
-      "segment_id": "ep002_seg_10",
+      "segment_id": "ep002_v2_seg_10",
       "boundary_index": 5,
       "boundary_type": "distinct_thought",
       "target_range_ms": [
         600,
         850
       ],
-      "selected_target_ms": 670.7,
+      "selected_target_ms": 620.9,
       "measured_existing_ms": 170.0,
-      "added_ms": 500.7,
-      "final_pause_ms": 670.7,
+      "added_ms": 450.9,
+      "final_pause_ms": 620.9,
       "extended": true,
       "insertion_orig_sec": 27.7911,
       "prev_excerpt": "ation period lasts approximately eight weeks.",
       "next_excerpt": "During that time, the father devotes himself "
     },
     {
-      "segment_id": "ep002_seg_10",
+      "segment_id": "ep002_v2_seg_10",
       "boundary_index": 6,
       "boundary_type": "distinct_thought",
       "target_range_ms": [
         600,
         850
       ],
-      "selected_target_ms": 738.8,
+      "selected_target_ms": 685.0,
       "measured_existing_ms": 440.0,
-      "added_ms": 298.8,
-      "final_pause_ms": 738.8,
+      "added_ms": 245.0,
+      "final_pause_ms": 685.0,
       "extended": true,
       "insertion_orig_sec": 32.2402,
       "prev_excerpt": "her devotes himself to keeping the eggs safe.",
       "next_excerpt": "He subsequently accompanies his young as they"
     },
     {
-      "segment_id": "ep002_seg_10",
+      "segment_id": "ep002_v2_seg_10",
       "boundary_index": 7,
       "boundary_type": "distinct_thought",
       "target_range_ms": [
         600,
         850
       ],
-      "selected_target_ms": 776.3,
+      "selected_target_ms": 723.1,
       "measured_existing_ms": 375.7,
-      "added_ms": 400.6,
-      "final_pause_ms": 776.3,
+      "added_ms": 347.4,
+      "final_pause_ms": 723.1,
       "extended": true,
       "insertion_orig_sec": 36.8671,
       "prev_excerpt": "g as they begin exploring their surroundings.",
       "next_excerpt": "The animal that became famous for frustrating"
     },
     {
-      "segment_id": "ep002_seg_10",
+      "segment_id": "ep002_v2_seg_10",
       "boundary_index": 8,
       "boundary_type": "distinct_thought",
       "target_range_ms": [
         600,
         850
       ],
-      "selected_target_ms": 758.1,
+      "selected_target_ms": 750.4,
       "measured_existing_ms": 545.0,
-      "added_ms": 213.1,
-      "final_pause_ms": 758.1,
+      "added_ms": 205.4,
+      "final_pause_ms": 750.4,
       "extended": true,
       "insertion_orig_sec": 43.713,
       "prev_excerpt": "ration is also a remarkably dedicated parent.",
       "next_excerpt": "I find this rather endearing."
     },
     {
-      "segment_id": "ep002_seg_10",
+      "segment_id": "ep002_v2_seg_10",
       "boundary_index": 9,
       "boundary_type": "pre_punchline",
       "target_range_ms": [
         400,
         700
       ],
-      "selected_target_ms": 488.8,
+      "selected_target_ms": 435.4,
       "measured_existing_ms": 815.0,
       "added_ms": 0.0,
       "final_pause_ms": 815.0,
@@ -2483,31 +1770,31 @@
       "next_excerpt": "Although I appreciate that the farmers of Cam"
     },
     {
-      "segment_id": "ep002_seg_10",
+      "segment_id": "ep002_v2_seg_10",
       "boundary_index": 10,
       "boundary_type": "post_punchline",
       "target_range_ms": [
         800,
         1200
       ],
-      "selected_target_ms": 1073.6,
+      "selected_target_ms": 915.1,
       "measured_existing_ms": 675.0,
-      "added_ms": 398.6,
-      "final_pause_ms": 1073.6,
+      "added_ms": 240.1,
+      "final_pause_ms": 915.1,
       "extended": true,
       "insertion_orig_sec": 51.0894,
       "prev_excerpt": "pion may have reached a different assessment.",
       "next_excerpt": "The events of nineteen thirty-two survive as "
     },
     {
-      "segment_id": "ep002_seg_10",
+      "segment_id": "ep002_v2_seg_10",
       "boundary_index": 11,
       "boundary_type": "distinct_thought",
       "target_range_ms": [
         600,
         850
       ],
-      "selected_target_ms": 812.0,
+      "selected_target_ms": 795.6,
       "measured_existing_ms": 1060.0,
       "added_ms": 0.0,
       "final_pause_ms": 1060.0,
@@ -2517,48 +1804,48 @@
       "next_excerpt": "The emus continued being emus."
     },
     {
-      "segment_id": "ep002_seg_10",
+      "segment_id": "ep002_v2_seg_10",
       "boundary_index": 12,
       "boundary_type": "distinct_thought",
       "target_range_ms": [
         600,
         850
       ],
-      "selected_target_ms": 678.7,
+      "selected_target_ms": 663.0,
       "measured_existing_ms": 435.0,
-      "added_ms": 243.7,
-      "final_pause_ms": 678.7,
+      "added_ms": 228.0,
+      "final_pause_ms": 663.0,
       "extended": true,
       "insertion_orig_sec": 67.7453,
       "prev_excerpt": "The emus continued being emus.",
       "next_excerpt": "The humans continued being humans."
     },
     {
-      "segment_id": "ep002_seg_10",
+      "segment_id": "ep002_v2_seg_10",
       "boundary_index": 13,
       "boundary_type": "distinct_thought",
       "target_range_ms": [
         600,
         850
       ],
-      "selected_target_ms": 668.2,
+      "selected_target_ms": 726.7,
       "measured_existing_ms": 470.0,
-      "added_ms": 198.2,
-      "final_pause_ms": 668.2,
+      "added_ms": 256.7,
+      "final_pause_ms": 726.7,
       "extended": true,
       "insertion_orig_sec": 70.8621,
       "prev_excerpt": "The humans continued being humans.",
       "next_excerpt": "Both species remain active."
     },
     {
-      "segment_id": "ep002_seg_10",
+      "segment_id": "ep002_v2_seg_10",
       "boundary_index": 14,
       "boundary_type": "pre_punchline",
       "target_range_ms": [
         400,
         700
       ],
-      "selected_target_ms": 496.7,
+      "selected_target_ms": 552.4,
       "measured_existing_ms": 600.0,
       "added_ms": 0.0,
       "final_pause_ms": 600.0,

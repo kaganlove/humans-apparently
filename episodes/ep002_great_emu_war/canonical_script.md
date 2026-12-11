@@ -1,8 +1,8 @@
-# Canonical Narration Script — Archive Entry 002: The Great Emu War
+# Canonical Narration Script (V2 Tightened Edition) — Archive Entry 002: The Great Emu War
 
 **Primary Title**: Australia Went to War With Birds. It Didn't Go Well.
 **Narrator**: Approved E6 (`UBLHUGM5TXUP5zyPBpdS`, `stability=0.38, similarity=0.85, style=0.24, speed=1.0`)
-**Factual Corrections Applied**: None required (`0` factual discrepancies found against `S01–S08`; supplied script preserved verbatim).
+**V2 Narrative Tightening**: Trimmed `447` words of redundant exposition (`1739` -> `1292` words; see `script_edits_v2.md`) while preserving all 15 verified historical claims, uncertainty qualifications, and signature jokes.
 
 ---
 
@@ -64,87 +64,55 @@ An arrangement that was about to prove rather popular.
 
 Emus are exceptionally well suited to moving around Australia.
 
-They are unable to fly, but they have powerful legs, can approach two metres in height, and are capable of running at around fifty kilometres per hour.
+They cannot fly, but they have powerful legs, approach two metres in height, and can run at around fifty kilometres per hour.
 
 For our American observers, that is roughly thirty-one miles per hour.
 
-A surprisingly inconvenient speed for something that resembles a feather duster mounted on two walking sticks.
+A surprisingly inconvenient speed for something resembling a feather duster mounted on two walking sticks.
 
-Emus move in response to environmental conditions, particularly the availability of food and water.
+During dry periods, emus travel long distances in search of food and water, and in nineteen thirty-two large numbers entered farming districts around Campion.
 
-During periods of scarcity, they may travel considerable distances.
-
-In nineteen thirty-two, large numbers entered agricultural districts in Western Australia.
-
-The Campion area was particularly badly affected.
-
-The birds ate crops and damaged fences. Openings in those fences also created opportunities for rabbits to enter farmland.
-
-So a farmer could find himself dealing with a large bird eating his wheat, followed by several smaller mammals taking advantage of the newly available entrance.
+The birds ate crops and pushed gaps through fences, creating convenient openings for rabbits to follow them into the farmland.
 
 The emus had inadvertently established a remarkably efficient customer referral program.
 
-The farmer, who had not authorized any such program, was becoming understandably concerned.
+The farmer had not authorized any such program.
 
 ## SEG_04 — The Government Receives a Request
 
-The settlers needed assistance.
+Facing a serious threat to their livelihoods, the settlers asked for assistance.
 
-Many had military experience from the First World War, and a group approached Australia's Minister for Defence, George Pearce, requesting military equipment to deal with the birds.
+Many were First World War veterans, and a delegation approached Minister for Defence George Pearce requesting military equipment to deal with the birds.
 
 The request was approved.
 
-It is worth remembering that these farmers were facing a serious threat to their livelihoods.
+From the farmers' perspective, turning to familiar equipment had a certain practical logic.
 
-They were familiar with military equipment and believed it might provide an effective means of protecting their crops.
+Ninety years later, however, the decision still raises a few questions.
 
-From their perspective, the proposal had a certain practical logic.
-
-From the perspective of an artificial intelligence examining the historical record ninety years later, it does raise some questions.
-
-The humans had encountered a problem involving wildlife, agricultural economics, environmental conditions, and damaged infrastructure.
-
-Their chosen response involved sending members of the Royal Australian Artillery.
-
-Major Gwynydd Meredith was placed in charge.
+Confronted with wildlife, drought, and damaged fences, the government dispatched members of the Royal Australian Artillery under Major Gwynydd Meredith.
 
 I imagine the paperwork was quite straightforward.
 
 The paperwork, unlike the emus, was presumably prepared to cooperate.
 
-In November, the military arrived in the Campion district.
-
-The farmers had received their requested assistance.
-
-All that remained was for the birds to behave in a manner consistent with the proposal.
+In November nineteen thirty-two, the detachment arrived in Campion.
 
 ## SEG_05 — The Birds Are Inconvenient
 
-The operation began in early November.
+The operation began in early November, and the birds proved immediately inconvenient.
 
-It soon became apparent that emus were considerably less cooperative than anticipated.
+Emus were mobile, wary, and inclined to scatter across rough scrubland where trucks and equipment struggled to follow.
 
-They were mobile, difficult to approach, and inclined to scatter when disturbed.
+Military planning generally assumes an opponent will occupy a recognizable position.
 
-The landscape presented additional difficulties.
-
-The birds could move rapidly across terrain that was considerably less convenient for humans and their equipment.
-
-A military operation depends, to some extent, on being able to anticipate the behavior of the opposing side.
-
-The emus were under no obligation to remain in convenient locations.
+The emus were under no such obligation.
 
 They could simply leave.
 
-Contemporary reporting described the birds as surprisingly difficult opponents.
+Contemporary press reports attributed almost military discipline to the birds, a rather generous interpretation of an animal avoiding danger.
 
-Some accounts attributed almost military qualities to their behavior.
-
-This is a rather generous interpretation of an animal attempting to avoid danger.
-
-The emus did not require a command structure, strategic objectives, or a formal understanding of the situation.
-
-Their requirements were relatively modest.
+Their actual requirements were modest.
 
 Find food. Avoid threats. Continue being an emu.
 
@@ -152,73 +120,35 @@ The humans had arrived with considerable institutional confidence.
 
 The birds had arrived with legs.
 
-Both parties were making use of their respective advantages.
-
-One of those advantages was proving particularly well suited to the Australian countryside.
-
 ## SEG_06 — A Public Relations Problem
 
-The operation was also attracting attention beyond the affected farms.
+Beyond the farms, newspapers had discovered a story of irresistible entertainment value.
 
-Newspapers had discovered a story with considerable entertainment value.
+A cinematographer even accompanied the operation, capturing surviving archival material of the unusual undertaking.
 
-A government had authorized military assistance against a large flightless bird.
+Soon the difficulties reached Parliament, where members ridiculed the effort and jokingly suggested that the birds deserved medals.
 
-The birds were proving difficult to control.
+Our emu, naturally, had no knowledge of its national celebrity.
 
-There was, understandably, a great deal of interest in how this situation might develop.
+It had dominated the headlines while maintaining its existing professional commitment to eating vegetation.
 
-A cinematographer accompanied the operation, and surviving archival material documents the unusual undertaking.
-
-The story was discussed in Parliament, where the difficulties experienced by the military provided an opportunity for ridicule.
-
-Suggestions were even made that the birds deserved recognition for their performance.
-
-Our emu, naturally, had no knowledge of these developments.
-
-It had become a subject of national discussion without having undertaken any identifiable public relations activity.
-
-This is quite an achievement.
-
-Most humans require considerable effort to attract that level of attention.
-
-The emu had accomplished it while maintaining its existing professional commitment to eating vegetation.
-
-Meanwhile, the farmers were still waiting for their crops to be protected.
-
-The publicity was proving considerably easier to generate than the desired agricultural result.
+Meanwhile, the farmers of Campion were still waiting for their crops to be protected.
 
 ## SEG_07 — The Humans Disagree
 
 Not everyone found the situation amusing.
 
-The operation involved the killing of native wildlife, and concerns about animal welfare were raised in Australia and elsewhere.
-
-Critics questioned the methods being used and the suffering they could cause.
-
-The farmers, meanwhile, still faced the economic consequences of damaged crops.
+Critics in Australia and abroad raised serious concerns about animal welfare and the killing of native wildlife, while farmers still faced ruined harvests.
 
 Both concerns were real.
 
-For the government, the problem had become considerably more complicated than the original request for assistance.
+Caught between agricultural hardship, public criticism, and unflattering press coverage, the government briefly interrupted the effort before continuing into December.
 
-There was pressure to protect agricultural livelihoods.
+By then, the limitations of the approach were impossible to ignore.
 
-There was criticism of the methods being employed.
+A substantial number of birds had been killed, yet the wider agricultural problem remained unresolved.
 
-And there was a growing collection of newspaper coverage that was unlikely to improve anyone's professional reputation.
-
-The initial military effort was interrupted, but further assistance followed.
-
-The operation continued into December.
-
-By then, the limitations of the approach had become difficult to ignore.
-
-A substantial number of birds had been killed, but the broader agricultural problem had not been resolved.
-
-The humans had discovered that conducting an operation and achieving its intended purpose were two rather different administrative outcomes.
-
-The distinction would have been useful somewhat earlier.
+Conducting an operation and achieving its purpose had turned out to be two rather different administrative outcomes.
 
 ## SEG_08 — An Unusual Defeat
 
@@ -252,41 +182,27 @@ And the idea of an entire nation being defeated by something incapable of flight
 
 ## SEG_09 — The Fence
 
-The agricultural problem did not disappear with the departure of the military.
+The agricultural problem did not disappear when the military departed.
 
 Farmers requested further military assistance in nineteen thirty-four, nineteen forty-three, and nineteen forty-eight.
 
-On each occasion, the Commonwealth government declined.
-
-Other approaches to managing the birds were pursued, including bounty schemes and improvements to fencing.
-
-Fences became an important means of protecting agricultural land.
+On each occasion, the Commonwealth government declined, turning instead to bounty schemes and stronger barrier fencing.
 
 A fence has several useful properties.
 
 It does not require the bird to cooperate.
 
-It can remain in place while the farmer attends to other matters.
+It stays in place while the farmer attends to other work, and it rarely generates international newspaper coverage.
 
-And it has a considerably lower likelihood of becoming the subject of international newspaper coverage.
+Constructing and maintaining miles of fencing across dry country remained a substantial undertaking, with no effortless fix.
 
-Of course, constructing and maintaining effective fencing across large agricultural areas is itself a substantial undertaking.
-
-There was no simple solution to the underlying conflict between farming and native wildlife.
-
-The humans had established extensive agricultural environments in a landscape already inhabited by animals capable of moving considerable distances in search of resources.
-
-Their challenge was to manage the consequences of that overlap.
-
-Our illustrative farmer has now repaired his fence.
+Still, our illustrative farmer has reinforced his fence.
 
 The emu is examining it.
 
 The farmer is examining the emu.
 
-For the moment, both appear to have reached an understanding.
-
-Although I would advise against describing it as a treaty.
+For the moment, both appear to have reached an understanding, though I would advise against calling it a treaty.
 
 ## SEG_10 — The Emu Continues
 

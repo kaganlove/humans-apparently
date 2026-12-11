@@ -450,3 +450,38 @@ def test_ep002_great_emu_war_assets_foley_and_deliverables():
         assert qa["critical_defect_count"] == 0
         assert qa["publication_ready"] is True
         assert qa["auto_published_to_youtube"] is False
+
+
+def test_v2_cinematography_and_ep002_v2_rigs() -> None:
+    from src.paper_archive.cinematography import (
+        build_foreground_frame_overlay,
+        compute_shot_scale_distribution,
+    )
+    from src.paper_archive.ep002_assets import (
+        render_emu,
+        render_emu_legs_closeup,
+        render_ep002_human,
+    )
+
+    # 1. Verify reusable 3-plane foreground framing overlays
+    for fg_kind in ("wheat_corners", "wheat_bottom_dense", "eucalyptus_canopy", "office_desk_edge", "fence_post_left"):
+        ov = build_foreground_frame_overlay(fg_kind)
+        assert ov.size == (1920, 1080) and ov.mode == "RGBA"
+
+    # 2. Verify native high-resolution vector close-up rigs (zero low-res raster magnification)
+    farmer_cu = render_ep002_human("farmer", height_px=960, view_angle="three_quarter", expression="exasperated", prop="account_book_open")
+    assert farmer_cu.height >= 960
+    emu_cu = render_emu(height_px=1140, view_angle="three_quarter", wheat_in_beak=True)
+    assert emu_cu.height >= 1140
+    legs_cu = render_emu_legs_closeup(height_px=880, step_q=0.7)
+    assert legs_cu.height >= 880
+
+    # 3. Verify shot-scale distribution auditor
+    dist = compute_shot_scale_distribution([
+        {"shot_scale": "wide", "role": "wide_environmental", "frame_count": 250},
+        {"shot_scale": "medium", "role": "character_story", "frame_count": 450},
+        {"shot_scale": "closeup", "role": "character_comedy", "frame_count": 300},
+        {"shot_scale": "closeup", "role": "channel_branding", "frame_count": 120},
+    ])
+    assert dist["by_runtime_duration_pct"] == {"wide": 25.0, "medium": 45.0, "closeup": 30.0}
+

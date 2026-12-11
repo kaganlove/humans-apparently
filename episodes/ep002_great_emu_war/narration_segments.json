@@ -1,5 +1,6 @@
 {
   "episode_id": "ep002_great_emu_war",
+  "revision": "v2",
   "segments": [
     {
       "segment_id": "seg_01_cold",
@@ -10,6 +11,8 @@
         "S02",
         "S03"
       ],
+      "v1_words": 88,
+      "edit_note": "Preserved verbatim (0 edits; reused cached V1 E6 audio at 0 credits). Re-synchronized shot cuts to exact sentence timestamps so 01F lands directly on 'They were primarily interested in lunch.'",
       "text": "In nineteen thirty-two, the Australian government became involved in an unusual agricultural dispute.\n\nOn one side were struggling farmers, government officials, and members of the Australian military.\n\nOn the other side were approximately twenty thousand emus.\n\nThe emus had no government, no written objectives, and no apparent interest in negotiations.\n\nThey were primarily interested in lunch.\n\nThe humans, having considered the situation, decided that military assistance was appropriate.\n\nThis was an agricultural problem with feathers.\n\nIt would become one of the more embarrassing entries in Australia's historical record.",
       "pre_punchline": [
         "primarily interested in lunch",
@@ -22,39 +25,73 @@
       "shots": [
         [
           "01A",
+          "wide",
           "wide_environmental",
           0,
-          "Expansive golden Wheatbelt field; farmer in broad-brimmed hat examines wheat crop"
+          0,
+          null,
+          0,
+          "Rich 3-plane golden Wheatbelt vista with windmill, gnarled gums & foreground wheat; farmer inspects crop"
         ],
         [
           "01B",
+          "medium",
           "character_comedy",
+          1,
+          1,
+          null,
           0,
-          "A single shaggy emu head (EMU_01 with asymmetrical tuft) rises silently above the wheat"
+          "Medium foreground-framed shot (56% height) of farmer as EMU_01's shaggy head rises silently behind him"
         ],
         [
           "01C",
+          "wide",
           "character_comedy",
+          2,
+          2,
+          null,
           0,
-          "Several more emu heads pop up across the golden field at staggered intervals"
+          "Seven emu heads pop up at staggered intervals across the layered golden wheat sea"
         ],
         [
           "01D",
+          "closeup",
           "character_comedy",
+          3,
+          3,
+          null,
           0,
-          "Medium close-up of farmer's tired, increasingly concerned expression and furrowed brows"
-        ],
-        [
-          "01E",
-          "character_comedy",
-          0,
-          "Government office: bespectacled official studies illustrated report and adds it to growing stack"
+          "Tight 3/4 chest-up close-up of farmer's weathered face, furrowed brows, and open red-ink account book"
         ],
         [
           "01F",
+          "closeup",
           "character_comedy",
+          4,
+          4,
+          null,
           0,
-          "Close-up of EMU_01 casually pecking wheat on 'lunch', completely unbothered"
+          "Tight vector close-up of EMU_01 calmly plucking & chewing a golden wheat sprig on 'lunch' with a slow blink"
+        ],
+        [
+          "01E",
+          "medium",
+          "character_comedy",
+          5,
+          6,
+          null,
+          0,
+          "Medium 3/4 shot in bookshelf-lined 1932 office: bespectacled official studies report beside brass lamp"
+        ],
+        [
+          "01E2",
+          "closeup",
+          "object_story",
+          7,
+          7,
+          null,
+          0,
+          "Close-up of official's hand stacking another Western Australia dossier onto the green leather blotter"
         ]
       ]
     },
@@ -63,6 +100,8 @@
       "chapter_title": "Archive Entry 002: The Great Emu War",
       "is_chapter_start": false,
       "sources": [],
+      "v1_words": 20,
+      "edit_note": "Preserved verbatim (permanent channel archive intro + variable identifier reused from cache at 0 credits).",
       "text": "Welcome to Humans, Apparently. An archive of human history, ingenuity, and questionable decisions. Archive entry two: The Great Emu War.",
       "variable_identifier_text": "Archive entry two: The Great Emu War.",
       "pre_punchline": [],
@@ -70,13 +109,21 @@
       "shots": [
         [
           "01G",
+          "medium",
           "channel_branding",
+          0,
+          1,
+          null,
           0,
           "Paper Archive dossier opens on archivist's desk revealing Dromaius plume & ledger plates"
         ],
         [
           "01H",
+          "closeup",
           "channel_branding",
+          2,
+          2,
+          null,
           6,
           "Subject card settles displaying ONLY 'ARCHIVE ENTRY 002' and 'THE GREAT EMU WAR'"
         ]
@@ -90,6 +137,9 @@
         "S01",
         "S02"
       ],
+      "v1_words": 204,
+      "use_v1_raw_cache": true,
+      "edit_note": "Preserved full 204-word sympathetic veteran farmer backstory (reused cached V1 E6 audio at 0 credits) so the human hardship and account-book stakes land with full emotional weight before the comedy escalates.",
       "text": "To understand how Australia arrived at this particular solution, we should begin with the farmers.\n\nFollowing the First World War, Western Australia encouraged returning servicemen to establish farms through soldier settlement programs.\n\nFor many veterans, farming offered the prospect of a more peaceful existence.\n\nUnfortunately, a number of these settlements were established on land that was difficult to farm successfully.\n\nBy the early nineteen thirties, drought and the economic consequences of the Great Depression had made an already difficult occupation considerably worse.\n\nWheat prices were low. Maintaining a farm was expensive. Families were struggling to make their land productive enough to survive.\n\nSome settlers had already abandoned their farms.\n\nOur illustrative farmer here has spent months looking after his wheat.\n\nHe would quite like to sell it.\n\nHe has financial obligations, a household to support, and an account book containing a distressing number of expenses.\n\nHis prospects depend rather heavily on the wheat remaining in the field.\n\nThis brings us to the emu.\n\nA large native Australian bird, which has absolutely no understanding of agricultural economics.\n\nFrom the bird's perspective, the humans had gone to considerable effort to establish a conveniently concentrated supply of food.\n\nAn arrangement that was about to prove rather popular.",
       "pre_punchline": [
         "absolutely no understanding of agricultural economics",
@@ -102,69 +152,113 @@
       "shots": [
         [
           "02A",
+          "wide",
           "character_story",
-          3,
-          "Returning veteran arrives at dry Western Australian rural property carrying battered suitcase ('WESTERN AUSTRALIA')"
+          0,
+          1,
+          null,
+          2,
+          "Returning veteran arrives at weathered WA farmhouse carrying suitcase past windmill & split-rail gate ('WESTERN AUSTRALIA')"
         ],
         [
           "02B",
+          "medium",
           "character_story",
+          2,
+          2,
+          null,
           0,
-          "Seasonal transition: clearing scrub, sowing seed, and tending young green-gold wheat stalks"
+          "Medium character shot (56% height) tending young golden wheat with foreground wheat framing"
         ],
         [
           "02C",
+          "medium",
           "character_story",
+          3,
+          3,
+          null,
           0,
-          "Physical labor sequence: farmer hauling water bucket & driving wooden post under hot sun"
+          "Medium physical labor shot (60% height): farmer hauling water bucket past chopping block & plough wheel"
         ],
         [
           "02D",
+          "wide",
           "wide_environmental",
+          4,
+          5,
+          null,
           0,
-          "Parched dry-season sky: solitary cloud drifts past dry eucalyptus ridge without dropping rain"
-        ],
-        [
-          "02E",
-          "character_story",
-          0,
-          "Kitchen table evening: farmer opens his small farm account book, studies expenses, and sighs"
-        ],
-        [
-          "02F",
-          "character_story",
-          0,
-          "His partner quietly places a warm plate beside him as he closes the account book"
+          "Parched drought sky: solitary dry cloud drifts past dry eucalyptus ridge & windmill without rain"
         ],
         [
           "02G",
+          "wide",
           "wide_environmental",
+          6,
+          6,
+          null,
           0,
-          "Wide shot of neighboring abandoned weatherboard farmhouse with crooked gate and dry weeds"
+          "Wide establishing shot of abandoned neighboring weatherboard farmhouse with crooked gate"
         ],
         [
           "02H",
+          "medium",
           "character_story",
+          7,
+          8,
+          null,
           0,
-          "Farmer walks beside tall ripened golden wheat with cautious optimism"
+          "Medium 3/4 walk (58% height) beside tall ripe golden wheat ('quite like to sell it')"
+        ],
+        [
+          "02E",
+          "closeup",
+          "character_story",
+          9,
+          9,
+          null,
+          0,
+          "Tight lamplit kitchen close-up: farmer in 3/4 view studies red-ink expenses in his open account book"
+        ],
+        [
+          "02F",
+          "medium",
+          "character_story",
+          10,
+          10,
+          null,
+          0,
+          "Warm furnished kitchen medium two-shot: partner places dinner plate beside him as he closes the book"
         ],
         [
           "02I",
+          "wide",
           "character_comedy",
+          11,
+          12,
+          null,
           0,
-          "EMU_01 silhouette appears calmly on the distant red-earth rise"
+          "Layered Wheatbelt shot: EMU_01 silhouette appears atop red-earth rise while farmer freezes in foreground"
         ],
         [
           "02J",
+          "medium",
           "character_comedy",
+          13,
+          13,
+          null,
           0,
-          "Shot-reverse-shot within split framing: EMU_01 looks at the wheat; farmer stares at EMU_01"
+          "Over-the-shoulder medium confrontation (58% height): perplexed farmer left, unimpressed EMU_01 right"
         ],
         [
           "02K",
+          "closeup",
           "character_comedy",
+          14,
+          14,
+          null,
           0,
-          "EMU_01 lowers its long neck and begins casually eating the farmer's wheat"
+          "Tight close-up comedic payoff: EMU_01 plunges beak into golden wheat right in front of exasperated farmer"
         ]
       ]
     },
@@ -178,69 +272,110 @@
         "S05",
         "S06"
       ],
-      "text": "Emus are exceptionally well suited to moving around Australia.\n\nThey are unable to fly, but they have powerful legs, can approach two metres in height, and are capable of running at around fifty kilometres per hour.\n\nFor our American observers, that is roughly thirty-one miles per hour.\n\nA surprisingly inconvenient speed for something that resembles a feather duster mounted on two walking sticks.\n\nEmus move in response to environmental conditions, particularly the availability of food and water.\n\nDuring periods of scarcity, they may travel considerable distances.\n\nIn nineteen thirty-two, large numbers entered agricultural districts in Western Australia.\n\nThe Campion area was particularly badly affected.\n\nThe birds ate crops and damaged fences. Openings in those fences also created opportunities for rabbits to enter farmland.\n\nSo a farmer could find himself dealing with a large bird eating his wheat, followed by several smaller mammals taking advantage of the newly available entrance.\n\nThe emus had inadvertently established a remarkably efficient customer referral program.\n\nThe farmer, who had not authorized any such program, was becoming understandably concerned.",
+      "v1_words": 173,
+      "edit_note": "Tightened from 173 to 136 words (-37 words): removed duplicate restatement of rabbit entry right before the punchline so 'The farmer had not authorized any such program.' lands directly on the rabbit visual gag; preserved ~2m height, 50 km/h (31 mph), Campion migration, crop/fence damage, and rabbit referral joke.",
+      "text": "Emus are exceptionally well suited to moving around Australia.\n\nThey cannot fly, but they have powerful legs, approach two metres in height, and can run at around fifty kilometres per hour.\n\nFor our American observers, that is roughly thirty-one miles per hour.\n\nA surprisingly inconvenient speed for something resembling a feather duster mounted on two walking sticks.\n\nDuring dry periods, emus travel long distances in search of food and water, and in nineteen thirty-two large numbers entered farming districts around Campion.\n\nThe birds ate crops and pushed gaps through fences, creating convenient openings for rabbits to follow them into the farmland.\n\nThe emus had inadvertently established a remarkably efficient customer referral program.\n\nThe farmer had not authorized any such program.",
       "pre_punchline": [
         "feather duster mounted on two walking sticks",
-        "customer referral program"
+        "not authorized any such program"
       ],
       "post_punchline": [
         "feather duster mounted on two walking sticks",
-        "customer referral program"
+        "customer referral program",
+        "not authorized any such program"
       ],
       "shots": [
         [
           "03A",
+          "medium",
           "character_comedy",
           0,
-          "Full-body emu profile beside the farmer establishing ~2 m height & 3-toed legs"
+          1,
+          null,
+          0,
+          "Medium full-height comparison (60% height): ~2m EMU_01 towering eye-to-hat beside perplexed 3/4 farmer"
         ],
         [
           "03B",
+          "medium",
           "character_comedy",
+          2,
+          3,
+          null,
           4,
-          "Humorous smooth 50 km/h · 31 mph running stride across open scrub ('50 km/h · 31 mph')"
+          "Low-angle medium tracking shot (54% height) of EMU_01 sprinting at '50 km/h · 31 mph' across rough scrub"
         ],
         [
           "03C",
+          "wide",
           "wide_environmental",
+          4,
+          4,
+          [
+            0.0,
+            0.48
+          ],
           1,
-          "Brief Western Australia map/terrain transition from dry inland scrub to Campion farmland ('CAMPION')"
+          "Archival Western Australia map transition from inland dry scrub into Campion Wheatbelt ('CAMPION')"
         ],
         [
           "03D",
+          "wide",
           "wide_environmental",
+          4,
+          4,
+          [
+            0.48,
+            1.0
+          ],
           0,
-          "Varied emu group enters the golden wheat paddock with unsynchronized natural gaits"
+          "Unsynchronized group of five emus striding into dense 3-tier golden wheat paddock"
         ],
         [
           "03E",
-          "wide_environmental",
+          "medium",
+          "character_story",
+          5,
+          5,
+          [
+            0.0,
+            0.48
+          ],
           0,
-          "Trampled wheat stalks and a sagging broken wire fence gap"
+          "Medium shot of sagging broken fence wires & trampled wheat stalks as EMU_01 walks deeper into crop"
         ],
         [
           "03F",
+          "closeup",
           "character_comedy",
+          5,
+          5,
+          [
+            0.48,
+            1.0
+          ],
           0,
-          "A small rabbit pauses at the broken fence gap, twitches ears, looks left/right, and hops in"
+          "Ground-level close-up at broken fence gap: first rabbit pauses, twitches ears left/right, and hops in"
         ],
         [
           "03G",
+          "medium",
           "character_comedy",
+          6,
+          6,
+          null,
           0,
-          "A second rabbit promptly follows through the newly available entrance"
+          "Low-angle medium shot: second and third rabbits hop briskly single-file through the newly opened entrance"
         ],
         [
           "03H",
+          "closeup",
           "character_comedy",
+          7,
+          7,
+          null,
           0,
-          "Farmer arrives carrying mallet & fencing coil, freezes at the sight, checks account book"
-        ],
-        [
-          "03I",
-          "character_comedy",
-          0,
-          "EMU_01 watches him repair the wire from the opposite side with an unimpressed slow blink"
+          "Close-up reaction (68% fill, 3/4 face): exasperated farmer holds open account book as another rabbit hops right past him"
         ]
       ]
     },
@@ -253,75 +388,119 @@
         "S02",
         "S03"
       ],
-      "text": "The settlers needed assistance.\n\nMany had military experience from the First World War, and a group approached Australia's Minister for Defence, George Pearce, requesting military equipment to deal with the birds.\n\nThe request was approved.\n\nIt is worth remembering that these farmers were facing a serious threat to their livelihoods.\n\nThey were familiar with military equipment and believed it might provide an effective means of protecting their crops.\n\nFrom their perspective, the proposal had a certain practical logic.\n\nFrom the perspective of an artificial intelligence examining the historical record ninety years later, it does raise some questions.\n\nThe humans had encountered a problem involving wildlife, agricultural economics, environmental conditions, and damaged infrastructure.\n\nTheir chosen response involved sending members of the Royal Australian Artillery.\n\nMajor Gwynydd Meredith was placed in charge.\n\nI imagine the paperwork was quite straightforward.\n\nThe paperwork, unlike the emus, was presumably prepared to cooperate.\n\nIn November, the military arrived in the Campion district.\n\nThe farmers had received their requested assistance.\n\nAll that remained was for the birds to behave in a manner consistent with the proposal.",
+      "v1_words": 179,
+      "edit_note": "Tightened from 179 to 133 words (-46 words): condensed duplicate restatement of military familiarity and trailing transition line while preserving WWI veterans' livelihood threat, Defence Minister George Pearce, Royal Australian Artillery, Major Gwynydd Meredith, November Campion arrival, and the two-part paperwork-vs-emu gag.",
+      "text": "Facing a serious threat to their livelihoods, the settlers asked for assistance.\n\nMany were First World War veterans, and a delegation approached Minister for Defence George Pearce requesting military equipment to deal with the birds.\n\nThe request was approved.\n\nFrom the farmers' perspective, turning to familiar equipment had a certain practical logic.\n\nNinety years later, however, the decision still raises a few questions.\n\nConfronted with wildlife, drought, and damaged fences, the government dispatched members of the Royal Australian Artillery under Major Gwynydd Meredith.\n\nI imagine the paperwork was quite straightforward.\n\nThe paperwork, unlike the emus, was presumably prepared to cooperate.\n\nIn November nineteen thirty-two, the detachment arrived in Campion.",
       "pre_punchline": [
-        "sending members of the Royal Australian Artillery",
+        "Royal Australian Artillery",
         "presumably prepared to cooperate"
       ],
       "post_punchline": [
-        "raise some questions",
+        "raises a few questions",
         "presumably prepared to cooperate"
       ],
       "shots": [
         [
           "04A",
+          "medium",
           "character_story",
           0,
-          "Settler farmers gather outside weatherboard hall discussing crop losses"
+          1,
+          null,
+          0,
+          "Medium 3-farmer group shot (56% height) conferring earnestly outside weathered Settlers' Hall"
         ],
         [
           "04B",
+          "closeup",
           "character_story",
+          2,
+          3,
+          null,
           0,
-          "Lead farmer gestures toward flattened wheat field while holding account book"
+          "Close-up 3/4 portrait of farmer gesturing over flattened golden wheat with his account book"
         ],
         [
           "04C",
+          "wide",
           "animated_cutaway",
+          4,
+          4,
+          null,
           0,
-          "Illustrated petition envelope travels along dotted railway/postal line across Australia map"
+          "Illustrated wax-sealed petition envelope traveling along railway route across archival Australia map"
         ],
         [
           "04D",
+          "medium",
           "character_comedy",
+          5,
+          5,
+          null,
           0,
-          "Government official in round spectacles reads the settlers' request at organized desk"
+          "Medium office shot (58% height): bespectacled official at mahogany desk with bookshelves, blotter & inkwell"
         ],
         [
           "04E",
+          "closeup",
           "character_comedy",
+          6,
+          6,
+          null,
           0,
-          "Close-up: official's fountain pen hesitates thoughtfully above the document"
+          "Tight close-up of official's 3/4 face & fountain pen hovering thoughtfully above the neat dossier"
         ],
         [
           "04F",
+          "medium",
           "character_comedy",
+          7,
+          7,
+          [
+            0.0,
+            0.54
+          ],
           0,
-          "Official presses approval stamp onto the folder; tidy paperwork cooperates"
+          "Official confidently presses rubber stamp onto dossier on green blotter ('prepared to cooperate')"
+        ],
+        [
+          "04F2",
+          "closeup",
+          "character_comedy",
+          7,
+          7,
+          [
+            0.54,
+            1.0
+          ],
+          0,
+          "Smash-cut tight 3/4 close-up of EMU_01 in wheat staring blankly with an utterly indifferent slow blink"
         ],
         [
           "04G",
+          "wide",
           "wide_environmental",
+          8,
+          8,
+          [
+            0.0,
+            0.44
+          ],
           3,
-          "1932 steam train pulls into Campion rural timber platform ('CAMPION, NOV 1932')"
+          "Detailed 1932 riveted steam locomotive pulling into Campion station ('CAMPION, NOV 1932')"
         ],
         [
           "04H",
+          "medium",
           "character_story",
+          8,
+          8,
+          [
+            0.44,
+            1.0
+          ],
           0,
-          "Major Meredith (upright bearing, clipboard) & perplexed Junior Soldier step onto platform"
-        ],
-        [
-          "04I",
-          "character_story",
-          0,
-          "Farmer greets Meredith on the platform with visible relief"
-        ],
-        [
-          "04J",
-          "character_comedy",
-          0,
-          "Wide hold: EMU_01 stands silently on the far ridge behind the station"
+          "Medium platform shot (58% height): composed Major Meredith & perplexed Junior Soldier greeted by relieved farmer"
         ]
       ]
     },
@@ -334,7 +513,9 @@
         "S03",
         "S04"
       ],
-      "text": "The operation began in early November.\n\nIt soon became apparent that emus were considerably less cooperative than anticipated.\n\nThey were mobile, difficult to approach, and inclined to scatter when disturbed.\n\nThe landscape presented additional difficulties.\n\nThe birds could move rapidly across terrain that was considerably less convenient for humans and their equipment.\n\nA military operation depends, to some extent, on being able to anticipate the behavior of the opposing side.\n\nThe emus were under no obligation to remain in convenient locations.\n\nThey could simply leave.\n\nContemporary reporting described the birds as surprisingly difficult opponents.\n\nSome accounts attributed almost military qualities to their behavior.\n\nThis is a rather generous interpretation of an animal attempting to avoid danger.\n\nThe emus did not require a command structure, strategic objectives, or a formal understanding of the situation.\n\nTheir requirements were relatively modest.\n\nFind food. Avoid threats. Continue being an emu.\n\nThe humans had arrived with considerable institutional confidence.\n\nThe birds had arrived with legs.\n\nBoth parties were making use of their respective advantages.\n\nOne of those advantages was proving particularly well suited to the Australian countryside.",
+      "v1_words": 182,
+      "edit_note": "Tightened from 182 to 133 words (-49 words): trimmed third repetition of 'uncooperative birds' and trailing summary after 'The birds had arrived with legs.' so the chapter ends directly on its strongest punchline; preserved early November start, rough terrain, scattering behavior, press 'tactical' exaggeration, and legs close-up payoff.",
+      "text": "The operation began in early November, and the birds proved immediately inconvenient.\n\nEmus were mobile, wary, and inclined to scatter across rough scrubland where trucks and equipment struggled to follow.\n\nMilitary planning generally assumes an opponent will occupy a recognizable position.\n\nThe emus were under no such obligation.\n\nThey could simply leave.\n\nContemporary press reports attributed almost military discipline to the birds, a rather generous interpretation of an animal avoiding danger.\n\nTheir actual requirements were modest.\n\nFind food. Avoid threats. Continue being an emu.\n\nThe humans had arrived with considerable institutional confidence.\n\nThe birds had arrived with legs.",
       "pre_punchline": [
         "They could simply leave",
         "The birds had arrived with legs"
@@ -347,63 +528,131 @@
       "shots": [
         [
           "05A",
+          "wide",
           "wide_environmental",
           0,
-          "Vast open Western Australian scrubland emphasizing immense scale of countryside"
-        ],
-        [
-          "05B",
-          "character_story",
           0,
-          "Major Meredith studies the horizon calmly with his clipboard while Junior Soldier squints"
+          [
+            0.0,
+            0.48
+          ],
+          0,
+          "Expansive 3-plane Western Australian scrubland vista framed by overhanging eucalyptus gum leaves"
         ],
         [
           "05C",
+          "closeup",
           "character_comedy",
           0,
-          "EMU_01 notices distant movement, lifts its head sharply above saltbush, and tilts head"
+          0,
+          [
+            0.48,
+            1.0
+          ],
+          0,
+          "Tight alert close-up of EMU_01 lifting head sharply above saltbush and tilting head 8 degrees"
         ],
         [
           "05D",
+          "wide",
           "wide_environmental",
+          1,
+          1,
+          [
+            0.0,
+            0.52
+          ],
           0,
-          "Emus scatter naturally in varied directions across the plain — non-tactical wildlife motion"
-        ],
-        [
-          "05E",
-          "character_comedy",
-          0,
-          "Junior Soldier stares at the completely empty paddock and shoots a sideways glance at Meredith"
+          "Five emus scattering naturally in varied directions across red-earth outback plain"
         ],
         [
           "05F",
+          "medium",
           "character_comedy",
+          1,
+          1,
+          [
+            0.52,
+            1.0
+          ],
           0,
-          "Period truck silhouette bounces awkwardly over uneven rutted dirt track while soldiers steady gear"
+          "Medium tracking shot of 1932 utility truck bouncing awkwardly over deep dirt ruts"
         ],
         [
-          "05G",
-          "wide_environmental",
+          "05B",
+          "medium",
+          "character_story",
+          2,
+          3,
+          null,
           0,
-          "Cut to an emu gliding effortlessly across the same rough scrub at high speed"
+          "Medium two-shot (58% height): Meredith calmly checks clipboard while Junior Soldier squints at empty horizon"
+        ],
+        [
+          "05E",
+          "closeup",
+          "character_comedy",
+          4,
+          4,
+          null,
+          0,
+          "Tight 3/4 reaction close-up of Junior Soldier shooting a perplexed sideways glance toward Meredith"
         ],
         [
           "05H",
+          "medium",
           "object_story",
+          5,
+          5,
+          null,
           0,
-          "Neutral illustrated 1932 broadsheet pages stack up on a newspaper editor's desk"
+          "Medium pressroom shot (56% height): 1932 newspaper editor inspects stack of dispatches beside geared press"
         ],
         [
           "05I",
+          "closeup",
           "character_comedy",
+          6,
+          7,
+          null,
           0,
-          "On 'Continue being an emu': EMU_01 calmly pecks grass and blinks slowly"
+          "Close-up 3/4 portrait of EMU_01 calmly pecking grass and blinking ('Continue being an emu')"
+        ],
+        [
+          "05I2",
+          "medium",
+          "character_story",
+          8,
+          8,
+          null,
+          0,
+          "Low-angle medium portrait (60% height) of composed Major Meredith with clipboard ('institutional confidence')"
         ],
         [
           "05J",
+          "closeup",
           "character_comedy",
+          9,
+          9,
+          [
+            0.0,
+            0.52
+          ],
           0,
-          "On 'arrived with legs': close-up of EMU_01's three-toed feet stepping off, then wide walk-away"
+          "Ground-level vector close-up of EMU_01's scaly legs & 3 clawed toes pushing off red dirt ('arrived with legs')"
+        ],
+        [
+          "05K",
+          "medium",
+          "character_comedy",
+          9,
+          9,
+          [
+            0.52,
+            1.0
+          ],
+          0,
+          "Over-the-shoulder medium shot past perplexed Junior Soldier as EMU_01 strides effortlessly away"
         ]
       ]
     },
@@ -417,75 +666,115 @@
         "S04",
         "S07"
       ],
-      "text": "The operation was also attracting attention beyond the affected farms.\n\nNewspapers had discovered a story with considerable entertainment value.\n\nA government had authorized military assistance against a large flightless bird.\n\nThe birds were proving difficult to control.\n\nThere was, understandably, a great deal of interest in how this situation might develop.\n\nA cinematographer accompanied the operation, and surviving archival material documents the unusual undertaking.\n\nThe story was discussed in Parliament, where the difficulties experienced by the military provided an opportunity for ridicule.\n\nSuggestions were even made that the birds deserved recognition for their performance.\n\nOur emu, naturally, had no knowledge of these developments.\n\nIt had become a subject of national discussion without having undertaken any identifiable public relations activity.\n\nThis is quite an achievement.\n\nMost humans require considerable effort to attract that level of attention.\n\nThe emu had accomplished it while maintaining its existing professional commitment to eating vegetation.\n\nMeanwhile, the farmers were still waiting for their crops to be protected.\n\nThe publicity was proving considerably easier to generate than the desired agricultural result.",
+      "v1_words": 174,
+      "edit_note": "Tightened from 174 to 118 words (-56 words): removed mid-episode re-explanation of the basic premise while preserving amused press coverage, accompanying cinematographer/archival record, Parliamentary ridicule & medal remark, EMU_01's indifference ('commitment to eating vegetation'), and farmers waiting for crop protection.",
+      "text": "Beyond the farms, newspapers had discovered a story of irresistible entertainment value.\n\nA cinematographer even accompanied the operation, capturing surviving archival material of the unusual undertaking.\n\nSoon the difficulties reached Parliament, where members ridiculed the effort and jokingly suggested that the birds deserved medals.\n\nOur emu, naturally, had no knowledge of its national celebrity.\n\nIt had dominated the headlines while maintaining its existing professional commitment to eating vegetation.\n\nMeanwhile, the farmers of Campion were still waiting for their crops to be protected.",
       "pre_punchline": [
         "commitment to eating vegetation",
-        "desired agricultural result"
+        "crops to be protected"
       ],
       "post_punchline": [
-        "quite an achievement",
+        "deserved medals",
         "commitment to eating vegetation"
       ],
       "shots": [
         [
-          "06A",
-          "character_comedy",
-          0,
-          "1930s newspaper editor at desk receives dispatch folder"
-        ],
-        [
           "06B",
+          "medium",
           "character_comedy",
           0,
-          "Editor raises one eyebrow and hands dispatch to an amused colleague"
+          0,
+          [
+            0.0,
+            0.56
+          ],
+          0,
+          "Medium pressroom two-shot (58% height): editor raises one sceptical eyebrow and hands dispatch to colleague"
         ],
         [
           "06C",
+          "closeup",
           "object_story",
           0,
-          "Mechanical rotary printing press rollers spin fresh illustrated newsprint"
+          0,
+          [
+            0.56,
+            1.0
+          ],
+          0,
+          "Close-up detail of geared 1932 rotary printing press rollers spinning continuous newsprint web"
         ],
         [
           "06D",
+          "wide",
           "wide_environmental",
+          1,
+          1,
+          [
+            0.0,
+            0.44
+          ],
           0,
-          "City street corner newsstand with passersby reading neutral 'WESTERN AUSTRALIA DISPATCH' sheets"
+          "Wide 1930s sandstone city street newsstand with striped awning, streetlamp & readers holding broadsheets"
         ],
         [
           "06E",
+          "medium",
           "character_story",
+          1,
+          1,
+          [
+            0.44,
+            1.0
+          ],
           0,
-          "Illustrative 1932 hand-cranked tripod cinema camera panning toward empty dust cloud"
+          "Medium shot (58% height): flat-cap cinematographer cranking 1932 tripod camera toward empty dust cloud"
         ],
         [
           "06F",
+          "medium",
           "character_comedy",
+          2,
+          2,
+          [
+            0.0,
+            0.54
+          ],
           0,
-          "Parliamentary chamber benches with restrained smirks and raised eyebrows across the aisle"
+          "Medium Parliamentary green-leather benches shot (54% height) with amused MPs across the despatch table"
         ],
         [
           "06G",
+          "closeup",
           "animated_cutaway",
           2,
-          "Clearly framed satirical editorial cartoon sketch on cream paper ('EDITORIAL CARTOON') of an emu beside a ribbon"
-        ],
-        [
-          "06H",
-          "wide_environmental",
-          0,
-          "Archival page turns cleanly back into warm Wheatbelt daylight reconstruction"
+          2,
+          [
+            0.54,
+            1.0
+          ],
+          2,
+          "Close-up pen-and-ink satirical cartoon card ('EDITORIAL CARTOON') of an emu staring blankly at a medal cushion"
         ],
         [
           "06I",
+          "closeup",
           "character_comedy",
+          3,
+          4,
+          null,
           0,
-          "Actual EMU_01 stands in open paddock chewing grass, utterly indifferent to national fame"
+          "Close-up 3/4 portrait of live EMU_01 in golden Wheatbelt daylight munching wheat ('eating vegetation')"
         ],
         [
           "06J",
+          "medium",
           "character_story",
+          5,
+          5,
+          null,
           0,
-          "Farmer stands beside flattened wheat, opens account book, sighs, and closes it"
+          "Sympathetic medium shot (58% height) of farmer beside flattened wheat opening and quietly closing account book"
         ]
       ]
     },
@@ -499,10 +788,11 @@
         "S03",
         "S04"
       ],
-      "text": "Not everyone found the situation amusing.\n\nThe operation involved the killing of native wildlife, and concerns about animal welfare were raised in Australia and elsewhere.\n\nCritics questioned the methods being used and the suffering they could cause.\n\nThe farmers, meanwhile, still faced the economic consequences of damaged crops.\n\nBoth concerns were real.\n\nFor the government, the problem had become considerably more complicated than the original request for assistance.\n\nThere was pressure to protect agricultural livelihoods.\n\nThere was criticism of the methods being employed.\n\nAnd there was a growing collection of newspaper coverage that was unlikely to improve anyone's professional reputation.\n\nThe initial military effort was interrupted, but further assistance followed.\n\nThe operation continued into December.\n\nBy then, the limitations of the approach had become difficult to ignore.\n\nA substantial number of birds had been killed, but the broader agricultural problem had not been resolved.\n\nThe humans had discovered that conducting an operation and achieving its intended purpose were two rather different administrative outcomes.\n\nThe distinction would have been useful somewhat earlier.",
+      "v1_words": 171,
+      "edit_note": "Tightened from 171 to 118 words (-53 words): condensed 3-sentence administrative restatement while preserving animal welfare criticism in Australia and abroad, farmers' real economic stakes, brief interruption and continuation into December, unresolved crop crisis, and 'two rather different administrative outcomes.'",
+      "text": "Not everyone found the situation amusing.\n\nCritics in Australia and abroad raised serious concerns about animal welfare and the killing of native wildlife, while farmers still faced ruined harvests.\n\nBoth concerns were real.\n\nCaught between agricultural hardship, public criticism, and unflattering press coverage, the government briefly interrupted the effort before continuing into December.\n\nBy then, the limitations of the approach were impossible to ignore.\n\nA substantial number of birds had been killed, yet the wider agricultural problem remained unresolved.\n\nConducting an operation and achieving its purpose had turned out to be two rather different administrative outcomes.",
       "pre_punchline": [
-        "two rather different administrative outcomes",
-        "useful somewhat earlier"
+        "two rather different administrative outcomes"
       ],
       "post_punchline": [
         "Both concerns were real",
@@ -511,57 +801,85 @@
       "shots": [
         [
           "07A",
+          "medium",
           "character_story",
           0,
-          "Concerned citizen in study reads broadsheet coverage with a serious expression"
+          0,
+          null,
+          0,
+          "Medium furnished interior shot (58% height): concerned citizen reading broadsheet coverage by lamplight"
         ],
         [
           "07B",
+          "closeup",
           "object_story",
+          1,
+          1,
+          [
+            0.0,
+            0.5
+          ],
           0,
-          "Hand writing a formal letter of protest in fountain pen on cream stationery"
+          "Tight desk close-up: hand writing formal letter of protest in fountain pen beside glass inkwell"
         ],
         [
           "07C",
+          "medium",
           "character_story",
+          1,
+          2,
+          [
+            0.5,
+            1.0
+          ],
           0,
-          "Farmer and partner stand sympathetically together inspecting damaged wheat rows"
+          "Sympathetic medium two-shot (58% height): farmer and partner standing together beside damaged wheat"
         ],
         [
           "07D",
+          "medium",
           "character_comedy",
+          3,
+          3,
+          [
+            0.0,
+            0.56
+          ],
           0,
-          "Government official receives competing stacks of letters from left and right"
-        ],
-        [
-          "07E",
-          "object_story",
-          0,
-          "Folders and correspondence pile higher across the official's formerly tidy desk"
+          "Medium office shot (56% height): exasperated official flanked by rising stacks of competing letters"
         ],
         [
           "07F",
+          "closeup",
           "object_story",
-          2,
-          "1932 wall calendar leaf turns cleanly from 'NOVEMBER' to 'DECEMBER'"
+          3,
+          3,
+          [
+            0.56,
+            1.0
+          ],
+          1,
+          "Close-up 1932 wall calendar turning cleanly from 'NOVEMBER' to 'DECEMBER'"
         ],
         [
           "07G",
+          "wide",
           "wide_environmental",
+          4,
+          5,
+          null,
           0,
-          "Wide golden-brown paddock with distant emus still moving freely along horizon"
+          "Wide 3-plane Wheatbelt vista showing emus still moving freely along the golden horizon"
         ],
         [
           "07H",
+          "closeup",
           "character_comedy",
+          6,
+          6,
+          null,
           0,
-          "Official adjusts round spectacles over an unfinished report folder"
-        ],
-        [
-          "07I",
-          "character_story",
-          0,
-          "Farmer quietly closes his small brown account book at dusk"
+          "Tight 3/4 close-up of official adjusting round spectacles in weary realization ('different administrative outcomes')"
         ]
       ]
     },
@@ -574,6 +892,9 @@
         "S02",
         "S04"
       ],
+      "v1_words": 172,
+      "use_v1_raw_cache": true,
+      "edit_note": "Preserved full 172-word historical qualification and treaty-table climax (reused cached V1 E6 audio at 0 credits) so the NAA casualty uncertainty and 'No emu representative arrived to discuss the terms.' joke land with full comedic breathing room.",
       "text": "The military operation ended in December nineteen thirty-two.\n\nIt had not achieved the comprehensive solution that the settlers had hoped for.\n\nThe National Archives of Australia describes the effort as unsuccessful, and records that fewer than a thousand emus were killed.\n\nThe exact results are subject to some uncertainty.\n\nThe episode has since acquired the popular reputation of a war that Australia lost to birds.\n\nThis is a delightful description, although it requires a small historical qualification.\n\nThere was no formal declaration of war against the emu population.\n\nThe birds did not establish a government, negotiate a settlement, or demand territorial concessions.\n\nThere was no surrender ceremony.\n\nNo emu representative arrived to discuss the terms.\n\nIt was an unsuccessful wildlife control operation that became famous for its unusual use of military assistance.\n\nAdmittedly, that description is considerably less entertaining.\n\nThe Great Emu War has a certain elegance to it.\n\nAnd the idea of an entire nation being defeated by something incapable of flight has understandably proven difficult for the internet to resist.",
       "pre_punchline": [
         "No emu representative arrived",
@@ -585,58 +906,84 @@
       ],
       "shots": [
         [
-          "08A",
-          "object_story",
-          2,
-          "Wall calendar showing 'DECEMBER 1932' in restrained charcoal ink"
-        ],
-        [
           "08B",
+          "medium",
           "character_story",
           0,
-          "Major Meredith neatly closes his field notebook with composed military bearing"
+          1,
+          null,
+          0,
+          "Medium Campion platform shot (58% height): Major Meredith neatly closes notebook as Junior Soldier boards"
         ],
         [
           "08C",
+          "wide",
           "wide_environmental",
+          2,
+          2,
+          null,
           0,
-          "Military personnel board departing train/truck silhouette along Campion road"
+          "Wide shot of 1932 utility truck departing down rutted red-earth track past gnarled gums"
         ],
         [
           "08D",
+          "medium",
           "character_story",
+          3,
+          3,
+          null,
           0,
-          "Farmer watches distant emus still grazing across the horizon"
-        ],
-        [
-          "08E",
-          "animated_cutaway",
-          2,
-          "Clearly stylized sepia archival vignette ('IMAGINED METAPHOR'): long polished negotiating table"
-        ],
-        [
-          "08F",
-          "character_comedy",
-          0,
-          "Government official sits waiting patiently with treaty folder and fountain pen"
-        ],
-        [
-          "08G",
-          "character_comedy",
-          0,
-          "Cut to the completely empty wooden chair opposite him; clock ticks quietly"
-        ],
-        [
-          "08H",
-          "character_comedy",
-          0,
-          "Cut to open countryside: EMU_01 casually pecking seeds off dry red earth"
+          "Medium foreground-framed shot (56% height) of farmer watching emus still grazing calmly in background"
         ],
         [
           "08I",
+          "closeup",
           "object_story",
           4,
-          "Cream archive folder on desk labeled 'THE GREAT EMU WAR'"
+          5,
+          null,
+          4,
+          "Close-up cream archival dossier labeled 'THE GREAT EMU WAR' resting on green desk blotter"
+        ],
+        [
+          "08E",
+          "wide",
+          "animated_cutaway",
+          6,
+          8,
+          null,
+          2,
+          "Stylized sepia diplomatic room ('IMAGINED METAPHOR'): long treaty table, wall clock, official & empty chair"
+        ],
+        [
+          "08F",
+          "medium",
+          "character_comedy",
+          9,
+          9,
+          null,
+          0,
+          "Medium shot (56% height): official looks expectantly toward empty wooden chair & holds through comedic pause"
+        ],
+        [
+          "08G",
+          "closeup",
+          "object_story",
+          10,
+          11,
+          null,
+          0,
+          "Brief close-up of the empty high-backed chair and untouched wax-sealed treaty sheet"
+        ],
+        [
+          "08H",
+          "closeup",
+          "character_comedy",
+          12,
+          13,
+          null,
+          0,
+          "Bright Wheatbelt close-up (66% fill): EMU_01 pecking seeds off red earth with total indifference"
         ]
       ]
     },
@@ -649,75 +996,107 @@
         "S02",
         "S05"
       ],
-      "text": "The agricultural problem did not disappear with the departure of the military.\n\nFarmers requested further military assistance in nineteen thirty-four, nineteen forty-three, and nineteen forty-eight.\n\nOn each occasion, the Commonwealth government declined.\n\nOther approaches to managing the birds were pursued, including bounty schemes and improvements to fencing.\n\nFences became an important means of protecting agricultural land.\n\nA fence has several useful properties.\n\nIt does not require the bird to cooperate.\n\nIt can remain in place while the farmer attends to other matters.\n\nAnd it has a considerably lower likelihood of becoming the subject of international newspaper coverage.\n\nOf course, constructing and maintaining effective fencing across large agricultural areas is itself a substantial undertaking.\n\nThere was no simple solution to the underlying conflict between farming and native wildlife.\n\nThe humans had established extensive agricultural environments in a landscape already inhabited by animals capable of moving considerable distances in search of resources.\n\nTheir challenge was to manage the consequences of that overlap.\n\nOur illustrative farmer has now repaired his fence.\n\nThe emu is examining it.\n\nThe farmer is examining the emu.\n\nFor the moment, both appear to have reached an understanding.\n\nAlthough I would advise against describing it as a treaty.",
+      "v1_words": 199,
+      "edit_note": "Tightened from 199 to 146 words (-53 words): trimmed textbook-style ecological recap already established in Segment 03 while preserving 1934/1943/1948 declined requests, bounty schemes, barrier fencing advantages, ongoing fencing difficulty, and the across-the-fence 'treaty' standoff.",
+      "text": "The agricultural problem did not disappear when the military departed.\n\nFarmers requested further military assistance in nineteen thirty-four, nineteen forty-three, and nineteen forty-eight.\n\nOn each occasion, the Commonwealth government declined, turning instead to bounty schemes and stronger barrier fencing.\n\nA fence has several useful properties.\n\nIt does not require the bird to cooperate.\n\nIt stays in place while the farmer attends to other work, and it rarely generates international newspaper coverage.\n\nConstructing and maintaining miles of fencing across dry country remained a substantial undertaking, with no effortless fix.\n\nStill, our illustrative farmer has reinforced his fence.\n\nThe emu is examining it.\n\nThe farmer is examining the emu.\n\nFor the moment, both appear to have reached an understanding, though I would advise against calling it a treaty.",
       "pre_punchline": [
         "does not require the bird to cooperate",
-        "advise against describing it as a treaty"
+        "advise against calling it a treaty"
       ],
       "post_punchline": [
         "international newspaper coverage",
-        "advise against describing it as a treaty"
+        "advise against calling it a treaty"
       ],
       "shots": [
         [
           "09A",
+          "medium",
           "character_comedy",
           0,
-          "Government official's desk receives three successive request folders"
-        ],
-        [
-          "09B",
-          "object_story",
+          1,
+          null,
           3,
-          "Three restrained archival date tabs appear sequentially: '1934 · 1943 · 1948'"
+          "Medium office shot (56% height): three dated request folders ('1934 · 1943 · 1948') land on official's desk"
         ],
         [
           "09C",
+          "closeup",
           "character_comedy",
+          2,
+          2,
+          null,
           0,
-          "Official stamps each folder declined and sets it neatly aside"
+          "Tight desk close-up: official briskly stamps each folder declined in crimson ink"
         ],
         [
           "09D",
+          "medium",
           "character_story",
+          3,
+          4,
+          null,
           0,
-          "Farmer setting sturdy taller jarrah posts and tensioned wire mesh along paddock boundary"
+          "Medium action shot (58% height): farmer setting sturdy jarrah posts & taut mesh ('does not require the bird to cooperate')"
         ],
         [
           "09E",
+          "closeup",
           "character_story",
+          5,
+          5,
+          null,
           0,
-          "Close medium action: driving post & straining wire withplanted boot contact"
+          "Close-up detail of farmer driving wire staple firmly into jarrah post against golden wheat backdrop"
         ],
         [
           "09F",
+          "wide",
           "wide_environmental",
+          6,
+          6,
+          null,
           0,
-          "Expansive wide view of the long fence line dividing golden wheat from eucalyptus bushland"
+          "Expansive 3-plane vista of the long barrier fence dividing golden wheat from eucalyptus bushland"
         ],
         [
           "09G",
+          "medium",
           "character_story",
+          7,
+          7,
+          null,
           0,
-          "Farmer finishes tying off wire, lifts hat brim, and wipes his forehead"
+          "Medium 3/4 shot (58% height): farmer finishes tying wire, lifts broad-brimmed hat, and wipes brow"
         ],
         [
           "09H",
+          "medium",
           "character_comedy",
+          8,
+          8,
+          null,
           0,
-          "EMU_01 strolls up calmly on the bushland side of the new fence"
+          "Over-the-fence medium shot (54% height): EMU_01 strolls up on bushland side and tilts head to inspect wire"
         ],
         [
           "09I",
+          "closeup",
           "character_comedy",
+          9,
+          9,
+          null,
           0,
-          "Balanced two-shot across the fence: farmer eyes EMU_01; EMU_01 tilts head & blinks"
+          "Reverse tight 3/4 close-up of farmer eyeing EMU_01 warily across foreground fence wire"
         ],
         [
           "09J",
+          "medium",
           "character_comedy",
+          10,
+          10,
+          null,
           0,
-          "Still comedic hold across the fence as the 'treaty' line lands"
+          "Foreground-framed medium two-shot across barrier fence (56% height): still comedic hold as 'treaty' lands"
         ]
       ]
     },
@@ -729,6 +1108,9 @@
         "S05",
         "S06"
       ],
+      "v1_words": 169,
+      "use_v1_raw_cache": true,
+      "edit_note": "Preserved full 169-word closing reflection on the Australian coat of arms and devoted male emu parenting (reused cached V1 E6 audio at 0 credits) so the documentary concludes with unhurried warmth and dry irony.",
       "text": "The emu remains one of Australia's most recognizable animals.\n\nIt even appears on the Australian coat of arms, alongside the kangaroo.\n\nA rather distinguished position for a species that once caused the government so much administrative inconvenience.\n\nThere are other interesting aspects of the bird's behavior.\n\nMale emus incubate their eggs and care for their young.\n\nThe incubation period lasts approximately eight weeks.\n\nDuring that time, the father devotes himself to keeping the eggs safe.\n\nHe subsequently accompanies his young as they begin exploring their surroundings.\n\nThe animal that became famous for frustrating a military operation is also a remarkably dedicated parent.\n\nI find this rather endearing.\n\nAlthough I appreciate that the farmers of Campion may have reached a different assessment.\n\nThe events of nineteen thirty-two survive as an unusual reminder that human institutions can possess considerable resources, expertise, and confidence, while still struggling to solve a problem involving a bird.\n\nThe emus continued being emus.\n\nThe humans continued being humans.\n\nBoth species remain active.\n\nFurther incidents appear inevitable.",
       "pre_punchline": [
         "reached a different assessment",
@@ -742,51 +1124,83 @@
       "shots": [
         [
           "10A",
-          "wide_environmental",
+          "medium",
+          "character_story",
           0,
-          "Emu standing dignified in warm open Australian eucalyptus bushland"
+          0,
+          null,
+          0,
+          "Low-angle dignified medium portrait (58% height) of EMU_01 framed by overhanging eucalyptus canopy"
         ],
         [
           "10B",
+          "closeup",
           "object_story",
+          1,
+          2,
+          null,
           0,
-          "Accurate engraved archival illustration of the Australian coat of arms (kangaroo & emu flanking shield)"
+          "Crisp archival close-up of engraved Australian Coat of Arms (Kangaroo & Emu flanking shield)"
         ],
         [
           "10C",
+          "medium",
           "character_story",
+          3,
+          6,
+          null,
           0,
-          "Male emu settled patiently over dark green-teal eggs in a shallow ground nest"
+          "Warm medium bushland shot (52% height): male emu settled protectively over dark emerald-teal eggs"
         ],
         [
           "10D",
+          "closeup",
           "character_story",
+          7,
+          8,
+          null,
           0,
-          "Small cream-and-brown longitudinally striped emu chicks pecking beside the nest"
+          "Ground-level close-up of three longitudinally striped chicks pecking beside their attentive father"
         ],
         [
           "10E",
+          "wide",
           "wide_environmental",
+          9,
+          10,
+          null,
           0,
-          "Father emu walking calmly across dry grass with three striped chicks trotting behind"
+          "Wide storybook eucalyptus bushland vista: father emu leading three striped chicks across dry grass"
         ],
         [
           "10F",
+          "medium",
           "character_story",
+          11,
+          11,
+          null,
           0,
-          "Fictional farmer standing beside his intact fence holding his closed account book"
+          "Sympathetic medium 3/4 shot (58% height): farmer beside intact fence holding closed account book"
         ],
         [
           "10G",
+          "wide",
           "character_comedy",
+          12,
+          14,
+          null,
           0,
-          "EMU_01 (recognizable asymmetrical head tuft) strolls peacefully past in background bush"
+          "Layered wide Wheatbelt vista: farmer on crop side while EMU_01 strolls peacefully along bushland side"
         ],
         [
           "10H",
+          "closeup",
           "character_comedy",
+          15,
+          15,
+          null,
           0,
-          "Farmer notices EMU_01, checks the sturdy fence wire, nods once, and returns to work"
+          "Final 3/4 close-up payoff: farmer nods once across wire; EMU_01 delivers one slow unimpressed blink"
         ]
       ]
     },
@@ -795,25 +1209,48 @@
       "chapter_title": "End of Archive Entry",
       "is_chapter_start": false,
       "sources": [],
+      "v1_words": 8,
+      "edit_note": "Preserved verbatim (permanent channel signature outro reused from cache at 0 credits).",
       "text": "End of archive entry. Humanity remains under observation.",
       "pre_punchline": [],
       "post_punchline": [],
       "shots": [
         [
           "10I",
+          "medium",
           "channel_branding",
+          0,
+          0,
+          [
+            0.0,
+            0.45
+          ],
           0,
           "Fade into Paper Archive desk as Archive Entry 002 dossier closes"
         ],
         [
           "10J",
+          "closeup",
           "channel_branding",
+          0,
+          1,
+          [
+            0.45,
+            0.72
+          ],
           4,
           "Restrained terracotta 'ARCHIVED' stamp lands on Archive Entry 002: The Great Emu War"
         ],
         [
           "10K",
+          "wide",
           "channel_branding",
+          1,
+          1,
+          [
+            0.72,
+            1.0
+          ],
           0,
           "Unobstructed right-hand YouTube end-screen mounting mat held for Episode 001 link"
         ]
@@ -834,7 +1271,7 @@
       "post_punchline": [
         "They did, however, have legs"
       ],
-      "visuals_summary": "Farmer discovers emus in golden wheat. Military personnel arrive at Campion. EMU_01 looks toward them, then casually walks away on long three-toed legs.",
+      "visuals_summary": "Farmer discovers emus rising in rich 3-tier golden wheat. Meredith & perplexed Junior Soldier arrive at Campion. Close-up of EMU_01's 3-toed legs pushing off and striding effortlessly away.",
       "verified_claims": [
         "CLM_01",
         "CLM_02",
@@ -855,7 +1292,7 @@
       "post_punchline": [
         "customer referral program"
       ],
-      "visuals_summary": "Farmer admires ripened wheat. EMU_01 eats crop. Rabbit pauses and hops through broken fence wire; second rabbit follows. Farmer opens account book and quietly closes it.",
+      "visuals_summary": "Farmer admires golden wheat; EMU_01 munches crop in close-up. Rabbits hop single-file under broken fence wire. Close-up 3/4 farmer watches another rabbit hop past his boots and closes his account book.",
       "verified_claims": [
         "CLM_03",
         "CLM_05"
@@ -874,7 +1311,7 @@
       "post_punchline": [
         "feather duster mounted on two walking sticks"
       ],
-      "visuals_summary": "Full-body emu profile beside farmer, brief '50 km/h · 31 mph' gauge, smooth 24 fps running stride across scrub, farmer watching it disappear.",
+      "visuals_summary": "Medium ~2m scale comparison beside 3/4 farmer, '50 km/h · 31 mph' sprint across layered outback scrub, close-up of 3-toed legs & exasperated farmer reaction.",
       "verified_claims": [
         "CLM_04"
       ]
@@ -891,7 +1328,7 @@
       "post_punchline": [
         "The government approved it"
       ],
-      "visuals_summary": "Farmer's account book at kitchen table. Government official hesitating then stamping approval on paperwork. EMU_01 calmly pecking wheat.",
+      "visuals_summary": "Close-up of farmer's red-ink account book in furnished kitchen. Official in bookshelf-lined office confidently stamping dossier. Smash-cut tight 3/4 close-up of indifferent EMU_01 munching wheat.",
       "verified_claims": [
         "CLM_03",
         "CLM_06"
@@ -910,7 +1347,7 @@
       "post_punchline": [
         "No emu representative arrived"
       ],
-      "visuals_summary": "Archive Entry 002 folder. Clearly stylized satirical empty negotiating table with waiting official. Cut to EMU_01 pecking seeds in open paddock.",
+      "visuals_summary": "Archive Entry 002 dossier. Medium shot of official looking expectantly toward empty diplomatic chair ('IMAGINED METAPHOR'). Cut to close-up of EMU_01 pecking seeds in open paddock.",
       "verified_claims": [
         "CLM_10",
         "CLM_11"
@@ -929,7 +1366,7 @@
       "post_punchline": [
         "not requiring the bird to cooperate"
       ],
-      "visuals_summary": "Three dated requests (1934, 1943, 1948) declined at official's desk. Farmer builds sturdy fence. EMU_01 watches calmly from opposite side.",
+      "visuals_summary": "Three dated requests (1934, 1943, 1948) stamped declined in close-up. Farmer driving sturdy jarrah fence staples. Tight two-shot standoff with EMU_01 across taut barrier wire.",
       "verified_claims": [
         "CLM_12"
       ]
@@ -946,7 +1383,7 @@
       "post_punchline": [
         "rather endearing"
       ],
-      "visuals_summary": "Male emu incubating dark green eggs on ground nest, striped chicks emerging, father walking with chicks, farmer's restrained side-eye by fence.",
+      "visuals_summary": "Male emu incubating dark emerald eggs on bushland nest, close-up of striped chicks pecking & trotting behind father, 3/4 close-up of farmer's reluctant side-eye across fence.",
       "verified_claims": [
         "CLM_14"
       ]
@@ -963,7 +1400,7 @@
       "post_punchline": [
         "remains a national symbol"
       ],
-      "visuals_summary": "Engraved Australian coat of arms illustration, government paperwork stack, natural non-anthropomorphic emu standing tall in Wheatbelt landscape.",
+      "visuals_summary": "Crisp Commonwealth Coat of Arms close-up, exasperated official behind towering dossiers in bookshelf office, dignified close-up portrait of EMU_01 in golden Wheatbelt.",
       "verified_claims": [
         "CLM_10",
         "CLM_13"

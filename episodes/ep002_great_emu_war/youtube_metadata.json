@@ -1,6 +1,7 @@
 {
   "episode_code": "EP002",
   "episode_id": "ep002_great_emu_war",
+  "revision": "v2",
   "archive_entry": "002",
   "channel_name": "Humans, Apparently",
   "channel_handle": "@humansapparentlyarchive",
@@ -12,7 +13,7 @@
     "How 20,000 Birds Frustrated a Government",
     "Australia's Most Embarrassing Wildlife Problem"
   ],
-  "description": "In 1932, Western Australian farmers facing drought, low wheat prices, and thousands of emus damaging their crops asked the government for help.\n\nThe response involved deploying members of the Australian military.\n\nThe emus had no government, no strategy, and no apparent interest in cooperating.\n\nArchive Entry 002 examines how an agricultural crisis became one of the most unusual episodes in modern history.\n\nChapters:\n00:00 An Agricultural Dispute\n00:56 The Farmer's Problem\n02:29 An Uninvited Customer\n03:49 The Government Receives a Request\n05:13 The Birds Are Inconvenient\n06:42 A Public Relations Problem\n08:05 The Humans Disagree\n09:22 An Unusual Defeat\n10:40 The Fence\n12:12 The Emu Continues\n\nHistorical note:\nHistorical figures, dates, and documented events follow surviving archival and published records. Individual farm scenes and comedic character moments are illustrative reconstructions.\n\nSources:\n- National Archives of Australia — The Great Emu War of 1932 (NAA: A461, D305/1/9): https://www.naa.gov.au/explore-collection/australias-prime-ministers/joseph-lyons/emu-war\n- Britannica — Emu War: https://www.britannica.com/topic/Emu-War\n- National Film and Sound Archive of Australia — Emu War archival newsreel holdings (1932): https://www.nfsa.gov.au\n- Murray Johnson (2006), \"'Feathered Foes': Soldier Settlers and Western Australia's 'Emu War' of 1932\", Journal of Australian Studies, 30(88), 147–157: https://www.tandfonline.com/doi/abs/10.1080/14443050609388083\n- Australian Museum — Emu (Dromaius novaehollandiae) species profile: https://australian.museum/learn/animals/birds/emu/\n- Department of the Prime Minister and Cabinet — Commonwealth Coat of Arms: https://www.pmc.gov.au/honours-and-symbols/commonwealth-coat-arms\n- National Library of Australia Trove — Contemporary 1932 Australian newspaper reporting: https://trove.nla.gov.au\n\nProduction disclosure:\nThis video uses illustrated historical reconstructions and AI-assisted voice synthesis and animation tools.\n\nHumanity remains under observation.",
+  "description": "In 1932, Western Australian farmers facing drought, low wheat prices, and thousands of emus damaging their crops asked the government for help.\n\nThe response involved deploying members of the Australian military.\n\nThe emus had no government, no strategy, and no apparent interest in cooperating.\n\nArchive Entry 002 examines how an agricultural crisis became one of the most unusual episodes in modern history.\n\nChapters:\n00:00 An Agricultural Dispute\n00:56 The Farmer's Problem\n02:29 An Uninvited Customer\n03:25 The Government Receives a Request\n04:19 The Birds Are Inconvenient\n05:08 A Public Relations Problem\n05:49 The Humans Disagree\n06:36 An Unusual Defeat\n07:55 The Fence\n08:56 The Emu Continues\n\nHistorical note:\nHistorical figures, dates, and documented events follow surviving archival and published records. Individual farm scenes and comedic character moments are illustrative reconstructions.\n\nSources:\n- National Archives of Australia — The Great Emu War of 1932 (NAA: A461, D305/1/9): https://www.naa.gov.au/explore-collection/australias-prime-ministers/joseph-lyons/emu-war\n- Britannica — Emu War: https://www.britannica.com/topic/Emu-War\n- National Film and Sound Archive of Australia — Emu War archival newsreel holdings (1932): https://www.nfsa.gov.au\n- Murray Johnson (2006), \"'Feathered Foes': Soldier Settlers and Western Australia's 'Emu War' of 1932\", Journal of Australian Studies, 30(88), 147–157: https://www.tandfonline.com/doi/abs/10.1080/14443050609388083\n- Australian Museum — Emu (Dromaius novaehollandiae) species profile: https://australian.museum/learn/animals/birds/emu/\n- Department of the Prime Minister and Cabinet — Commonwealth Coat of Arms: https://www.pmc.gov.au/honours-and-symbols/commonwealth-coat-arms\n- National Library of Australia Trove — Contemporary 1932 Australian newspaper reporting: https://trove.nla.gov.au\n\nProduction disclosure:\nThis video uses illustrated historical reconstructions and AI-assisted voice synthesis and animation tools.\n\nHumanity remains under observation.",
   "tags": [
     "Great Emu War",
     "Emu War 1932",
@@ -36,55 +37,55 @@
     },
     {
       "timestamp": "00:56",
-      "start_sec": 56.4583,
+      "start_sec": 56.625,
       "segment_id": "seg_02",
       "title": "The Farmer's Problem"
     },
     {
       "timestamp": "02:29",
-      "start_sec": 149.4583,
+      "start_sec": 149.0833,
       "segment_id": "seg_03",
       "title": "An Uninvited Customer"
     },
     {
-      "timestamp": "03:49",
-      "start_sec": 229.4167,
+      "timestamp": "03:25",
+      "start_sec": 205.2083,
       "segment_id": "seg_04",
       "title": "The Government Receives a Request"
     },
     {
-      "timestamp": "05:13",
-      "start_sec": 313.7917,
+      "timestamp": "04:19",
+      "start_sec": 259.4167,
       "segment_id": "seg_05",
       "title": "The Birds Are Inconvenient"
     },
     {
-      "timestamp": "06:42",
-      "start_sec": 402.4583,
+      "timestamp": "05:08",
+      "start_sec": 308.5,
       "segment_id": "seg_06",
       "title": "A Public Relations Problem"
     },
     {
-      "timestamp": "08:05",
-      "start_sec": 485.7083,
+      "timestamp": "05:49",
+      "start_sec": 349.4167,
       "segment_id": "seg_07",
       "title": "The Humans Disagree"
     },
     {
-      "timestamp": "09:22",
-      "start_sec": 562.125,
+      "timestamp": "06:36",
+      "start_sec": 396.4167,
       "segment_id": "seg_08",
       "title": "An Unusual Defeat"
     },
     {
-      "timestamp": "10:40",
-      "start_sec": 640.875,
+      "timestamp": "07:55",
+      "start_sec": 475.0417,
       "segment_id": "seg_09",
       "title": "The Fence"
     },
     {
-      "timestamp": "12:12",
-      "start_sec": 732.1667,
+      "timestamp": "08:56",
+      "start_sec": 536.25,
       "segment_id": "seg_10",
       "title": "The Emu Continues"
     }
