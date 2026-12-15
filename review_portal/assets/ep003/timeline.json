@@ -1,0 +1,3340 @@
+{
+  "episode_id": "ep003_great_stink",
+  "archive_entry": "003",
+  "revision": "v1_cinematic_storybook_default",
+  "subject": "London's Great Stink of 1858",
+  "primary_title": "London Smelled So Bad That Parliament Finally Did Something",
+  "alternative_title": "The Summer London Became a Giant Toilet",
+  "visual_revision": "v7_3_paper_archive_ep003_victorian_storybook",
+  "generated_at": "2026-12-15T03:57:27.599992+00:00",
+  "fps": 24,
+  "resolution": [
+    1920,
+    1080
+  ],
+  "optical_flow_interpolation": false,
+  "total_frames": 17524,
+  "total_duration_sec": 730.1667,
+  "total_duration_mmss": "12:10",
+  "character_driven_storytelling_pct": 66.91,
+  "non_subtitle_explanatory_word_count": 28,
+  "shot_scale_distribution": {
+    "narrative_shot_count": 92,
+    "total_shot_count_including_branding": 96,
+    "counts": {
+      "wide": 19,
+      "medium": 44,
+      "closeup": 29
+    },
+    "by_shot_count_pct": {
+      "wide": 20.7,
+      "medium": 47.8,
+      "closeup": 31.5
+    },
+    "by_runtime_duration_pct": {
+      "wide": 24.8,
+      "medium": 51.8,
+      "closeup": 23.4
+    },
+    "targets_pct": {
+      "wide": 25.0,
+      "medium": 45.0,
+      "closeup": 30.0
+    }
+  },
+  "approved_narrator": {
+    "reference_id": "E6",
+    "voice_id": "UBLHUGM5TXUP5zyPBpdS",
+    "settings": {
+      "stability": 0.38,
+      "similarity_boost": 0.85,
+      "style": 0.24,
+      "use_speaker_boost": true,
+      "speed": 1.0
+    },
+    "total_words": 1534,
+    "intra_sentence_wpm": 132.9,
+    "paced_overall_wpm": 129.6,
+    "isolated_loudness": {
+      "integrated_lufs": -16.15,
+      "true_peak_dbtp": -3.09,
+      "lra": 3.9
+    },
+    "episode_mix_loudness": {
+      "integrated_lufs": -16.15,
+      "true_peak_dbtp": -3.08,
+      "lra": 3.9
+    },
+    "elevenlabs_credits_before": 105828,
+    "elevenlabs_credits_consumed": 0.0,
+    "elevenlabs_remaining_account_credits": 105828
+  },
+  "stage_timings_sec": {
+    "stage_a_preflight_sec": 0.239,
+    "stage_b_audio_synthesis_and_pacing_sec": 438.527
+  },
+  "chapters": [
+    {
+      "timestamp": "00:00",
+      "start_sec": 0.0,
+      "segment_id": "seg_01_cold",
+      "title": "The Government Notices"
+    },
+    {
+      "timestamp": "01:05",
+      "start_sec": 65.9583,
+      "segment_id": "seg_02",
+      "title": "A City's Inconvenient Output"
+    },
+    {
+      "timestamp": "02:26",
+      "start_sec": 146.5,
+      "segment_id": "seg_03",
+      "title": "The Invention That Moved the Problem"
+    },
+    {
+      "timestamp": "03:36",
+      "start_sec": 216.4167,
+      "segment_id": "seg_04",
+      "title": "The Wrong Explanation"
+    },
+    {
+      "timestamp": "05:00",
+      "start_sec": 300.1667,
+      "segment_id": "seg_05",
+      "title": "The Summer Arrives"
+    },
+    {
+      "timestamp": "06:08",
+      "start_sec": 368.2917,
+      "segment_id": "seg_06",
+      "title": "Eighteen Days"
+    },
+    {
+      "timestamp": "07:15",
+      "start_sec": 435.5833,
+      "segment_id": "seg_07",
+      "title": "Someone Competent Arrives"
+    },
+    {
+      "timestamp": "08:38",
+      "start_sec": 518.0,
+      "segment_id": "seg_08",
+      "title": "An Underground City"
+    },
+    {
+      "timestamp": "09:51",
+      "start_sec": 591.5417,
+      "segment_id": "seg_09",
+      "title": "The Evidence"
+    },
+    {
+      "timestamp": "11:05",
+      "start_sec": 665.375,
+      "segment_id": "seg_10",
+      "title": "End of Archive Entry"
+    }
+  ],
+  "segments": [
+    {
+      "index": 0,
+      "segment_id": "seg_01_cold",
+      "chapter_title": "The Government Notices",
+      "is_chapter_start": true,
+      "start_frame": 0,
+      "end_frame": 1248,
+      "frame_count": 1248,
+      "window_start_sec": 0.0,
+      "speech_start_sec": 0.3,
+      "speech_end_sec": 51.289,
+      "window_end_sec": 52.0,
+      "window_duration_sec": 52.0,
+      "raw_spoken_duration_sec": 50.3333,
+      "paced_spoken_duration_sec": 50.989,
+      "added_internal_pause_ms": 655.7,
+      "word_count": 112,
+      "paced_segment_wpm": 131.8,
+      "sources": [
+        "S01",
+        "S02",
+        "S03"
+      ],
+      "reused_from_cache": false,
+      "shot_ids": [
+        "01A",
+        "01B",
+        "01C",
+        "01D",
+        "01E",
+        "01F",
+        "01G",
+        "01H"
+      ]
+    },
+    {
+      "index": 1,
+      "segment_id": "seg_intro",
+      "chapter_title": "Archive Introduction",
+      "is_chapter_start": false,
+      "start_frame": 1248,
+      "end_frame": 1583,
+      "frame_count": 335,
+      "window_start_sec": 52.0,
+      "speech_start_sec": 52.3,
+      "speech_end_sec": 65.1729,
+      "window_end_sec": 65.9583,
+      "window_duration_sec": 13.9583,
+      "raw_spoken_duration_sec": 12.3529,
+      "paced_spoken_duration_sec": 12.8729,
+      "added_internal_pause_ms": 520.0,
+      "word_count": 19,
+      "paced_segment_wpm": 88.6,
+      "sources": [
+        "S01"
+      ],
+      "reused_from_cache": false,
+      "shot_ids": [
+        "01I"
+      ]
+    },
+    {
+      "index": 2,
+      "segment_id": "seg_02",
+      "chapter_title": "A City's Inconvenient Output",
+      "is_chapter_start": true,
+      "start_frame": 1583,
+      "end_frame": 3516,
+      "frame_count": 1933,
+      "window_start_sec": 65.9583,
+      "speech_start_sec": 66.0583,
+      "speech_end_sec": 145.5019,
+      "window_end_sec": 146.5,
+      "window_duration_sec": 80.5417,
+      "raw_spoken_duration_sec": 76.9045,
+      "paced_spoken_duration_sec": 79.4436,
+      "added_internal_pause_ms": 2539.1,
+      "word_count": 175,
+      "paced_segment_wpm": 132.2,
+      "sources": [
+        "S01",
+        "S03",
+        "S05"
+      ],
+      "reused_from_cache": false,
+      "shot_ids": [
+        "02A",
+        "02B",
+        "02C",
+        "02D",
+        "02E",
+        "02F",
+        "02G",
+        "02H",
+        "02I"
+      ]
+    },
+    {
+      "index": 3,
+      "segment_id": "seg_03",
+      "chapter_title": "The Invention That Moved the Problem",
+      "is_chapter_start": true,
+      "start_frame": 3516,
+      "end_frame": 5194,
+      "frame_count": 1678,
+      "window_start_sec": 146.5,
+      "speech_start_sec": 146.6,
+      "speech_end_sec": 215.3128,
+      "window_end_sec": 216.4167,
+      "window_duration_sec": 69.9167,
+      "raw_spoken_duration_sec": 67.0389,
+      "paced_spoken_duration_sec": 68.7128,
+      "added_internal_pause_ms": 1673.9,
+      "word_count": 151,
+      "paced_segment_wpm": 131.9,
+      "sources": [
+        "S01",
+        "S02",
+        "S03"
+      ],
+      "reused_from_cache": false,
+      "shot_ids": [
+        "03A",
+        "03B",
+        "03C",
+        "03D",
+        "03E",
+        "03F",
+        "03G",
+        "03H"
+      ]
+    },
+    {
+      "index": 4,
+      "segment_id": "seg_04",
+      "chapter_title": "The Wrong Explanation",
+      "is_chapter_start": true,
+      "start_frame": 5194,
+      "end_frame": 7204,
+      "frame_count": 2010,
+      "window_start_sec": 216.4167,
+      "speech_start_sec": 216.5167,
+      "speech_end_sec": 298.9987,
+      "window_end_sec": 300.1667,
+      "window_duration_sec": 83.75,
+      "raw_spoken_duration_sec": 81.3627,
+      "paced_spoken_duration_sec": 82.482,
+      "added_internal_pause_ms": 1119.3,
+      "word_count": 179,
+      "paced_segment_wpm": 130.2,
+      "sources": [
+        "S02",
+        "S03",
+        "S04",
+        "S07"
+      ],
+      "reused_from_cache": false,
+      "shot_ids": [
+        "04A",
+        "04B",
+        "04C",
+        "04D",
+        "04E",
+        "04F",
+        "04G",
+        "04H",
+        "04I",
+        "04J"
+      ]
+    },
+    {
+      "index": 5,
+      "segment_id": "seg_05",
+      "chapter_title": "The Summer Arrives",
+      "is_chapter_start": true,
+      "start_frame": 7204,
+      "end_frame": 8839,
+      "frame_count": 1635,
+      "window_start_sec": 300.1667,
+      "speech_start_sec": 300.2667,
+      "speech_end_sec": 367.1456,
+      "window_end_sec": 368.2917,
+      "window_duration_sec": 68.125,
+      "raw_spoken_duration_sec": 64.9103,
+      "paced_spoken_duration_sec": 66.8789,
+      "added_internal_pause_ms": 1968.6,
+      "word_count": 148,
+      "paced_segment_wpm": 132.8,
+      "sources": [
+        "S01",
+        "S02",
+        "S03"
+      ],
+      "reused_from_cache": false,
+      "shot_ids": [
+        "05A",
+        "05B",
+        "05C",
+        "05D",
+        "05E",
+        "05F",
+        "05G",
+        "05H",
+        "05I",
+        "05J",
+        "05K"
+      ]
+    },
+    {
+      "index": 6,
+      "segment_id": "seg_06",
+      "chapter_title": "Eighteen Days",
+      "is_chapter_start": true,
+      "start_frame": 8839,
+      "end_frame": 10454,
+      "frame_count": 1615,
+      "window_start_sec": 368.2917,
+      "speech_start_sec": 368.3917,
+      "speech_end_sec": 434.488,
+      "window_end_sec": 435.5833,
+      "window_duration_sec": 67.2916,
+      "raw_spoken_duration_sec": 64.6376,
+      "paced_spoken_duration_sec": 66.0964,
+      "added_internal_pause_ms": 1458.8,
+      "word_count": 143,
+      "paced_segment_wpm": 129.8,
+      "sources": [
+        "S01",
+        "S02",
+        "S03",
+        "S07"
+      ],
+      "reused_from_cache": false,
+      "shot_ids": [
+        "06A",
+        "06B",
+        "06C",
+        "06D",
+        "06E",
+        "06F",
+        "06G",
+        "06H",
+        "06I",
+        "06J"
+      ]
+    },
+    {
+      "index": 7,
+      "segment_id": "seg_07",
+      "chapter_title": "Someone Competent Arrives",
+      "is_chapter_start": true,
+      "start_frame": 10454,
+      "end_frame": 12432,
+      "frame_count": 1978,
+      "window_start_sec": 435.5833,
+      "speech_start_sec": 435.6833,
+      "speech_end_sec": 516.8742,
+      "window_end_sec": 518.0,
+      "window_duration_sec": 82.4167,
+      "raw_spoken_duration_sec": 77.5547,
+      "paced_spoken_duration_sec": 81.1909,
+      "added_internal_pause_ms": 3636.2,
+      "word_count": 176,
+      "paced_segment_wpm": 130.1,
+      "sources": [
+        "S03",
+        "S05",
+        "S06",
+        "S07"
+      ],
+      "reused_from_cache": false,
+      "shot_ids": [
+        "07A",
+        "07B",
+        "07C",
+        "07D",
+        "07E",
+        "07F",
+        "07G",
+        "07H",
+        "07I",
+        "07J",
+        "07K"
+      ]
+    },
+    {
+      "index": 8,
+      "segment_id": "seg_08",
+      "chapter_title": "An Underground City",
+      "is_chapter_start": true,
+      "start_frame": 12432,
+      "end_frame": 14197,
+      "frame_count": 1765,
+      "window_start_sec": 518.0,
+      "speech_start_sec": 518.1,
+      "speech_end_sec": 590.4384,
+      "window_end_sec": 591.5417,
+      "window_duration_sec": 73.5417,
+      "raw_spoken_duration_sec": 71.1924,
+      "paced_spoken_duration_sec": 72.3384,
+      "added_internal_pause_ms": 1146.0,
+      "word_count": 158,
+      "paced_segment_wpm": 131.1,
+      "sources": [
+        "S03",
+        "S05",
+        "S06"
+      ],
+      "reused_from_cache": false,
+      "shot_ids": [
+        "08A",
+        "08B",
+        "08C",
+        "08D",
+        "08E",
+        "08F",
+        "08G",
+        "08H",
+        "08I"
+      ]
+    },
+    {
+      "index": 9,
+      "segment_id": "seg_09",
+      "chapter_title": "The Evidence",
+      "is_chapter_start": true,
+      "start_frame": 14197,
+      "end_frame": 15969,
+      "frame_count": 1772,
+      "window_start_sec": 591.5417,
+      "speech_start_sec": 591.6417,
+      "speech_end_sec": 664.364,
+      "window_end_sec": 665.375,
+      "window_duration_sec": 73.8333,
+      "raw_spoken_duration_sec": 71.146,
+      "paced_spoken_duration_sec": 72.7224,
+      "added_internal_pause_ms": 1576.4,
+      "word_count": 152,
+      "paced_segment_wpm": 125.4,
+      "sources": [
+        "S03",
+        "S04",
+        "S05",
+        "S07"
+      ],
+      "reused_from_cache": false,
+      "shot_ids": [
+        "09A",
+        "09B",
+        "09C",
+        "09D",
+        "09E",
+        "09F",
+        "09G",
+        "09H"
+      ]
+    },
+    {
+      "index": 10,
+      "segment_id": "seg_10",
+      "chapter_title": "End of Archive Entry",
+      "is_chapter_start": true,
+      "start_frame": 15969,
+      "end_frame": 17224,
+      "frame_count": 1255,
+      "window_start_sec": 665.375,
+      "speech_start_sec": 665.475,
+      "speech_end_sec": 716.6771,
+      "window_end_sec": 717.6667,
+      "window_duration_sec": 52.2917,
+      "raw_spoken_duration_sec": 50.1087,
+      "paced_spoken_duration_sec": 51.2021,
+      "added_internal_pause_ms": 1093.4,
+      "word_count": 113,
+      "paced_segment_wpm": 132.4,
+      "sources": [
+        "S03",
+        "S05"
+      ],
+      "reused_from_cache": false,
+      "shot_ids": [
+        "10A",
+        "10B",
+        "10C",
+        "10D",
+        "10E",
+        "10F",
+        "10G",
+        "10H"
+      ]
+    },
+    {
+      "index": 11,
+      "segment_id": "seg_outro",
+      "chapter_title": "Signature Outro",
+      "is_chapter_start": false,
+      "start_frame": 17224,
+      "end_frame": 17524,
+      "frame_count": 300,
+      "window_start_sec": 717.6667,
+      "speech_start_sec": 718.1167,
+      "speech_end_sec": 723.3072,
+      "window_end_sec": 730.1667,
+      "window_duration_sec": 12.5,
+      "raw_spoken_duration_sec": 5.1905,
+      "paced_spoken_duration_sec": 5.1905,
+      "added_internal_pause_ms": 0.0,
+      "word_count": 8,
+      "paced_segment_wpm": 92.5,
+      "sources": [],
+      "reused_from_cache": true,
+      "shot_ids": [
+        "10I",
+        "10J",
+        "10K"
+      ]
+    }
+  ],
+  "shots": [
+    {
+      "shot_id": "01A",
+      "segment_id": "seg_01_cold",
+      "shot_scale": "closeup",
+      "role": "character_comedy",
+      "start_frame": 0,
+      "end_frame": 97,
+      "frame_count": 97,
+      "start_sec": 0.0,
+      "end_sec": 4.0417,
+      "duration_sec": 4.0417,
+      "explanatory_words": 0,
+      "description": "Close-up of dignified Victorian MP attempting to read parliamentary paper"
+    },
+    {
+      "shot_id": "01B",
+      "segment_id": "seg_01_cold",
+      "shot_scale": "closeup",
+      "role": "character_comedy",
+      "start_frame": 97,
+      "end_frame": 282,
+      "frame_count": 185,
+      "start_sec": 4.0417,
+      "end_sec": 11.75,
+      "duration_sec": 7.7083,
+      "explanatory_words": 0,
+      "description": "MP freezes, slowly lowers paper and presses linen handkerchief to his nose"
+    },
+    {
+      "shot_id": "01C",
+      "segment_id": "seg_01_cold",
+      "shot_scale": "wide",
+      "role": "environment_story",
+      "start_frame": 282,
+      "end_frame": 395,
+      "frame_count": 113,
+      "start_sec": 11.75,
+      "end_sec": 16.4583,
+      "duration_sec": 4.7083,
+      "explanatory_words": 2,
+      "description": "Westminster exterior (1858 scaffolding on clock tower) beside low muddy Thames"
+    },
+    {
+      "shot_id": "01D",
+      "segment_id": "seg_01_cold",
+      "shot_scale": "medium",
+      "role": "character_story",
+      "start_frame": 395,
+      "end_frame": 488,
+      "frame_count": 93,
+      "start_sec": 16.4583,
+      "end_sec": 20.3333,
+      "duration_sec": 3.875,
+      "explanatory_words": 0,
+      "description": "London resident with basket beside Thames bank, visibly accustomed to smell"
+    },
+    {
+      "shot_id": "01E",
+      "segment_id": "seg_01_cold",
+      "shot_scale": "medium",
+      "role": "character_comedy",
+      "start_frame": 488,
+      "end_frame": 619,
+      "frame_count": 131,
+      "start_sec": 20.3333,
+      "end_sec": 25.7917,
+      "duration_sec": 5.4583,
+      "explanatory_words": 0,
+      "description": "Parliamentary attendant struggling with heavy chloride-of-lime treated curtains"
+    },
+    {
+      "shot_id": "01F",
+      "segment_id": "seg_01_cold",
+      "shot_scale": "medium",
+      "role": "character_comedy",
+      "start_frame": 619,
+      "end_frame": 846,
+      "frame_count": 227,
+      "start_sec": 25.7917,
+      "end_sec": 35.25,
+      "duration_sec": 9.4583,
+      "explanatory_words": 0,
+      "description": "MP attempting dignified work at Westminster desk while holding handkerchief"
+    },
+    {
+      "shot_id": "01G",
+      "segment_id": "seg_01_cold",
+      "shot_scale": "closeup",
+      "role": "object_detail",
+      "start_frame": 846,
+      "end_frame": 1038,
+      "frame_count": 192,
+      "start_sec": 35.25,
+      "end_sec": 43.25,
+      "duration_sec": 8.0,
+      "explanatory_words": 2,
+      "description": "Close-up 18-day parliamentary calendar flipping rapidly from Day 1 to Day 18"
+    },
+    {
+      "shot_id": "01H",
+      "segment_id": "seg_01_cold",
+      "shot_scale": "closeup",
+      "role": "character_comedy",
+      "start_frame": 1038,
+      "end_frame": 1248,
+      "frame_count": 210,
+      "start_sec": 43.25,
+      "end_sec": 52.0,
+      "duration_sec": 8.75,
+      "explanatory_words": 0,
+      "description": "Deadpan hold on Victorian MP squinting over handkerchief toward river window"
+    },
+    {
+      "shot_id": "01I",
+      "segment_id": "seg_intro",
+      "shot_scale": "medium",
+      "role": "channel_branding",
+      "start_frame": 1248,
+      "end_frame": 1583,
+      "frame_count": 335,
+      "start_sec": 52.0,
+      "end_sec": 65.9583,
+      "duration_sec": 13.9583,
+      "explanatory_words": 0,
+      "description": "Animated Paper Archive dossier opens: ARCHIVE ENTRY 003 — THE GREAT STINK"
+    },
+    {
+      "shot_id": "02A",
+      "segment_id": "seg_02",
+      "shot_scale": "wide",
+      "role": "character_story",
+      "start_frame": 1583,
+      "end_frame": 1923,
+      "frame_count": 340,
+      "start_sec": 65.9583,
+      "end_sec": 80.125,
+      "duration_sec": 14.1667,
+      "explanatory_words": 2,
+      "description": "Bustling 1850s Victorian London street with resident, gentleman, market stalls and chimneys"
+    },
+    {
+      "shot_id": "02B",
+      "segment_id": "seg_02",
+      "shot_scale": "wide",
+      "role": "character_story",
+      "start_frame": 1923,
+      "end_frame": 2132,
+      "frame_count": 209,
+      "start_sec": 80.125,
+      "end_sec": 88.8333,
+      "duration_sec": 8.7083,
+      "explanatory_words": 0,
+      "description": "Layered Victorian brick rowhouses with pedestrians multiplying across London"
+    },
+    {
+      "shot_id": "02C",
+      "segment_id": "seg_02",
+      "shot_scale": "medium",
+      "role": "character_story",
+      "start_frame": 2132,
+      "end_frame": 2258,
+      "frame_count": 126,
+      "start_sec": 88.8333,
+      "end_sec": 94.0833,
+      "duration_sec": 5.25,
+      "explanatory_words": 0,
+      "description": "Modest Victorian household interior with resident setting down water pitcher"
+    },
+    {
+      "shot_id": "02D",
+      "segment_id": "seg_02",
+      "shot_scale": "medium",
+      "role": "character_story",
+      "start_frame": 2258,
+      "end_frame": 2511,
+      "frame_count": 253,
+      "start_sec": 94.0833,
+      "end_sec": 104.625,
+      "duration_sec": 10.5417,
+      "explanatory_words": 0,
+      "description": "Respectful lantern-lit street scene of Victorian night-soil collectors with covered cart"
+    },
+    {
+      "shot_id": "02E",
+      "segment_id": "seg_02",
+      "shot_scale": "closeup",
+      "role": "character_comedy",
+      "start_frame": 2511,
+      "end_frame": 2779,
+      "frame_count": 268,
+      "start_sec": 104.625,
+      "end_sec": 115.7917,
+      "duration_sec": 11.1667,
+      "explanatory_words": 0,
+      "description": "Resident opens sash window, pauses at street odour, and quietly shuts it again"
+    },
+    {
+      "shot_id": "02F",
+      "segment_id": "seg_02",
+      "shot_scale": "medium",
+      "role": "character_story",
+      "start_frame": 2779,
+      "end_frame": 3107,
+      "frame_count": 328,
+      "start_sec": 115.7917,
+      "end_sec": 129.4583,
+      "duration_sec": 13.6667,
+      "explanatory_words": 0,
+      "description": "Street-level view of worker, resident, dray horses, and gutter channel running toward river"
+    },
+    {
+      "shot_id": "02G",
+      "segment_id": "seg_02",
+      "shot_scale": "wide",
+      "role": "environment_story",
+      "start_frame": 3107,
+      "end_frame": 3265,
+      "frame_count": 158,
+      "start_sec": 129.4583,
+      "end_sec": 136.0417,
+      "duration_sec": 6.5833,
+      "explanatory_words": 0,
+      "description": "Busy Thames riverfront packed with colliers, barges, paddle steamer and wharf cranes"
+    },
+    {
+      "shot_id": "02H",
+      "segment_id": "seg_02",
+      "shot_scale": "closeup",
+      "role": "object_detail",
+      "start_frame": 3265,
+      "end_frame": 3412,
+      "frame_count": 147,
+      "start_sec": 136.0417,
+      "end_sec": 142.1667,
+      "duration_sec": 6.125,
+      "explanatory_words": 3,
+      "description": "Symbolic archival ledger piling job tags onto 'RIVER THAMES' tray"
+    },
+    {
+      "shot_id": "02I",
+      "segment_id": "seg_02",
+      "shot_scale": "closeup",
+      "role": "character_comedy",
+      "start_frame": 3412,
+      "end_frame": 3516,
+      "frame_count": 104,
+      "start_sec": 142.1667,
+      "end_sec": 146.5,
+      "duration_sec": 4.3333,
+      "explanatory_words": 0,
+      "description": "Close-up of London resident giving a dry, unimpressed sideways glance toward the river"
+    },
+    {
+      "shot_id": "03A",
+      "segment_id": "seg_03",
+      "shot_scale": "medium",
+      "role": "character_comedy",
+      "start_frame": 3516,
+      "end_frame": 3855,
+      "frame_count": 339,
+      "start_sec": 146.5,
+      "end_sec": 160.625,
+      "duration_sec": 14.125,
+      "explanatory_words": 0,
+      "description": "Victorian gentleman beside ornate mahogany-and-brass water closet in townhouse bathroom"
+    },
+    {
+      "shot_id": "03B",
+      "segment_id": "seg_03",
+      "shot_scale": "closeup",
+      "role": "character_comedy",
+      "start_frame": 3855,
+      "end_frame": 3987,
+      "frame_count": 132,
+      "start_sec": 160.625,
+      "end_sec": 166.125,
+      "duration_sec": 5.5,
+      "explanatory_words": 0,
+      "description": "Close-up of Victorian gentleman's hand pulling the brass cistern handle"
+    },
+    {
+      "shot_id": "03C",
+      "segment_id": "seg_03",
+      "shot_scale": "closeup",
+      "role": "character_comedy",
+      "start_frame": 3987,
+      "end_frame": 4211,
+      "frame_count": 224,
+      "start_sec": 166.125,
+      "end_sec": 175.4583,
+      "duration_sec": 9.3333,
+      "explanatory_words": 0,
+      "description": "Close-up of gentleman beaming with quiet Victorian pride at modern progress"
+    },
+    {
+      "shot_id": "03D",
+      "segment_id": "seg_03",
+      "shot_scale": "wide",
+      "role": "environment_story",
+      "start_frame": 4211,
+      "end_frame": 4480,
+      "frame_count": 269,
+      "start_sec": 175.4583,
+      "end_sec": 186.6667,
+      "duration_sec": 11.2083,
+      "explanatory_words": 0,
+      "description": "Clean architectural cutaway tracing house pipe into brick street drain toward Thames outfall"
+    },
+    {
+      "shot_id": "03E",
+      "segment_id": "seg_03",
+      "shot_scale": "medium",
+      "role": "character_story",
+      "start_frame": 4480,
+      "end_frame": 4774,
+      "frame_count": 294,
+      "start_sec": 186.6667,
+      "end_sec": 198.9167,
+      "duration_sec": 12.25,
+      "explanatory_words": 0,
+      "description": "Contrast split: spotless upstairs parlor vs muddy outfall discharging at riverside"
+    },
+    {
+      "shot_id": "03F",
+      "segment_id": "seg_03",
+      "shot_scale": "medium",
+      "role": "character_comedy",
+      "start_frame": 4774,
+      "end_frame": 4965,
+      "frame_count": 191,
+      "start_sec": 198.9167,
+      "end_sec": 206.875,
+      "duration_sec": 7.9583,
+      "explanatory_words": 0,
+      "description": "Gentleman adjusting waistcoat and top hat with supreme civilizational satisfaction"
+    },
+    {
+      "shot_id": "03G",
+      "segment_id": "seg_03",
+      "shot_scale": "medium",
+      "role": "environment_story",
+      "start_frame": 4965,
+      "end_frame": 5064,
+      "frame_count": 99,
+      "start_sec": 206.875,
+      "end_sec": 211.0,
+      "duration_sec": 4.125,
+      "explanatory_words": 0,
+      "description": "Muddy brown Thames tide swirling past brick sewer outfall toward Westminster"
+    },
+    {
+      "shot_id": "03H",
+      "segment_id": "seg_03",
+      "shot_scale": "closeup",
+      "role": "character_comedy",
+      "start_frame": 5064,
+      "end_frame": 5194,
+      "frame_count": 130,
+      "start_sec": 211.0,
+      "end_sec": 216.4167,
+      "duration_sec": 5.4167,
+      "explanatory_words": 0,
+      "description": "Match-cut to gentleman at Parliament desk abruptly raising handkerchief in dismay"
+    },
+    {
+      "shot_id": "04A",
+      "segment_id": "seg_04",
+      "shot_scale": "wide",
+      "role": "environment_story",
+      "start_frame": 5194,
+      "end_frame": 5465,
+      "frame_count": 271,
+      "start_sec": 216.4167,
+      "end_sec": 227.7083,
+      "duration_sec": 11.2917,
+      "explanatory_words": 0,
+      "description": "Quiet, subdued dusk over a modest Victorian London street"
+    },
+    {
+      "shot_id": "04B",
+      "segment_id": "seg_04",
+      "shot_scale": "medium",
+      "role": "character_story",
+      "start_frame": 5465,
+      "end_frame": 5684,
+      "frame_count": 219,
+      "start_sec": 227.7083,
+      "end_sec": 236.8333,
+      "duration_sec": 9.125,
+      "explanatory_words": 0,
+      "description": "London resident carrying a heavy water pail carefully along cobblestone lane"
+    },
+    {
+      "shot_id": "04C",
+      "segment_id": "seg_04",
+      "shot_scale": "medium",
+      "role": "character_story",
+      "start_frame": 5684,
+      "end_frame": 6028,
+      "frame_count": 344,
+      "start_sec": 236.8333,
+      "end_sec": 251.1667,
+      "duration_sec": 14.3333,
+      "explanatory_words": 0,
+      "description": "Concerned family inside modest candlelit parlor beside water pitcher"
+    },
+    {
+      "shot_id": "04D",
+      "segment_id": "seg_04",
+      "shot_scale": "closeup",
+      "role": "object_detail",
+      "start_frame": 6028,
+      "end_frame": 6098,
+      "frame_count": 70,
+      "start_sec": 251.1667,
+      "end_sec": 254.0833,
+      "duration_sec": 2.9167,
+      "explanatory_words": 2,
+      "description": "Archival date card & cast-iron pump detail: 1854 · SOHO"
+    },
+    {
+      "shot_id": "04E",
+      "segment_id": "seg_04",
+      "shot_scale": "medium",
+      "role": "character_story",
+      "start_frame": 6098,
+      "end_frame": 6183,
+      "frame_count": 85,
+      "start_sec": 254.0833,
+      "end_sec": 257.625,
+      "duration_sec": 3.5417,
+      "explanatory_words": 0,
+      "description": "Dr. John Snow in 1854 study examining mortality ledger entries by oil lamp"
+    },
+    {
+      "shot_id": "04F",
+      "segment_id": "seg_04",
+      "shot_scale": "medium",
+      "role": "character_story",
+      "start_frame": 6183,
+      "end_frame": 6350,
+      "frame_count": 167,
+      "start_sec": 257.625,
+      "end_sec": 264.5833,
+      "duration_sec": 6.9583,
+      "explanatory_words": 2,
+      "description": "John Snow speaking respectfully with Soho resident near the Broad Street pump"
+    },
+    {
+      "shot_id": "04G",
+      "segment_id": "seg_04",
+      "shot_scale": "closeup",
+      "role": "object_detail",
+      "start_frame": 6350,
+      "end_frame": 6491,
+      "frame_count": 141,
+      "start_sec": 264.5833,
+      "end_sec": 270.4583,
+      "duration_sec": 5.875,
+      "explanatory_words": 2,
+      "description": "Close-up of Snow's 1854 Soho spot map highlighting case bars clustered around Broad St pump"
+    },
+    {
+      "shot_id": "04H",
+      "segment_id": "seg_04",
+      "shot_scale": "medium",
+      "role": "character_story",
+      "start_frame": 6491,
+      "end_frame": 6655,
+      "frame_count": 164,
+      "start_sec": 270.4583,
+      "end_sec": 277.2917,
+      "duration_sec": 6.8333,
+      "explanatory_words": 0,
+      "description": "Skeptical Victorian medical officials reviewing Snow's map with folded arms"
+    },
+    {
+      "shot_id": "04I",
+      "segment_id": "seg_04",
+      "shot_scale": "closeup",
+      "role": "object_detail",
+      "start_frame": 6655,
+      "end_frame": 6948,
+      "frame_count": 293,
+      "start_sec": 277.2917,
+      "end_sec": 289.5,
+      "duration_sec": 12.2083,
+      "explanatory_words": 1,
+      "description": "Still life of John Snow's closed 1854 case notebook and brass pen on study desk"
+    },
+    {
+      "shot_id": "04J",
+      "segment_id": "seg_04",
+      "shot_scale": "medium",
+      "role": "environment_story",
+      "start_frame": 6948,
+      "end_frame": 7204,
+      "frame_count": 256,
+      "start_sec": 289.5,
+      "end_sec": 300.1667,
+      "duration_sec": 10.6667,
+      "explanatory_words": 1,
+      "description": "Quiet archival dissolve from 1854 Soho pump back to Westminster riverfront, 1858"
+    },
+    {
+      "shot_id": "05A",
+      "segment_id": "seg_05",
+      "shot_scale": "wide",
+      "role": "environment_story",
+      "start_frame": 7204,
+      "end_frame": 7365,
+      "frame_count": 161,
+      "start_sec": 300.1667,
+      "end_sec": 306.875,
+      "duration_sec": 6.7083,
+      "explanatory_words": 1,
+      "description": "Blazing summer sun rising high over heat-hazed 1858 Victorian London rooftops"
+    },
+    {
+      "shot_id": "05B",
+      "segment_id": "seg_05",
+      "shot_scale": "wide",
+      "role": "environment_story",
+      "start_frame": 7365,
+      "end_frame": 7692,
+      "frame_count": 327,
+      "start_sec": 306.875,
+      "end_sec": 320.5,
+      "duration_sec": 13.625,
+      "explanatory_words": 0,
+      "description": "Low-tide Thames exposing wide sun-baked muddy banks and stranded debris"
+    },
+    {
+      "shot_id": "05C",
+      "segment_id": "seg_05",
+      "shot_scale": "medium",
+      "role": "character_story",
+      "start_frame": 7692,
+      "end_frame": 7716,
+      "frame_count": 24,
+      "start_sec": 320.5,
+      "end_sec": 321.5,
+      "duration_sec": 1.0,
+      "explanatory_words": 0,
+      "description": "Thames boatman poling barge past muddy foreshore with scarf over nose"
+    },
+    {
+      "shot_id": "05D",
+      "segment_id": "seg_05",
+      "shot_scale": "medium",
+      "role": "character_comedy",
+      "start_frame": 7716,
+      "end_frame": 7957,
+      "frame_count": 241,
+      "start_sec": 321.5,
+      "end_sec": 331.5417,
+      "duration_sec": 10.0417,
+      "explanatory_words": 0,
+      "description": "Wealthy Victorian couple hurrying toward carriage with stacked leather suitcases"
+    },
+    {
+      "shot_id": "05E",
+      "segment_id": "seg_05",
+      "shot_scale": "medium",
+      "role": "character_comedy",
+      "start_frame": 7957,
+      "end_frame": 8291,
+      "frame_count": 334,
+      "start_sec": 331.5417,
+      "end_sec": 345.4583,
+      "duration_sec": 13.9167,
+      "explanatory_words": 0,
+      "description": "Stifling House of Commons interior with heavy treated curtains drawn tight"
+    },
+    {
+      "shot_id": "05F",
+      "segment_id": "seg_05",
+      "shot_scale": "medium",
+      "role": "character_comedy",
+      "start_frame": 8291,
+      "end_frame": 8521,
+      "frame_count": 230,
+      "start_sec": 345.4583,
+      "end_sec": 355.0417,
+      "duration_sec": 9.5833,
+      "explanatory_words": 0,
+      "description": "Parliamentary attendant pushes tall Gothic casement window open"
+    },
+    {
+      "shot_id": "05G",
+      "segment_id": "seg_05",
+      "shot_scale": "closeup",
+      "role": "character_comedy",
+      "start_frame": 8521,
+      "end_frame": 8545,
+      "frame_count": 24,
+      "start_sec": 355.0417,
+      "end_sec": 356.0417,
+      "duration_sec": 1.0,
+      "explanatory_words": 0,
+      "description": "Close-up of MP recoiling immediately and clamping handkerchief to nose"
+    },
+    {
+      "shot_id": "05H",
+      "segment_id": "seg_05",
+      "shot_scale": "medium",
+      "role": "character_comedy",
+      "start_frame": 8545,
+      "end_frame": 8569,
+      "frame_count": 24,
+      "start_sec": 356.0417,
+      "end_sec": 357.0417,
+      "duration_sec": 1.0,
+      "explanatory_words": 0,
+      "description": "Attendant promptly pulls the Gothic casement window shut"
+    },
+    {
+      "shot_id": "05I",
+      "segment_id": "seg_05",
+      "shot_scale": "closeup",
+      "role": "character_comedy",
+      "start_frame": 8569,
+      "end_frame": 8593,
+      "frame_count": 24,
+      "start_sec": 357.0417,
+      "end_sec": 358.0417,
+      "duration_sec": 1.0,
+      "explanatory_words": 0,
+      "description": "Close-up of overheated MP furiously fanning himself with parliamentary bill"
+    },
+    {
+      "shot_id": "05J",
+      "segment_id": "seg_05",
+      "shot_scale": "closeup",
+      "role": "character_comedy",
+      "start_frame": 8593,
+      "end_frame": 8617,
+      "frame_count": 24,
+      "start_sec": 358.0417,
+      "end_sec": 359.0417,
+      "duration_sec": 1.0,
+      "explanatory_words": 0,
+      "description": "Deadpan close-up of exhausted attendant staring straight ahead questioning his career"
+    },
+    {
+      "shot_id": "05K",
+      "segment_id": "seg_05",
+      "shot_scale": "wide",
+      "role": "environment_story",
+      "start_frame": 8617,
+      "end_frame": 8839,
+      "frame_count": 222,
+      "start_sec": 359.0417,
+      "end_sec": 368.2917,
+      "duration_sec": 9.25,
+      "explanatory_words": 0,
+      "description": "Indifferent sun-baked Thames shimmering quietly outside Parliament"
+    },
+    {
+      "shot_id": "06A",
+      "segment_id": "seg_06",
+      "shot_scale": "wide",
+      "role": "environment_story",
+      "start_frame": 8839,
+      "end_frame": 9014,
+      "frame_count": 175,
+      "start_sec": 368.2917,
+      "end_sec": 375.5833,
+      "duration_sec": 7.2917,
+      "explanatory_words": 0,
+      "description": "Palace of Westminster riverfront facade standing directly against the muddy 1858 Thames"
+    },
+    {
+      "shot_id": "06B",
+      "segment_id": "seg_06",
+      "shot_scale": "medium",
+      "role": "character_comedy",
+      "start_frame": 9014,
+      "end_frame": 9241,
+      "frame_count": 227,
+      "start_sec": 375.5833,
+      "end_sec": 385.0417,
+      "duration_sec": 9.4583,
+      "explanatory_words": 0,
+      "description": "Attendant entering chamber carrying an enormous mountain of lime-treated curtain fabric"
+    },
+    {
+      "shot_id": "06C",
+      "segment_id": "seg_06",
+      "shot_scale": "closeup",
+      "role": "character_comedy",
+      "start_frame": 9241,
+      "end_frame": 9325,
+      "frame_count": 84,
+      "start_sec": 385.0417,
+      "end_sec": 388.5417,
+      "duration_sec": 3.5,
+      "explanatory_words": 0,
+      "description": "Close-up of MP peeking skeptically above handkerchief as lime dust settles"
+    },
+    {
+      "shot_id": "06D",
+      "segment_id": "seg_06",
+      "shot_scale": "medium",
+      "role": "character_story",
+      "start_frame": 9325,
+      "end_frame": 9603,
+      "frame_count": 278,
+      "start_sec": 388.5417,
+      "end_sec": 400.125,
+      "duration_sec": 11.5833,
+      "explanatory_words": 0,
+      "description": "Cluster of Victorian MPs studying engineering folders around parliamentary table"
+    },
+    {
+      "shot_id": "06E",
+      "segment_id": "seg_06",
+      "shot_scale": "closeup",
+      "role": "object_detail",
+      "start_frame": 9603,
+      "end_frame": 9627,
+      "frame_count": 24,
+      "start_sec": 400.125,
+      "end_sec": 401.125,
+      "duration_sec": 1.0,
+      "explanatory_words": 2,
+      "description": "Clearly satirical editorial sketch on archive card: 'PROPOSED PARLIAMENTARY RETREAT?'"
+    },
+    {
+      "shot_id": "06F",
+      "segment_id": "seg_06",
+      "shot_scale": "medium",
+      "role": "character_story",
+      "start_frame": 9627,
+      "end_frame": 10032,
+      "frame_count": 405,
+      "start_sec": 401.125,
+      "end_sec": 418.0,
+      "duration_sec": 16.875,
+      "explanatory_words": 0,
+      "description": "Metropolitan Board of Works plans receiving official red-wax parliamentary stamp"
+    },
+    {
+      "shot_id": "06G",
+      "segment_id": "seg_06",
+      "shot_scale": "closeup",
+      "role": "object_detail",
+      "start_frame": 10032,
+      "end_frame": 10179,
+      "frame_count": 147,
+      "start_sec": 418.0,
+      "end_sec": 424.125,
+      "duration_sec": 6.125,
+      "explanatory_words": 2,
+      "description": "Close-up 18-day legislative calendar stamping '18 DAYS · ROYAL ASSENT'"
+    },
+    {
+      "shot_id": "06H",
+      "segment_id": "seg_06",
+      "shot_scale": "medium",
+      "role": "character_comedy",
+      "start_frame": 10179,
+      "end_frame": 10301,
+      "frame_count": 122,
+      "start_sec": 424.125,
+      "end_sec": 429.2083,
+      "duration_sec": 5.0833,
+      "explanatory_words": 0,
+      "description": "MP setting down signed parliamentary papers with exhausted dignity"
+    },
+    {
+      "shot_id": "06I",
+      "segment_id": "seg_06",
+      "shot_scale": "medium",
+      "role": "character_comedy",
+      "start_frame": 10301,
+      "end_frame": 10376,
+      "frame_count": 75,
+      "start_sec": 429.2083,
+      "end_sec": 432.3333,
+      "duration_sec": 3.125,
+      "explanatory_words": 0,
+      "description": "Attendant looking warily from the MP toward the closed river window"
+    },
+    {
+      "shot_id": "06J",
+      "segment_id": "seg_06",
+      "shot_scale": "closeup",
+      "role": "character_comedy",
+      "start_frame": 10376,
+      "end_frame": 10454,
+      "frame_count": 78,
+      "start_sec": 432.3333,
+      "end_sec": 435.5833,
+      "duration_sec": 3.25,
+      "explanatory_words": 0,
+      "description": "Two-shot close hold on MP and attendant sharing silent mutual misery"
+    },
+    {
+      "shot_id": "07A",
+      "segment_id": "seg_07",
+      "shot_scale": "medium",
+      "role": "character_story",
+      "start_frame": 10454,
+      "end_frame": 10781,
+      "frame_count": 327,
+      "start_sec": 435.5833,
+      "end_sec": 449.2083,
+      "duration_sec": 13.625,
+      "explanatory_words": 0,
+      "description": "Medium shot of Joseph Bazalgette calm and focused at his oak drafting table"
+    },
+    {
+      "shot_id": "07B",
+      "segment_id": "seg_07",
+      "shot_scale": "closeup",
+      "role": "character_story",
+      "start_frame": 10781,
+      "end_frame": 10928,
+      "frame_count": 147,
+      "start_sec": 449.2083,
+      "end_sec": 455.3333,
+      "duration_sec": 6.125,
+      "explanatory_words": 0,
+      "description": "Close-up of Bazalgette and brass dividers plotting intercepting sewer lines"
+    },
+    {
+      "shot_id": "07C",
+      "segment_id": "seg_07",
+      "shot_scale": "wide",
+      "role": "environment_story",
+      "start_frame": 10928,
+      "end_frame": 11022,
+      "frame_count": 94,
+      "start_sec": 455.3333,
+      "end_sec": 459.25,
+      "duration_sec": 3.9167,
+      "explanatory_words": 1,
+      "description": "Storybook cross-section of London showing local drains intercepted before the Thames"
+    },
+    {
+      "shot_id": "07D",
+      "segment_id": "seg_07",
+      "shot_scale": "medium",
+      "role": "environment_story",
+      "start_frame": 11022,
+      "end_frame": 11143,
+      "frame_count": 121,
+      "start_sec": 459.25,
+      "end_sec": 464.2917,
+      "duration_sec": 5.0417,
+      "explanatory_words": 0,
+      "description": "Eastward-sloping brick intercepting sewer channel feeding a Victorian pumping lift"
+    },
+    {
+      "shot_id": "07E",
+      "segment_id": "seg_07",
+      "shot_scale": "closeup",
+      "role": "character_story",
+      "start_frame": 11143,
+      "end_frame": 11592,
+      "frame_count": 449,
+      "start_sec": 464.2917,
+      "end_sec": 483.0,
+      "duration_sec": 18.7083,
+      "explanatory_words": 0,
+      "description": "Close-up of Bazalgette nodding calmly as he rolls completed blueprints"
+    },
+    {
+      "shot_id": "07F",
+      "segment_id": "seg_07",
+      "shot_scale": "medium",
+      "role": "character_story",
+      "start_frame": 11592,
+      "end_frame": 11849,
+      "frame_count": 257,
+      "start_sec": 483.0,
+      "end_sec": 493.7083,
+      "duration_sec": 10.7083,
+      "explanatory_words": 1,
+      "description": "1859 street excavation site: Bazalgette consulting with foreman beside timber trench"
+    },
+    {
+      "shot_id": "07G",
+      "segment_id": "seg_07",
+      "shot_scale": "wide",
+      "role": "character_story",
+      "start_frame": 11849,
+      "end_frame": 11958,
+      "frame_count": 109,
+      "start_sec": 493.7083,
+      "end_sec": 498.25,
+      "duration_sec": 4.5417,
+      "explanatory_words": 0,
+      "description": "Timber-shored London street excavation with navvies, wheelbarrows, and brick arches"
+    },
+    {
+      "shot_id": "07H",
+      "segment_id": "seg_07",
+      "shot_scale": "medium",
+      "role": "character_story",
+      "start_frame": 11958,
+      "end_frame": 12174,
+      "frame_count": 216,
+      "start_sec": 498.25,
+      "end_sec": 507.25,
+      "duration_sec": 9.0,
+      "explanatory_words": 0,
+      "description": "Victorian bricklayers laying Portland-cement red brick courses over wooden arch centering"
+    },
+    {
+      "shot_id": "07I",
+      "segment_id": "seg_07",
+      "shot_scale": "closeup",
+      "role": "character_story",
+      "start_frame": 12174,
+      "end_frame": 12228,
+      "frame_count": 54,
+      "start_sec": 507.25,
+      "end_sec": 509.5,
+      "duration_sec": 2.25,
+      "explanatory_words": 0,
+      "description": "Close-up of bricklayer tapping a wedge brick cleanly into the tunnel crown"
+    },
+    {
+      "shot_id": "07J",
+      "segment_id": "seg_07",
+      "shot_scale": "wide",
+      "role": "environment_story",
+      "start_frame": 12228,
+      "end_frame": 12316,
+      "frame_count": 88,
+      "start_sec": 509.5,
+      "end_sec": 513.1667,
+      "duration_sec": 3.6667,
+      "explanatory_words": 0,
+      "description": "Monumental oval red-brick underground tunnel receding in warm oil-lantern glow"
+    },
+    {
+      "shot_id": "07K",
+      "segment_id": "seg_07",
+      "shot_scale": "medium",
+      "role": "character_story",
+      "start_frame": 12316,
+      "end_frame": 12432,
+      "frame_count": 116,
+      "start_sec": 513.1667,
+      "end_sec": 518.0,
+      "duration_sec": 4.8333,
+      "explanatory_words": 0,
+      "description": "Bazalgette holding lantern inside completed brick tunnel, inspecting masonry"
+    },
+    {
+      "shot_id": "08A",
+      "segment_id": "seg_08",
+      "shot_scale": "wide",
+      "role": "environment_story",
+      "start_frame": 12432,
+      "end_frame": 12618,
+      "frame_count": 186,
+      "start_sec": 518.0,
+      "end_sec": 525.75,
+      "duration_sec": 7.75,
+      "explanatory_words": 0,
+      "description": "Old pre-embankment mudflats and crowded wooden wharves along the Thames"
+    },
+    {
+      "shot_id": "08B",
+      "segment_id": "seg_08",
+      "shot_scale": "medium",
+      "role": "character_story",
+      "start_frame": 12618,
+      "end_frame": 12802,
+      "frame_count": 184,
+      "start_sec": 525.75,
+      "end_sec": 533.4167,
+      "duration_sec": 7.6667,
+      "explanatory_words": 0,
+      "description": "Construction workers setting dressed granite embankment blocks along cofferdam"
+    },
+    {
+      "shot_id": "08C",
+      "segment_id": "seg_08",
+      "shot_scale": "medium",
+      "role": "character_story",
+      "start_frame": 12802,
+      "end_frame": 13081,
+      "frame_count": 279,
+      "start_sec": 533.4167,
+      "end_sec": 545.0417,
+      "duration_sec": 11.625,
+      "explanatory_words": 0,
+      "description": "Respectful scene of riverside wharfinger watching old timber landing stage close"
+    },
+    {
+      "shot_id": "08D",
+      "segment_id": "seg_08",
+      "shot_scale": "wide",
+      "role": "character_story",
+      "start_frame": 13081,
+      "end_frame": 13234,
+      "frame_count": 153,
+      "start_sec": 545.0417,
+      "end_sec": 551.4167,
+      "duration_sec": 6.375,
+      "explanatory_words": 0,
+      "description": "Newly built granite Thames Embankment promenade with cast-iron dolphin lamps"
+    },
+    {
+      "shot_id": "08E",
+      "segment_id": "seg_08",
+      "shot_scale": "wide",
+      "role": "character_story",
+      "start_frame": 13234,
+      "end_frame": 13573,
+      "frame_count": 339,
+      "start_sec": 551.4167,
+      "end_sec": 565.5417,
+      "duration_sec": 14.125,
+      "explanatory_words": 0,
+      "description": "Layered architectural cutaway beneath strolling pedestrian: roadway, pipe subway, sewer & railway"
+    },
+    {
+      "shot_id": "08F",
+      "segment_id": "seg_08",
+      "shot_scale": "wide",
+      "role": "environment_story",
+      "start_frame": 13573,
+      "end_frame": 13890,
+      "frame_count": 317,
+      "start_sec": 565.5417,
+      "end_sec": 578.75,
+      "duration_sec": 13.2083,
+      "explanatory_words": 0,
+      "description": "Grand Crossness-inspired Victorian pumping station interior ('Cathedral of Sewage')"
+    },
+    {
+      "shot_id": "08G",
+      "segment_id": "seg_08",
+      "shot_scale": "closeup",
+      "role": "object_detail",
+      "start_frame": 13890,
+      "end_frame": 13984,
+      "frame_count": 94,
+      "start_sec": 578.75,
+      "end_sec": 582.6667,
+      "duration_sec": 3.9167,
+      "explanatory_words": 0,
+      "description": "Close-up of ornate painted cast-iron ironwork spandrels, brass fittings & polychrome brick"
+    },
+    {
+      "shot_id": "08H",
+      "segment_id": "seg_08",
+      "shot_scale": "medium",
+      "role": "character_story",
+      "start_frame": 13984,
+      "end_frame": 14044,
+      "frame_count": 60,
+      "start_sec": 582.6667,
+      "end_sec": 585.1667,
+      "duration_sec": 2.5,
+      "explanatory_words": 0,
+      "description": "Construction worker standing small beside monumental rocking beam engine flywheel"
+    },
+    {
+      "shot_id": "08I",
+      "segment_id": "seg_08",
+      "shot_scale": "medium",
+      "role": "character_comedy",
+      "start_frame": 14044,
+      "end_frame": 14197,
+      "frame_count": 153,
+      "start_sec": 585.1667,
+      "end_sec": 591.5417,
+      "duration_sec": 6.375,
+      "explanatory_words": 0,
+      "description": "Composed hold on Bazalgette inside ornate cathedral-like pumping hall"
+    },
+    {
+      "shot_id": "09A",
+      "segment_id": "seg_09",
+      "shot_scale": "closeup",
+      "role": "object_detail",
+      "start_frame": 14197,
+      "end_frame": 14323,
+      "frame_count": 126,
+      "start_sec": 591.5417,
+      "end_sec": 596.7917,
+      "duration_sec": 5.25,
+      "explanatory_words": 1,
+      "description": "Restrained archival date plate: 1866"
+    },
+    {
+      "shot_id": "09B",
+      "segment_id": "seg_09",
+      "shot_scale": "medium",
+      "role": "object_detail",
+      "start_frame": 14323,
+      "end_frame": 14616,
+      "frame_count": 293,
+      "start_sec": 596.7917,
+      "end_sec": 609.0,
+      "duration_sec": 12.2083,
+      "explanatory_words": 2,
+      "description": "Restrained map of London showing completed interceptors vs unconnected East London district"
+    },
+    {
+      "shot_id": "09C",
+      "segment_id": "seg_09",
+      "shot_scale": "medium",
+      "role": "character_story",
+      "start_frame": 14616,
+      "end_frame": 14640,
+      "frame_count": 24,
+      "start_sec": 609.0,
+      "end_sec": 610.0,
+      "duration_sec": 1.0,
+      "explanatory_words": 0,
+      "description": "Public health inspector examining East London water conduit records"
+    },
+    {
+      "shot_id": "09D",
+      "segment_id": "seg_09",
+      "shot_scale": "closeup",
+      "role": "object_detail",
+      "start_frame": 14640,
+      "end_frame": 14897,
+      "frame_count": 257,
+      "start_sec": 610.0,
+      "end_sec": 620.7083,
+      "duration_sec": 10.7083,
+      "explanatory_words": 0,
+      "description": "Archival callback to John Snow's 1854 Broad Street notebook beside 1866 water report"
+    },
+    {
+      "shot_id": "09E",
+      "segment_id": "seg_09",
+      "shot_scale": "medium",
+      "role": "character_story",
+      "start_frame": 14897,
+      "end_frame": 15022,
+      "frame_count": 125,
+      "start_sec": 620.7083,
+      "end_sec": 625.9167,
+      "duration_sec": 5.2083,
+      "explanatory_words": 0,
+      "description": "Workers laying final keystone brick and granite coping on sewer network"
+    },
+    {
+      "shot_id": "09F",
+      "segment_id": "seg_09",
+      "shot_scale": "closeup",
+      "role": "object_detail",
+      "start_frame": 15022,
+      "end_frame": 15124,
+      "frame_count": 102,
+      "start_sec": 625.9167,
+      "end_sec": 630.1667,
+      "duration_sec": 4.25,
+      "explanatory_words": 1,
+      "description": "Archival completion stamp: 1875"
+    },
+    {
+      "shot_id": "09G",
+      "segment_id": "seg_09",
+      "shot_scale": "wide",
+      "role": "environment_story",
+      "start_frame": 15124,
+      "end_frame": 15599,
+      "frame_count": 475,
+      "start_sec": 630.1667,
+      "end_sec": 649.9583,
+      "duration_sec": 19.7917,
+      "explanatory_words": 0,
+      "description": "Clean central London Victoria Embankment waterfront (completed Westminster clock tower)"
+    },
+    {
+      "shot_id": "09H",
+      "segment_id": "seg_09",
+      "shot_scale": "medium",
+      "role": "environment_story",
+      "start_frame": 15599,
+      "end_frame": 15969,
+      "frame_count": 370,
+      "start_sec": 649.9583,
+      "end_sec": 665.375,
+      "duration_sec": 15.4167,
+      "explanatory_words": 0,
+      "description": "Enduring Victorian red-brick intercepting tunnel transitioning subtly to modern inspection lighting"
+    },
+    {
+      "shot_id": "10A",
+      "segment_id": "seg_10",
+      "shot_scale": "medium",
+      "role": "character_story",
+      "start_frame": 15969,
+      "end_frame": 16115,
+      "frame_count": 146,
+      "start_sec": 665.375,
+      "end_sec": 671.4583,
+      "duration_sec": 6.0833,
+      "explanatory_words": 0,
+      "description": "London resident strolling comfortably along the finished 1875 granite Thames Embankment"
+    },
+    {
+      "shot_id": "10B",
+      "segment_id": "seg_10",
+      "shot_scale": "wide",
+      "role": "character_story",
+      "start_frame": 16115,
+      "end_frame": 16292,
+      "frame_count": 177,
+      "start_sec": 671.4583,
+      "end_sec": 678.8333,
+      "duration_sec": 7.375,
+      "explanatory_words": 0,
+      "description": "Layered view of pedestrians, boats, trees and completed Westminster along clean teal Thames"
+    },
+    {
+      "shot_id": "10C",
+      "segment_id": "seg_10",
+      "shot_scale": "medium",
+      "role": "character_story",
+      "start_frame": 16292,
+      "end_frame": 16603,
+      "frame_count": 311,
+      "start_sec": 678.8333,
+      "end_sec": 691.7917,
+      "duration_sec": 12.9583,
+      "explanatory_words": 0,
+      "description": "Dignified portrait tableau of Bazalgette and Victorian bricklayers beside arched tunnel"
+    },
+    {
+      "shot_id": "10D",
+      "segment_id": "seg_10",
+      "shot_scale": "medium",
+      "role": "character_comedy",
+      "start_frame": 16603,
+      "end_frame": 16995,
+      "frame_count": 392,
+      "start_sec": 691.7917,
+      "end_sec": 708.125,
+      "duration_sec": 16.3333,
+      "explanatory_words": 0,
+      "description": "Return to Victorian MP seated at his Westminster office desk"
+    },
+    {
+      "shot_id": "10E",
+      "segment_id": "seg_10",
+      "shot_scale": "closeup",
+      "role": "character_comedy",
+      "start_frame": 16995,
+      "end_frame": 17083,
+      "frame_count": 88,
+      "start_sec": 708.125,
+      "end_sec": 711.7917,
+      "duration_sec": 3.6667,
+      "explanatory_words": 0,
+      "description": "MP pauses, pockets his white handkerchief, and glances toward the Gothic casement window"
+    },
+    {
+      "shot_id": "10F",
+      "segment_id": "seg_10",
+      "shot_scale": "medium",
+      "role": "character_comedy",
+      "start_frame": 17083,
+      "end_frame": 17124,
+      "frame_count": 41,
+      "start_sec": 711.7917,
+      "end_sec": 713.5,
+      "duration_sec": 1.7083,
+      "explanatory_words": 0,
+      "description": "Parliamentary attendant swings the tall window wide open onto fresh river air"
+    },
+    {
+      "shot_id": "10G",
+      "segment_id": "seg_10",
+      "shot_scale": "medium",
+      "role": "character_comedy",
+      "start_frame": 17124,
+      "end_frame": 17179,
+      "frame_count": 55,
+      "start_sec": 713.5,
+      "end_sec": 715.7917,
+      "duration_sec": 2.2917,
+      "explanatory_words": 0,
+      "description": "Both MP and attendant stand perfectly still in quiet, relieved satisfaction"
+    },
+    {
+      "shot_id": "10H",
+      "segment_id": "seg_10",
+      "shot_scale": "closeup",
+      "role": "character_comedy",
+      "start_frame": 17179,
+      "end_frame": 17224,
+      "frame_count": 45,
+      "start_sec": 715.7917,
+      "end_sec": 717.6667,
+      "duration_sec": 1.875,
+      "explanatory_words": 0,
+      "description": "Warm final hold on the open Westminster window overlooking the clean Thames"
+    },
+    {
+      "shot_id": "10I",
+      "segment_id": "seg_outro",
+      "shot_scale": "medium",
+      "role": "channel_branding",
+      "start_frame": 17224,
+      "end_frame": 17285,
+      "frame_count": 61,
+      "start_sec": 717.6667,
+      "end_sec": 720.2083,
+      "duration_sec": 2.5417,
+      "explanatory_words": 0,
+      "description": "Dissolve from open Westminster window onto Archivist's desk dossier"
+    },
+    {
+      "shot_id": "10J",
+      "segment_id": "seg_outro",
+      "shot_scale": "closeup",
+      "role": "channel_branding",
+      "start_frame": 17285,
+      "end_frame": 17393,
+      "frame_count": 108,
+      "start_sec": 720.2083,
+      "end_sec": 724.7083,
+      "duration_sec": 4.5,
+      "explanatory_words": 0,
+      "description": "Dossier closes and receives crisp crimson ARCHIVED stamp for Entry 003"
+    },
+    {
+      "shot_id": "10K",
+      "segment_id": "seg_outro",
+      "shot_scale": "wide",
+      "role": "channel_branding",
+      "start_frame": 17393,
+      "end_frame": 17524,
+      "frame_count": 131,
+      "start_sec": 724.7083,
+      "end_sec": 730.1667,
+      "duration_sec": 5.4583,
+      "explanatory_words": 0,
+      "description": "Unobstructed Paper Archive YouTube end-screen mat linking earlier documentary"
+    }
+  ],
+  "sentences": [
+    {
+      "segment_id": "seg_01_cold",
+      "text": "In the summer of eighteen fifty-eight, the British government discovered that the River Thames smelled absolutely dreadful.",
+      "abs_start_sec": 0.3,
+      "abs_end_sec": 7.301
+    },
+    {
+      "segment_id": "seg_01_cold",
+      "text": "This was not a particularly recent development.",
+      "abs_start_sec": 8.253,
+      "abs_end_sec": 11.434
+    },
+    {
+      "segment_id": "seg_01_cold",
+      "text": "The residents of London had been living beside the problem for years.",
+      "abs_start_sec": 12.038,
+      "abs_end_sec": 16.112
+    },
+    {
+      "segment_id": "seg_01_cold",
+      "text": "However, the smell had now reached the Houses of Parliament.",
+      "abs_start_sec": 16.391,
+      "abs_end_sec": 19.967
+    },
+    {
+      "segment_id": "seg_01_cold",
+      "text": "Members of Parliament attempted to continue their work.",
+      "abs_start_sec": 20.664,
+      "abs_end_sec": 23.671
+    },
+    {
+      "segment_id": "seg_01_cold",
+      "text": "The curtains were treated with chemicals.",
+      "abs_start_sec": 23.949,
+      "abs_end_sec": 26.097
+    },
+    {
+      "segment_id": "seg_01_cold",
+      "text": "There was even discussion of moving Parliament elsewhere.",
+      "abs_start_sec": 26.5505,
+      "abs_end_sec": 29.8125
+    },
+    {
+      "segment_id": "seg_01_cold",
+      "text": "Eventually, the government authorized an enormous engineering project.",
+      "abs_start_sec": 30.7645,
+      "abs_end_sec": 35.0135
+    },
+    {
+      "segment_id": "seg_01_cold",
+      "text": "The legislation took just eighteen days to become law.",
+      "abs_start_sec": 35.4545,
+      "abs_end_sec": 39.0305
+    },
+    {
+      "segment_id": "seg_01_cold",
+      "text": "A remarkable demonstration of administrative efficiency.",
+      "abs_start_sec": 39.6345,
+      "abs_end_sec": 42.9085
+    },
+    {
+      "segment_id": "seg_01_cold",
+      "text": "Apparently, the correct location for a public health crisis is immediately outside the offices of the people responsible for addressing it.",
+      "abs_start_sec": 43.5867,
+      "abs_end_sec": 51.8987
+    },
+    {
+      "segment_id": "seg_intro",
+      "text": "Welcome to Humans, Apparently.",
+      "abs_start_sec": 52.3,
+      "abs_end_sec": 54.518
+    },
+    {
+      "segment_id": "seg_intro",
+      "text": "An archive of human history, ingenuity, and questionable decisions.",
+      "abs_start_sec": 55.214,
+      "abs_end_sec": 60.52
+    },
+    {
+      "segment_id": "seg_intro",
+      "text": "Archive entry three: The Great Stink.",
+      "abs_start_sec": 61.0399,
+      "abs_end_sec": 65.1728
+    },
+    {
+      "segment_id": "seg_02",
+      "text": "London had become an extraordinary city.",
+      "abs_start_sec": 66.0583,
+      "abs_end_sec": 68.3453
+    },
+    {
+      "segment_id": "seg_02",
+      "text": "By the middle of the nineteenth century, more than two and a half million people lived there.",
+      "abs_start_sec": 68.8142,
+      "abs_end_sec": 73.0632
+    },
+    {
+      "segment_id": "seg_02",
+      "text": "There were factories, markets, railway stations, businesses, horses, and an impressive collection of buildings.",
+      "abs_start_sec": 73.0872,
+      "abs_end_sec": 79.8164
+    },
+    {
+      "segment_id": "seg_02",
+      "text": "There were also more than two and a half million digestive systems.",
+      "abs_start_sec": 80.4204,
+      "abs_end_sec": 84.2404
+    },
+    {
+      "segment_id": "seg_02",
+      "text": "The latter received considerably less architectural attention.",
+      "abs_start_sec": 84.7509,
+      "abs_end_sec": 88.4549
+    },
+    {
+      "segment_id": "seg_02",
+      "text": "For generations, many households had depended on cesspits and chamber pots.",
+      "abs_start_sec": 89.1792,
+      "abs_end_sec": 93.6602
+    },
+    {
+      "segment_id": "seg_02",
+      "text": "Workers known as night-soil collectors removed accumulated waste, some of which was used as agricultural fertilizer.",
+      "abs_start_sec": 94.4732,
+      "abs_end_sec": 101.7872
+    },
+    {
+      "segment_id": "seg_02",
+      "text": "It was difficult, unpleasant work.",
+      "abs_start_sec": 102.3912,
+      "abs_end_sec": 104.4232
+    },
+    {
+      "segment_id": "seg_02",
+      "text": "Our illustrative London resident here would quite like her street to smell better.",
+      "abs_start_sec": 104.807,
+      "abs_end_sec": 109.903
+    },
+    {
+      "segment_id": "seg_02",
+      "text": "Unfortunately, the city was growing faster than its sanitation arrangements could accommodate.",
+      "abs_start_sec": 110.215,
+      "abs_end_sec": 115.556
+    },
+    {
+      "segment_id": "seg_02",
+      "text": "Waste accumulated in streets and waterways.",
+      "abs_start_sec": 115.997,
+      "abs_end_sec": 118.83
+    },
+    {
+      "segment_id": "seg_02",
+      "text": "Horses provided additional contributions.",
+      "abs_start_sec": 119.2431,
+      "abs_end_sec": 121.5541
+    },
+    {
+      "segment_id": "seg_02",
+      "text": "Factories supplied a variety of industrial substances.",
+      "abs_start_sec": 121.5881,
+      "abs_end_sec": 125.4864
+    },
+    {
+      "segment_id": "seg_02",
+      "text": "Much of this material eventually reached the Thames.",
+      "abs_start_sec": 126.2984,
+      "abs_end_sec": 129.3524
+    },
+    {
+      "segment_id": "seg_02",
+      "text": "The river was expected to support transportation, commerce, industry, and various domestic needs.",
+      "abs_start_sec": 129.5964,
+      "abs_end_sec": 135.6794
+    },
+    {
+      "segment_id": "seg_02",
+      "text": "The humans had also assigned it responsibility for receiving an extraordinary quantity of their waste.",
+      "abs_start_sec": 136.3764,
+      "abs_end_sec": 141.8564
+    },
+    {
+      "segment_id": "seg_02",
+      "text": "The river had been given rather too many jobs.",
+      "abs_start_sec": 142.4944,
+      "abs_end_sec": 145.5014
+    },
+    {
+      "segment_id": "seg_03",
+      "text": "Fortunately, the Victorians had an increasingly popular domestic convenience.",
+      "abs_start_sec": 146.6,
+      "abs_end_sec": 151.0
+    },
+    {
+      "segment_id": "seg_03",
+      "text": "The flushing toilet.",
+      "abs_start_sec": 151.3494,
+      "abs_end_sec": 152.7664
+    },
+    {
+      "segment_id": "seg_03",
+      "text": "For households that could afford one, it offered a considerable improvement over keeping waste in a container beneath the furniture.",
+      "abs_start_sec": 153.2774,
+      "abs_end_sec": 160.3704
+    },
+    {
+      "segment_id": "seg_03",
+      "text": "The user could operate a mechanism, and the unpleasant material would disappear.",
+      "abs_start_sec": 160.8814,
+      "abs_end_sec": 165.7114
+    },
+    {
+      "segment_id": "seg_03",
+      "text": "From the perspective of the person standing in the bathroom, this was excellent.",
+      "abs_start_sec": 166.5234,
+      "abs_end_sec": 170.3314
+    },
+    {
+      "segment_id": "seg_03",
+      "text": "The difficulty concerned what happened after the material disappeared.",
+      "abs_start_sec": 171.1165,
+      "abs_end_sec": 175.1915
+    },
+    {
+      "segment_id": "seg_03",
+      "text": "Much of London's existing drainage infrastructure discharged into rivers and streams.",
+      "abs_start_sec": 175.7025,
+      "abs_end_sec": 180.9505
+    },
+    {
+      "segment_id": "seg_03",
+      "text": "Increasing use of water closets therefore sent additional sewage into the city's waterways.",
+      "abs_start_sec": 181.3389,
+      "abs_end_sec": 186.3189
+    },
+    {
+      "segment_id": "seg_03",
+      "text": "A household could become cleaner while contributing to a considerably dirtier city.",
+      "abs_start_sec": 187.0159,
+      "abs_end_sec": 191.8219
+    },
+    {
+      "segment_id": "seg_03",
+      "text": "The distinction between removing something and relocating it appears to have been insufficiently appreciated.",
+      "abs_start_sec": 192.4259,
+      "abs_end_sec": 198.5099
+    },
+    {
+      "segment_id": "seg_03",
+      "text": "Our Victorian gentleman has just flushed his toilet.",
+      "abs_start_sec": 199.3219,
+      "abs_end_sec": 202.4569
+    },
+    {
+      "segment_id": "seg_03",
+      "text": "He is extremely pleased with the progress of civilization.",
+      "abs_start_sec": 202.9211,
+      "abs_end_sec": 206.5321
+    },
+    {
+      "segment_id": "seg_03",
+      "text": "Several streets away, the river has received the results.",
+      "abs_start_sec": 207.2281,
+      "abs_end_sec": 210.7603
+    },
+    {
+      "segment_id": "seg_03",
+      "text": "The gentleman will eventually encounter them again at work.",
+      "abs_start_sec": 211.2119,
+      "abs_end_sec": 215.3329
+    },
+    {
+      "segment_id": "seg_04",
+      "text": "The smell was unpleasant.",
+      "abs_start_sec": 216.5167,
+      "abs_end_sec": 218.2817
+    },
+    {
+      "segment_id": "seg_04",
+      "text": "The disease associated with London's sanitation problems was considerably worse.",
+      "abs_start_sec": 218.4327,
+      "abs_end_sec": 223.4127
+    },
+    {
+      "segment_id": "seg_04",
+      "text": "Cholera had devastated communities across the city.",
+      "abs_start_sec": 223.879,
+      "abs_end_sec": 227.571
+    },
+    {
+      "segment_id": "seg_04",
+      "text": "Many people believed that diseases such as cholera were caused by foul air.",
+      "abs_start_sec": 227.8503,
+      "abs_end_sec": 233.5163
+    },
+    {
+      "segment_id": "seg_04",
+      "text": "This explanation was known as the miasma theory.",
+      "abs_start_sec": 233.6903,
+      "abs_end_sec": 236.7093
+    },
+    {
+      "segment_id": "seg_04",
+      "text": "It seemed plausible.",
+      "abs_start_sec": 236.9893,
+      "abs_end_sec": 238.1503
+    },
+    {
+      "segment_id": "seg_04",
+      "text": "Areas with terrible sanitation often smelled terrible, and the people living there frequently became ill.",
+      "abs_start_sec": 238.5413,
+      "abs_end_sec": 245.0073
+    },
+    {
+      "segment_id": "seg_04",
+      "text": "However, the smell itself was not transmitting cholera.",
+      "abs_start_sec": 245.384,
+      "abs_end_sec": 248.518
+    },
+    {
+      "segment_id": "seg_04",
+      "text": "Contaminated water was.",
+      "abs_start_sec": 248.844,
+      "abs_end_sec": 250.829
+    },
+    {
+      "segment_id": "seg_04",
+      "text": "In eighteen fifty-four, a physician named John Snow investigated an outbreak in Soho.",
+      "abs_start_sec": 251.525,
+      "abs_end_sec": 257.261
+    },
+    {
+      "segment_id": "seg_04",
+      "text": "He examined where people had become ill and identified a connection to a public water pump on Broad Street.",
+      "abs_start_sec": 257.957,
+      "abs_end_sec": 264.343
+    },
+    {
+      "segment_id": "seg_04",
+      "text": "His findings helped demonstrate that contaminated drinking water could spread the disease.",
+      "abs_start_sec": 264.784,
+      "abs_end_sec": 270.275
+    },
+    {
+      "segment_id": "seg_04",
+      "text": "The evidence challenged a widely accepted explanation.",
+      "abs_start_sec": 270.601,
+      "abs_end_sec": 273.921
+    },
+    {
+      "segment_id": "seg_04",
+      "text": "It did not immediately persuade everyone.",
+      "abs_start_sec": 274.304,
+      "abs_end_sec": 276.8
+    },
+    {
+      "segment_id": "seg_04",
+      "text": "Snow continued advocating his understanding of cholera, but died in June eighteen fifty-eight.",
+      "abs_start_sec": 277.752,
+      "abs_end_sec": 283.825
+    },
+    {
+      "segment_id": "seg_04",
+      "text": "He did not live to see the full consequences of the engineering project that would follow.",
+      "abs_start_sec": 285.125,
+      "abs_end_sec": 289.397
+    },
+    {
+      "segment_id": "seg_04",
+      "text": "His work remains an important example of investigating what the evidence actually indicates, rather than what everyone has become accustomed to believing.",
+      "abs_start_sec": 289.606,
+      "abs_end_sec": 298.999
+    },
+    {
+      "segment_id": "seg_05",
+      "text": "Then came the summer of eighteen fifty-eight.",
+      "abs_start_sec": 300.2667,
+      "abs_end_sec": 302.901
+    },
+    {
+      "segment_id": "seg_05",
+      "text": "London experienced prolonged hot, dry weather.",
+      "abs_start_sec": 303.3335,
+      "abs_end_sec": 306.6775
+    },
+    {
+      "segment_id": "seg_05",
+      "text": "The level of the Thames fell, exposing polluted riverbanks.",
+      "abs_start_sec": 307.0605,
+      "abs_end_sec": 310.8455
+    },
+    {
+      "segment_id": "seg_05",
+      "text": "Material that had previously been beneath the water was now being warmed by the sun.",
+      "abs_start_sec": 311.1534,
+      "abs_end_sec": 315.8664
+    },
+    {
+      "segment_id": "seg_05",
+      "text": "The result became known as the Great Stink.",
+      "abs_start_sec": 316.8184,
+      "abs_end_sec": 320.0114
+    },
+    {
+      "segment_id": "seg_05",
+      "text": "For residents who could afford to leave London, this was an excellent time to visit somewhere else.",
+      "abs_start_sec": 320.9634,
+      "abs_end_sec": 326.3844
+    },
+    {
+      "segment_id": "seg_05",
+      "text": "Those who remained attempted to manage the conditions as best they could.",
+      "abs_start_sec": 326.9884,
+      "abs_end_sec": 331.2724
+    },
+    {
+      "segment_id": "seg_05",
+      "text": "Windows were closed.",
+      "abs_start_sec": 331.7749,
+      "abs_end_sec": 333.0629
+    },
+    {
+      "segment_id": "seg_05",
+      "text": "Curtains and blinds were treated with substances intended to reduce the smell.",
+      "abs_start_sec": 333.4469,
+      "abs_end_sec": 338.1949
+    },
+    {
+      "segment_id": "seg_05",
+      "text": "Unfortunately, closing a window during an unusually hot summer introduces a second problem.",
+      "abs_start_sec": 339.4949,
+      "abs_end_sec": 345.2529
+    },
+    {
+      "segment_id": "seg_05",
+      "text": "Our parliamentary attendant is currently deciding whether the room should be unbearably hot or unbearably unpleasant.",
+      "abs_start_sec": 345.6963,
+      "abs_end_sec": 352.6273
+    },
+    {
+      "segment_id": "seg_05",
+      "text": "He opens the window.",
+      "abs_start_sec": 353.5793,
+      "abs_end_sec": 354.8563
+    },
+    {
+      "segment_id": "seg_05",
+      "text": "He closes the window.",
+      "abs_start_sec": 355.2367,
+      "abs_end_sec": 356.4557
+    },
+    {
+      "segment_id": "seg_05",
+      "text": "He considers his career.",
+      "abs_start_sec": 357.0047,
+      "abs_end_sec": 358.3287
+    },
+    {
+      "segment_id": "seg_05",
+      "text": "The river, meanwhile, continues operating according to the principles of chemistry, which are generally indifferent to parliamentary procedure.",
+      "abs_start_sec": 359.1806,
+      "abs_end_sec": 367.1446
+    },
+    {
+      "segment_id": "seg_06",
+      "text": "The Houses of Parliament occupied a particularly unfortunate location.",
+      "abs_start_sec": 368.3917,
+      "abs_end_sec": 372.5017
+    },
+    {
+      "segment_id": "seg_06",
+      "text": "They stood directly beside the Thames.",
+      "abs_start_sec": 372.9427,
+      "abs_end_sec": 375.3457
+    },
+    {
+      "segment_id": "seg_06",
+      "text": "Curtains in the House of Commons were treated with chloride of lime in an attempt to make parliamentary sittings tolerable.",
+      "abs_start_sec": 375.8046,
+      "abs_end_sec": 382.3646
+    },
+    {
+      "segment_id": "seg_06",
+      "text": "The measure was insufficient.",
+      "abs_start_sec": 382.782,
+      "abs_end_sec": 384.651
+    },
+    {
+      "segment_id": "seg_06",
+      "text": "Moving Parliament away from Westminster was discussed.",
+      "abs_start_sec": 385.464,
+      "abs_end_sec": 388.343
+    },
+    {
+      "segment_id": "seg_06",
+      "text": "One can appreciate the difficulty.",
+      "abs_start_sec": 388.726,
+      "abs_end_sec": 390.735
+    },
+    {
+      "segment_id": "seg_06",
+      "text": "The government had an expensive parliamentary building, an unpleasant river, and a population that had been producing waste with remarkable consistency.",
+      "abs_start_sec": 391.06,
+      "abs_end_sec": 399.93
+    },
+    {
+      "segment_id": "seg_06",
+      "text": "London's Metropolitan Board of Works had already been considering improvements to the sewer system.",
+      "abs_start_sec": 400.3393,
+      "abs_end_sec": 406.0863
+    },
+    {
+      "segment_id": "seg_06",
+      "text": "What it needed was sufficient authority and funding.",
+      "abs_start_sec": 406.8983,
+      "abs_end_sec": 410.4633
+    },
+    {
+      "segment_id": "seg_06",
+      "text": "A bill supported by Benjamin Disraeli moved through Parliament and became law in eighteen days.",
+      "abs_start_sec": 411.0673,
+      "abs_end_sec": 417.5333
+    },
+    {
+      "segment_id": "seg_06",
+      "text": "Years of sanitation problems had finally acquired the necessary political urgency.",
+      "abs_start_sec": 418.4445,
+      "abs_end_sec": 423.6455
+    },
+    {
+      "segment_id": "seg_06",
+      "text": "Our parliamentary gentleman has completed his contribution to public infrastructure.",
+      "abs_start_sec": 424.5975,
+      "abs_end_sec": 428.9515
+    },
+    {
+      "segment_id": "seg_06",
+      "text": "He would now like someone to open a window.",
+      "abs_start_sec": 429.4565,
+      "abs_end_sec": 432.0455
+    },
+    {
+      "segment_id": "seg_06",
+      "text": "Preferably in another building.",
+      "abs_start_sec": 432.6495,
+      "abs_end_sec": 434.9595
+    },
+    {
+      "segment_id": "seg_07",
+      "text": "Responsibility for the engineering work fell to Joseph Bazalgette, chief engineer of the Metropolitan Board of Works.",
+      "abs_start_sec": 435.6833,
+      "abs_end_sec": 443.4733
+    },
+    {
+      "segment_id": "seg_07",
+      "text": "Bazalgette had a considerably more substantial proposal than treating the curtains.",
+      "abs_start_sec": 444.1703,
+      "abs_end_sec": 448.6753
+    },
+    {
+      "segment_id": "seg_07",
+      "text": "His system would intercept sewage from local drains before it entered the Thames in central London.",
+      "abs_start_sec": 449.7534,
+      "abs_end_sec": 455.1754
+    },
+    {
+      "segment_id": "seg_07",
+      "text": "Large underground sewers would carry the waste eastwards.",
+      "abs_start_sec": 455.4544,
+      "abs_end_sec": 458.9134
+    },
+    {
+      "segment_id": "seg_07",
+      "text": "Gravity would do much of the work, assisted where necessary by pumping stations.",
+      "abs_start_sec": 459.6104,
+      "abs_end_sec": 464.0574
+    },
+    {
+      "segment_id": "seg_07",
+      "text": "The construction required extensive excavation, brickwork, machinery, and coordination across a densely populated city.",
+      "abs_start_sec": 464.5668,
+      "abs_end_sec": 471.7538
+    },
+    {
+      "segment_id": "seg_07",
+      "text": "Our engineer has been presented with the accumulated consequences of generations of inadequate sanitation.",
+      "abs_start_sec": 472.2638,
+      "abs_end_sec": 478.3588
+    },
+    {
+      "segment_id": "seg_07",
+      "text": "He responds by drawing plans.",
+      "abs_start_sec": 479.1718,
+      "abs_end_sec": 481.1338
+    },
+    {
+      "segment_id": "seg_07",
+      "text": "I find this encouraging.",
+      "abs_start_sec": 481.9468,
+      "abs_end_sec": 483.0028
+    },
+    {
+      "segment_id": "seg_07",
+      "text": "Humans are occasionally very good at solving problems once they have finished establishing that the problems exist.",
+      "abs_start_sec": 483.0268,
+      "abs_end_sec": 489.6446
+    },
+    {
+      "segment_id": "seg_07",
+      "text": "Construction began in eighteen fifty-nine.",
+      "abs_start_sec": 490.8279,
+      "abs_end_sec": 493.5209
+    },
+    {
+      "segment_id": "seg_07",
+      "text": "Workers excavated streets and built enormous underground passages.",
+      "abs_start_sec": 493.9172,
+      "abs_end_sec": 498.0272
+    },
+    {
+      "segment_id": "seg_07",
+      "text": "These tunnels had to carry the waste of a growing city while remaining accessible and durable.",
+      "abs_start_sec": 498.446,
+      "abs_end_sec": 503.357
+    },
+    {
+      "segment_id": "seg_07",
+      "text": "Bazalgette favored substantial brick-lined tunnels.",
+      "abs_start_sec": 503.6912,
+      "abs_end_sec": 507.0232
+    },
+    {
+      "segment_id": "seg_07",
+      "text": "This proved a useful decision.",
+      "abs_start_sec": 507.4674,
+      "abs_end_sec": 509.3134
+    },
+    {
+      "segment_id": "seg_07",
+      "text": "Much of the infrastructure would continue serving London long after the Victorians responsible for constructing it had disappeared.",
+      "abs_start_sec": 509.6645,
+      "abs_end_sec": 516.8745
+    },
+    {
+      "segment_id": "seg_08",
+      "text": "The project also changed the appearance of London above ground.",
+      "abs_start_sec": 518.1,
+      "abs_end_sec": 521.862
+    },
+    {
+      "segment_id": "seg_08",
+      "text": "New embankments were constructed along sections of the Thames.",
+      "abs_start_sec": 522.2629,
+      "abs_end_sec": 525.5479
+    },
+    {
+      "segment_id": "seg_08",
+      "text": "They provided space for infrastructure and transformed parts of the waterfront.",
+      "abs_start_sec": 525.9535,
+      "abs_end_sec": 530.2025
+    },
+    {
+      "segment_id": "seg_08",
+      "text": "The improvements came at a cost.",
+      "abs_start_sec": 531.1545,
+      "abs_end_sec": 533.2215
+    },
+    {
+      "segment_id": "seg_08",
+      "text": "Buildings were demolished, and some businesses and residents lost their previous access to the river.",
+      "abs_start_sec": 533.5789,
+      "abs_end_sec": 538.6409
+    },
+    {
+      "segment_id": "seg_08",
+      "text": "Large engineering projects tend to produce both benefits and disruption.",
+      "abs_start_sec": 539.5929,
+      "abs_end_sec": 544.7129
+    },
+    {
+      "segment_id": "seg_08",
+      "text": "In this case, the work also created an opportunity to place other infrastructure beneath the city.",
+      "abs_start_sec": 545.4099,
+      "abs_end_sec": 551.2379
+    },
+    {
+      "segment_id": "seg_08",
+      "text": "Roads, drainage systems, and railway infrastructure could occupy carefully arranged layers.",
+      "abs_start_sec": 551.5629,
+      "abs_end_sec": 557.6699
+    },
+    {
+      "segment_id": "seg_08",
+      "text": "A person walking along the embankment might have little appreciation of the machinery and tunnels operating beneath their feet.",
+      "abs_start_sec": 558.4829,
+      "abs_end_sec": 565.1459
+    },
+    {
+      "segment_id": "seg_08",
+      "text": "The Victorians had constructed an enormous system dedicated to transporting material that most people preferred not to think about.",
+      "abs_start_sec": 565.9589,
+      "abs_end_sec": 573.9229
+    },
+    {
+      "segment_id": "seg_08",
+      "text": "They even built pumping stations with remarkably elaborate architecture.",
+      "abs_start_sec": 574.4007,
+      "abs_end_sec": 578.5097
+    },
+    {
+      "segment_id": "seg_08",
+      "text": "Some resembled grand industrial monuments.",
+      "abs_start_sec": 579.013,
+      "abs_end_sec": 582.252
+    },
+    {
+      "segment_id": "seg_08",
+      "text": "It is difficult to imagine a more Victorian response to sewage than giving its machinery an impressive building.",
+      "abs_start_sec": 583.065,
+      "abs_end_sec": 590.438
+    },
+    {
+      "segment_id": "seg_09",
+      "text": "In eighteen sixty-six, London experienced another major cholera outbreak.",
+      "abs_start_sec": 591.6417,
+      "abs_end_sec": 596.5757
+    },
+    {
+      "segment_id": "seg_09",
+      "text": "The disease struck particularly hard in an area of East London that had not yet been connected to Bazalgette's new sewer system.",
+      "abs_start_sec": 597.0467,
+      "abs_end_sec": 604.8247
+    },
+    {
+      "segment_id": "seg_09",
+      "text": "The outbreak was associated with contaminated water.",
+      "abs_start_sec": 605.5217,
+      "abs_end_sec": 608.7717
+    },
+    {
+      "segment_id": "seg_09",
+      "text": "It provided further evidence supporting John Snow's understanding of how cholera spread.",
+      "abs_start_sec": 609.236,
+      "abs_end_sec": 614.994
+    },
+    {
+      "segment_id": "seg_09",
+      "text": "London would not experience another major cholera epidemic of that kind.",
+      "abs_start_sec": 615.691,
+      "abs_end_sec": 620.347
+    },
+    {
+      "segment_id": "seg_09",
+      "text": "The improvements in sanitation and water protection were transforming public health.",
+      "abs_start_sec": 621.043,
+      "abs_end_sec": 625.827
+    },
+    {
+      "segment_id": "seg_09",
+      "text": "The original sewer project was completed in eighteen seventy-five.",
+      "abs_start_sec": 626.2669,
+      "abs_end_sec": 630.1559
+    },
+    {
+      "segment_id": "seg_09",
+      "text": "There were still limitations.",
+      "abs_start_sec": 630.1789,
+      "abs_end_sec": 632.349
+    },
+    {
+      "segment_id": "seg_09",
+      "text": "The system carried sewage away from central London, but initially discharged untreated waste farther downstream.",
+      "abs_start_sec": 632.674,
+      "abs_end_sec": 639.431
+    },
+    {
+      "segment_id": "seg_09",
+      "text": "Subsequent generations would need to improve the treatment of that waste.",
+      "abs_start_sec": 640.243,
+      "abs_end_sec": 644.469
+    },
+    {
+      "segment_id": "seg_09",
+      "text": "Nevertheless, the engineering represented an extraordinary achievement.",
+      "abs_start_sec": 645.584,
+      "abs_end_sec": 649.717
+    },
+    {
+      "segment_id": "seg_09",
+      "text": "A city that had struggled to manage the consequences of its own growth now possessed infrastructure capable of serving it for generations.",
+      "abs_start_sec": 650.1881,
+      "abs_end_sec": 658.1991
+    },
+    {
+      "segment_id": "seg_09",
+      "text": "Much of that Victorian network remains part of London's sewer system today.",
+      "abs_start_sec": 658.8021,
+      "abs_end_sec": 664.3641
+    },
+    {
+      "segment_id": "seg_10",
+      "text": "Our illustrative London resident is now walking beside the Thames.",
+      "abs_start_sec": 665.475,
+      "abs_end_sec": 669.608
+    },
+    {
+      "segment_id": "seg_10",
+      "text": "The city has changed.",
+      "abs_start_sec": 670.0895,
+      "abs_end_sec": 671.2855
+    },
+    {
+      "segment_id": "seg_10",
+      "text": "The engineering beneath her feet will continue operating long after everyone in this scene has become an archival entry.",
+      "abs_start_sec": 671.6105,
+      "abs_end_sec": 678.5645
+    },
+    {
+      "segment_id": "seg_10",
+      "text": "Joseph Bazalgette and the thousands of people who constructed London's sewers helped transform the health and functioning of an enormous city.",
+      "abs_start_sec": 679.0695,
+      "abs_end_sec": 687.6495
+    },
+    {
+      "segment_id": "seg_10",
+      "text": "I find their achievement genuinely impressive.",
+      "abs_start_sec": 688.3465,
+      "abs_end_sec": 691.4575
+    },
+    {
+      "segment_id": "seg_10",
+      "text": "The circumstances required to authorize it are somewhat less impressive.",
+      "abs_start_sec": 692.1545,
+      "abs_end_sec": 696.0665
+    },
+    {
+      "segment_id": "seg_10",
+      "text": "There is something distinctly human about spending years discussing a problem, followed by eighteen days of extraordinary productivity once the problem becomes personally inconvenient.",
+      "abs_start_sec": 696.8795,
+      "abs_end_sec": 707.5485
+    },
+    {
+      "segment_id": "seg_10",
+      "text": "Our parliamentary gentleman has returned to work.",
+      "abs_start_sec": 708.6635,
+      "abs_end_sec": 711.3105
+    },
+    {
+      "segment_id": "seg_10",
+      "text": "He opens the window.",
+      "abs_start_sec": 712.2625,
+      "abs_end_sec": 713.2145
+    },
+    {
+      "segment_id": "seg_10",
+      "text": "For once, this is a reasonably good decision.",
+      "abs_start_sec": 713.7854,
+      "abs_end_sec": 716.6764
+    },
+    {
+      "segment_id": "seg_outro",
+      "text": "End of archive entry.",
+      "abs_start_sec": 718.1167,
+      "abs_end_sec": 719.8589
+    },
+    {
+      "segment_id": "seg_outro",
+      "text": "Humanity remains under observation.",
+      "abs_start_sec": 720.5559,
+      "abs_end_sec": 723.3069
+    }
+  ],
+  "subtitle_cue_count": 172,
+  "foley_cue_count": 38,
+  "shorts_audio": [
+    {
+      "episode_code": "EP003_S01",
+      "short_id": "short_01_parliament_notices",
+      "title": "London Smelled So Bad Parliament Finally Acted",
+      "wav_path": "episodes/ep003_great_stink/shorts/audio/short_01_parliament_notices_48k.wav",
+      "frame_count": 650,
+      "duration_sec": 27.08,
+      "hook_start_sec": 0.14,
+      "word_count": 57,
+      "billable_characters": 375,
+      "reused_from_cache": false,
+      "loudness": {
+        "integrated_lufs": -16.18,
+        "true_peak_dbtp": -3.34,
+        "lra": 3.7
+      },
+      "cues": [
+        {
+          "start": 0.14,
+          "end": 2.955,
+          "text": "London smelled so bad in eighteen"
+        },
+        {
+          "start": 2.975,
+          "end": 6.282,
+          "text": "fifty-eight that Parliament considered moving somewhere else."
+        },
+        {
+          "start": 6.78,
+          "end": 8.681,
+          "text": "The residents had been living"
+        },
+        {
+          "start": 8.701,
+          "end": 11.007,
+          "text": "beside the polluted Thames for years."
+        },
+        {
+          "start": 11.61,
+          "end": 14.188,
+          "text": "But the smell had now reached the government."
+        },
+        {
+          "start": 14.513,
+          "end": 17.052,
+          "text": "Legislation funding a new sewer system"
+        },
+        {
+          "start": 17.072,
+          "end": 19.632,
+          "text": "became law in just eighteen days."
+        },
+        {
+          "start": 20.538,
+          "end": 23.057,
+          "text": "Apparently, the ideal location for a"
+        },
+        {
+          "start": 23.077,
+          "end": 26.041,
+          "text": "public health crisis is immediately outside Parliament."
+        }
+      ],
+      "visuals_summary": "Immediate close-up of MP holding handkerchief -> low muddy Thames outside Westminster -> resident -> lime curtains -> 18-day calendar.",
+      "verified_claims": [
+        "S01",
+        "S02",
+        "S03",
+        "S07"
+      ]
+    },
+    {
+      "episode_code": "EP003_S02",
+      "short_id": "short_02_toilet_made_worse",
+      "title": "The Invention That Made London Smell Worse",
+      "wav_path": "episodes/ep003_great_stink/shorts/audio/short_02_toilet_made_worse_48k.wav",
+      "frame_count": 546,
+      "duration_sec": 22.75,
+      "hook_start_sec": 0.14,
+      "word_count": 47,
+      "billable_characters": 330,
+      "reused_from_cache": false,
+      "loudness": {
+        "integrated_lufs": -16.15,
+        "true_peak_dbtp": -3.45,
+        "lra": 5.2
+      },
+      "cues": [
+        {
+          "start": 0.14,
+          "end": 2.233,
+          "text": "The Victorians installed flushing toilets"
+        },
+        {
+          "start": 2.253,
+          "end": 4.366,
+          "text": "to make their homes cleaner."
+        },
+        {
+          "start": 4.97,
+          "end": 7.052,
+          "text": "Unfortunately, much of London's drainage system"
+        },
+        {
+          "start": 7.072,
+          "end": 9.173,
+          "text": "carried the waste into its rivers."
+        },
+        {
+          "start": 9.382,
+          "end": 10.984,
+          "text": "The bathroom became cleaner."
+        },
+        {
+          "start": 11.534,
+          "end": 13.194,
+          "text": "The city became dirtier."
+        },
+        {
+          "start": 13.635,
+          "end": 16.549,
+          "text": "The humans had successfully relocated the problem."
+        },
+        {
+          "start": 17.375,
+          "end": 19.509,
+          "text": "Several of them would eventually"
+        },
+        {
+          "start": 19.529,
+          "end": 21.683,
+          "text": "encounter it again outside Parliament."
+        }
+      ],
+      "visuals_summary": "Victorian gentleman flushes brass pull-chain -> drain cutaway to Thames -> match-cut to his horrified Westminster handkerchief reaction.",
+      "verified_claims": [
+        "S01",
+        "S02",
+        "S03"
+      ]
+    },
+    {
+      "episode_code": "EP003_S03",
+      "short_id": "short_03_open_or_close_window",
+      "title": "The Worst Summer to Work in Parliament",
+      "wav_path": "episodes/ep003_great_stink/shorts/audio/short_03_open_or_close_window_48k.wav",
+      "frame_count": 644,
+      "duration_sec": 26.83,
+      "hook_start_sec": 0.14,
+      "word_count": 54,
+      "billable_characters": 362,
+      "reused_from_cache": false,
+      "loudness": {
+        "integrated_lufs": -16.13,
+        "true_peak_dbtp": -2.73,
+        "lra": 4.3
+      },
+      "cues": [
+        {
+          "start": 0.14,
+          "end": 3.022,
+          "text": "During London's Great Stink, parliamentary curtains were"
+        },
+        {
+          "start": 3.042,
+          "end": 5.945,
+          "text": "treated with chemicals to reduce the smell."
+        },
+        {
+          "start": 6.456,
+          "end": 9.916,
+          "text": "Unfortunately, it was also an unusually hot summer."
+        },
+        {
+          "start": 10.357,
+          "end": 13.132,
+          "text": "Opening a window made the room unpleasant."
+        },
+        {
+          "start": 13.584,
+          "end": 17.008,
+          "text": "Closing it made the room unbearably hot."
+        },
+        {
+          "start": 17.821,
+          "end": 20.346,
+          "text": "Our parliamentary attendant has been given"
+        },
+        {
+          "start": 20.366,
+          "end": 23.335,
+          "text": "a choice between two remarkably unpopular solutions."
+        },
+        {
+          "start": 23.971,
+          "end": 25.724,
+          "text": "He is considering his career."
+        }
+      ],
+      "visuals_summary": "Attendant opens Gothic window -> MP recoils -> window closes -> MP fans himself -> deadpan close-up of attendant questioning his career.",
+      "verified_claims": [
+        "S01",
+        "S02"
+      ]
+    },
+    {
+      "episode_code": "EP003_S04",
+      "short_id": "short_04_eighteen_days",
+      "title": "What Finally Made Parliament Work Faster",
+      "wav_path": "episodes/ep003_great_stink/shorts/audio/short_04_eighteen_days_48k.wav",
+      "frame_count": 635,
+      "duration_sec": 26.46,
+      "hook_start_sec": 0.14,
+      "word_count": 55,
+      "billable_characters": 372,
+      "reused_from_cache": false,
+      "loudness": {
+        "integrated_lufs": -16.15,
+        "true_peak_dbtp": -3.54,
+        "lra": 4.9
+      },
+      "cues": [
+        {
+          "start": 0.14,
+          "end": 3.391,
+          "text": "London had struggled with sanitation problems for years."
+        },
+        {
+          "start": 3.88,
+          "end": 7.14,
+          "text": "Then, in eighteen fifty-eight, the Thames smelled so"
+        },
+        {
+          "start": 7.16,
+          "end": 10.44,
+          "text": "bad that Parliament could barely tolerate its surroundings."
+        },
+        {
+          "start": 11.554,
+          "end": 14.39,
+          "text": "A bill providing funding for a new"
+        },
+        {
+          "start": 14.41,
+          "end": 17.266,
+          "text": "sewer system became law in eighteen days."
+        },
+        {
+          "start": 18.303,
+          "end": 21.518,
+          "text": "A remarkable demonstration of administrative efficiency."
+        },
+        {
+          "start": 21.867,
+          "end": 23.42,
+          "text": "The location of the smell"
+        },
+        {
+          "start": 23.44,
+          "end": 25.327,
+          "text": "appears to have been particularly helpful."
+        }
+      ],
+      "visuals_summary": "Immediate MP handkerchief reaction -> tall stack of years of ignored reports -> rapid 18-day calendar -> stamped sewer bill.",
+      "verified_claims": [
+        "S01",
+        "S03",
+        "S07"
+      ]
+    },
+    {
+      "episode_code": "EP003_S05",
+      "short_id": "short_05_doctor_who_was_right",
+      "title": "The Doctor Who Challenged Victorian Medicine",
+      "wav_path": "episodes/ep003_great_stink/shorts/audio/short_05_doctor_who_was_right_48k.wav",
+      "frame_count": 712,
+      "duration_sec": 29.67,
+      "hook_start_sec": 0.14,
+      "word_count": 60,
+      "billable_characters": 424,
+      "reused_from_cache": false,
+      "loudness": {
+        "integrated_lufs": -16.13,
+        "true_peak_dbtp": -3.08,
+        "lra": 6.1
+      },
+      "cues": [
+        {
+          "start": 0.14,
+          "end": 1.911,
+          "text": "Many Victorians believed cholera"
+        },
+        {
+          "start": 1.931,
+          "end": 4.169,
+          "text": "was caused by foul air."
+        },
+        {
+          "start": 4.981,
+          "end": 7.394,
+          "text": "In eighteen fifty-four, a physician named"
+        },
+        {
+          "start": 7.414,
+          "end": 10.252,
+          "text": "John Snow investigated an outbreak in London."
+        },
+        {
+          "start": 10.693,
+          "end": 12.607,
+          "text": "He identified a connection to"
+        },
+        {
+          "start": 12.627,
+          "end": 14.56,
+          "text": "a contaminated public water pump."
+        },
+        {
+          "start": 14.852,
+          "end": 17.743,
+          "text": "His findings challenged the prevailing explanation."
+        },
+        {
+          "start": 18.175,
+          "end": 20.59,
+          "text": "The evidence was not immediately accepted."
+        },
+        {
+          "start": 21.287,
+          "end": 24.889,
+          "text": "It would take further outbreaks and investigations before"
+        },
+        {
+          "start": 24.909,
+          "end": 28.531,
+          "text": "the importance of contaminated water became widely understood."
+        }
+      ],
+      "visuals_summary": "1854 Broad Street water pump -> Dr. John Snow examining records -> Soho case map -> skeptical officials -> archival notebook.",
+      "verified_claims": [
+        "S02",
+        "S04",
+        "S07"
+      ]
+    },
+    {
+      "episode_code": "EP003_S06",
+      "short_id": "short_06_victorian_sewer_palace",
+      "title": "Why Victorian Sewers Had Such Fancy Buildings",
+      "wav_path": "episodes/ep003_great_stink/shorts/audio/short_06_victorian_sewer_palace_48k.wav",
+      "frame_count": 585,
+      "duration_sec": 24.38,
+      "hook_start_sec": 0.14,
+      "word_count": 44,
+      "billable_characters": 338,
+      "reused_from_cache": false,
+      "loudness": {
+        "integrated_lufs": -16.18,
+        "true_peak_dbtp": -3.61,
+        "lra": 5.0
+      },
+      "cues": [
+        {
+          "start": 0.14,
+          "end": 2.565,
+          "text": "The Victorians built enormous pumping"
+        },
+        {
+          "start": 2.585,
+          "end": 5.52,
+          "text": "stations to help transport London's sewage."
+        },
+        {
+          "start": 5.554,
+          "end": 8.376,
+          "text": "Some were given remarkably elaborate architecture."
+        },
+        {
+          "start": 8.784,
+          "end": 9.934,
+          "text": "Grand brickwork."
+        },
+        {
+          "start": 10.348,
+          "end": 11.439,
+          "text": "Ornate columns."
+        },
+        {
+          "start": 11.91,
+          "end": 13.246,
+          "text": "Impressive machinery."
+        },
+        {
+          "start": 13.571,
+          "end": 16.9,
+          "text": "The humans had constructed industrial monuments dedicated to"
+        },
+        {
+          "start": 16.92,
+          "end": 20.27,
+          "text": "moving material they generally preferred not to discuss."
+        },
+        {
+          "start": 21.161,
+          "end": 23.251,
+          "text": "I find this strangely admirable."
+        }
+      ],
+      "visuals_summary": "Immediate reveal of ornate Crossness-style Victorian pumping cathedral -> polychrome columns & beam engine -> small worker for scale.",
+      "verified_claims": [
+        "S03",
+        "S05",
+        "S06"
+      ]
+    },
+    {
+      "episode_code": "EP003_S07",
+      "short_id": "short_07_river_too_many_jobs",
+      "title": "London Gave the Thames Too Many Jobs",
+      "wav_path": "episodes/ep003_great_stink/shorts/audio/short_07_river_too_many_jobs_48k.wav",
+      "frame_count": 623,
+      "duration_sec": 25.96,
+      "hook_start_sec": 0.14,
+      "word_count": 51,
+      "billable_characters": 364,
+      "reused_from_cache": false,
+      "loudness": {
+        "integrated_lufs": -16.19,
+        "true_peak_dbtp": -3.7,
+        "lra": 5.0
+      },
+      "cues": [
+        {
+          "start": 0.14,
+          "end": 3.046,
+          "text": "Victorian London used the Thames for"
+        },
+        {
+          "start": 3.066,
+          "end": 6.479,
+          "text": "transportation, commerce, industry, and various domestic needs."
+        },
+        {
+          "start": 6.897,
+          "end": 8.513,
+          "text": "It also received enormous"
+        },
+        {
+          "start": 8.533,
+          "end": 10.577,
+          "text": "quantities of the city's waste."
+        },
+        {
+          "start": 11.181,
+          "end": 13.742,
+          "text": "By eighteen fifty-eight, prolonged hot"
+        },
+        {
+          "start": 13.762,
+          "end": 16.859,
+          "text": "weather made the resulting smell unbearable."
+        },
+        {
+          "start": 17.137,
+          "end": 18.845,
+          "text": "The river had been"
+        },
+        {
+          "start": 18.865,
+          "end": 21.025,
+          "text": "assigned rather too many responsibilities."
+        },
+        {
+          "start": 21.06,
+          "end": 22.769,
+          "text": "Unfortunately, it had no"
+        },
+        {
+          "start": 22.789,
+          "end": 24.949,
+          "text": "means of submitting a resignation."
+        }
+      ],
+      "visuals_summary": "Crowded Victorian Thames shipping -> factories & drains -> low-tide 1858 mudbanks -> satirical archival 'RESIGNATION UNAVAILABLE' ledger.",
+      "verified_claims": [
+        "S01",
+        "S03",
+        "S05"
+      ]
+    },
+    {
+      "episode_code": "EP003_S08",
+      "short_id": "short_08_engineer_fixed_london",
+      "title": "The Victorian Engineer London Still Depends On",
+      "wav_path": "episodes/ep003_great_stink/shorts/audio/short_08_engineer_fixed_london_48k.wav",
+      "frame_count": 623,
+      "duration_sec": 25.96,
+      "hook_start_sec": 0.14,
+      "word_count": 52,
+      "billable_characters": 378,
+      "reused_from_cache": false,
+      "loudness": {
+        "integrated_lufs": -16.15,
+        "true_peak_dbtp": -3.78,
+        "lra": 4.1
+      },
+      "cues": [
+        {
+          "start": 0.14,
+          "end": 3.099,
+          "text": "Joseph Bazalgette helped transform London by"
+        },
+        {
+          "start": 3.119,
+          "end": 6.595,
+          "text": "designing an enormous network of underground sewers."
+        },
+        {
+          "start": 6.976,
+          "end": 9.763,
+          "text": "Construction began in eighteen fifty-nine."
+        },
+        {
+          "start": 10.204,
+          "end": 13.454,
+          "text": "The original project was completed in eighteen seventy-five."
+        },
+        {
+          "start": 13.896,
+          "end": 15.428,
+          "text": "Much of that Victorian"
+        },
+        {
+          "start": 15.448,
+          "end": 17.39,
+          "text": "infrastructure remains in use today."
+        },
+        {
+          "start": 17.753,
+          "end": 20.597,
+          "text": "Humans are occasionally very good at solving problems."
+        },
+        {
+          "start": 21.492,
+          "end": 23.242,
+          "text": "Once they have finished"
+        },
+        {
+          "start": 23.262,
+          "end": 25.474,
+          "text": "establishing that the problems exist."
+        }
+      ],
+      "visuals_summary": "Lantern-lit brick sewer tunnel -> Bazalgette at drafting table -> bricklayers -> historical-to-modern tunnel endurance.",
+      "verified_claims": [
+        "S03",
+        "S05",
+        "S06",
+        "S07"
+      ]
+    }
+  ]
+}

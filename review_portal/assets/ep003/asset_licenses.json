@@ -1,0 +1,47 @@
+{
+  "episode_id": "ep003_great_stink",
+  "archive_entry": "003",
+  "audited_at": "2026-12-15T04:48:38.377937+00:00",
+  "third_party_copyrighted_archival_imagery_incorporated": false,
+  "additional_paid_services_used": false,
+  "additional_paid_cost_usd": 0.0,
+  "assets": [
+    {
+      "component": "Victorian London Characters, Props & 18 Multi-Plane Environments",
+      "source": "First-party procedural SVG/CairoSVG/Pillow artwork (`src/paper_archive/ep003_assets.py`, `ep003_scenes.py`)",
+      "license": "100% Original First-Party Work (Commercial YouTube Cleared)"
+    },
+    {
+      "component": "Narrator Voice Synthesis (`E6` — UBLHUGM5TXUP5zyPBpdS)",
+      "source": "ElevenLabs Creator Tier (`eleven_multilingual_v2`) + cached permanent channel intro/outro WAVs",
+      "license": "ElevenLabs Commercial Creator License (no extra paid service)"
+    },
+    {
+      "component": "Victorian Environmental Foley & Room Ambience",
+      "source": "First-party procedural 48 kHz NumPy synthesizers (`src/audio/foley.py`, `src/audio/ep003_foley.py`)",
+      "license": "100% Original First-Party Audio"
+    },
+    {
+      "component": "Typography (`IBM Plex Sans` & `IBM Plex Mono`)",
+      "source": "assets/fonts/IBMPlex*",
+      "license": "SIL Open Font License 1.1 (OFL-1.1)"
+    }
+  ],
+  "asset_index_summary": {
+    "index_path": "assets/asset_index.json",
+    "total_indexed_packs": 11,
+    "reused_packs_in_ep003": [
+      "BRAND_INTRO_E6_AUDIO",
+      "BRAND_OUTRO_E6_AUDIO",
+      "BRAND_DOSSIER_RIG",
+      "GENERIC_PAPER_TEXTURES",
+      "GENERIC_FOREGROUND_OVERLAYS",
+      "GENERIC_PROCEDURAL_FOLEY",
+      "IBM_PLEX_FONTS"
+    ],
+    "new_packs_in_ep003": [
+      "EP003_VICTORIAN_CHARACTER_RIG",
+      "EP003_VICTORIAN_LONDON_ENVIRONMENTS"
+    ]
+  }
+}

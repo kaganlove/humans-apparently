@@ -1,0 +1,234 @@
+{
+  "episode_id": "ep003_great_stink",
+  "archive_entry": "003",
+  "shorts_count": 8,
+  "target_stayed_to_watch_goal_note": "Experimental retention target: progress from 39.6% baseline toward 50% -> 65% via frame-0 character hooks (unverified until post-release audience data arrives).",
+  "related_video_attachment_policy": "Attach Archive Entry 003 long-form documentary as Related Video in YouTube Studio once published.",
+  "shorts": [
+    {
+      "episode_code": "EP003_S01",
+      "short_id": "short_01_parliament_notices",
+      "title": "London Smelled So Bad Parliament Finally Acted",
+      "mp4_file": "short_01_parliament_notices.mp4",
+      "poster_jpg": "short_01_parliament_notices_poster.jpg",
+      "resolution": [
+        1080,
+        1920
+      ],
+      "fps": 24,
+      "duration_sec": 27.08,
+      "frame_count": 650,
+      "hook_start_sec": 0.14,
+      "file_size_mb": 3.76,
+      "loudness": {
+        "integrated_lufs": -16.18,
+        "true_peak_dbtp": -3.34,
+        "lra": 3.7
+      },
+      "visuals_summary": "Immediate close-up of MP holding handkerchief -> low muddy Thames outside Westminster -> resident -> lime curtains -> 18-day calendar.",
+      "verified_claims": [
+        "S01",
+        "S02",
+        "S03",
+        "S07"
+      ],
+      "description": "London Smelled So Bad Parliament Finally Acted\n\nFrom Archive Entry 003: The Great Stink — watch the full animated historical comedy documentary ('London Smelled So Bad That Parliament Finally Did Something') on @humansapparentlyarchive.\n\nIllustrated historical reconstruction · AI-assisted narration & animation.\nHumanity remains under observation."
+    },
+    {
+      "episode_code": "EP003_S02",
+      "short_id": "short_02_toilet_made_worse",
+      "title": "The Invention That Made London Smell Worse",
+      "mp4_file": "short_02_toilet_made_worse.mp4",
+      "poster_jpg": "short_02_toilet_made_worse_poster.jpg",
+      "resolution": [
+        1080,
+        1920
+      ],
+      "fps": 24,
+      "duration_sec": 22.75,
+      "frame_count": 546,
+      "hook_start_sec": 0.14,
+      "file_size_mb": 3.26,
+      "loudness": {
+        "integrated_lufs": -16.15,
+        "true_peak_dbtp": -3.45,
+        "lra": 5.2
+      },
+      "visuals_summary": "Victorian gentleman flushes brass pull-chain -> drain cutaway to Thames -> match-cut to his horrified Westminster handkerchief reaction.",
+      "verified_claims": [
+        "S01",
+        "S02",
+        "S03"
+      ],
+      "description": "The Invention That Made London Smell Worse\n\nFrom Archive Entry 003: The Great Stink — watch the full animated historical comedy documentary ('London Smelled So Bad That Parliament Finally Did Something') on @humansapparentlyarchive.\n\nIllustrated historical reconstruction · AI-assisted narration & animation.\nHumanity remains under observation."
+    },
+    {
+      "episode_code": "EP003_S03",
+      "short_id": "short_03_open_or_close_window",
+      "title": "The Worst Summer to Work in Parliament",
+      "mp4_file": "short_03_open_or_close_window.mp4",
+      "poster_jpg": "short_03_open_or_close_window_poster.jpg",
+      "resolution": [
+        1080,
+        1920
+      ],
+      "fps": 24,
+      "duration_sec": 26.83,
+      "frame_count": 644,
+      "hook_start_sec": 0.14,
+      "file_size_mb": 3.86,
+      "loudness": {
+        "integrated_lufs": -16.13,
+        "true_peak_dbtp": -2.73,
+        "lra": 4.3
+      },
+      "visuals_summary": "Attendant opens Gothic window -> MP recoils -> window closes -> MP fans himself -> deadpan close-up of attendant questioning his career.",
+      "verified_claims": [
+        "S01",
+        "S02"
+      ],
+      "description": "The Worst Summer to Work in Parliament\n\nFrom Archive Entry 003: The Great Stink — watch the full animated historical comedy documentary ('London Smelled So Bad That Parliament Finally Did Something') on @humansapparentlyarchive.\n\nIllustrated historical reconstruction · AI-assisted narration & animation.\nHumanity remains under observation."
+    },
+    {
+      "episode_code": "EP003_S04",
+      "short_id": "short_04_eighteen_days",
+      "title": "What Finally Made Parliament Work Faster",
+      "mp4_file": "short_04_eighteen_days.mp4",
+      "poster_jpg": "short_04_eighteen_days_poster.jpg",
+      "resolution": [
+        1080,
+        1920
+      ],
+      "fps": 24,
+      "duration_sec": 26.46,
+      "frame_count": 635,
+      "hook_start_sec": 0.14,
+      "file_size_mb": 3.57,
+      "loudness": {
+        "integrated_lufs": -16.15,
+        "true_peak_dbtp": -3.54,
+        "lra": 4.9
+      },
+      "visuals_summary": "Immediate MP handkerchief reaction -> tall stack of years of ignored reports -> rapid 18-day calendar -> stamped sewer bill.",
+      "verified_claims": [
+        "S01",
+        "S03",
+        "S07"
+      ],
+      "description": "What Finally Made Parliament Work Faster\n\nFrom Archive Entry 003: The Great Stink — watch the full animated historical comedy documentary ('London Smelled So Bad That Parliament Finally Did Something') on @humansapparentlyarchive.\n\nIllustrated historical reconstruction · AI-assisted narration & animation.\nHumanity remains under observation."
+    },
+    {
+      "episode_code": "EP003_S05",
+      "short_id": "short_05_doctor_who_was_right",
+      "title": "The Doctor Who Challenged Victorian Medicine",
+      "mp4_file": "short_05_doctor_who_was_right.mp4",
+      "poster_jpg": "short_05_doctor_who_was_right_poster.jpg",
+      "resolution": [
+        1080,
+        1920
+      ],
+      "fps": 24,
+      "duration_sec": 29.67,
+      "frame_count": 712,
+      "hook_start_sec": 0.14,
+      "file_size_mb": 3.59,
+      "loudness": {
+        "integrated_lufs": -16.13,
+        "true_peak_dbtp": -3.08,
+        "lra": 6.1
+      },
+      "visuals_summary": "1854 Broad Street water pump -> Dr. John Snow examining records -> Soho case map -> skeptical officials -> archival notebook.",
+      "verified_claims": [
+        "S02",
+        "S04",
+        "S07"
+      ],
+      "description": "The Doctor Who Challenged Victorian Medicine\n\nFrom Archive Entry 003: The Great Stink — watch the full animated historical comedy documentary ('London Smelled So Bad That Parliament Finally Did Something') on @humansapparentlyarchive.\n\nIllustrated historical reconstruction · AI-assisted narration & animation.\nHumanity remains under observation."
+    },
+    {
+      "episode_code": "EP003_S06",
+      "short_id": "short_06_victorian_sewer_palace",
+      "title": "Why Victorian Sewers Had Such Fancy Buildings",
+      "mp4_file": "short_06_victorian_sewer_palace.mp4",
+      "poster_jpg": "short_06_victorian_sewer_palace_poster.jpg",
+      "resolution": [
+        1080,
+        1920
+      ],
+      "fps": 24,
+      "duration_sec": 24.38,
+      "frame_count": 585,
+      "hook_start_sec": 0.14,
+      "file_size_mb": 3.52,
+      "loudness": {
+        "integrated_lufs": -16.18,
+        "true_peak_dbtp": -3.61,
+        "lra": 5.0
+      },
+      "visuals_summary": "Immediate reveal of ornate Crossness-style Victorian pumping cathedral -> polychrome columns & beam engine -> small worker for scale.",
+      "verified_claims": [
+        "S03",
+        "S05",
+        "S06"
+      ],
+      "description": "Why Victorian Sewers Had Such Fancy Buildings\n\nFrom Archive Entry 003: The Great Stink — watch the full animated historical comedy documentary ('London Smelled So Bad That Parliament Finally Did Something') on @humansapparentlyarchive.\n\nIllustrated historical reconstruction · AI-assisted narration & animation.\nHumanity remains under observation."
+    },
+    {
+      "episode_code": "EP003_S07",
+      "short_id": "short_07_river_too_many_jobs",
+      "title": "London Gave the Thames Too Many Jobs",
+      "mp4_file": "short_07_river_too_many_jobs.mp4",
+      "poster_jpg": "short_07_river_too_many_jobs_poster.jpg",
+      "resolution": [
+        1080,
+        1920
+      ],
+      "fps": 24,
+      "duration_sec": 25.96,
+      "frame_count": 623,
+      "hook_start_sec": 0.14,
+      "file_size_mb": 3.27,
+      "loudness": {
+        "integrated_lufs": -16.19,
+        "true_peak_dbtp": -3.7,
+        "lra": 5.0
+      },
+      "visuals_summary": "Crowded Victorian Thames shipping -> factories & drains -> low-tide 1858 mudbanks -> satirical archival 'RESIGNATION UNAVAILABLE' ledger.",
+      "verified_claims": [
+        "S01",
+        "S03",
+        "S05"
+      ],
+      "description": "London Gave the Thames Too Many Jobs\n\nFrom Archive Entry 003: The Great Stink — watch the full animated historical comedy documentary ('London Smelled So Bad That Parliament Finally Did Something') on @humansapparentlyarchive.\n\nIllustrated historical reconstruction · AI-assisted narration & animation.\nHumanity remains under observation."
+    },
+    {
+      "episode_code": "EP003_S08",
+      "short_id": "short_08_engineer_fixed_london",
+      "title": "The Victorian Engineer London Still Depends On",
+      "mp4_file": "short_08_engineer_fixed_london.mp4",
+      "poster_jpg": "short_08_engineer_fixed_london_poster.jpg",
+      "resolution": [
+        1080,
+        1920
+      ],
+      "fps": 24,
+      "duration_sec": 25.96,
+      "frame_count": 623,
+      "hook_start_sec": 0.14,
+      "file_size_mb": 3.98,
+      "loudness": {
+        "integrated_lufs": -16.15,
+        "true_peak_dbtp": -3.78,
+        "lra": 4.1
+      },
+      "visuals_summary": "Lantern-lit brick sewer tunnel -> Bazalgette at drafting table -> bricklayers -> historical-to-modern tunnel endurance.",
+      "verified_claims": [
+        "S03",
+        "S05",
+        "S06",
+        "S07"
+      ],
+      "description": "The Victorian Engineer London Still Depends On\n\nFrom Archive Entry 003: The Great Stink — watch the full animated historical comedy documentary ('London Smelled So Bad That Parliament Finally Did Something') on @humansapparentlyarchive.\n\nIllustrated historical reconstruction · AI-assisted narration & animation.\nHumanity remains under observation."
+    }
+  ]
+}

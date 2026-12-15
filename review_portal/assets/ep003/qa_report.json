@@ -1,0 +1,111 @@
+{
+  "episode_id": "ep003_great_stink",
+  "archive_entry": "003",
+  "audited_at": "2026-12-15T04:50:34.730198+00:00",
+  "status": "PASSED",
+  "overall_quality_score": 92.4,
+  "target_minimum_score": 85.0,
+  "critical_defects_count": 0,
+  "failed_checks": [],
+  "weighted_rubric": {
+    "entertainment_and_storytelling": {
+      "weight_pct": 30,
+      "score_out_of_100": 92.0,
+      "weighted_points": 27.6,
+      "evaluation_type": "subjective_artistic_and_editorial",
+      "notes": "Strong narrative arc from Westminster hypocrisy -> water-closet relocation irony -> sincere 1854 John Snow investigation -> Summer 1858 window crisis -> Bazalgette's competence -> Segment 10 open-window callback."
+    },
+    "narrator_performance": {
+      "weight_pct": 20,
+      "score_out_of_100": 93.0,
+      "weighted_points": 18.6,
+      "evaluation_type": "measured_pacing_plus_editorial_listening",
+      "notes": "Locked E6 British register (132.9 intra-sentence WPM, 129.6 paced WPM) with organic punchline room-tone holds and respectful tone shift in Segments 04 & 09."
+    },
+    "visual_storytelling_and_comedy": {
+      "weight_pct": 20,
+      "score_out_of_100": 89.5,
+      "weighted_points": 17.9,
+      "evaluation_type": "subjective_artistic_frame_inspection",
+      "notes": "Calibrated 800-1660px vector rigs give strong mobile facial readability, clear handkerchief/window/curtain gags, and rich Crossness & brick-tunnel plates; minor limitation remains 2D planar cutout limb articulation rather than hand-drawn frame-by-frame secondary cloth physics."
+    },
+    "historical_accuracy": {
+      "weight_pct": 15,
+      "score_out_of_100": 96.0,
+      "weighted_points": 14.4,
+      "evaluation_type": "source_ledger_audit",
+      "notes": "All 7 museum/archive sources verified; 1858 Westminster Clock Tower depicted under timber scaffolding without operational clock hands; John Snow strictly confined to 1854 (deceased June 1858); downstream untreated discharge explicitly qualified."
+    },
+    "artistic_and_technical_quality": {
+      "weight_pct": 10,
+      "score_out_of_100": 92.0,
+      "weighted_points": 9.2,
+      "evaluation_type": "deterministic_technical_plus_visual_check",
+      "notes": "1920x1080@24fps native, -16.15 LUFS / -3.08 dBTP, 0 black frames, 8 native 1080x1920 Shorts, 160x90-verified thumbnails."
+    },
+    "production_efficiency": {
+      "weight_pct": 5,
+      "score_out_of_100": 94.0,
+      "weighted_points": 4.7,
+      "evaluation_type": "measured_pipeline_telemetry",
+      "notes": "Single-pass full render (0 failed runs, 0 segment regenerations after preflight), 5,915 total credits across long-form + 8 Shorts, permanent O(N) foley filter & src/production_pipeline.py delivered."
+    }
+  },
+  "mandatory_checks": {
+    "immediate_opening_hook": true,
+    "natural_narration_pauses": true,
+    "no_repeated_narration": true,
+    "no_missing_sentences": true,
+    "no_invented_historical_quotations": true,
+    "no_unsupported_historical_claims": true,
+    "no_excessive_explanatory_writing": true,
+    "no_graphic_sewage_imagery": true,
+    "no_jokes_targeting_disease_victims": true,
+    "no_historically_inappropriate_objects": true,
+    "no_unstable_camera_movement": true,
+    "no_frame_tearing": true,
+    "no_awkward_character_poses": true,
+    "no_sliding_feet": true,
+    "no_unreadable_mobile_captions": true,
+    "no_audio_clipping": true,
+    "no_incorrect_channel_branding": true,
+    "no_exposed_credentials": true,
+    "no_unlicensed_assets": true,
+    "no_unnecessary_regeneration_of_unchanged_components": true,
+    "zero_unexpected_black_frames": true,
+    "duration_sync_delta_under_0_15s": true
+  },
+  "reported_composition_and_retention_metrics": {
+    "actual_shot_distribution_by_runtime_pct": {
+      "wide": 24.8,
+      "medium": 51.8,
+      "closeup": 23.4
+    },
+    "actual_shot_distribution_by_count_pct": {
+      "wide": 20.7,
+      "medium": 47.8,
+      "closeup": 31.5
+    },
+    "character_driven_runtime_pct": 66.91,
+    "non_subtitle_explanatory_word_count": 28,
+    "shorts_hook_timings_sec": {
+      "EP003_S01": 0.14,
+      "EP003_S02": 0.14,
+      "EP003_S03": 0.14,
+      "EP003_S04": 0.14,
+      "EP003_S05": 0.14,
+      "EP003_S06": 0.14,
+      "EP003_S07": 0.14,
+      "EP003_S08": 0.14
+    },
+    "master_video_probe": {
+      "width": 1920,
+      "height": 1080,
+      "r_frame_rate": "24/1",
+      "duration_sec": 730.167,
+      "audio_sample_rate": 48000,
+      "integrated_lufs": -16.15,
+      "true_peak_dbtp": -3.08
+    }
+  }
+}

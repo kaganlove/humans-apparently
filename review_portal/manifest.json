@@ -2,23 +2,10 @@
   "channel": "Humans, Apparently",
   "handle": "@humansapparentlyarchive",
   "channel_id": "UCuqaAujB-Rg-5e9X5BhfEGQ",
-  "latest_revision": "ep002_v2",
-  "latest_page": "ep002_v2.html",
+  "latest_revision": "ep003_v1",
+  "latest_page": "ep003.html",
   "archive_entry_001_public_url": "https://youtu.be/5J8mSKvTwhs",
-  "archive_entry_002_status": "STAGED_AWAITING_FINAL_USER_PUBLICATION_APPROVAL",
-  "archive_entry_002_qa_score": 91.4,
-  "preserved_pages": [
-    "ep002_v2.html",
-    "ep002.html",
-    "shorts.html",
-    "launch.html",
-    "v7_3.html",
-    "v7_2.html",
-    "v7_1.html",
-    "v7.html",
-    "v6_1.html",
-    "v6.html",
-    "v5.html",
-    "v4.html"
-  ]
+  "archive_entry_002_public_url": "https://youtu.be/Gh5O9cocH_8",
+  "archive_entry_003_status": "STAGED_AWAITING_FINAL_USER_PUBLICATION_APPROVAL",
+  "updated_at": "2026-12-15T04:50:52.332152+00:00"
 }

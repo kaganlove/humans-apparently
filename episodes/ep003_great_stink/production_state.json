@@ -1,0 +1,53 @@
+{
+  "current_episode": "ep003_great_stink",
+  "current_stage": "awaiting_owner_publication_approval",
+  "completed_stages": [
+    "stage_a_preflight",
+    "stage_b_narration_and_timeline",
+    "stage_c_visual_preflight_and_scenes",
+    "stage_d_master_render_and_assembly",
+    "stage_e_shorts_and_thumbnails",
+    "stage_f_quality_assurance",
+    "stage_g_efficiency_retrospective",
+    "stage_h_review_portal"
+  ],
+  "pending_stages": [],
+  "canonical_script_hash": "5c13fb9737233d799189a125245f15cc410fc69c5bbe419e3dbaa56bb1301b09",
+  "audio_cache_status": {
+    "status": "completed",
+    "duration_mmss": "12:10",
+    "credits_consumed": 0.0,
+    "credits_remaining": 105828,
+    "narration_loudness": {
+      "integrated_lufs": -16.15,
+      "true_peak_dbtp": -3.09,
+      "lra": 3.9
+    },
+    "mix_loudness": {
+      "integrated_lufs": -16.15,
+      "true_peak_dbtp": -3.08,
+      "lra": 3.9
+    }
+  },
+  "asset_manifest_status": {
+    "status": "validated",
+    "indexed_packs": 11,
+    "reused_packs": 7,
+    "preflight_grid": "episodes/ep003_great_stink/renders/preflight/preflight_9panel_grid.jpg"
+  },
+  "scene_render_status": {
+    "status": "completed",
+    "render_wall_sec": 1821.664,
+    "reused_segments": 10,
+    "rendered_segments": 2,
+    "master_mp4_size_mb": 120.76
+  },
+  "qa_status": {
+    "status": "PASSED",
+    "overall_score": 92.4,
+    "critical_defects": 0
+  },
+  "current_blockers": [],
+  "next_executable_action": "Await user approval before running tools/publish_and_sync_queue.py",
+  "updated_at": "2026-12-15T04:50:52.426114+00:00"
+}

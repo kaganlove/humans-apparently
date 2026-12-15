@@ -1,0 +1,161 @@
+{
+  "episode_id": "ep003_great_stink",
+  "archive_entry": "003",
+  "voice_id": "UBLHUGM5TXUP5zyPBpdS",
+  "voice_settings": {
+    "stability": 0.38,
+    "similarity_boost": 0.85,
+    "style": 0.24,
+    "use_speaker_boost": true,
+    "speed": 1.0
+  },
+  "canonical_script_sha256": "5c13fb9737233d799189a125245f15cc410fc69c5bbe419e3dbaa56bb1301b09",
+  "credits_before": 105828,
+  "credits_consumed": 0.0,
+  "credits_remaining": 105828,
+  "cached_intro_outro_reused_at_zero_credits": true,
+  "segments": [
+    {
+      "segment_id": "seg_01_cold",
+      "word_count": 112,
+      "billed_characters": 781,
+      "reused_from_cache": false,
+      "duration_sec": 52.0
+    },
+    {
+      "segment_id": "seg_intro",
+      "word_count": 19,
+      "billed_characters": 37,
+      "reused_from_cache": false,
+      "duration_sec": 13.958
+    },
+    {
+      "segment_id": "seg_02",
+      "word_count": 175,
+      "billed_characters": 1225,
+      "reused_from_cache": false,
+      "duration_sec": 80.542
+    },
+    {
+      "segment_id": "seg_03",
+      "word_count": 151,
+      "billed_characters": 1066,
+      "reused_from_cache": false,
+      "duration_sec": 69.917
+    },
+    {
+      "segment_id": "seg_04",
+      "word_count": 179,
+      "billed_characters": 1213,
+      "reused_from_cache": false,
+      "duration_sec": 83.75
+    },
+    {
+      "segment_id": "seg_05",
+      "word_count": 148,
+      "billed_characters": 977,
+      "reused_from_cache": false,
+      "duration_sec": 68.125
+    },
+    {
+      "segment_id": "seg_06",
+      "word_count": 143,
+      "billed_characters": 999,
+      "reused_from_cache": false,
+      "duration_sec": 67.292
+    },
+    {
+      "segment_id": "seg_07",
+      "word_count": 176,
+      "billed_characters": 1258,
+      "reused_from_cache": false,
+      "duration_sec": 82.417
+    },
+    {
+      "segment_id": "seg_08",
+      "word_count": 158,
+      "billed_characters": 1094,
+      "reused_from_cache": false,
+      "duration_sec": 73.542
+    },
+    {
+      "segment_id": "seg_09",
+      "word_count": 152,
+      "billed_characters": 1073,
+      "reused_from_cache": false,
+      "duration_sec": 73.833
+    },
+    {
+      "segment_id": "seg_10",
+      "word_count": 113,
+      "billed_characters": 774,
+      "reused_from_cache": false,
+      "duration_sec": 52.292
+    },
+    {
+      "segment_id": "seg_outro",
+      "word_count": 8,
+      "billed_characters": 0,
+      "reused_from_cache": true,
+      "duration_sec": 12.5
+    }
+  ],
+  "shorts": [
+    {
+      "episode_code": "EP003_S01",
+      "short_id": "short_01_parliament_notices",
+      "duration_sec": 27.08,
+      "billable_characters": 375,
+      "reused_from_cache": false
+    },
+    {
+      "episode_code": "EP003_S02",
+      "short_id": "short_02_toilet_made_worse",
+      "duration_sec": 22.75,
+      "billable_characters": 330,
+      "reused_from_cache": false
+    },
+    {
+      "episode_code": "EP003_S03",
+      "short_id": "short_03_open_or_close_window",
+      "duration_sec": 26.83,
+      "billable_characters": 362,
+      "reused_from_cache": false
+    },
+    {
+      "episode_code": "EP003_S04",
+      "short_id": "short_04_eighteen_days",
+      "duration_sec": 26.46,
+      "billable_characters": 372,
+      "reused_from_cache": false
+    },
+    {
+      "episode_code": "EP003_S05",
+      "short_id": "short_05_doctor_who_was_right",
+      "duration_sec": 29.67,
+      "billable_characters": 424,
+      "reused_from_cache": false
+    },
+    {
+      "episode_code": "EP003_S06",
+      "short_id": "short_06_victorian_sewer_palace",
+      "duration_sec": 24.38,
+      "billable_characters": 338,
+      "reused_from_cache": false
+    },
+    {
+      "episode_code": "EP003_S07",
+      "short_id": "short_07_river_too_many_jobs",
+      "duration_sec": 25.96,
+      "billable_characters": 364,
+      "reused_from_cache": false
+    },
+    {
+      "episode_code": "EP003_S08",
+      "short_id": "short_08_engineer_fixed_london",
+      "duration_sec": 25.96,
+      "billable_characters": 378,
+      "reused_from_cache": false
+    }
+  ]
+}

@@ -1,0 +1,80 @@
+{
+  "episode_id": "ep003_great_stink",
+  "archive_entry": "003",
+  "verified_at": "2026-12-15T03:50:07.650343+00:00",
+  "status": "PASSED_ZERO_FACTUAL_CORRECTIONS_REQUIRED",
+  "script_modifications_made": 0,
+  "sources_count": 7,
+  "historical_safeguards_enforced": {
+    "fictional_composites_explicitly_framed": true,
+    "zero_fabricated_historical_quotations": true,
+    "john_snow_dated_1854_and_deceased_june_1858_absent_from_sewer_construction": true,
+    "cholera_waterborne_vs_miasma_accurately_distinguished": true,
+    "sewer_system_not_claimed_sole_eliminator_of_cholera": true,
+    "untreated_downstream_discharge_limitation_explicitly_stated": true,
+    "eighteen_days_strictly_legislative_not_construction_duration": true,
+    "westminster_clock_tower_depicted_incomplete_in_summer_1858": true,
+    "no_graphic_sewage_or_ridicule_of_disease_victims": true
+  },
+  "claim_audit": [
+    {
+      "claim": "London population > 2.5 million by mid-19th century",
+      "sources": [
+        "S01"
+      ],
+      "verified": true
+    },
+    {
+      "claim": "Water closets increased sewage discharge into rivers via existing drains",
+      "sources": [
+        "S01",
+        "S02",
+        "S03"
+      ],
+      "verified": true
+    },
+    {
+      "claim": "John Snow investigated Soho outbreak in 1854 (Broad Street pump) and died June 1858",
+      "sources": [
+        "S04",
+        "S07"
+      ],
+      "verified": true
+    },
+    {
+      "claim": "Summer 1858 heat & low Thames exposed riverbanks; Commons curtains treated with chloride of lime",
+      "sources": [
+        "S01",
+        "S02"
+      ],
+      "verified": true
+    },
+    {
+      "claim": "Disraeli-backed enabling bill became law in 18 days",
+      "sources": [
+        "S01",
+        "S03",
+        "S07"
+      ],
+      "verified": true
+    },
+    {
+      "claim": "Joseph Bazalgette intercepting sewers began 1859, embankments & ornate pumping stations built",
+      "sources": [
+        "S03",
+        "S05",
+        "S06",
+        "S07"
+      ],
+      "verified": true
+    },
+    {
+      "claim": "1866 East London cholera outbreak hit area not yet connected to Bazalgette's system; original project completed 1875",
+      "sources": [
+        "S04",
+        "S07"
+      ],
+      "verified": true
+    }
+  ]
+}

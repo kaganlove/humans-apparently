@@ -1,0 +1,64 @@
+{
+  "episode_id": "ep003_great_stink",
+  "archive_entry": "003",
+  "revision": "v1_cinematic_storybook_default",
+  "measured_at": "2026-12-15T04:48:38.379353+00:00",
+  "episode_runtime_sec": 730.1667,
+  "episode_runtime_mmss": "12:10",
+  "episode_runtime_minutes": 12.17,
+  "total_frames_1080p24": 17524,
+  "shorts_produced": 8,
+  "shorts_total_frames_1080x1920": 5018,
+  "shorts_total_duration_sec": 209.09,
+  "shot_scale_distribution": {
+    "narrative_shot_count": 92,
+    "total_shot_count_including_branding": 96,
+    "counts": {
+      "wide": 19,
+      "medium": 44,
+      "closeup": 29
+    },
+    "by_shot_count_pct": {
+      "wide": 20.7,
+      "medium": 47.8,
+      "closeup": 31.5
+    },
+    "by_runtime_duration_pct": {
+      "wide": 24.8,
+      "medium": 51.8,
+      "closeup": 23.4
+    },
+    "targets_pct": {
+      "wide": 25.0,
+      "medium": 45.0,
+      "closeup": 30.0
+    }
+  },
+  "character_driven_storytelling_pct": 66.91,
+  "non_subtitle_explanatory_word_count": 28,
+  "measured_stage_timings_sec": {
+    "stage_a_preflight_sec": 0.239,
+    "stage_b_e6_synthesis_pacing_and_foley_sec": 438.527,
+    "stage_d_1080p24_master_render_sec": 1821.664,
+    "stage_d_mux_review_storyboard_contact_sec": 391.745,
+    "stage_e_8_vertical_shorts_and_3_thumbnails_sec": 263.89,
+    "total_unattended_compute_sec": 2477.3,
+    "total_unattended_compute_minutes": 41.29
+  },
+  "hardware_and_render_telemetry": {
+    "host": "Ubuntu 24.04 Cloud VM (2 vCPU cores, 0 discrete GPU, sequential `-threads 1` nice-10)",
+    "effective_render_fps_1080p24": 9.62,
+    "avg_sec_per_frame_1080p24": 0.104,
+    "peak_rss_mb": 1953.5,
+    "master_mp4_size_mb": 120.76,
+    "review_mp4_size_mb": 22.1
+  },
+  "elevenlabs_and_cost_accounting": {
+    "credits_before_ep003": 111743,
+    "credits_consumed_ep003_main_and_8_shorts": 5915,
+    "credits_remaining_after_ep003": 105828,
+    "permanent_intro_outro_reused_at_zero_credits": true,
+    "second_pass_timeline_rebuild_credits": 0,
+    "additional_paid_services_usd": 0.0
+  }
+}

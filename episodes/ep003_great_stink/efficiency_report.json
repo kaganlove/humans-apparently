@@ -1,0 +1,91 @@
+{
+  "episode_id": "ep003_great_stink",
+  "archive_entry": "003",
+  "generated_at": "2026-12-15T04:48:38.379967+00:00",
+  "baseline_declaration": "Archive Entry 003 establishes the formal normalized efficiency baseline under the Part 3 Permanent Token Efficiency System.",
+  "metric_classification": {
+    "measured_metrics": {
+      "elevenlabs_credits_consumed": 5915,
+      "elevenlabs_credits_remaining": 105828,
+      "narration_rebuild_cache_hit_rate_pct": 100.0,
+      "permanent_branding_audio_reuse_pct": 100.0,
+      "asset_pack_reuse_rate_pct": 77.8,
+      "reused_asset_packs_count": 7,
+      "new_period_asset_packs_count": 2,
+      "regenerated_full_video_segments_after_master_render": 0,
+      "failed_full_render_attempts": 0,
+      "preflight_caught_issues_before_render": 3,
+      "unattended_render_minutes": 41.29,
+      "human_intervention_minutes": 0.0
+    },
+    "normalized_metrics_ep003": {
+      "finished_documentary_minutes": 12.17,
+      "promotional_shorts_count": 8,
+      "new_asset_packs": 2,
+      "completed_full_scene_revisions": 1,
+      "elevenlabs_credits_per_finished_doc_minute": 486.0,
+      "unattended_render_min_per_finished_doc_minute": 2.49
+    },
+    "unavailable_platform_metrics": {
+      "input_tokens": "UNAVAILABLE (not exposed inside VM environment variables, procfs, or local runtime logs)",
+      "output_tokens": "UNAVAILABLE (not exposed inside VM environment)",
+      "cached_tokens": "UNAVAILABLE (not exposed inside VM environment)",
+      "weekly_allowance_consumed": "UNAVAILABLE (not programmatically accessible from VM)",
+      "observable_agent_proxies": {
+        "single_pass_first_time_v2_standard": true,
+        "full_episode_rerenders_required": 0,
+        "rpc_timeout_crashes": 0,
+        "preflight_iterations_before_full_render": 2
+      }
+    },
+    "estimated_future_savings": {
+      "note": "Clearly identified as engineering estimates, not guaranteed token savings claims.",
+      "foley_cumsum_filter_speedup": "Estimated ~3.5-4.0 minutes of CPU saved per future 10-12 min episode audio mix (>100x filter speedup via O(N) np.cumsum in src/audio/foley.py).",
+      "shared_production_pipeline_reuse": "Estimated ~25-35% reduction in per-episode script/orchestration authoring tokens across Episodes 004-006 by importing src/production_pipeline.py & skills directly.",
+      "segment_hash_checkpointing": "Estimated ~85-90% render time saved during any single-segment visual revision (re-renders 1 of 12 segments instead of all 12)."
+    }
+  },
+  "cross_episode_comparison": [
+    {
+      "episode": "EP001 (Derinkuyu — V1..V7.3 Prototype + Final)",
+      "finished_minutes": 10.72,
+      "shorts_produced": 6,
+      "full_render_passes": "Multiple prototype & look-dev passes (locked permanent V7.3 baseline)",
+      "elevenlabs_credits": "Look-dev + auditions + V7.3 master (~9,400 cumulative pre-Ep002)",
+      "rpc_or_worker_failures": 0,
+      "notes": "One-time channel R&D, voice auditions, and Paper Archive style lock."
+    },
+    {
+      "episode": "EP002 (Great Emu War — V1 + V2 Cinematic Pass)",
+      "finished_minutes": 10.5,
+      "shorts_produced": 8,
+      "full_render_passes": 2,
+      "elevenlabs_credits": "V1 + 3,939 incremental V2 credits (~9,850 cumulative)",
+      "credits_per_doc_minute": 938.1,
+      "render_min_per_doc_minute": 2.23,
+      "rpc_or_worker_failures": 2,
+      "notes": "Required full V2 composition pass after V1 distant-character review; 2-worker CPU saturation caused 2 interrupted renders."
+    },
+    {
+      "episode": "EP003 (The Great Stink — Single-Pass V2 Default + Efficiency System)",
+      "finished_minutes": 12.17,
+      "shorts_produced": 8,
+      "full_render_passes": 1,
+      "elevenlabs_credits": 5915,
+      "credits_per_doc_minute": 486.0,
+      "render_min_per_doc_minute": 2.49,
+      "rpc_or_worker_failures": 0,
+      "notes": "Inherited V2 composition on pass 1; 9-panel Stage C preflight caught scale calibration in 15s; 0 full rerenders; 0 RPC timeouts (`nice -n 10`, `-threads 1`)."
+    }
+  ],
+  "permanent_improvements_implemented": [
+    "Extracted deterministic `src/production_pipeline.py` (script 5-gram/duplicate preflight, cache-aware credit estimator, sentence-window shot aligner, pre-render manifest validator, content-hashed segment checkpoints, and `production_state.json`).",
+    "Upgraded `src/audio/foley.py` `_moving_avg` from `O(N*K)` spatial convolution to `O(N)` `np.cumsum` sliding window (>100x faster 48 kHz ambience beds).",
+    "Created machine-readable `assets/asset_index.json` (`src/assets/asset_index.py`), concise `<800`-word `AGENTS.md`, `.agent/rules/production-standards.md`, and registered Antigravity skills (`episode-production`, `shorts-production`, `production-qa`)."
+  ],
+  "remaining_inefficiencies": [
+    "Human character costume variations (`ep002_assets.py` vs `ep003_assets.py`) still duplicate ~180 lines of limb/head SVG scaffolding around period garments.",
+    "Single-core CairoSVG frame rasterization (~10.5 fps on 2-vCPU cloud VM) accounts for ~26 minutes of unattended wall clock per 12-minute episode."
+  ],
+  "next_recommended_improvement": "Factor shared adult-editorial human head/limb kinematics into `src/paper_archive/human_rig_v2.py` so Episode 004+ supplies only a compact ~40-line era wardrobe dictionary."
+}

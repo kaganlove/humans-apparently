@@ -159,6 +159,49 @@ def build_foreground_frame_overlay(
         </svg>"""
         return apply_paper_stock_grain(svg_to_rgba(svg, width, height), strength=10.0, seed=905)
 
+    if kind == "gothic_window_frame":
+        svg = f"""<svg xmlns="http://www.w3.org/2000/svg" width="{width}" height="{height}" viewBox="0 0 {width} {height}">
+          <!-- Foreground Westminster stone mullion & treated olive curtain edges -->
+          <rect x="0" y="0" width="96" height="{height}" fill="#4A463E" stroke="{ink}" stroke-width="3.6"/>
+          <path d="M 96 0 C 122 240, 82 520, 114 {height} L 54 {height} L 54 0 Z" fill="#63694F" stroke="{ink}" stroke-width="3.2"/>
+          <path d="M {width-96} 0 C {width-122} 250, {width-82} 530, {width-114} {height} L {width} {height} L {width} 0 Z" fill="#63694F" stroke="{ink}" stroke-width="3.2"/>
+          <rect x="0" y="{height-54}" width="{width}" height="58" fill="#595348" stroke="{ink}" stroke-width="3.4"/>
+        </svg>"""
+        return apply_paper_stock_grain(svg_to_rgba(svg, width, height), strength=9.5, seed=907)
+
+    if kind == "thames_stone_parapet":
+        svg = f"""<svg xmlns="http://www.w3.org/2000/svg" width="{width}" height="{height}" viewBox="0 0 {width} {height}">
+          <!-- Foreground weathered riverside stone parapet corner & mooring bollard -->
+          <rect x="-12" y="{height-92}" width="440" height="104" rx="4" fill="#6D675B" stroke="{ink}" stroke-width="3.6"/>
+          <rect x="-12" y="{height-110}" width="452" height="22" rx="3" fill="#857E70" stroke="{ink}" stroke-width="3.0"/>
+          <path d="M 118 {height-110} L 126 {height-168} Q 152 {height-184}, 178 {height-168} L 186 {height-110} Z" fill="#343431" stroke="{ink}" stroke-width="3.2"/>
+          <ellipse cx="{width-110}" cy="{height-18}" rx="135" ry="42" fill="#464B3B" stroke="{ink}" stroke-width="2.6"/>
+        </svg>"""
+        return apply_paper_stock_grain(svg_to_rgba(svg, width, height), strength=9.5, seed=908)
+
+    if kind == "sewer_brick_arch":
+        svg = f"""<svg xmlns="http://www.w3.org/2000/svg" width="{width}" height="{height}" viewBox="0 0 {width} {height}">
+          <!-- Foreground dark Victorian brick tunnel ring framing upper corners -->
+          <path d="M 0 0 L 390 0 Q 155 115, 78 395 L 0 395 Z" fill="#5C392B" stroke="{ink}" stroke-width="3.8"/>
+          <path d="M {width} 0 L {width-390} 0 Q {width-155} 115, {width-78} 395 L {width} 395 Z" fill="#5C392B" stroke="{ink}" stroke-width="3.8"/>
+          <line x1="88" y1="0" x2="36" y2="215" stroke="{ink}" stroke-width="2.4" stroke-opacity="0.55"/>
+          <line x1="{width-88}" y1="0" x2="{width-36}" y2="215" stroke="{ink}" stroke-width="2.4" stroke-opacity="0.55"/>
+        </svg>"""
+        return apply_paper_stock_grain(svg_to_rgba(svg, width, height), strength=10.0, seed=909)
+
+    if kind == "victorian_lamp_railing":
+        svg = f"""<svg xmlns="http://www.w3.org/2000/svg" width="{width}" height="{height}" viewBox="0 0 {width} {height}">
+          <!-- Foreground cast-iron Victorian street lamp post left & iron railing finials bottom-right -->
+          <rect x="46" y="185" width="26" height="{height-175}" fill="#2C2E2D" stroke="{ink}" stroke-width="3.2"/>
+          <polygon points="30,185 88,185 78,96 40,96" fill="#D5AC69" fill-opacity="0.45" stroke="{ink}" stroke-width="3.2"/>
+          <polygon points="24,96 94,96 59,62" fill="#2C2E2D" stroke="{ink}" stroke-width="3.0"/>
+          <rect x="{width-310}" y="{height-124}" width="320" height="10" fill="#2C2E2D" stroke="{ink}" stroke-width="2.4"/>
+          <rect x="{width-270}" y="{height-150}" width="10" height="160" fill="#2C2E2D" stroke="{ink}" stroke-width="2.2"/>
+          <rect x="{width-190}" y="{height-150}" width="10" height="160" fill="#2C2E2D" stroke="{ink}" stroke-width="2.2"/>
+          <rect x="{width-110}" y="{height-150}" width="10" height="160" fill="#2C2E2D" stroke="{ink}" stroke-width="2.2"/>
+        </svg>"""
+        return apply_paper_stock_grain(svg_to_rgba(svg, width, height), strength=9.5, seed=910)
+
     # Default: scrub_tussocks
     svg = f"""<svg xmlns="http://www.w3.org/2000/svg" width="{width}" height="{height}" viewBox="0 0 {width} {height}">
       <g fill="#5D5A3E" stroke="{ink}" stroke-width="2.4">
@@ -169,6 +212,7 @@ def build_foreground_frame_overlay(
       </g>
     </svg>"""
     return apply_paper_stock_grain(svg_to_rgba(svg, width, height), strength=9.0, seed=906)
+
 
 
 def compute_shot_scale_distribution(shots: List[Dict[str, Any]]) -> Dict[str, Any]:

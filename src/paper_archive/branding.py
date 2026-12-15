@@ -112,6 +112,33 @@ def _build_specimen_cards(artifact_id: str) -> Tuple[Image.Image, Image.Image]:
         im_b = apply_paper_stock_grain(svg_to_rgba(svg_b, 320, 215), strength=11.0, seed=7313, laid_lines=True)
         ImageDraw.Draw(im_b).text((22, 178), cap_b, fill=hex_to_rgb(ink), font=load_archive_font("mono_medium", 15))
         return im_a, im_b
+    elif artifact_id == "victorian_sewer_and_pump":
+        svg_a = f"""<svg xmlns="http://www.w3.org/2000/svg" width="350" height="240" viewBox="0 0 350 240">
+          {svg_shared_defs("cutout")}
+          <rect x="4" y="4" width="342" height="232" rx="4" fill="{PALETTE['parchment_ivory']}" stroke="{ink}" stroke-width="3.0"/>
+          <rect x="14" y="14" width="322" height="178" fill="{PALETTE['parchment_warm']}" stroke="{teal}" stroke-width="1.6"/>
+          <!-- Bazalgette egg-shaped Victorian brick tunnel arch & water channel -->
+          <ellipse cx="175" cy="108" rx="64" ry="74" fill="#925F49" stroke="{ink}" stroke-width="3.0"/>
+          <ellipse cx="175" cy="108" rx="44" ry="54" fill="#252422" stroke="{ink}" stroke-width="2.4"/>
+          <path d="M 136 132 Q 175 148, 214 132 L 204 158 L 146 158 Z" fill="#354E4C"/>
+        </svg>"""
+        cap_a = "PLATE I · BRICK INTERCEPTOR"
+        svg_b = f"""<svg xmlns="http://www.w3.org/2000/svg" width="320" height="215" viewBox="0 0 320 215">
+          {svg_shared_defs("cutout")}
+          <rect x="4" y="4" width="312" height="207" rx="4" fill="{PALETTE['parchment_ivory']}" stroke="{ink}" stroke-width="3.0"/>
+          <rect x="14" y="14" width="292" height="154" fill="{PALETTE['parchment_light']}" stroke="{ink}" stroke-width="1.5"/>
+          <!-- Cast-iron Victorian Broad Street pump & 18-day bill -->
+          <rect x="74" y="46" width="24" height="106" rx="4" fill="#2E3231" stroke="{ink}" stroke-width="2.4"/>
+          <path d="M 74 86 L 52 86 L 48 98 M 98 68 Q 132 76, 138 124" fill="none" stroke="{ink}" stroke-width="6" stroke-linecap="round"/>
+          <rect x="178" y="54" width="96" height="96" rx="4" fill="#F3E9D2" stroke="{ink}" stroke-width="2.4"/>
+          <rect x="178" y="88" width="96" height="14" fill="#354E4C"/>
+        </svg>"""
+        cap_b = "1858 · WESTMINSTER & SOHO"
+        im_a = apply_paper_stock_grain(svg_to_rgba(svg_a, 350, 240), strength=11.0, seed=7322, laid_lines=True)
+        ImageDraw.Draw(im_a).text((22, 202), cap_a, fill=hex_to_rgb(ink), font=load_archive_font("mono_medium", 16))
+        im_b = apply_paper_stock_grain(svg_to_rgba(svg_b, 320, 215), strength=11.0, seed=7323, laid_lines=True)
+        ImageDraw.Draw(im_b).text((22, 178), cap_b, fill=hex_to_rgb(ink), font=load_archive_font("mono_medium", 15))
+        return im_a, im_b
     else:
         svg_a = f"""<svg xmlns="http://www.w3.org/2000/svg" width="350" height="240" viewBox="0 0 350 240">
           {svg_shared_defs("cutout")}

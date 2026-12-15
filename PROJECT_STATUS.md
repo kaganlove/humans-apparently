@@ -54,3 +54,11 @@ Owner approved V2. Uploaded to Humans, Apparently (`UCuqaAujB-Rg-5e9X5BhfEGQ`) v
 EP002: HD processed, thumbnail_a applied, captions uploaded, playlist The Human Archive. Shorts descriptions link https://youtu.be/Gh5O9cocH_8.
 Manual (no API): set YouTube Studio "Related video" on each Short -> EP002; set EP002 end screen -> EP001 (5J8mSKvTwhs).
 Script: `tools/schedule_ep002_shorts.py`.
+
+## Archive Entry 003 — The Great Stink (Staged for Owner Review, 2026-12-15)
+
+- **Primary Title**: *London Smelled So Bad That Parliament Finally Did Something* (`1920x1080 @ 24 fps`, `12:10` / `730.17s`, `17,524` frames, `-16.15 LUFS` / `-3.08 dBTP`)
+- **Composition & QA**: Calibrated QA `92.4/100` (`0` critical defects, `22/22` mandatory checks passed); `24.8%` wide / `51.8%` medium / `23.4%` close-up; `66.91%` character-driven storytelling; `28` non-subtitle explanatory words.
+- **Promotional Deliverables**: `8` native vertical `1080x1920 @ 24 fps` Shorts (`EP003_S01..S08`, `22.75s–29.67s`, `0.14s` frame-0 hooks) + `3` `1280x720` thumbnails (`thumbnail_a.jpg` `"LONDON STANK."` selected primary, verified at `160x90`).
+- **ElevenLabs & Efficiency Ledger**: `5,915` credits consumed across all 10 segments + 8 Shorts (`105,828` credits remaining; cached intro/outro reused at `0` credits); `$0.00` additional paid services. Permanent efficiency upgrades shipped: `src/production_pipeline.py`, `src/assets/asset_index.py` (`assets/asset_index.json`), `O(N)` `np.cumsum` foley filter (`src/audio/foley.py`), concise `<800`-word `AGENTS.md`, and workspace skills (`episode-production`, `shorts-production`, `production-qa`).
+- **Publication Status**: Strictly `STAGED_AWAITING_OWNER_APPROVAL` (`renders/packages/EP003*_package.json` + `data/humans_apparently.db`). QA Portal: `https://kaganlove.github.io/humans-apparently-qa/ep003.html`.

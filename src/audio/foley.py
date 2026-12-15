@@ -18,8 +18,13 @@ SAMPLE_RATE = 48000
 def _moving_avg(x: np.ndarray, k: int) -> np.ndarray:
     if k <= 1:
         return x
-    kernel = np.ones(k, dtype=np.float32) / float(k)
-    return np.convolve(x, kernel, mode="same").astype(np.float32)
+    pad_l = k // 2
+    pad_r = k - 1 - pad_l
+    padded = np.pad(x.astype(np.float64), (pad_l, pad_r), mode="constant")
+    csum = np.empty(len(padded) + 1, dtype=np.float64)
+    csum[0] = 0.0
+    np.cumsum(padded, out=csum[1:])
+    return ((csum[k:] - csum[:-k]) / float(k)).astype(np.float32)
 
 
 def _bandpass_approx(x: np.ndarray, lp_k: int, hp_k: int) -> np.ndarray:

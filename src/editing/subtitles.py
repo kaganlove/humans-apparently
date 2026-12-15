@@ -79,3 +79,33 @@ def generate_srt_from_segments(
 
     dst_srt.write_text("\n".join(cues_out), encoding="utf-8")
     return dst_srt
+
+
+def export_srt_and_vtt_from_cues(
+    cues: List[Dict[str, Any]],
+    dst_srt: Path,
+    dst_vtt: Path,
+    max_chars_per_line: int = 42,
+) -> int:
+    """Write exact character-aligned SRT and WebVTT subtitle files with clean 2-line wrapping."""
+    dst_srt.parent.mkdir(parents=True, exist_ok=True)
+    srt_blocks: List[str] = []
+    vtt_blocks: List[str] = ["WEBVTT\n"]
+    idx = 1
+    for c in cues:
+        s0 = float(c["start_sec"])
+        s1 = max(s0 + 0.45, float(c["end_sec"]))
+        wrapped = wrap_caption_lines(str(c["text"]).strip(), max_chars_per_line=max_chars_per_line, max_lines=2)
+        sub_dur = (s1 - s0) / max(1, len(wrapped))
+        for wi, block_txt in enumerate(wrapped):
+            t0 = s0 + wi * sub_dur
+            t1 = s1 if wi == len(wrapped) - 1 else (t0 + sub_dur - 0.02)
+            t0_s = format_srt_timestamp(t0)
+            t1_s = format_srt_timestamp(t1)
+            srt_blocks.append(f"{idx}\n{t0_s} --> {t1_s}\n{block_txt}\n")
+            vtt_blocks.append(f"{idx}\n{t0_s.replace(',', '.')} --> {t1_s.replace(',', '.')}\n{block_txt}\n")
+            idx += 1
+    dst_srt.write_text("\n".join(srt_blocks), encoding="utf-8")
+    dst_vtt.write_text("\n".join(vtt_blocks), encoding="utf-8")
+    return idx - 1
+

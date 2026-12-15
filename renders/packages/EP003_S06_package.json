@@ -1,0 +1,30 @@
+{
+  "episode_code": "EP003_S06",
+  "revision": "v1",
+  "archive_entry": "003",
+  "platform": "YOUTUBE_SHORTS",
+  "expected_channel_id": "UCuqaAujB-Rg-5e9X5BhfEGQ",
+  "expected_channel_title": "Humans, Apparently",
+  "title": "Why Victorian Sewers Had Such Fancy Buildings",
+  "description": "Why Victorian Sewers Had Such Fancy Buildings\n\nFrom Archive Entry 003: The Great Stink — watch the full animated historical comedy documentary ('London Smelled So Bad That Parliament Finally Did Something') on @humansapparentlyarchive.\n\nIllustrated historical reconstruction · AI-assisted narration & animation.\nHumanity remains under observation.",
+  "youtube_tags": [
+    "Great Stink 1858",
+    "Great Stink of London",
+    "Victorian London",
+    "weird history",
+    "strange history",
+    "British history",
+    "Joseph Bazalgette",
+    "John Snow cholera",
+    "Victorian engineering",
+    "London sewer history",
+    "Shorts"
+  ],
+  "category_id": "24",
+  "default_language": "en",
+  "self_declared_made_for_kids": false,
+  "master_mp4_path": "episodes/ep003_great_stink/shorts/short_06_victorian_sewer_palace.mp4",
+  "poster_jpg_path": "episodes/ep003_great_stink/shorts/short_06_victorian_sewer_palace_poster.jpg",
+  "duration_seconds": 24.38,
+  "related_longform_episode_code": "EP003"
+}

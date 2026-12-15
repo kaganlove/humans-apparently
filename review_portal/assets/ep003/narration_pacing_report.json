@@ -1,0 +1,2340 @@
+{
+  "episode_id": "ep003_great_stink",
+  "summary": {
+    "intra_sentence_articulation_wpm": 148.3,
+    "raw_unpaced_active_wpm": 132.9,
+    "paced_overall_episode_wpm": 126.1,
+    "sentence_gap_stats_before_ms": {
+      "count": 133,
+      "min_ms": 19.5,
+      "median_ms": 525.0,
+      "mean_ms": 542.6,
+      "max_ms": 1520.0,
+      "rushed_under_300ms_count": 44
+    },
+    "sentence_gap_stats_after_ms": {
+      "count": 133,
+      "min_ms": 355.0,
+      "median_ms": 592.5,
+      "mean_ms": 669.4,
+      "max_ms": 1520.0,
+      "rushed_under_300ms_count": 0
+    },
+    "major_transitions_stats_ms": {
+      "count": 11,
+      "min_ms": 680.0,
+      "mean_ms": 1002.6,
+      "max_ms": 1144.7
+    },
+    "by_boundary_category": {
+      "ordinary_sentence": {
+        "count": 100,
+        "extended_count": 41,
+        "raw_mean_ms": 513.7,
+        "final_min_ms": 355.0,
+        "final_median_ms": 476.9,
+        "final_mean_ms": 619.0,
+        "final_max_ms": 1520.0
+      },
+      "pre_punchline": {
+        "count": 18,
+        "extended_count": 8,
+        "raw_mean_ms": 547.3,
+        "final_min_ms": 440.4,
+        "final_median_ms": 643.8,
+        "final_mean_ms": 696.0,
+        "final_max_ms": 1060.0
+      },
+      "post_punchline": {
+        "count": 15,
+        "extended_count": 8,
+        "raw_mean_ms": 729.7,
+        "final_min_ms": 847.2,
+        "final_median_ms": 955.0,
+        "final_mean_ms": 973.5,
+        "final_max_ms": 1160.0
+      }
+    },
+    "total_internal_pause_added_sec": 16.87,
+    "total_major_transition_pause_sec": 11.03,
+    "total_added_pause_duration_sec": 27.9,
+    "final_runtime_sec": 730.167
+  },
+  "inter_segment_transitions_ms": [
+    680.0,
+    760.0,
+    997.7,
+    1096.4,
+    1144.7,
+    1113.2,
+    1091.1,
+    1120.7,
+    1081.7,
+    981.2,
+    961.4
+  ],
+  "boundary_count": 133,
+  "boundaries": [
+    {
+      "segment_id": "ep003_seg_01_cold",
+      "boundary_index": 0,
+      "boundary_type": "post_punchline",
+      "target_range_ms": [
+        800,
+        1200
+      ],
+      "selected_target_ms": 961.6,
+      "measured_existing_ms": 1050.0,
+      "added_ms": 0.0,
+      "final_pause_ms": 1050.0,
+      "extended": false,
+      "insertion_orig_sec": 7.651,
+      "prev_excerpt": "the River Thames smelled absolutely dreadful.",
+      "next_excerpt": "This was not a particularly recent developmen"
+    },
+    {
+      "segment_id": "ep003_seg_01_cold",
+      "boundary_index": 1,
+      "boundary_type": "post_punchline",
+      "target_range_ms": [
+        800,
+        1200
+      ],
+      "selected_target_ms": 915.9,
+      "measured_existing_ms": 885.0,
+      "added_ms": 0.0,
+      "final_pause_ms": 885.0,
+      "extended": false,
+      "insertion_orig_sec": 11.502,
+      "prev_excerpt": "is was not a particularly recent development.",
+      "next_excerpt": "The residents of London had been living besid"
+    },
+    {
+      "segment_id": "ep003_seg_01_cold",
+      "boundary_index": 2,
+      "boundary_type": "ordinary_sentence",
+      "target_range_ms": [
+        350,
+        550
+      ],
+      "selected_target_ms": 494.7,
+      "measured_existing_ms": 465.0,
+      "added_ms": 0.0,
+      "final_pause_ms": 465.0,
+      "extended": false,
+      "insertion_orig_sec": 15.874,
+      "prev_excerpt": "had been living beside the problem for years.",
+      "next_excerpt": "However, the smell had now reached the Houses"
+    },
+    {
+      "segment_id": "ep003_seg_01_cold",
+      "boundary_index": 3,
+      "boundary_type": "ordinary_sentence",
+      "target_range_ms": [
+        350,
+        550
+      ],
+      "selected_target_ms": 472.0,
+      "measured_existing_ms": 840.0,
+      "added_ms": 0.0,
+      "final_pause_ms": 840.0,
+      "extended": false,
+      "insertion_orig_sec": 20.295,
+      "prev_excerpt": "ell had now reached the Houses of Parliament.",
+      "next_excerpt": "Members of Parliament attempted to continue t"
+    },
+    {
+      "segment_id": "ep003_seg_01_cold",
+      "boundary_index": 4,
+      "boundary_type": "ordinary_sentence",
+      "target_range_ms": [
+        350,
+        550
+      ],
+      "selected_target_ms": 470.6,
+      "measured_existing_ms": 445.0,
+      "added_ms": 0.0,
+      "final_pause_ms": 445.0,
+      "extended": false,
+      "insertion_orig_sec": 23.6154,
+      "prev_excerpt": " Parliament attempted to continue their work.",
+      "next_excerpt": "The curtains were treated with chemicals."
+    },
+    {
+      "segment_id": "ep003_seg_01_cold",
+      "boundary_index": 5,
+      "boundary_type": "ordinary_sentence",
+      "target_range_ms": [
+        350,
+        550
+      ],
+      "selected_target_ms": 448.5,
+      "measured_existing_ms": 30.0,
+      "added_ms": 418.5,
+      "final_pause_ms": 448.5,
+      "extended": true,
+      "insertion_orig_sec": 25.8316,
+      "prev_excerpt": "The curtains were treated with chemicals.",
+      "next_excerpt": "There was even discussion of moving Parliamen"
+    },
+    {
+      "segment_id": "ep003_seg_01_cold",
+      "boundary_index": 6,
+      "boundary_type": "ordinary_sentence",
+      "target_range_ms": [
+        350,
+        550
+      ],
+      "selected_target_ms": 379.4,
+      "measured_existing_ms": 1075.0,
+      "added_ms": 0.0,
+      "final_pause_ms": 1075.0,
+      "extended": false,
+      "insertion_orig_sec": 30.02,
+      "prev_excerpt": "en discussion of moving Parliament elsewhere.",
+      "next_excerpt": "Eventually, the government authorized an enor"
+    },
+    {
+      "segment_id": "ep003_seg_01_cold",
+      "boundary_index": 7,
+      "boundary_type": "ordinary_sentence",
+      "target_range_ms": [
+        350,
+        550
+      ],
+      "selected_target_ms": 387.1,
+      "measured_existing_ms": 620.0,
+      "added_ms": 0.0,
+      "final_pause_ms": 620.0,
+      "extended": false,
+      "insertion_orig_sec": 34.6431,
+      "prev_excerpt": "t authorized an enormous engineering project.",
+      "next_excerpt": "The legislation took just eighteen days to be"
+    },
+    {
+      "segment_id": "ep003_seg_01_cold",
+      "boundary_index": 8,
+      "boundary_type": "pre_punchline",
+      "target_range_ms": [
+        400,
+        700
+      ],
+      "selected_target_ms": 546.2,
+      "measured_existing_ms": 805.0,
+      "added_ms": 0.0,
+      "final_pause_ms": 805.0,
+      "extended": false,
+      "insertion_orig_sec": 38.377,
+      "prev_excerpt": "lation took just eighteen days to become law.",
+      "next_excerpt": "A remarkable demonstration of administrative "
+    },
+    {
+      "segment_id": "ep003_seg_01_cold",
+      "boundary_index": 9,
+      "boundary_type": "post_punchline",
+      "target_range_ms": [
+        800,
+        1200
+      ],
+      "selected_target_ms": 847.2,
+      "measured_existing_ms": 610.0,
+      "added_ms": 237.2,
+      "final_pause_ms": 847.2,
+      "extended": true,
+      "insertion_orig_sec": 42.5898,
+      "prev_excerpt": "e demonstration of administrative efficiency.",
+      "next_excerpt": "Apparently, the correct location for a public"
+    },
+    {
+      "segment_id": "ep003_intro_perm",
+      "boundary_index": 0,
+      "boundary_type": "ordinary_sentence",
+      "target_range_ms": [
+        350,
+        550
+      ],
+      "selected_target_ms": 383.1,
+      "measured_existing_ms": 591.6,
+      "added_ms": 0.0,
+      "final_pause_ms": 591.6,
+      "extended": false,
+      "insertion_orig_sec": 2.4628,
+      "prev_excerpt": "Welcome to Humans, Apparently.",
+      "next_excerpt": "An archive of human history, ingenuity, and q"
+    },
+    {
+      "segment_id": "ep003_seg_02",
+      "boundary_index": 0,
+      "boundary_type": "ordinary_sentence",
+      "target_range_ms": [
+        350,
+        550
+      ],
+      "selected_target_ms": 437.6,
+      "measured_existing_ms": 177.7,
+      "added_ms": 259.9,
+      "final_pause_ms": 437.6,
+      "extended": true,
+      "insertion_orig_sec": 2.4532,
+      "prev_excerpt": "London had become an extraordinary city.",
+      "next_excerpt": "By the middle of the nineteenth century, more"
+    },
+    {
+      "segment_id": "ep003_seg_02",
+      "boundary_index": 1,
+      "boundary_type": "ordinary_sentence",
+      "target_range_ms": [
+        350,
+        550
+      ],
+      "selected_target_ms": 434.6,
+      "measured_existing_ms": 20.4,
+      "added_ms": 414.2,
+      "final_pause_ms": 434.6,
+      "extended": true,
+      "insertion_orig_sec": 6.7721,
+      "prev_excerpt": "an two and a half million people lived there.",
+      "next_excerpt": "There were factories, markets, railway statio"
+    },
+    {
+      "segment_id": "ep003_seg_02",
+      "boundary_index": 2,
+      "boundary_type": "pre_punchline",
+      "target_range_ms": [
+        400,
+        700
+      ],
+      "selected_target_ms": 614.3,
+      "measured_existing_ms": 750.0,
+      "added_ms": 0.0,
+      "final_pause_ms": 750.0,
+      "extended": false,
+      "insertion_orig_sec": 13.6561,
+      "prev_excerpt": "s, and an impressive collection of buildings.",
+      "next_excerpt": "There were also more than two and a half mill"
+    },
+    {
+      "segment_id": "ep003_seg_02",
+      "boundary_index": 3,
+      "boundary_type": "pre_punchline",
+      "target_range_ms": [
+        400,
+        700
+      ],
+      "selected_target_ms": 596.5,
+      "measured_existing_ms": 260.0,
+      "added_ms": 336.5,
+      "final_pause_ms": 596.5,
+      "extended": true,
+      "insertion_orig_sec": 17.638,
+      "prev_excerpt": "han two and a half million digestive systems.",
+      "next_excerpt": "The latter received considerably less archite"
+    },
+    {
+      "segment_id": "ep003_seg_02",
+      "boundary_index": 4,
+      "boundary_type": "post_punchline",
+      "target_range_ms": [
+        800,
+        1200
+      ],
+      "selected_target_ms": 903.3,
+      "measured_existing_ms": 620.0,
+      "added_ms": 283.3,
+      "final_pause_ms": 903.3,
+      "extended": true,
+      "insertion_orig_sec": 21.7907,
+      "prev_excerpt": "ed considerably less architectural attention.",
+      "next_excerpt": "For generations, many households had depended"
+    },
+    {
+      "segment_id": "ep003_seg_02",
+      "boundary_index": 5,
+      "boundary_type": "ordinary_sentence",
+      "target_range_ms": [
+        350,
+        550
+      ],
+      "selected_target_ms": 437.1,
+      "measured_existing_ms": 905.0,
+      "added_ms": 0.0,
+      "final_pause_ms": 905.0,
+      "extended": false,
+      "insertion_orig_sec": 27.096,
+      "prev_excerpt": "ds had depended on cesspits and chamber pots.",
+      "next_excerpt": "Workers known as night-soil collectors remove"
+    },
+    {
+      "segment_id": "ep003_seg_02",
+      "boundary_index": 6,
+      "boundary_type": "ordinary_sentence",
+      "target_range_ms": [
+        350,
+        550
+      ],
+      "selected_target_ms": 513.8,
+      "measured_existing_ms": 745.0,
+      "added_ms": 0.0,
+      "final_pause_ms": 745.0,
+      "extended": false,
+      "insertion_orig_sec": 35.0144,
+      "prev_excerpt": "of which was used as agricultural fertilizer.",
+      "next_excerpt": "It was difficult, unpleasant work."
+    },
+    {
+      "segment_id": "ep003_seg_02",
+      "boundary_index": 7,
+      "boundary_type": "ordinary_sentence",
+      "target_range_ms": [
+        350,
+        550
+      ],
+      "selected_target_ms": 357.7,
+      "measured_existing_ms": 147.9,
+      "added_ms": 209.8,
+      "final_pause_ms": 357.7,
+      "extended": true,
+      "insertion_orig_sec": 37.2152,
+      "prev_excerpt": "It was difficult, unpleasant work.",
+      "next_excerpt": "Our illustrative London resident here would q"
+    },
+    {
+      "segment_id": "ep003_seg_02",
+      "boundary_index": 8,
+      "boundary_type": "ordinary_sentence",
+      "target_range_ms": [
+        350,
+        550
+      ],
+      "selected_target_ms": 413.0,
+      "measured_existing_ms": 345.0,
+      "added_ms": 68.0,
+      "final_pause_ms": 413.0,
+      "extended": true,
+      "insertion_orig_sec": 42.514,
+      "prev_excerpt": " would quite like her street to smell better.",
+      "next_excerpt": "Unfortunately, the city was growing faster th"
+    },
+    {
+      "segment_id": "ep003_seg_02",
+      "boundary_index": 9,
+      "boundary_type": "ordinary_sentence",
+      "target_range_ms": [
+        350,
+        550
+      ],
+      "selected_target_ms": 495.1,
+      "measured_existing_ms": 435.0,
+      "added_ms": 0.0,
+      "final_pause_ms": 435.0,
+      "extended": false,
+      "insertion_orig_sec": 48.2966,
+      "prev_excerpt": "ts sanitation arrangements could accommodate.",
+      "next_excerpt": "Waste accumulated in streets and waterways."
+    },
+    {
+      "segment_id": "ep003_seg_02",
+      "boundary_index": 10,
+      "boundary_type": "ordinary_sentence",
+      "target_range_ms": [
+        350,
+        550
+      ],
+      "selected_target_ms": 394.1,
+      "measured_existing_ms": 155.0,
+      "added_ms": 239.1,
+      "final_pause_ms": 394.1,
+      "extended": true,
+      "insertion_orig_sec": 51.3484,
+      "prev_excerpt": "Waste accumulated in streets and waterways.",
+      "next_excerpt": "Horses provided additional contributions."
+    },
+    {
+      "segment_id": "ep003_seg_02",
+      "boundary_index": 11,
+      "boundary_type": "ordinary_sentence",
+      "target_range_ms": [
+        350,
+        550
+      ],
+      "selected_target_ms": 397.2,
+      "measured_existing_ms": 28.9,
+      "added_ms": 368.3,
+      "final_pause_ms": 397.2,
+      "extended": true,
+      "insertion_orig_sec": 53.7191,
+      "prev_excerpt": "Horses provided additional contributions.",
+      "next_excerpt": "Factories supplied a variety of industrial su"
+    },
+    {
+      "segment_id": "ep003_seg_02",
+      "boundary_index": 12,
+      "boundary_type": "ordinary_sentence",
+      "target_range_ms": [
+        350,
+        550
+      ],
+      "selected_target_ms": 399.6,
+      "measured_existing_ms": 690.2,
+      "added_ms": 0.0,
+      "final_pause_ms": 690.2,
+      "extended": false,
+      "insertion_orig_sec": 58.033,
+      "prev_excerpt": " supplied a variety of industrial substances.",
+      "next_excerpt": "Much of this material eventually reached the "
+    },
+    {
+      "segment_id": "ep003_seg_02",
+      "boundary_index": 13,
+      "boundary_type": "ordinary_sentence",
+      "target_range_ms": [
+        350,
+        550
+      ],
+      "selected_target_ms": 375.1,
+      "measured_existing_ms": 390.0,
+      "added_ms": 0.0,
+      "final_pause_ms": 390.0,
+      "extended": false,
+      "insertion_orig_sec": 61.211,
+      "prev_excerpt": " this material eventually reached the Thames.",
+      "next_excerpt": "The river was expected to support transportat"
+    },
+    {
+      "segment_id": "ep003_seg_02",
+      "boundary_index": 14,
+      "boundary_type": "ordinary_sentence",
+      "target_range_ms": [
+        350,
+        550
+      ],
+      "selected_target_ms": 418.0,
+      "measured_existing_ms": 592.5,
+      "added_ms": 0.0,
+      "final_pause_ms": 592.5,
+      "extended": false,
+      "insertion_orig_sec": 67.623,
+      "prev_excerpt": "mmerce, industry, and various domestic needs.",
+      "next_excerpt": "The humans had also assigned it responsibilit"
+    },
+    {
+      "segment_id": "ep003_seg_02",
+      "boundary_index": 15,
+      "boundary_type": "pre_punchline",
+      "target_range_ms": [
+        400,
+        700
+      ],
+      "selected_target_ms": 596.3,
+      "measured_existing_ms": 236.3,
+      "added_ms": 360.0,
+      "final_pause_ms": 596.3,
+      "extended": true,
+      "insertion_orig_sec": 73.8654,
+      "prev_excerpt": "ing an extraordinary quantity of their waste.",
+      "next_excerpt": "The river had been given rather too many jobs"
+    },
+    {
+      "segment_id": "ep003_seg_03",
+      "boundary_index": 0,
+      "boundary_type": "pre_punchline",
+      "target_range_ms": [
+        400,
+        700
+      ],
+      "selected_target_ms": 440.4,
+      "measured_existing_ms": 265.0,
+      "added_ms": 175.4,
+      "final_pause_ms": 440.4,
+      "extended": true,
+      "insertion_orig_sec": 4.5344,
+      "prev_excerpt": "an increasingly popular domestic convenience.",
+      "next_excerpt": "The flushing toilet."
+    },
+    {
+      "segment_id": "ep003_seg_03",
+      "boundary_index": 1,
+      "boundary_type": "ordinary_sentence",
+      "target_range_ms": [
+        350,
+        550
+      ],
+      "selected_target_ms": 369.6,
+      "measured_existing_ms": 750.0,
+      "added_ms": 0.0,
+      "final_pause_ms": 750.0,
+      "extended": false,
+      "insertion_orig_sec": 6.1274,
+      "prev_excerpt": "The flushing toilet.",
+      "next_excerpt": "For households that could afford one, it offe"
+    },
+    {
+      "segment_id": "ep003_seg_03",
+      "boundary_index": 2,
+      "boundary_type": "ordinary_sentence",
+      "target_range_ms": [
+        350,
+        550
+      ],
+      "selected_target_ms": 431.1,
+      "measured_existing_ms": 845.0,
+      "added_ms": 0.0,
+      "final_pause_ms": 845.0,
+      "extended": false,
+      "insertion_orig_sec": 13.645,
+      "prev_excerpt": "g waste in a container beneath the furniture.",
+      "next_excerpt": "The user could operate a mechanism, and the u"
+    },
+    {
+      "segment_id": "ep003_seg_03",
+      "boundary_index": 3,
+      "boundary_type": "ordinary_sentence",
+      "target_range_ms": [
+        350,
+        550
+      ],
+      "selected_target_ms": 386.8,
+      "measured_existing_ms": 1110.0,
+      "added_ms": 0.0,
+      "final_pause_ms": 1110.0,
+      "extended": false,
+      "insertion_orig_sec": 19.7224,
+      "prev_excerpt": " and the unpleasant material would disappear.",
+      "next_excerpt": "From the perspective of the person standing i"
+    },
+    {
+      "segment_id": "ep003_seg_03",
+      "boundary_index": 4,
+      "boundary_type": "post_punchline",
+      "target_range_ms": [
+        800,
+        1200
+      ],
+      "selected_target_ms": 993.1,
+      "measured_existing_ms": 650.0,
+      "added_ms": 343.1,
+      "final_pause_ms": 993.1,
+      "extended": true,
+      "insertion_orig_sec": 23.582,
+      "prev_excerpt": "standing in the bathroom, this was excellent.",
+      "next_excerpt": "The difficulty concerned what happened after "
+    },
+    {
+      "segment_id": "ep003_seg_03",
+      "boundary_index": 5,
+      "boundary_type": "ordinary_sentence",
+      "target_range_ms": [
+        350,
+        550
+      ],
+      "selected_target_ms": 486.4,
+      "measured_existing_ms": 580.0,
+      "added_ms": 0.0,
+      "final_pause_ms": 580.0,
+      "extended": false,
+      "insertion_orig_sec": 28.141,
+      "prev_excerpt": "what happened after the material disappeared.",
+      "next_excerpt": "Much of London's existing drainage infrastruc"
+    },
+    {
+      "segment_id": "ep003_seg_03",
+      "boundary_index": 6,
+      "boundary_type": "ordinary_sentence",
+      "target_range_ms": [
+        350,
+        550
+      ],
+      "selected_target_ms": 449.4,
+      "measured_existing_ms": 270.0,
+      "added_ms": 179.4,
+      "final_pause_ms": 449.4,
+      "extended": true,
+      "insertion_orig_sec": 33.9381,
+      "prev_excerpt": "structure discharged into rivers and streams.",
+      "next_excerpt": "Increasing use of water closets therefore sen"
+    },
+    {
+      "segment_id": "ep003_seg_03",
+      "boundary_index": 7,
+      "boundary_type": "ordinary_sentence",
+      "target_range_ms": [
+        350,
+        550
+      ],
+      "selected_target_ms": 475.0,
+      "measured_existing_ms": 850.0,
+      "added_ms": 0.0,
+      "final_pause_ms": 850.0,
+      "extended": false,
+      "insertion_orig_sec": 39.529,
+      "prev_excerpt": " additional sewage into the city's waterways.",
+      "next_excerpt": "A household could become cleaner while contri"
+    },
+    {
+      "segment_id": "ep003_seg_03",
+      "boundary_index": 8,
+      "boundary_type": "pre_punchline",
+      "target_range_ms": [
+        400,
+        700
+      ],
+      "selected_target_ms": 593.0,
+      "measured_existing_ms": 705.0,
+      "added_ms": 0.0,
+      "final_pause_ms": 705.0,
+      "extended": false,
+      "insertion_orig_sec": 44.678,
+      "prev_excerpt": " contributing to a considerably dirtier city.",
+      "next_excerpt": "The distinction between removing something an"
+    },
+    {
+      "segment_id": "ep003_seg_03",
+      "boundary_index": 9,
+      "boundary_type": "post_punchline",
+      "target_range_ms": [
+        800,
+        1200
+      ],
+      "selected_target_ms": 1031.5,
+      "measured_existing_ms": 925.0,
+      "added_ms": 0.0,
+      "final_pause_ms": 925.0,
+      "extended": false,
+      "insertion_orig_sec": 51.368,
+      "prev_excerpt": "ears to have been insufficiently appreciated.",
+      "next_excerpt": "Our Victorian gentleman has just flushed his "
+    },
+    {
+      "segment_id": "ep003_seg_03",
+      "boundary_index": 10,
+      "boundary_type": "ordinary_sentence",
+      "target_range_ms": [
+        350,
+        550
+      ],
+      "selected_target_ms": 459.0,
+      "measured_existing_ms": 29.8,
+      "added_ms": 429.2,
+      "final_pause_ms": 459.0,
+      "extended": true,
+      "insertion_orig_sec": 55.1936,
+      "prev_excerpt": "torian gentleman has just flushed his toilet.",
+      "next_excerpt": "He is extremely pleased with the progress of "
+    },
+    {
+      "segment_id": "ep003_seg_03",
+      "boundary_index": 11,
+      "boundary_type": "ordinary_sentence",
+      "target_range_ms": [
+        350,
+        550
+      ],
+      "selected_target_ms": 368.9,
+      "measured_existing_ms": 865.0,
+      "added_ms": 0.0,
+      "final_pause_ms": 865.0,
+      "extended": false,
+      "insertion_orig_sec": 59.4598,
+      "prev_excerpt": "ly pleased with the progress of civilization.",
+      "next_excerpt": "Several streets away, the river has received "
+    },
+    {
+      "segment_id": "ep003_seg_03",
+      "boundary_index": 12,
+      "boundary_type": "pre_punchline",
+      "target_range_ms": [
+        400,
+        700
+      ],
+      "selected_target_ms": 449.9,
+      "measured_existing_ms": 29.7,
+      "added_ms": 420.2,
+      "final_pause_ms": 449.9,
+      "extended": true,
+      "insertion_orig_sec": 60.6496,
+      "prev_excerpt": "ogress of civilization. Several streets away,",
+      "next_excerpt": "the river has received the results. the gentl"
+    },
+    {
+      "segment_id": "ep003_seg_03",
+      "boundary_index": 13,
+      "boundary_type": "pre_punchline",
+      "target_range_ms": [
+        400,
+        700
+      ],
+      "selected_target_ms": 481.6,
+      "measured_existing_ms": 355.0,
+      "added_ms": 126.6,
+      "final_pause_ms": 481.6,
+      "extended": true,
+      "insertion_orig_sec": 62.9077,
+      "prev_excerpt": "ets away, the river has received the results.",
+      "next_excerpt": "The gentleman will eventually encounter them "
+    },
+    {
+      "segment_id": "ep003_seg_04",
+      "boundary_index": 0,
+      "boundary_type": "ordinary_sentence",
+      "target_range_ms": [
+        350,
+        550
+      ],
+      "selected_target_ms": 426.7,
+      "measured_existing_ms": 355.0,
+      "added_ms": 0.0,
+      "final_pause_ms": 355.0,
+      "extended": false,
+      "insertion_orig_sec": 1.7962,
+      "prev_excerpt": "The smell was unpleasant.",
+      "next_excerpt": "The disease associated with London's sanitati"
+    },
+    {
+      "segment_id": "ep003_seg_04",
+      "boundary_index": 1,
+      "boundary_type": "ordinary_sentence",
+      "target_range_ms": [
+        350,
+        550
+      ],
+      "selected_target_ms": 443.6,
+      "measured_existing_ms": 128.3,
+      "added_ms": 315.3,
+      "final_pause_ms": 443.6,
+      "extended": true,
+      "insertion_orig_sec": 7.0023,
+      "prev_excerpt": "s sanitation problems was considerably worse.",
+      "next_excerpt": "Cholera had devastated communities across the"
+    },
+    {
+      "segment_id": "ep003_seg_04",
+      "boundary_index": 2,
+      "boundary_type": "ordinary_sentence",
+      "target_range_ms": [
+        350,
+        550
+      ],
+      "selected_target_ms": 398.3,
+      "measured_existing_ms": 235.0,
+      "added_ms": 163.3,
+      "final_pause_ms": 398.3,
+      "extended": true,
+      "insertion_orig_sec": 10.8232,
+      "prev_excerpt": "a had devastated communities across the city.",
+      "next_excerpt": "Many people believed that diseases such as ch"
+    },
+    {
+      "segment_id": "ep003_seg_04",
+      "boundary_index": 3,
+      "boundary_type": "ordinary_sentence",
+      "target_range_ms": [
+        350,
+        550
+      ],
+      "selected_target_ms": 390.9,
+      "measured_existing_ms": 390.0,
+      "added_ms": 0.0,
+      "final_pause_ms": 390.0,
+      "extended": false,
+      "insertion_orig_sec": 16.6695,
+      "prev_excerpt": "ases such as cholera were caused by foul air.",
+      "next_excerpt": "This explanation was known as the miasma theo"
+    },
+    {
+      "segment_id": "ep003_seg_04",
+      "boundary_index": 4,
+      "boundary_type": "ordinary_sentence",
+      "target_range_ms": [
+        350,
+        550
+      ],
+      "selected_target_ms": 394.0,
+      "measured_existing_ms": 230.0,
+      "added_ms": 164.0,
+      "final_pause_ms": 394.0,
+      "extended": true,
+      "insertion_orig_sec": 19.804,
+      "prev_excerpt": "s explanation was known as the miasma theory.",
+      "next_excerpt": "It seemed plausible."
+    },
+    {
+      "segment_id": "ep003_seg_04",
+      "boundary_index": 5,
+      "boundary_type": "ordinary_sentence",
+      "target_range_ms": [
+        350,
+        550
+      ],
+      "selected_target_ms": 384.0,
+      "measured_existing_ms": 40.0,
+      "added_ms": 344.0,
+      "final_pause_ms": 384.0,
+      "extended": true,
+      "insertion_orig_sec": 21.0326,
+      "prev_excerpt": "It seemed plausible.",
+      "next_excerpt": "Areas with terrible sanitation often smelled "
+    },
+    {
+      "segment_id": "ep003_seg_04",
+      "boundary_index": 6,
+      "boundary_type": "ordinary_sentence",
+      "target_range_ms": [
+        350,
+        550
+      ],
+      "selected_target_ms": 437.7,
+      "measured_existing_ms": 305.0,
+      "added_ms": 132.7,
+      "final_pause_ms": 437.7,
+      "extended": true,
+      "insertion_orig_sec": 27.7046,
+      "prev_excerpt": "he people living there frequently became ill.",
+      "next_excerpt": "However, the smell itself was not transmittin"
+    },
+    {
+      "segment_id": "ep003_seg_04",
+      "boundary_index": 7,
+      "boundary_type": "pre_punchline",
+      "target_range_ms": [
+        400,
+        700
+      ],
+      "selected_target_ms": 522.5,
+      "measured_existing_ms": 525.0,
+      "added_ms": 0.0,
+      "final_pause_ms": 525.0,
+      "extended": false,
+      "insertion_orig_sec": 31.0123,
+      "prev_excerpt": "he smell itself was not transmitting cholera.",
+      "next_excerpt": "Contaminated water was."
+    },
+    {
+      "segment_id": "ep003_seg_04",
+      "boundary_index": 8,
+      "boundary_type": "post_punchline",
+      "target_range_ms": [
+        800,
+        1200
+      ],
+      "selected_target_ms": 911.4,
+      "measured_existing_ms": 910.0,
+      "added_ms": 0.0,
+      "final_pause_ms": 910.0,
+      "extended": false,
+      "insertion_orig_sec": 33.8531,
+      "prev_excerpt": "Contaminated water was.",
+      "next_excerpt": "In eighteen fifty-four, a physician named Joh"
+    },
+    {
+      "segment_id": "ep003_seg_04",
+      "boundary_index": 9,
+      "boundary_type": "ordinary_sentence",
+      "target_range_ms": [
+        350,
+        550
+      ],
+      "selected_target_ms": 380.4,
+      "measured_existing_ms": 685.0,
+      "added_ms": 0.0,
+      "final_pause_ms": 685.0,
+      "extended": false,
+      "insertion_orig_sec": 39.883,
+      "prev_excerpt": "d John Snow investigated an outbreak in Soho.",
+      "next_excerpt": "He examined where people had become ill and i"
+    },
+    {
+      "segment_id": "ep003_seg_04",
+      "boundary_index": 10,
+      "boundary_type": "ordinary_sentence",
+      "target_range_ms": [
+        350,
+        550
+      ],
+      "selected_target_ms": 409.8,
+      "measured_existing_ms": 635.0,
+      "added_ms": 0.0,
+      "final_pause_ms": 635.0,
+      "extended": false,
+      "insertion_orig_sec": 47.1239,
+      "prev_excerpt": "ction to a public water pump on Broad Street.",
+      "next_excerpt": "His findings helped demonstrate that contamin"
+    },
+    {
+      "segment_id": "ep003_seg_04",
+      "boundary_index": 11,
+      "boundary_type": "ordinary_sentence",
+      "target_range_ms": [
+        350,
+        550
+      ],
+      "selected_target_ms": 433.8,
+      "measured_existing_ms": 460.0,
+      "added_ms": 0.0,
+      "final_pause_ms": 460.0,
+      "extended": false,
+      "insertion_orig_sec": 52.9397,
+      "prev_excerpt": "ated drinking water could spread the disease.",
+      "next_excerpt": "The evidence challenged a widely accepted exp"
+    },
+    {
+      "segment_id": "ep003_seg_04",
+      "boundary_index": 12,
+      "boundary_type": "ordinary_sentence",
+      "target_range_ms": [
+        350,
+        550
+      ],
+      "selected_target_ms": 458.5,
+      "measured_existing_ms": 475.0,
+      "added_ms": 0.0,
+      "final_pause_ms": 475.0,
+      "extended": false,
+      "insertion_orig_sec": 56.309,
+      "prev_excerpt": "nce challenged a widely accepted explanation.",
+      "next_excerpt": "It did not immediately persuade everyone."
+    },
+    {
+      "segment_id": "ep003_seg_04",
+      "boundary_index": 13,
+      "boundary_type": "ordinary_sentence",
+      "target_range_ms": [
+        350,
+        550
+      ],
+      "selected_target_ms": 354.6,
+      "measured_existing_ms": 1030.0,
+      "added_ms": 0.0,
+      "final_pause_ms": 1030.0,
+      "extended": false,
+      "insertion_orig_sec": 59.4574,
+      "prev_excerpt": "It did not immediately persuade everyone.",
+      "next_excerpt": "Snow continued advocating his understanding o"
+    },
+    {
+      "segment_id": "ep003_seg_04",
+      "boundary_index": 14,
+      "boundary_type": "ordinary_sentence",
+      "target_range_ms": [
+        350,
+        550
+      ],
+      "selected_target_ms": 461.4,
+      "measured_existing_ms": 1520.0,
+      "added_ms": 0.0,
+      "final_pause_ms": 1520.0,
+      "extended": false,
+      "insertion_orig_sec": 67.1076,
+      "prev_excerpt": "olera, but died in June eighteen fifty-eight.",
+      "next_excerpt": "He did not live to see the full consequences "
+    },
+    {
+      "segment_id": "ep003_seg_04",
+      "boundary_index": 15,
+      "boundary_type": "ordinary_sentence",
+      "target_range_ms": [
+        350,
+        550
+      ],
+      "selected_target_ms": 490.8,
+      "measured_existing_ms": 355.0,
+      "added_ms": 0.0,
+      "final_pause_ms": 355.0,
+      "extended": false,
+      "insertion_orig_sec": 71.946,
+      "prev_excerpt": "of the engineering project that would follow.",
+      "next_excerpt": "His work remains an important example of inve"
+    },
+    {
+      "segment_id": "ep003_seg_05",
+      "boundary_index": 0,
+      "boundary_type": "ordinary_sentence",
+      "target_range_ms": [
+        350,
+        550
+      ],
+      "selected_target_ms": 401.2,
+      "measured_existing_ms": 177.7,
+      "added_ms": 223.5,
+      "final_pause_ms": 401.2,
+      "extended": true,
+      "insertion_orig_sec": 2.8083,
+      "prev_excerpt": "Then came the summer of eighteen fifty-eight.",
+      "next_excerpt": "London experienced prolonged hot, dry weather"
+    },
+    {
+      "segment_id": "ep003_seg_05",
+      "boundary_index": 1,
+      "boundary_type": "ordinary_sentence",
+      "target_range_ms": [
+        350,
+        550
+      ],
+      "selected_target_ms": 359.5,
+      "measured_existing_ms": 530.0,
+      "added_ms": 0.0,
+      "final_pause_ms": 530.0,
+      "extended": false,
+      "insertion_orig_sec": 6.4713,
+      "prev_excerpt": "ondon experienced prolonged hot, dry weather.",
+      "next_excerpt": "The level of the Thames fell, exposing pollut"
+    },
+    {
+      "segment_id": "ep003_seg_05",
+      "boundary_index": 2,
+      "boundary_type": "ordinary_sentence",
+      "target_range_ms": [
+        350,
+        550
+      ],
+      "selected_target_ms": 393.9,
+      "measured_existing_ms": 295.0,
+      "added_ms": 98.9,
+      "final_pause_ms": 393.9,
+      "extended": true,
+      "insertion_orig_sec": 10.5174,
+      "prev_excerpt": "he Thames fell, exposing polluted riverbanks.",
+      "next_excerpt": "Material that had previously been beneath the"
+    },
+    {
+      "segment_id": "ep003_seg_05",
+      "boundary_index": 3,
+      "boundary_type": "ordinary_sentence",
+      "target_range_ms": [
+        350,
+        550
+      ],
+      "selected_target_ms": 435.0,
+      "measured_existing_ms": 1155.0,
+      "added_ms": 0.0,
+      "final_pause_ms": 1155.0,
+      "extended": false,
+      "insertion_orig_sec": 15.649,
+      "prev_excerpt": "th the water was now being warmed by the sun.",
+      "next_excerpt": "The result became known as the Great Stink."
+    },
+    {
+      "segment_id": "ep003_seg_05",
+      "boundary_index": 4,
+      "boundary_type": "post_punchline",
+      "target_range_ms": [
+        800,
+        1200
+      ],
+      "selected_target_ms": 1031.8,
+      "measured_existing_ms": 940.0,
+      "added_ms": 0.0,
+      "final_pause_ms": 940.0,
+      "extended": false,
+      "insertion_orig_sec": 19.5904,
+      "prev_excerpt": "The result became known as the Great Stink.",
+      "next_excerpt": "For residents who could afford to leave Londo"
+    },
+    {
+      "segment_id": "ep003_seg_05",
+      "boundary_index": 5,
+      "boundary_type": "ordinary_sentence",
+      "target_range_ms": [
+        350,
+        550
+      ],
+      "selected_target_ms": 403.8,
+      "measured_existing_ms": 885.0,
+      "added_ms": 0.0,
+      "final_pause_ms": 885.0,
+      "extended": false,
+      "insertion_orig_sec": 26.0473,
+      "prev_excerpt": "as an excellent time to visit somewhere else.",
+      "next_excerpt": "Those who remained attempted to manage the co"
+    },
+    {
+      "segment_id": "ep003_seg_05",
+      "boundary_index": 6,
+      "boundary_type": "ordinary_sentence",
+      "target_range_ms": [
+        350,
+        550
+      ],
+      "selected_target_ms": 495.5,
+      "measured_existing_ms": 40.0,
+      "added_ms": 455.5,
+      "final_pause_ms": 495.5,
+      "extended": true,
+      "insertion_orig_sec": 30.7172,
+      "prev_excerpt": " to manage the conditions as best they could.",
+      "next_excerpt": "Windows were closed."
+    },
+    {
+      "segment_id": "ep003_seg_05",
+      "boundary_index": 7,
+      "boundary_type": "ordinary_sentence",
+      "target_range_ms": [
+        350,
+        550
+      ],
+      "selected_target_ms": 380.8,
+      "measured_existing_ms": 475.0,
+      "added_ms": 0.0,
+      "final_pause_ms": 475.0,
+      "extended": false,
+      "insertion_orig_sec": 32.3105,
+      "prev_excerpt": "Windows were closed.",
+      "next_excerpt": "Curtains and blinds were treated with substan"
+    },
+    {
+      "segment_id": "ep003_seg_05",
+      "boundary_index": 8,
+      "boundary_type": "ordinary_sentence",
+      "target_range_ms": [
+        350,
+        550
+      ],
+      "selected_target_ms": 390.7,
+      "measured_existing_ms": 1470.0,
+      "added_ms": 0.0,
+      "final_pause_ms": 1470.0,
+      "extended": false,
+      "insertion_orig_sec": 37.5223,
+      "prev_excerpt": "with substances intended to reduce the smell.",
+      "next_excerpt": "Unfortunately, closing a window during an unu"
+    },
+    {
+      "segment_id": "ep003_seg_05",
+      "boundary_index": 9,
+      "boundary_type": "ordinary_sentence",
+      "target_range_ms": [
+        350,
+        550
+      ],
+      "selected_target_ms": 394.5,
+      "measured_existing_ms": 277.1,
+      "added_ms": 117.4,
+      "final_pause_ms": 394.5,
+      "extended": true,
+      "insertion_orig_sec": 44.4684,
+      "prev_excerpt": "ually hot summer introduces a second problem.",
+      "next_excerpt": "Our parliamentary attendant is currently deci"
+    },
+    {
+      "segment_id": "ep003_seg_05",
+      "boundary_index": 10,
+      "boundary_type": "pre_punchline",
+      "target_range_ms": [
+        400,
+        700
+      ],
+      "selected_target_ms": 555.3,
+      "measured_existing_ms": 1060.0,
+      "added_ms": 0.0,
+      "final_pause_ms": 1060.0,
+      "extended": false,
+      "insertion_orig_sec": 52.2549,
+      "prev_excerpt": "d be unbearably hot or unbearably unpleasant.",
+      "next_excerpt": "He opens the window."
+    },
+    {
+      "segment_id": "ep003_seg_05",
+      "boundary_index": 11,
+      "boundary_type": "ordinary_sentence",
+      "target_range_ms": [
+        350,
+        550
+      ],
+      "selected_target_ms": 404.4,
+      "measured_existing_ms": 105.0,
+      "added_ms": 299.4,
+      "final_pause_ms": 404.4,
+      "extended": true,
+      "insertion_orig_sec": 53.7504,
+      "prev_excerpt": "He opens the window.",
+      "next_excerpt": "He closes the window."
+    },
+    {
+      "segment_id": "ep003_seg_05",
+      "boundary_index": 12,
+      "boundary_type": "pre_punchline",
+      "target_range_ms": [
+        400,
+        700
+      ],
+      "selected_target_ms": 545.5,
+      "measured_existing_ms": 19.5,
+      "added_ms": 526.0,
+      "final_pause_ms": 545.5,
+      "extended": true,
+      "insertion_orig_sec": 55.0108,
+      "prev_excerpt": "He closes the window.",
+      "next_excerpt": "He considers his career."
+    },
+    {
+      "segment_id": "ep003_seg_05",
+      "boundary_index": 13,
+      "boundary_type": "post_punchline",
+      "target_range_ms": [
+        800,
+        1200
+      ],
+      "selected_target_ms": 992.9,
+      "measured_existing_ms": 745.0,
+      "added_ms": 247.9,
+      "final_pause_ms": 992.9,
+      "extended": true,
+      "insertion_orig_sec": 56.8776,
+      "prev_excerpt": "He considers his career.",
+      "next_excerpt": "The river, meanwhile, continues operating acc"
+    },
+    {
+      "segment_id": "ep003_seg_06",
+      "boundary_index": 0,
+      "boundary_type": "ordinary_sentence",
+      "target_range_ms": [
+        350,
+        550
+      ],
+      "selected_target_ms": 461.6,
+      "measured_existing_ms": 615.0,
+      "added_ms": 0.0,
+      "final_pause_ms": 615.0,
+      "extended": false,
+      "insertion_orig_sec": 4.432,
+      "prev_excerpt": "occupied a particularly unfortunate location.",
+      "next_excerpt": "They stood directly beside the Thames."
+    },
+    {
+      "segment_id": "ep003_seg_06",
+      "boundary_index": 1,
+      "boundary_type": "ordinary_sentence",
+      "target_range_ms": [
+        350,
+        550
+      ],
+      "selected_target_ms": 422.3,
+      "measured_existing_ms": 207.4,
+      "added_ms": 214.9,
+      "final_pause_ms": 422.3,
+      "extended": true,
+      "insertion_orig_sec": 7.1444,
+      "prev_excerpt": "They stood directly beside the Thames.",
+      "next_excerpt": "Curtains in the House of Commons were treated"
+    },
+    {
+      "segment_id": "ep003_seg_06",
+      "boundary_index": 2,
+      "boundary_type": "pre_punchline",
+      "target_range_ms": [
+        400,
+        700
+      ],
+      "selected_target_ms": 588.4,
+      "measured_existing_ms": 380.0,
+      "added_ms": 208.4,
+      "final_pause_ms": 588.4,
+      "extended": true,
+      "insertion_orig_sec": 13.938,
+      "prev_excerpt": "mpt to make parliamentary sittings tolerable.",
+      "next_excerpt": "The measure was insufficient."
+    },
+    {
+      "segment_id": "ep003_seg_06",
+      "boundary_index": 3,
+      "boundary_type": "post_punchline",
+      "target_range_ms": [
+        800,
+        1200
+      ],
+      "selected_target_ms": 1009.9,
+      "measured_existing_ms": 955.0,
+      "added_ms": 0.0,
+      "final_pause_ms": 955.0,
+      "extended": false,
+      "insertion_orig_sec": 16.6022,
+      "prev_excerpt": "The measure was insufficient.",
+      "next_excerpt": "Moving Parliament away from Westminster was d"
+    },
+    {
+      "segment_id": "ep003_seg_06",
+      "boundary_index": 4,
+      "boundary_type": "ordinary_sentence",
+      "target_range_ms": [
+        350,
+        550
+      ],
+      "selected_target_ms": 374.3,
+      "measured_existing_ms": 49.3,
+      "added_ms": 325.0,
+      "final_pause_ms": 374.3,
+      "extended": true,
+      "insertion_orig_sec": 19.5741,
+      "prev_excerpt": "rliament away from Westminster was discussed.",
+      "next_excerpt": "One can appreciate the difficulty."
+    },
+    {
+      "segment_id": "ep003_seg_06",
+      "boundary_index": 5,
+      "boundary_type": "ordinary_sentence",
+      "target_range_ms": [
+        350,
+        550
+      ],
+      "selected_target_ms": 427.1,
+      "measured_existing_ms": 515.0,
+      "added_ms": 0.0,
+      "final_pause_ms": 515.0,
+      "extended": false,
+      "insertion_orig_sec": 21.8091,
+      "prev_excerpt": "One can appreciate the difficulty.",
+      "next_excerpt": "The government had an expensive parliamentary"
+    },
+    {
+      "segment_id": "ep003_seg_06",
+      "boundary_index": 6,
+      "boundary_type": "ordinary_sentence",
+      "target_range_ms": [
+        350,
+        550
+      ],
+      "selected_target_ms": 520.3,
+      "measured_existing_ms": 320.0,
+      "added_ms": 200.3,
+      "final_pause_ms": 520.3,
+      "extended": true,
+      "insertion_orig_sec": 30.9601,
+      "prev_excerpt": " producing waste with remarkable consistency.",
+      "next_excerpt": "London's Metropolitan Board of Works had alre"
+    },
+    {
+      "segment_id": "ep003_seg_06",
+      "boundary_index": 7,
+      "boundary_type": "ordinary_sentence",
+      "target_range_ms": [
+        350,
+        550
+      ],
+      "selected_target_ms": 386.0,
+      "measured_existing_ms": 965.0,
+      "added_ms": 0.0,
+      "final_pause_ms": 965.0,
+      "extended": false,
+      "insertion_orig_sec": 37.52,
+      "prev_excerpt": "considering improvements to the sewer system.",
+      "next_excerpt": "What it needed was sufficient authority and f"
+    },
+    {
+      "segment_id": "ep003_seg_06",
+      "boundary_index": 8,
+      "boundary_type": "ordinary_sentence",
+      "target_range_ms": [
+        350,
+        550
+      ],
+      "selected_target_ms": 483.1,
+      "measured_existing_ms": 725.0,
+      "added_ms": 0.0,
+      "final_pause_ms": 725.0,
+      "extended": false,
+      "insertion_orig_sec": 41.427,
+      "prev_excerpt": " needed was sufficient authority and funding.",
+      "next_excerpt": "A bill supported by Benjamin Disraeli moved t"
+    },
+    {
+      "segment_id": "ep003_seg_06",
+      "boundary_index": 9,
+      "boundary_type": "post_punchline",
+      "target_range_ms": [
+        800,
+        1200
+      ],
+      "selected_target_ms": 949.2,
+      "measured_existing_ms": 735.0,
+      "added_ms": 214.2,
+      "final_pause_ms": 949.2,
+      "extended": true,
+      "insertion_orig_sec": 48.8183,
+      "prev_excerpt": "h Parliament and became law in eighteen days.",
+      "next_excerpt": "Years of sanitation problems had finally acqu"
+    },
+    {
+      "segment_id": "ep003_seg_06",
+      "boundary_index": 10,
+      "boundary_type": "ordinary_sentence",
+      "target_range_ms": [
+        350,
+        550
+      ],
+      "selected_target_ms": 386.0,
+      "measured_existing_ms": 1135.0,
+      "added_ms": 0.0,
+      "final_pause_ms": 1135.0,
+      "extended": false,
+      "insertion_orig_sec": 54.711,
+      "prev_excerpt": "lly acquired the necessary political urgency.",
+      "next_excerpt": "Our parliamentary gentleman has completed his"
+    },
+    {
+      "segment_id": "ep003_seg_06",
+      "boundary_index": 11,
+      "boundary_type": "ordinary_sentence",
+      "target_range_ms": [
+        350,
+        550
+      ],
+      "selected_target_ms": 473.7,
+      "measured_existing_ms": 177.7,
+      "added_ms": 296.0,
+      "final_pause_ms": 473.7,
+      "extended": true,
+      "insertion_orig_sec": 59.5671,
+      "prev_excerpt": "ed his contribution to public infrastructure.",
+      "next_excerpt": "He would now like someone to open a window."
+    },
+    {
+      "segment_id": "ep003_seg_06",
+      "boundary_index": 12,
+      "boundary_type": "pre_punchline",
+      "target_range_ms": [
+        400,
+        700
+      ],
+      "selected_target_ms": 558.4,
+      "measured_existing_ms": 790.0,
+      "added_ms": 0.0,
+      "final_pause_ms": 790.0,
+      "extended": false,
+      "insertion_orig_sec": 62.495,
+      "prev_excerpt": "He would now like someone to open a window.",
+      "next_excerpt": "Preferably in another building."
+    },
+    {
+      "segment_id": "ep003_seg_07",
+      "boundary_index": 0,
+      "boundary_type": "ordinary_sentence",
+      "target_range_ms": [
+        350,
+        550
+      ],
+      "selected_target_ms": 427.5,
+      "measured_existing_ms": 735.0,
+      "added_ms": 0.0,
+      "final_pause_ms": 735.0,
+      "extended": false,
+      "insertion_orig_sec": 8.406,
+      "prev_excerpt": " engineer of the Metropolitan Board of Works.",
+      "next_excerpt": "Bazalgette had a considerably more substantia"
+    },
+    {
+      "segment_id": "ep003_seg_07",
+      "boundary_index": 1,
+      "boundary_type": "post_punchline",
+      "target_range_ms": [
+        800,
+        1200
+      ],
+      "selected_target_ms": 1052.0,
+      "measured_existing_ms": 147.9,
+      "added_ms": 904.1,
+      "final_pause_ms": 1052.0,
+      "extended": true,
+      "insertion_orig_sec": 13.1242,
+      "prev_excerpt": "stantial proposal than treating the curtains.",
+      "next_excerpt": "His system would intercept sewage from local "
+    },
+    {
+      "segment_id": "ep003_seg_07",
+      "boundary_index": 2,
+      "boundary_type": "ordinary_sentence",
+      "target_range_ms": [
+        350,
+        550
+      ],
+      "selected_target_ms": 500.8,
+      "measured_existing_ms": 440.0,
+      "added_ms": 0.0,
+      "final_pause_ms": 440.0,
+      "extended": false,
+      "insertion_orig_sec": 18.7909,
+      "prev_excerpt": "fore it entered the Thames in central London.",
+      "next_excerpt": "Large underground sewers would carry the wast"
+    },
+    {
+      "segment_id": "ep003_seg_07",
+      "boundary_index": 3,
+      "boundary_type": "ordinary_sentence",
+      "target_range_ms": [
+        350,
+        550
+      ],
+      "selected_target_ms": 435.3,
+      "measured_existing_ms": 870.0,
+      "added_ms": 0.0,
+      "final_pause_ms": 870.0,
+      "extended": false,
+      "insertion_orig_sec": 22.9683,
+      "prev_excerpt": "round sewers would carry the waste eastwards.",
+      "next_excerpt": "Gravity would do much of the work, assisted w"
+    },
+    {
+      "segment_id": "ep003_seg_07",
+      "boundary_index": 4,
+      "boundary_type": "ordinary_sentence",
+      "target_range_ms": [
+        350,
+        550
+      ],
+      "selected_target_ms": 478.0,
+      "measured_existing_ms": 177.6,
+      "added_ms": 300.4,
+      "final_pause_ms": 478.0,
+      "extended": true,
+      "insertion_orig_sec": 27.654,
+      "prev_excerpt": "assisted where necessary by pumping stations.",
+      "next_excerpt": "The construction required extensive excavatio"
+    },
+    {
+      "segment_id": "ep003_seg_07",
+      "boundary_index": 5,
+      "boundary_type": "ordinary_sentence",
+      "target_range_ms": [
+        350,
+        550
+      ],
+      "selected_target_ms": 400.9,
+      "measured_existing_ms": 620.0,
+      "added_ms": 0.0,
+      "final_pause_ms": 620.0,
+      "extended": false,
+      "insertion_orig_sec": 35.18,
+      "prev_excerpt": "coordination across a densely populated city.",
+      "next_excerpt": "Our engineer has been presented with the accu"
+    },
+    {
+      "segment_id": "ep003_seg_07",
+      "boundary_index": 6,
+      "boundary_type": "pre_punchline",
+      "target_range_ms": [
+        400,
+        700
+      ],
+      "selected_target_ms": 537.1,
+      "measured_existing_ms": 1055.0,
+      "added_ms": 0.0,
+      "final_pause_ms": 1055.0,
+      "extended": false,
+      "insertion_orig_sec": 42.151,
+      "prev_excerpt": "nces of generations of inadequate sanitation.",
+      "next_excerpt": "He responds by drawing plans."
+    },
+    {
+      "segment_id": "ep003_seg_07",
+      "boundary_index": 7,
+      "boundary_type": "ordinary_sentence",
+      "target_range_ms": [
+        350,
+        550
+      ],
+      "selected_target_ms": 416.7,
+      "measured_existing_ms": 925.0,
+      "added_ms": 0.0,
+      "final_pause_ms": 925.0,
+      "extended": false,
+      "insertion_orig_sec": 44.8576,
+      "prev_excerpt": "He responds by drawing plans.",
+      "next_excerpt": "I find this encouraging."
+    },
+    {
+      "segment_id": "ep003_seg_07",
+      "boundary_index": 8,
+      "boundary_type": "post_punchline",
+      "target_range_ms": [
+        800,
+        1200
+      ],
+      "selected_target_ms": 961.2,
+      "measured_existing_ms": 20.4,
+      "added_ms": 940.8,
+      "final_pause_ms": 961.2,
+      "extended": true,
+      "insertion_orig_sec": 46.142,
+      "prev_excerpt": "I find this encouraging.",
+      "next_excerpt": "Humans are occasionally very good at solving "
+    },
+    {
+      "segment_id": "ep003_seg_07",
+      "boundary_index": 9,
+      "boundary_type": "post_punchline",
+      "target_range_ms": [
+        800,
+        1200
+      ],
+      "selected_target_ms": 1078.9,
+      "measured_existing_ms": 591.6,
+      "added_ms": 487.3,
+      "final_pause_ms": 1078.9,
+      "extended": true,
+      "insertion_orig_sec": 52.4624,
+      "prev_excerpt": "inished establishing that the problems exist.",
+      "next_excerpt": "Construction began in eighteen fifty-nine."
+    },
+    {
+      "segment_id": "ep003_seg_07",
+      "boundary_index": 10,
+      "boundary_type": "ordinary_sentence",
+      "target_range_ms": [
+        350,
+        550
+      ],
+      "selected_target_ms": 457.3,
+      "measured_existing_ms": 305.0,
+      "added_ms": 152.3,
+      "final_pause_ms": 457.3,
+      "extended": true,
+      "insertion_orig_sec": 55.401,
+      "prev_excerpt": "Construction began in eighteen fifty-nine.",
+      "next_excerpt": "Workers excavated streets and built enormous "
+    },
+    {
+      "segment_id": "ep003_seg_07",
+      "boundary_index": 11,
+      "boundary_type": "ordinary_sentence",
+      "target_range_ms": [
+        350,
+        550
+      ],
+      "selected_target_ms": 387.5,
+      "measured_existing_ms": 177.7,
+      "added_ms": 209.8,
+      "final_pause_ms": 387.5,
+      "extended": true,
+      "insertion_orig_sec": 59.7433,
+      "prev_excerpt": "eets and built enormous underground passages.",
+      "next_excerpt": "These tunnels had to carry the waste of a gro"
+    },
+    {
+      "segment_id": "ep003_seg_07",
+      "boundary_index": 12,
+      "boundary_type": "ordinary_sentence",
+      "target_range_ms": [
+        350,
+        550
+      ],
+      "selected_target_ms": 410.2,
+      "measured_existing_ms": 285.0,
+      "added_ms": 125.2,
+      "final_pause_ms": 410.2,
+      "extended": true,
+      "insertion_orig_sec": 64.783,
+      "prev_excerpt": " city while remaining accessible and durable.",
+      "next_excerpt": "Bazalgette favored substantial brick-lined tu"
+    },
+    {
+      "segment_id": "ep003_seg_07",
+      "boundary_index": 13,
+      "boundary_type": "ordinary_sentence",
+      "target_range_ms": [
+        350,
+        550
+      ],
+      "selected_target_ms": 459.2,
+      "measured_existing_ms": 50.0,
+      "added_ms": 409.2,
+      "final_pause_ms": 459.2,
+      "extended": true,
+      "insertion_orig_sec": 68.2546,
+      "prev_excerpt": "ette favored substantial brick-lined tunnels.",
+      "next_excerpt": "This proved a useful decision."
+    },
+    {
+      "segment_id": "ep003_seg_07",
+      "boundary_index": 14,
+      "boundary_type": "ordinary_sentence",
+      "target_range_ms": [
+        350,
+        550
+      ],
+      "selected_target_ms": 402.1,
+      "measured_existing_ms": 295.0,
+      "added_ms": 107.1,
+      "final_pause_ms": 402.1,
+      "extended": true,
+      "insertion_orig_sec": 70.2895,
+      "prev_excerpt": "This proved a useful decision.",
+      "next_excerpt": "Much of the infrastructure would continue ser"
+    },
+    {
+      "segment_id": "ep003_seg_08",
+      "boundary_index": 0,
+      "boundary_type": "ordinary_sentence",
+      "target_range_ms": [
+        350,
+        550
+      ],
+      "selected_target_ms": 392.2,
+      "measured_existing_ms": 49.3,
+      "added_ms": 342.9,
+      "final_pause_ms": 392.2,
+      "extended": true,
+      "insertion_orig_sec": 3.7884,
+      "prev_excerpt": "hanged the appearance of London above ground.",
+      "next_excerpt": "New embankments were constructed along sectio"
+    },
+    {
+      "segment_id": "ep003_seg_08",
+      "boundary_index": 1,
+      "boundary_type": "ordinary_sentence",
+      "target_range_ms": [
+        350,
+        550
+      ],
+      "selected_target_ms": 369.0,
+      "measured_existing_ms": 207.4,
+      "added_ms": 161.6,
+      "final_pause_ms": 369.0,
+      "extended": true,
+      "insertion_orig_sec": 7.3232,
+      "prev_excerpt": "ere constructed along sections of the Thames.",
+      "next_excerpt": "They provided space for infrastructure and tr"
+    },
+    {
+      "segment_id": "ep003_seg_08",
+      "boundary_index": 2,
+      "boundary_type": "ordinary_sentence",
+      "target_range_ms": [
+        350,
+        550
+      ],
+      "selected_target_ms": 448.8,
+      "measured_existing_ms": 1160.0,
+      "added_ms": 0.0,
+      "final_pause_ms": 1160.0,
+      "extended": false,
+      "insertion_orig_sec": 11.642,
+      "prev_excerpt": "ture and transformed parts of the waterfront.",
+      "next_excerpt": "The improvements came at a cost."
+    },
+    {
+      "segment_id": "ep003_seg_08",
+      "boundary_index": 3,
+      "boundary_type": "ordinary_sentence",
+      "target_range_ms": [
+        350,
+        550
+      ],
+      "selected_target_ms": 366.4,
+      "measured_existing_ms": 55.0,
+      "added_ms": 311.4,
+      "final_pause_ms": 366.4,
+      "extended": true,
+      "insertion_orig_sec": 14.6544,
+      "prev_excerpt": "The improvements came at a cost.",
+      "next_excerpt": "Buildings were demolished, and some businesse"
+    },
+    {
+      "segment_id": "ep003_seg_08",
+      "boundary_index": 4,
+      "boundary_type": "ordinary_sentence",
+      "target_range_ms": [
+        350,
+        550
+      ],
+      "selected_target_ms": 405.2,
+      "measured_existing_ms": 1075.0,
+      "added_ms": 0.0,
+      "final_pause_ms": 1075.0,
+      "extended": false,
+      "insertion_orig_sec": 20.3413,
+      "prev_excerpt": "ents lost their previous access to the river.",
+      "next_excerpt": "Large engineering projects tend to produce bo"
+    },
+    {
+      "segment_id": "ep003_seg_08",
+      "boundary_index": 5,
+      "boundary_type": "ordinary_sentence",
+      "target_range_ms": [
+        350,
+        550
+      ],
+      "selected_target_ms": 415.5,
+      "measured_existing_ms": 925.0,
+      "added_ms": 0.0,
+      "final_pause_ms": 925.0,
+      "extended": false,
+      "insertion_orig_sec": 26.0919,
+      "prev_excerpt": "tend to produce both benefits and disruption.",
+      "next_excerpt": "In this case, the work also created an opport"
+    },
+    {
+      "segment_id": "ep003_seg_08",
+      "boundary_index": 6,
+      "boundary_type": "ordinary_sentence",
+      "target_range_ms": [
+        350,
+        550
+      ],
+      "selected_target_ms": 501.5,
+      "measured_existing_ms": 460.0,
+      "added_ms": 0.0,
+      "final_pause_ms": 460.0,
+      "extended": false,
+      "insertion_orig_sec": 32.6043,
+      "prev_excerpt": " place other infrastructure beneath the city.",
+      "next_excerpt": "Roads, drainage systems, and railway infrastr"
+    },
+    {
+      "segment_id": "ep003_seg_08",
+      "boundary_index": 7,
+      "boundary_type": "ordinary_sentence",
+      "target_range_ms": [
+        350,
+        550
+      ],
+      "selected_target_ms": 477.6,
+      "measured_existing_ms": 935.0,
+      "added_ms": 0.0,
+      "final_pause_ms": 935.0,
+      "extended": false,
+      "insertion_orig_sec": 38.834,
+      "prev_excerpt": "cture could occupy carefully arranged layers.",
+      "next_excerpt": "A person walking along the embankment might h"
+    },
+    {
+      "segment_id": "ep003_seg_08",
+      "boundary_index": 8,
+      "boundary_type": "ordinary_sentence",
+      "target_range_ms": [
+        350,
+        550
+      ],
+      "selected_target_ms": 517.7,
+      "measured_existing_ms": 1020.0,
+      "added_ms": 0.0,
+      "final_pause_ms": 1020.0,
+      "extended": false,
+      "insertion_orig_sec": 46.714,
+      "prev_excerpt": "ery and tunnels operating beneath their feet.",
+      "next_excerpt": "The Victorians had constructed an enormous sy"
+    },
+    {
+      "segment_id": "ep003_seg_08",
+      "boundary_index": 9,
+      "boundary_type": "ordinary_sentence",
+      "target_range_ms": [
+        350,
+        550
+      ],
+      "selected_target_ms": 428.9,
+      "measured_existing_ms": 277.1,
+      "added_ms": 151.8,
+      "final_pause_ms": 428.9,
+      "extended": true,
+      "insertion_orig_sec": 55.2829,
+      "prev_excerpt": "hat most people preferred not to think about.",
+      "next_excerpt": "They even built pumping stations with remarka"
+    },
+    {
+      "segment_id": "ep003_seg_08",
+      "boundary_index": 10,
+      "boundary_type": "ordinary_sentence",
+      "target_range_ms": [
+        350,
+        550
+      ],
+      "selected_target_ms": 454.6,
+      "measured_existing_ms": 276.3,
+      "added_ms": 178.3,
+      "final_pause_ms": 454.6,
+      "extended": true,
+      "insertion_orig_sec": 59.7438,
+      "prev_excerpt": "tions with remarkably elaborate architecture.",
+      "next_excerpt": "Some resembled grand industrial monuments."
+    },
+    {
+      "segment_id": "ep003_seg_08",
+      "boundary_index": 11,
+      "boundary_type": "pre_punchline",
+      "target_range_ms": [
+        400,
+        700
+      ],
+      "selected_target_ms": 487.3,
+      "measured_existing_ms": 691.1,
+      "added_ms": 0.0,
+      "final_pause_ms": 691.1,
+      "extended": false,
+      "insertion_orig_sec": 63.1322,
+      "prev_excerpt": "Some resembled grand industrial monuments.",
+      "next_excerpt": "It is difficult to imagine a more Victorian r"
+    },
+    {
+      "segment_id": "ep003_seg_09",
+      "boundary_index": 0,
+      "boundary_type": "ordinary_sentence",
+      "target_range_ms": [
+        350,
+        550
+      ],
+      "selected_target_ms": 429.1,
+      "measured_existing_ms": 237.1,
+      "added_ms": 192.0,
+      "final_pause_ms": 429.1,
+      "extended": true,
+      "insertion_orig_sec": 4.958,
+      "prev_excerpt": "n experienced another major cholera outbreak.",
+      "next_excerpt": "The disease struck particularly hard in an ar"
+    },
+    {
+      "segment_id": "ep003_seg_09",
+      "boundary_index": 1,
+      "boundary_type": "ordinary_sentence",
+      "target_range_ms": [
+        350,
+        550
+      ],
+      "selected_target_ms": 521.1,
+      "measured_existing_ms": 630.0,
+      "added_ms": 0.0,
+      "final_pause_ms": 630.0,
+      "extended": false,
+      "insertion_orig_sec": 13.3154,
+      "prev_excerpt": "n connected to Bazalgette's new sewer system.",
+      "next_excerpt": "The outbreak was associated with contaminated"
+    },
+    {
+      "segment_id": "ep003_seg_09",
+      "boundary_index": 2,
+      "boundary_type": "ordinary_sentence",
+      "target_range_ms": [
+        350,
+        550
+      ],
+      "selected_target_ms": 477.3,
+      "measured_existing_ms": 130.0,
+      "added_ms": 347.3,
+      "final_pause_ms": 477.3,
+      "extended": true,
+      "insertion_orig_sec": 17.002,
+      "prev_excerpt": "break was associated with contaminated water.",
+      "next_excerpt": "It provided further evidence supporting John "
+    },
+    {
+      "segment_id": "ep003_seg_09",
+      "boundary_index": 3,
+      "boundary_type": "ordinary_sentence",
+      "target_range_ms": [
+        350,
+        550
+      ],
+      "selected_target_ms": 460.6,
+      "measured_existing_ms": 592.5,
+      "added_ms": 0.0,
+      "final_pause_ms": 592.5,
+      "extended": false,
+      "insertion_orig_sec": 22.8833,
+      "prev_excerpt": "n Snow's understanding of how cholera spread.",
+      "next_excerpt": "London would not experience another major cho"
+    },
+    {
+      "segment_id": "ep003_seg_09",
+      "boundary_index": 4,
+      "boundary_type": "ordinary_sentence",
+      "target_range_ms": [
+        350,
+        550
+      ],
+      "selected_target_ms": 383.5,
+      "measured_existing_ms": 605.0,
+      "added_ms": 0.0,
+      "final_pause_ms": 605.0,
+      "extended": false,
+      "insertion_orig_sec": 28.474,
+      "prev_excerpt": " another major cholera epidemic of that kind.",
+      "next_excerpt": "The improvements in sanitation and water prot"
+    },
+    {
+      "segment_id": "ep003_seg_09",
+      "boundary_index": 5,
+      "boundary_type": "ordinary_sentence",
+      "target_range_ms": [
+        350,
+        550
+      ],
+      "selected_target_ms": 422.5,
+      "measured_existing_ms": 98.6,
+      "added_ms": 323.9,
+      "final_pause_ms": 422.5,
+      "extended": true,
+      "insertion_orig_sec": 33.7363,
+      "prev_excerpt": "r protection were transforming public health.",
+      "next_excerpt": "The original sewer project was completed in e"
+    },
+    {
+      "segment_id": "ep003_seg_09",
+      "boundary_index": 6,
+      "boundary_type": "ordinary_sentence",
+      "target_range_ms": [
+        350,
+        550
+      ],
+      "selected_target_ms": 412.6,
+      "measured_existing_ms": 19.5,
+      "added_ms": 393.1,
+      "final_pause_ms": 412.6,
+      "extended": true,
+      "insertion_orig_sec": 37.6757,
+      "prev_excerpt": "oject was completed in eighteen seventy-five.",
+      "next_excerpt": "There were still limitations."
+    },
+    {
+      "segment_id": "ep003_seg_09",
+      "boundary_index": 7,
+      "boundary_type": "ordinary_sentence",
+      "target_range_ms": [
+        350,
+        550
+      ],
+      "selected_target_ms": 465.9,
+      "measured_existing_ms": 510.0,
+      "added_ms": 0.0,
+      "final_pause_ms": 510.0,
+      "extended": false,
+      "insertion_orig_sec": 39.7172,
+      "prev_excerpt": "There were still limitations.",
+      "next_excerpt": "The system carried sewage away from central L"
+    },
+    {
+      "segment_id": "ep003_seg_09",
+      "boundary_index": 8,
+      "boundary_type": "ordinary_sentence",
+      "target_range_ms": [
+        350,
+        550
+      ],
+      "selected_target_ms": 478.5,
+      "measured_existing_ms": 830.0,
+      "added_ms": 0.0,
+      "final_pause_ms": 830.0,
+      "extended": false,
+      "insertion_orig_sec": 47.0251,
+      "prev_excerpt": "ischarged untreated waste farther downstream.",
+      "next_excerpt": "Subsequent generations would need to improve "
+    },
+    {
+      "segment_id": "ep003_seg_09",
+      "boundary_index": 9,
+      "boundary_type": "ordinary_sentence",
+      "target_range_ms": [
+        350,
+        550
+      ],
+      "selected_target_ms": 479.2,
+      "measured_existing_ms": 1145.0,
+      "added_ms": 0.0,
+      "final_pause_ms": 1145.0,
+      "extended": false,
+      "insertion_orig_sec": 51.947,
+      "prev_excerpt": " need to improve the treatment of that waste.",
+      "next_excerpt": "Nevertheless, the engineering represented an "
+    },
+    {
+      "segment_id": "ep003_seg_09",
+      "boundary_index": 10,
+      "boundary_type": "ordinary_sentence",
+      "target_range_ms": [
+        350,
+        550
+      ],
+      "selected_target_ms": 448.4,
+      "measured_existing_ms": 128.3,
+      "added_ms": 320.1,
+      "final_pause_ms": 448.4,
+      "extended": true,
+      "insertion_orig_sec": 56.9312,
+      "prev_excerpt": "ing represented an extraordinary achievement.",
+      "next_excerpt": "A city that had struggled to manage the conse"
+    },
+    {
+      "segment_id": "ep003_seg_09",
+      "boundary_index": 11,
+      "boundary_type": "ordinary_sentence",
+      "target_range_ms": [
+        350,
+        550
+      ],
+      "selected_target_ms": 514.0,
+      "measured_existing_ms": 610.0,
+      "added_ms": 0.0,
+      "final_pause_ms": 610.0,
+      "extended": false,
+      "insertion_orig_sec": 65.0071,
+      "prev_excerpt": "ucture capable of serving it for generations.",
+      "next_excerpt": "Much of that Victorian network remains part o"
+    },
+    {
+      "segment_id": "ep003_seg_10",
+      "boundary_index": 0,
+      "boundary_type": "ordinary_sentence",
+      "target_range_ms": [
+        350,
+        550
+      ],
+      "selected_target_ms": 476.5,
+      "measured_existing_ms": 30.0,
+      "added_ms": 446.5,
+      "final_pause_ms": 476.5,
+      "extended": true,
+      "insertion_orig_sec": 4.1675,
+      "prev_excerpt": "on resident is now walking beside the Thames.",
+      "next_excerpt": "The city has changed."
+    },
+    {
+      "segment_id": "ep003_seg_10",
+      "boundary_index": 1,
+      "boundary_type": "ordinary_sentence",
+      "target_range_ms": [
+        350,
+        550
+      ],
+      "selected_target_ms": 395.7,
+      "measured_existing_ms": 435.0,
+      "added_ms": 0.0,
+      "final_pause_ms": 435.0,
+      "extended": false,
+      "insertion_orig_sec": 5.6637,
+      "prev_excerpt": "The city has changed.",
+      "next_excerpt": "The engineering beneath her feet will continu"
+    },
+    {
+      "segment_id": "ep003_seg_10",
+      "boundary_index": 2,
+      "boundary_type": "ordinary_sentence",
+      "target_range_ms": [
+        350,
+        550
+      ],
+      "selected_target_ms": 447.5,
+      "measured_existing_ms": 325.5,
+      "added_ms": 122.0,
+      "final_pause_ms": 447.5,
+      "extended": true,
+      "insertion_orig_sec": 12.9453,
+      "prev_excerpt": "e in this scene has become an archival entry.",
+      "next_excerpt": "Joseph Bazalgette and the thousands of people"
+    },
+    {
+      "segment_id": "ep003_seg_10",
+      "boundary_index": 3,
+      "boundary_type": "ordinary_sentence",
+      "target_range_ms": [
+        350,
+        550
+      ],
+      "selected_target_ms": 446.7,
+      "measured_existing_ms": 860.0,
+      "added_ms": 0.0,
+      "final_pause_ms": 860.0,
+      "extended": false,
+      "insertion_orig_sec": 22.2731,
+      "prev_excerpt": "e health and functioning of an enormous city.",
+      "next_excerpt": "I find their achievement genuinely impressive"
+    },
+    {
+      "segment_id": "ep003_seg_10",
+      "boundary_index": 4,
+      "boundary_type": "pre_punchline",
+      "target_range_ms": [
+        400,
+        700
+      ],
+      "selected_target_ms": 561.0,
+      "measured_existing_ms": 830.0,
+      "added_ms": 0.0,
+      "final_pause_ms": 830.0,
+      "extended": false,
+      "insertion_orig_sec": 25.899,
+      "prev_excerpt": " find their achievement genuinely impressive.",
+      "next_excerpt": "The circumstances required to authorize it ar"
+    },
+    {
+      "segment_id": "ep003_seg_10",
+      "boundary_index": 5,
+      "boundary_type": "ordinary_sentence",
+      "target_range_ms": [
+        350,
+        550
+      ],
+      "selected_target_ms": 421.9,
+      "measured_existing_ms": 1015.0,
+      "added_ms": 0.0,
+      "final_pause_ms": 1015.0,
+      "extended": false,
+      "insertion_orig_sec": 30.6737,
+      "prev_excerpt": "to authorize it are somewhat less impressive.",
+      "next_excerpt": "There is something distinctly human about spe"
+    },
+    {
+      "segment_id": "ep003_seg_10",
+      "boundary_index": 6,
+      "boundary_type": "post_punchline",
+      "target_range_ms": [
+        800,
+        1200
+      ],
+      "selected_target_ms": 1189.8,
+      "measured_existing_ms": 1160.0,
+      "added_ms": 0.0,
+      "final_pause_ms": 1160.0,
+      "extended": false,
+      "insertion_orig_sec": 42.5951,
+      "prev_excerpt": " the problem becomes personally inconvenient.",
+      "next_excerpt": "Our parliamentary gentleman has returned to w"
+    },
+    {
+      "segment_id": "ep003_seg_10",
+      "boundary_index": 7,
+      "boundary_type": "pre_punchline",
+      "target_range_ms": [
+        400,
+        700
+      ],
+      "selected_target_ms": 471.1,
+      "measured_existing_ms": 1055.0,
+      "added_ms": 0.0,
+      "final_pause_ms": 1055.0,
+      "extended": false,
+      "insertion_orig_sec": 45.315,
+      "prev_excerpt": "parliamentary gentleman has returned to work.",
+      "next_excerpt": "He opens the window."
+    },
+    {
+      "segment_id": "ep003_seg_10",
+      "boundary_index": 8,
+      "boundary_type": "pre_punchline",
+      "target_range_ms": [
+        400,
+        700
+      ],
+      "selected_target_ms": 564.0,
+      "measured_existing_ms": 39.1,
+      "added_ms": 524.9,
+      "final_pause_ms": 564.0,
+      "extended": true,
+      "insertion_orig_sec": 47.2091,
+      "prev_excerpt": "He opens the window.",
+      "next_excerpt": "For once, this is a reasonably good decision."
+    },
+    {
+      "segment_id": "ep003_outro_perm",
+      "boundary_index": 0,
+      "boundary_type": "ordinary_sentence",
+      "target_range_ms": [
+        350,
+        550
+      ],
+      "selected_target_ms": 417.9,
+      "measured_existing_ms": 890.0,
+      "added_ms": 0.0,
+      "final_pause_ms": 890.0,
+      "extended": false,
+      "insertion_orig_sec": 2.0123,
+      "prev_excerpt": "End of archive entry.",
+      "next_excerpt": "Humanity remains under observation."
+    }
+  ]
+}
